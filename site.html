@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقعك الإلكتروني المولد</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #10b981;
+  --secondary: #6366f1;
+  --bg: #09090e;
+  --card-bg: rgba(20, 20, 35, 0.6);
+  --border: rgba(255, 255, 255, 0.08);
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Cairo', 'Outfit', sans-serif;
+  background-color: var(--bg);
+  color: #ffffff;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Background elements */
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+  z-index: 0;
+  pointer-events: none;
+}
+.o-1 { width: 500px; height: 500px; top: -100px; right: -100px; }
+.o-2 { width: 400px; height: 400px; bottom: -100px; left: -100px; }
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Navbar */
+header {
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(9, 9, 14, 0.75);
+  transition: all 0.3s;
+}
+.nav-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+}
+.logo {
+  font-size: 1.4rem;
+  font-weight: 900;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+.nav-links a:hover {
+  color: var(--primary);
+}
+.nav-btn {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+  transition: all 0.3s;
+}
+.nav-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+}
+
+/* Hero Section */
+.hero {
+  padding: 140px 0 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-tag {
+  display: inline-flex;
+  padding: 6px 16px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.hero h1 {
+  font-size: 3.2rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ffffff 40%, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 600px;
+  margin: 0 auto 36px;
+}
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+.btn {
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(16, 185, 129, 0.45);
+}
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  color: rgba(255, 255, 255, 0.7);
+}
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+/* About Section */
+.about {
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+}
+.section-hdr {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.section-hdr span {
+  font-size: 0.75rem;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 8px;
+}
+.section-hdr h2 {
+  font-size: 2rem;
+  font-weight: 800;
+}
+.about-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.about-text {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+}
+
+/* Services Section */
+.services {
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.01);
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.service-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.service-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(99, 102, 241, 0.1));
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+}
+.service-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.service-card p {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  flex: 1;
+}
+.service-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 18px;
+}
+.service-card button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.service-card button:hover {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+/* Contact Section */
+.contact {
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+}
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 40px;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.info-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.info-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.info-content div:first-child {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 4px;
+}
+.info-content div:last-child {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+.social-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.social-btn:hover {
+  background: var(--primary);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+.contact-form {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.form-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+@media (max-width: 576px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 6px;
+  display: block;
+}
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: #fff;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+}
+.form-input:focus {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+textarea.form-input {
+  height: 120px;
+  resize: none;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.2);
+}
+.footer-text {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* MODAL OVERLAY */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.2, 1, 0.4, 1);
+}
+.modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 3, 6, 0.75);
+  backdrop-filter: blur(8px);
+}
+.modal-box {
+  position: relative;
+  z-index: 10;
+  background: #0f0f23;
+  border: 1px solid var(--border);
+  width: 500px;
+  max-width: 90vw;
+  border-radius: 28px;
+  padding: 36px;
+  transform: translateY(20px) scale(0.95);
+  transition: all 0.4s cubic-bezier(0.2, 1, 0.4, 1);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.modal.show .modal-box {
+  transform: translateY(0) scale(1);
+}
+.modal-close {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.3s;
+}
+.modal-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Success layout inside modal */
+.success-view {
+  text-align: center;
+  padding: 20px 0;
+  display: none;
+}
+.success-check {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.1);
+  border: 2px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--primary);
+  margin: 0 auto 20px;
+  animation: popScale 0.5s cubic-bezier(0.2, 1, 0.4, 1);
+}
+@keyframes popScale {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Error banner */
+.error-banner {
+  text-align: center;
+  padding: 100px 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.error-banner h2 {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+.error-banner p {
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 24px;
+}
+
+/* RTL Helpers */
+body[dir="rtl"] .logo {
+  font-family: 'Cairo', sans-serif;
+}
+body[dir="rtl"] .modal-close {
+  left: 24px;
+  right: auto;
+}
+body[dir="ltr"] .modal-close {
+  right: 24px;
+  left: auto;
+}
+
+/* Chatbot Widget */
+.chat-fab {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  color: #fff;
+  font-size: 1.6rem;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(16,185,129,.35);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .3s, box-shadow .3s;
+}
+.chat-fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 32px rgba(16,185,129,.5);
+}
+.chat-fab .pulse-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  animation: chatPulse 2s infinite;
+}
+@keyframes chatPulse {
+  0% { transform: scale(1); opacity: .6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.chat-window {
+  position: fixed;
+  bottom: 90px;
+  left: 24px;
+  width: 360px;
+  max-height: 480px;
+  background: rgba(15, 15, 25, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  z-index: 9999;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  animation: chatSlideUp .3s ease;
+}
+.chat-window.open {
+  display: flex;
+}
+@keyframes chatSlideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.chat-header {
+  padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(16,185,129,.1), rgba(99,102,241,.1));
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chat-header-title {
+  font-weight: 800;
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chat-header-title .online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  animation: dotBlink 1.5s infinite;
+}
+@keyframes dotBlink {
+  0%,100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+.chat-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,.4);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 200px;
+  max-height: 300px;
+}
+.chat-msg {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: .8rem;
+  line-height: 1.6;
+  animation: msgFade .3s ease;
+  white-space: pre-line;
+}
+@keyframes msgFade {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.chat-msg.bot {
+  align-self: flex-start;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.06);
+  color: rgba(255,255,255,.8);
+  border-bottom-right-radius: 4px;
+}
+.chat-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  border-bottom-left-radius: 4px;
+}
+.chat-msg.bot .typing-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.chat-msg.bot .typing-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.3);
+  animation: typing 1.2s infinite;
+}
+.chat-msg.bot .typing-dots span:nth-child(2) { animation-delay: .2s; }
+.chat-msg.bot .typing-dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes typing {
+  0%,60%,100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+.chat-input-area {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255,255,255,.06);
+  display: flex;
+  gap: 8px;
+}
+.chat-input-area input {
+  flex: 1;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  padding: 10px 14px;
+  color: #fff;
+  font-size: .8rem;
+  font-family: 'Cairo', sans-serif;
+  outline: none;
+  transition: border .3s;
+}
+.chat-input-area input:focus {
+  border-color: var(--primary);
+}
+.chat-input-area button {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  padding: 0 16px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform .2s;
+}
+.chat-input-area button:hover {
+  transform: scale(1.05);
+}
+
+/* Customizable Hero Cover Media styles */
+.hero-media-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-bg-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-media-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 9, 20, 0.75); /* overlay to ensure readability */
+  z-index: 1;
+}
+.hero-content-wrapper {
+  position: relative;
+  z-index: 2; /* keep text above background media */
+}
+
+/* Split Hero Styles */
+.hero-split-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+  text-align: right;
+  z-index: 2;
+  position: relative;
+}
+.hero-split-grid.reverse {
+  grid-template-columns: 0.85fr 1.15fr;
+  direction: ltr;
+}
+.hero-split-grid.reverse .hero-text-side {
+  direction: rtl;
+}
+.hero-text-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  width: 100%;
+}
+.hero-text-side h1 {
+  text-align: right;
+  margin-top: 0;
+}
+.hero-text-side p {
+  margin: 0 0 30px;
+  text-align: right;
+}
+.hero-text-side .hero-btns {
+  justify-content: flex-start;
+}
+.hero-media-side {
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  aspect-ratio: 16/10;
+  position: relative;
+  background: rgba(255,255,255,0.01);
+}
+.hero-media-side img, .hero-media-side video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Split About Us Styles */
+.about-split-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  margin-top: 20px;
+}
+.about-split-grid.reverse {
+  direction: ltr;
+}
+.about-split-grid.reverse .about-text-side {
+  direction: rtl;
+}
+.about-text-side {
+  width: 100%;
+}
+.about-media-side {
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  aspect-ratio: 16/10;
+  background: rgba(255,255,255,0.01);
+}
+.about-media-side img, .about-media-side video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 992px) {
+  .hero-split-grid, .hero-split-grid.reverse {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+  }
+  .hero-text-side {
+    align-items: center;
+  }
+  .hero-text-side h1, .hero-text-side p {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-text-side .hero-btns {
+    justify-content: center;
+  }
+  .about-split-grid, .about-split-grid.reverse {
+    grid-template-columns: 1fr !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="particles">
+  <canvas id="canvas"></canvas>
+</div>
+<div class="orbs">
+  <div class="orb o-1" id="orb1"></div>
+  <div class="orb o-2" id="orb2"></div>
+</div>
+
+<div id="site-wrapper">
+  <!-- Dynamic content will be injected here by Javascript -->
+</div>
+
+<!-- Modal request -->
+<div class="modal" id="orderModal">
+  <div class="modal-overlay" onclick="closeModal()"></div>
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    
+    <!-- Form View -->
+    <div id="modal-form-view">
+      <div class="modal-title">
+        <span style="font-size:1.3rem">⚡</span> طلب خدمة: <span id="modal-service-title" style="color:var(--primary)">—</span>
+      </div>
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <input type="hidden" id="order-service-name">
+        <input type="hidden" id="order-service-price">
+        <input type="hidden" id="order-item-type" value="service">
+        <input type="hidden" id="order-prod-idx" value="-1">
+        
+        <div class="form-group">
+          <label class="form-label">الاسم الكامل *</label>
+          <input class="form-input" id="o-name" required placeholder="مثال: أحمد محمد">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">البريد الإلكتروني *</label>
+            <input type="email" class="form-input" id="o-email" required placeholder="name@company.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">رقم الهاتف *</label>
+            <input type="tel" class="form-input" id="o-phone" required placeholder="+213 555 12 34 56">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">تفاصيل أو متطلبات خاصة</label>
+          <textarea class="form-input" id="o-notes" style="height:80px" placeholder="اكتب تفاصيل إضافية هنا..."></textarea>
+        </div>
+        
+        <div class="form-group" style="margin-top:8px">
+          <label class="form-label">🎟️ كود الخصم (اختياري)</label>
+          <div style="display:flex;gap:8px">
+            <input class="form-input" id="o-coupon" placeholder="أدخل كود الخصم" style="flex:1;text-transform:uppercase">
+            <button type="button" class="btn btn-secondary" style="padding:10px 16px;font-size:.8rem" onclick="applyCoupon()">تطبيق</button>
+          </div>
+          <div id="coupon-result" style="font-size:.75rem;margin-top:6px;display:none"></div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px">✓ تأكيد الطلب وإصدار الفاتورة</button>
+      </form>
+    </div>
+
+    <!-- Success View -->
+    <div class="success-view" id="modal-success-view">
+      <div class="success-check">✓</div>
+      <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:8px">تم إرسال طلبك بنجاح!</h3>
+      <p style="font-size:0.85rem;color:rgba(255,255,255,0.4);margin-bottom:20px;line-height:1.6">
+        لقد تم تسجيل بياناتك في قاعدة بيانات الـ ERP الخاص بنا وإنشاء فاتورة معلقة بالمعرف <strong id="success-inv-id" style="color:var(--primary)">INV-000</strong>. سنتواصل معك هاتفياً في أقرب وقت.
+      </p>
+      <button class="btn btn-secondary" style="width:100%" onclick="closeModal()">إغلاق المعاينة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Get company ID or slug from URL
+const urlParams = new URLSearchParams(window.location.search);
+let companyId = urlParams.get('comp') || urlParams.get('slug') || urlParams.get('name');
+
+// Default session fallback
+if (!companyId) {
+  try {
+    const session = JSON.parse(localStorage.getItem('nx_b2b_session'));
+    if (session) companyId = session.id;
+  } catch(e){}
+}
+
+// Load company site data
+let db = null;
+if (companyId) {
+  try {
+    db = JSON.parse(localStorage.getItem('nx_wb_' + companyId));
+  } catch(e){}
+}
+
+// If not found by direct ID, search through localStorage keys for a matching slug or name
+if (!db && companyId) {
+  const compLower = companyId.toString().toLowerCase().trim();
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key.startsWith('nx_wb_') && !key.startsWith('nx_wb_notifs_')) {
+      try {
+        const tempDb = JSON.parse(localStorage.getItem(key));
+        if (tempDb && tempDb.wbSiteData) {
+          const siteSlug = tempDb.wbSiteData.siteSlug || '';
+          const name = tempDb.wbSiteData.name || '';
+          const derivedSlug = name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+          if (siteSlug.toLowerCase().trim() === compLower || derivedSlug === compLower) {
+            db = tempDb;
+            companyId = key.replace('nx_wb_', ''); // Use the real company ID for CRM/orders
+            break;
+          }
+        }
+      } catch(e){}
+    }
+  }
+}
+
+// Render dynamic website
+const wrapper = document.getElementById('site-wrapper');
+
+if (!db || !db.wbSiteData) {
+  wrapper.innerHTML = `
+    <div class="error-banner">
+      <h2>الموقع غير متوفر 🌐</h2>
+      <p>عذرًا، لم يتم العثور على موقع مخصص لهذا المعرف. يرجى التعديل من خلال لوحة تحكم NexaRise B2B.</p>
+      <a href="b2b-auth.html" class="nav-btn">العودة للوحة التحكم</a>
+    </div>
+  `;
+} else {
+  const data = db.wbSiteData;
+  const services = data.services || [];
+  
+  // Set custom primary/secondary colors
+  document.documentElement.style.setProperty('--primary', data.color1 || '#10b981');
+  document.documentElement.style.setProperty('--secondary', data.color2 || '#6366f1');
+  
+  // Set window title
+  document.title = data.name + ' | ' + (data.slogan || 'الصفحة الرئيسية');
+  
+  // Render Website content
+  wrapper.innerHTML = `
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <div class="nav-wrapper">
+          <a href="#" class="logo">${data.name}</a>
+          <ul class="nav-links">
+            <li><a href="#about">${data.titleAbout || 'من نحن'}</a></li>
+            <li><a href="#services">${data.titleServices || 'خدماتنا'}</a></li>
+            <li><a href="#contact">${data.subtitleContact || 'تواصل معنا'}</a></li>
+          </ul>
+          <a href="#services" class="nav-btn">اطلب خدماتنا</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" style="${data.heroType !== 'no_media' && data.heroLayout === 'full' ? 'padding: 180px 0 140px;' : ''}">
+      ${(data.heroType !== 'no_media' && data.heroLayout === 'full') ? `
+      <div class="hero-media-wrapper">
+        <div class="hero-media-overlay"></div>
+        ${data.heroType === 'video' ? `
+          <video src="${data.heroUrl}" autoplay loop muted playsinline class="hero-bg-media"></video>
+        ` : `
+          <img src="${data.heroUrl || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600'}" class="hero-bg-media" />
+        `}
+      </div>
+      ` : ''}
+
+      <div class="container hero-content-wrapper">
+        ${(data.heroType !== 'no_media' && (data.heroLayout === 'side' || data.heroLayout === 'side_reverse')) ? `
+        <div class="hero-split-grid ${data.heroLayout === 'side_reverse' ? 'reverse' : ''}">
+          <div class="hero-text-side">
+            <span class="hero-tag">${data.industry || 'مؤسسة تجارية'}</span>
+            <h1>${data.name}</h1>
+            <p>${data.slogan || 'شريكك الموثوق للتنمية والتطوير المستمر'}</p>
+            <div class="hero-btns">
+              <a href="#services" class="btn btn-primary">تصفح ${data.titleServices || 'خدماتنا'} ←</a>
+              <a href="#about" class="btn btn-secondary">اقرأ المزيد</a>
+            </div>
+          </div>
+          <div class="hero-media-side">
+            ${data.heroType === 'video' ? `
+              <video src="${data.heroUrl}" autoplay loop muted playsinline></video>
+            ` : `
+              <img src="${data.heroUrl || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800'}" />
+            `}
+          </div>
+        </div>
+        ` : `
+        <span class="hero-tag">${data.industry || 'مؤسسة تجارية'}</span>
+        <h1>${data.name}</h1>
+        <p>${data.slogan || 'شريكك الموثوق للتنمية والتطوير المستمر'}</p>
+        <div class="hero-btns">
+          <a href="#services" class="btn btn-primary">تصفح ${data.titleServices || 'خدماتنا'} ←</a>
+          <a href="#about" class="btn btn-secondary">اقرأ المزيد</a>
+        </div>
+        `}
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-hdr">
+          <span>${data.subtitleAbout || 'قصتنا'}</span>
+          <h2>${data.titleAbout || 'من نحن'}</h2>
+        </div>
+        
+        ${(data.aboutType && data.aboutType !== 'no_media') ? `
+        <div class="about-split-grid ${data.aboutLayout === 'side_reverse' ? 'reverse' : ''}">
+          <div class="about-text-side">
+            <div class="about-card" style="text-align: right; max-width: 100%; margin: 0;">
+              <p class="about-text">${data.desc || 'نحن مؤسسة رائدة نسعى لتقديم أفضل الخدمات والحلول المبتكرة لعملائنا في شتى المجالات وبأعلى درجات الكفاءة المهنية والتميز.'}</p>
+            </div>
+          </div>
+          <div class="about-media-side">
+            ${data.aboutType === 'video' ? `
+              <video src="${data.aboutUrl}" autoplay loop muted playsinline></video>
+            ` : `
+              <img src="${data.aboutUrl || 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800'}" />
+            `}
+          </div>
+        </div>
+        ` : `
+        <div class="about-card">
+          <p class="about-text">${data.desc || 'نحن مؤسسة رائدة نسعى لتقديم أفضل الخدمات والحلول المبتكرة لعملائنا في شتى المجالات وبأعلى درجات الكفاءة المهنية والتميز.'}</p>
+        </div>
+        `}
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-hdr">
+          <span>${data.subtitleServices || 'باقة العروض'}</span>
+          <h2>${data.titleServices || 'خدماتنا'}</h2>
+        </div>
+        <div class="services-grid" id="services-grid-container">
+          <!-- Services injected here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="services" id="products-section" style="display:none;border-top:1px solid var(--border)">
+      <div class="container">
+        <div class="section-hdr">
+          <span>${data.subtitleProducts || 'المتجر الإلكتروني'}</span>
+          <h2>${data.titleProducts || 'منتجاتنا'}</h2>
+        </div>
+        <div class="services-grid" id="products-grid-container">
+          <!-- Products injected here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-hdr">
+          <span>${data.subtitleContact || 'تواصل معنا'}</span>
+          <h2>${data.titleContact || 'يسعدنا اتصالك'}</h2>
+        </div>
+        
+        <div class="contact-layout">
+          <div class="contact-info">
+            ${data.phone ? `
+            <div class="info-item">
+              <div class="info-icon">📞</div>
+              <div class="info-content">
+                <div>رقم الهاتف</div>
+                <div>${data.phone}</div>
+              </div>
+            </div>` : ''}
+            
+            ${data.email ? `
+            <div class="info-item">
+              <div class="info-icon">📧</div>
+              <div class="info-content">
+                <div>البريد الإلكتروني</div>
+                <div>${data.email}</div>
+              </div>
+            </div>` : ''}
+            
+            ${data.city ? `
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div class="info-content">
+                <div>العنوان</div>
+                <div>${data.address ? data.address + '، ' : ''}${data.city}</div>
+              </div>
+            </div>` : ''}
+            
+            ${data.hours ? `
+            <div class="info-item">
+              <div class="info-icon">🕐</div>
+              <div class="info-content">
+                <div>أوقات العمل</div>
+                <div>${data.hours}</div>
+              </div>
+            </div>` : ''}
+
+            <div class="social-links">
+              ${data.fb ? `<a href="${data.fb}" target="_blank" class="social-btn">📘</a>` : ''}
+              ${data.ig ? `<a href="${data.ig}" target="_blank" class="social-btn">📸</a>` : ''}
+            </div>
+          </div>
+
+          <div class="contact-form">
+            <div class="form-title">أرسل لنا رسالة</div>
+            <form id="contactForm" onsubmit="submitContactForm(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">الاسم الكامل *</label>
+                  <input class="form-input" id="c-name" required placeholder="أدخل اسمك الكامل">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">البريد الإلكتروني *</label>
+                  <input type="email" class="form-input" id="c-email" required placeholder="name@email.com">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">الموضوع *</label>
+                <input class="form-input" id="c-subject" required placeholder="موضوع الرسالة">
+              </div>
+              <div class="form-group">
+                <label class="form-label">الرسالة *</label>
+                <textarea class="form-input" id="c-message" required placeholder="اكتب رسالتك هنا..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%">ارسل الرسالة</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p class="footer-text">© 2026 ${data.name}. جميع الحقوق محفوظة — مدعوم بنظام NexaRise World Builder</p>
+      </div>
+    </footer>
+  `;
+
+  // Render services grid
+  const grid = document.getElementById('services-grid-container');
+  if (services.length === 0) {
+    grid.innerHTML = `<div style="text-align:center;grid-column:1/-1;color:rgba(255,255,255,0.3);padding:40px">لا توجد خدمات متاحة حاليًا.</div>`;
+  } else {
+    grid.innerHTML = services.map(s => `
+      <div class="service-card">
+        <img src="${s.img || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=200'}" style="width:70px;height:70px;border-radius:14px;object-fit:cover;margin:0 auto 20px;display:block;border:2px solid var(--primary);box-shadow:0 8px 16px rgba(0,0,0,.2)" onerror="this.src='https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=200'">
+        <h3>${s.name}</h3>
+        <p>${s.desc}</p>
+        <div class="service-price">${Number(s.price).toLocaleString()} DA</div>
+        <button onclick="openOrderModal('${s.name.replace(/'/g, "\\'")}', '${s.price}', 'service')">طلب الخدمة الآن</button>
+      </div>
+    `).join('');
+  }
+
+  // Render products grid
+  const showProds = data.showProducts !== false;
+  const prods = db.erpStock || [];
+  const prodSection = document.getElementById('products-section');
+  const prodGrid = document.getElementById('products-grid-container');
+  
+  if (showProds && prods.length > 0 && prodSection && prodGrid) {
+    prodSection.style.display = 'block';
+    prodGrid.innerHTML = prods.map((p, i) => {
+      const outOfStock = p.qty <= 0;
+      return `
+        <div class="service-card" style="opacity: ${outOfStock ? 0.6 : 1}">
+          <img src="${p.img || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200'}" style="width:70px;height:70px;border-radius:14px;object-fit:cover;margin:0 auto 20px;display:block;border:2px solid var(--secondary);box-shadow:0 8px 16px rgba(0,0,0,.2)" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200'">
+          <h3>${p.name}</h3>
+          <p>${p.category}</p>
+          <div style="font-size: 0.8rem; color: ${outOfStock ? '#f87171' : '#34d399'}; font-weight: 700; margin-bottom: 12px">
+            ${outOfStock ? 'نفذت الكمية ⚠' : `الكمية المتاحة: ${p.qty} وحدة`}
+          </div>
+          <div class="service-price">${Number(p.price).toLocaleString()} DA</div>
+          <button onclick="openOrderModal('${p.name.replace(/'/g, "\\'")}', '${p.price}', 'product', ${i})" 
+                  ${outOfStock ? 'disabled style="background: #374151; color: #9ca3af; cursor: not-allowed; box-shadow: none"' : ''}>
+            ${outOfStock ? 'غير متوفر' : 'شراء المنتج الآن'}
+          </button>
+        </div>
+      `;
+    }).join('');
+  } else if (prodSection) {
+    prodSection.style.display = 'none';
+  }
+}
+
+// Particle Canvas Background
+const cvs = document.getElementById('canvas');
+if (cvs) {
+  const ctx = cvs.getContext('2d');
+  let W, H, pts = [];
+  function resize() {
+    W = cvs.width = window.innerWidth;
+    H = cvs.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  function rand(a, b) { return a + Math.random() * (b - a) }
+  for (let i = 0; i < 40; i++) {
+    pts.push({
+      x: rand(0, window.innerWidth), y: rand(0, window.innerHeight),
+      vx: rand(-.15, .15), vy: rand(-.15, .15),
+      r: rand(.8, 2.2),
+      a: rand(.05, 0.3)
+    });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    pts.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(16, 185, 129, ${p.a})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// Modal functions
+function openOrderModal(itemName, itemPrice, itemType = 'service', prodIdx = -1) {
+  document.getElementById('modal-service-title').textContent = itemName;
+  document.getElementById('order-service-name').value = itemName;
+  document.getElementById('order-service-price').value = itemPrice;
+  document.getElementById('order-item-type').value = itemType;
+  document.getElementById('order-prod-idx').value = prodIdx;
+
+  const modalTitleEl = document.getElementById('modal-form-view').querySelector('.modal-title');
+  if (itemType === 'product') {
+    modalTitleEl.innerHTML = `<span style="font-size:1.3rem">📦</span> شراء منتج: <span id="modal-service-title" style="color:var(--secondary)">—</span>`;
+  } else {
+    modalTitleEl.innerHTML = `<span style="font-size:1.3rem">⚡</span> طلب خدمة: <span id="modal-service-title" style="color:var(--primary)">—</span>`;
+  }
+  document.getElementById('modal-service-title').textContent = itemName;
+  
+  // Show form view, hide success view
+  document.getElementById('modal-form-view').style.display = 'block';
+  document.getElementById('modal-success-view').style.display = 'none';
+  
+  document.getElementById('orderModal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('orderModal').classList.remove('show');
+  if (document.getElementById('modal-success-view').style.display === 'block') {
+    window.location.reload();
+  }
+}
+
+// Submit Order (Links with ERP)
+function submitOrder(e) {
+  e.preventDefault();
+  const name = document.getElementById('o-name').value.trim();
+  const email = document.getElementById('o-email').value.trim();
+  const phone = document.getElementById('o-phone').value.trim();
+  const notes = document.getElementById('o-notes').value.trim();
+  const service = document.getElementById('order-service-name').value;
+  const price = document.getElementById('order-service-price').value;
+  let finalPrice = Number(price);
+  if (appliedDiscount > 0) {
+    finalPrice = Math.round(finalPrice * (1 - appliedDiscount / 100));
+  }
+  const itemType = document.getElementById('order-item-type').value || 'service';
+  const prodIdx = parseInt(document.getElementById('order-prod-idx').value || '-1', 10);
+  
+  if (!name || !email || !phone) return;
+
+  if (companyId) {
+    let companyDb = { wbSiteData: {}, erpInvoices: [], erpStock: [], erpClients: [], erpTasks: [], wbServices: [] };
+    try {
+      const stored = localStorage.getItem('nx_wb_' + companyId);
+      if (stored) companyDb = JSON.parse(stored);
+    } catch(err){}
+    
+    if (itemType === 'product' && prodIdx >= 0 && companyDb.erpStock) {
+      const p = companyDb.erpStock[prodIdx];
+      if (!p || p.qty <= 0) {
+        alert('عذراً، هذا المنتج غير متوفر في المخازن حالياً.');
+        return;
+      }
+      // Deduct stock
+      companyDb.erpStock[prodIdx].qty = Math.max(0, p.qty - 1);
+    }
+
+    // 1. Create Invoice
+    const invoiceId = 'INV-' + String((companyDb.erpInvoices || []).length + 1).padStart(3, '0');
+    const newInvoice = {
+      id: invoiceId,
+      client: name,
+      amount: finalPrice,
+      date: new Date().toISOString().slice(0, 10),
+      status: 'pending',
+      notes: itemType === 'product'
+        ? `شراء منتج "${service}" من المتجر الإلكتروني.${appliedDiscount > 0 ? ' (خصم ' + appliedDiscount + '%)' : ''} ملاحظة العميل: ${notes}`
+        : `طلب خدمة "${service}" من الموقع الإلكتروني.${appliedDiscount > 0 ? ' (خصم ' + appliedDiscount + '%)' : ''} ملاحظة العميل: ${notes}`
+    };
+    companyDb.erpInvoices = companyDb.erpInvoices || [];
+    companyDb.erpInvoices.push(newInvoice);
+    
+    // 2. Add CRM Client
+    const newClient = {
+      name: name,
+      company: '—',
+      email: email,
+      phone: phone,
+      status: 'lead',
+      notes: itemType === 'product'
+        ? `اشترى منتج "${service}" (طلب من الموقع الإلكتروني)`
+        : `مهتم بخدمة "${service}" (طلب من الموقع الإلكتروني)`,
+      date: new Date().toISOString().slice(0, 10)
+    };
+    companyDb.erpClients = companyDb.erpClients || [];
+    companyDb.erpClients.push(newClient);
+    
+    // 3. Add ERP Task
+    const newTask = {
+      title: itemType === 'product'
+        ? `📦 شحن وتوصيل منتج "${service}" للزبون: ${name}`
+        : `📞 الاتصال بالزبون: ${name} (طلب خدمة "${service}")`,
+      assign: itemType === 'product' ? 'المخازن والشحن' : 'المبيعات',
+      date: new Date().toISOString().slice(0, 10),
+      priority: 'high',
+      status: 'pending'
+    };
+    companyDb.erpTasks = companyDb.erpTasks || [];
+    companyDb.erpTasks.push(newTask);
+    
+    // Save updated db
+    localStorage.setItem('nx_wb_' + companyId, JSON.stringify(companyDb));
+    
+    // Also push a B2B notification if dashboard is active in another tab
+    try {
+      const notifs = JSON.parse(localStorage.getItem('nx_wb_notifs_' + companyId) || '[]');
+      notifs.push({
+        id: 'NOTIF_' + Date.now(),
+        type: 'order',
+        title: itemType === 'product' ? `شراء منتج: ${name}` : `طلب جديد: ${name}`,
+        desc: itemType === 'product'
+          ? `شراء منتج "${service}" بقيمة ${Number(finalPrice).toLocaleString()} DA${appliedDiscount > 0 ? ' (خصم ' + appliedDiscount + '%)' : ''}`
+          : `طلب خدمة "${service}" بقيمة ${Number(finalPrice).toLocaleString()} DA${appliedDiscount > 0 ? ' (خصم ' + appliedDiscount + '%)' : ''}`,
+        time: new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' }),
+        read: false
+      });
+      localStorage.setItem('nx_wb_notifs_' + companyId, JSON.stringify(notifs));
+    } catch(err){}
+
+    // Update Success screen
+    document.getElementById('success-inv-id').textContent = invoiceId;
+    document.getElementById('modal-form-view').style.display = 'none';
+    document.getElementById('modal-success-view').style.display = 'block';
+    
+    // Clear inputs
+    document.getElementById('orderForm').reset();
+  }
+}
+
+// Submit general contact form
+function submitContactForm(e) {
+  e.preventDefault();
+  const name = document.getElementById('c-name').value.trim();
+  const email = document.getElementById('c-email').value.trim();
+  const subject = document.getElementById('c-subject').value.trim();
+  const message = document.getElementById('c-message').value.trim();
+  
+  if (!name || !email || !message) return;
+
+  if (companyId) {
+    let companyDb = { wbSiteData: {}, erpInvoices: [], erpStock: [], erpClients: [], erpTasks: [], wbServices: [] };
+    try {
+      const stored = localStorage.getItem('nx_wb_' + companyId);
+      if (stored) companyDb = JSON.parse(stored);
+    } catch(err){}
+    
+    // Add CRM Lead
+    const newClient = {
+      name: name,
+      company: '—',
+      email: email,
+      phone: '—',
+      status: 'lead',
+      notes: `رسالة تواصل: ${subject}. نص الرسالة: ${message}`,
+      date: new Date().toISOString().slice(0, 10)
+    };
+    companyDb.erpClients = companyDb.erpClients || [];
+    companyDb.erpClients.push(newClient);
+    
+    // Add ERP Task
+    const newTask = {
+      title: `✉️ مراجعة رسالة تواصل من: ${name} (الموضوع: ${subject})`,
+      assign: 'خدمة العملاء',
+      date: new Date().toISOString().slice(0, 10),
+      priority: 'medium',
+      status: 'pending'
+    };
+    companyDb.erpTasks = companyDb.erpTasks || [];
+    companyDb.erpTasks.push(newTask);
+    
+    // Save updated db
+    localStorage.setItem('nx_wb_' + companyId, JSON.stringify(companyDb));
+    
+    // Add B2B notification
+    try {
+      const notifs = JSON.parse(localStorage.getItem('nx_wb_notifs_' + companyId) || '[]');
+      notifs.push({
+        id: 'NOTIF_' + Date.now(),
+        type: 'message',
+        title: `رسالة تواصل جديدة: ${name}`,
+        desc: `الموضوع: ${subject}`,
+        time: new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' }),
+        read: false
+      });
+      localStorage.setItem('nx_wb_notifs_' + companyId, JSON.stringify(notifs));
+    } catch(err){}
+
+    alert('تم إرسال رسالتك بنجاح! شكراً لتواصلك معنا.');
+    document.getElementById('contactForm').reset();
+  }
+}
+</script>
+
+<!-- AI Chatbot Widget -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()" style="display:none">
+  <div class="pulse-ring"></div>
+  💬
+</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-header-title"><div class="online-dot"></div> المساعد الذكي</div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot">مرحباً! 👋 أنا المساعد الذكي الخاص بنا. كيف يمكنني مساعدتك اليوم؟</div>
+  </div>
+  <div class="chat-input-area">
+    <input id="chatInput" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+// AI Chatbot Logic
+let chatState = 'idle'; // 'idle' or 'waiting_name_phone'
+
+if (db && db.wbSiteData) {
+  document.getElementById('chatFab').style.display = 'flex';
+  setTimeout(showQuickReplies, 600);
+}
+
+function toggleChat() {
+  const win = document.getElementById('chatWindow');
+  win.classList.toggle('open');
+  if (win.classList.contains('open')) {
+    document.getElementById('chatInput').focus();
+  }
+}
+
+function showQuickReplies() {
+  const messagesEl = document.getElementById('chatMessages');
+  if (!messagesEl) return;
+  
+  // Remove existing quick replies in view
+  const qr = document.querySelector('.chat-quick-replies');
+  if (qr) qr.remove();
+  
+  const repliesHtml = `
+    <div class="chat-quick-replies" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;margin-bottom:6px;direction:rtl">
+      <button onclick="handleQuickReply('products')" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);color:#34d399;font-size:.7rem;padding:6px 12px;border-radius:20px;cursor:pointer;font-family:inherit">📦 تصفح المنتجات</button>
+      <button onclick="handleQuickReply('services')" style="background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);color:#a5b4fc;font-size:.7rem;padding:6px 12px;border-radius:20px;cursor:pointer;font-family:inherit">🛠️ استكشاف الخدمات</button>
+      <button onclick="handleQuickReply('sales')" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);color:#f87171;font-size:.7rem;padding:6px 12px;border-radius:20px;cursor:pointer;font-family:inherit">📞 طلب اتصال مبيعات</button>
+      <button onclick="handleQuickReply('faq')" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:.7rem;padding:6px 12px;border-radius:20px;cursor:pointer;font-family:inherit">💬 أسئلة شائعة</button>
+    </div>
+  `;
+  messagesEl.innerHTML += repliesHtml;
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function handleQuickReply(type) {
+  const messagesEl = document.getElementById('chatMessages');
+  if (!messagesEl) return;
+  
+  const qr = document.querySelector('.chat-quick-replies');
+  if (qr) qr.remove();
+
+  if (type === 'products') {
+    messagesEl.innerHTML += `<div class="chat-msg user">تصفح المنتجات 📦</div>`;
+    showTypingAndResponse('منتج');
+  } else if (type === 'services') {
+    messagesEl.innerHTML += `<div class="chat-msg user">استكشاف الخدمات 🛠️</div>`;
+    showTypingAndResponse('خدمات');
+  } else if (type === 'sales') {
+    messagesEl.innerHTML += `<div class="chat-msg user">طلب اتصال مبيعات 📞</div>`;
+    chatState = 'waiting_name_phone';
+    showTypingAndResponse('request_sales_callback');
+  } else if (type === 'faq') {
+    messagesEl.innerHTML += `<div class="chat-msg user">أسئلة شائعة 💬</div>`;
+    showTypingAndResponse('faq');
+  }
+}
+
+function showTypingAndResponse(intentOrMessage) {
+  const messagesEl = document.getElementById('chatMessages');
+  if (!messagesEl) return;
+  
+  const typingId = 'typing-' + Date.now();
+  messagesEl.innerHTML += `<div class="chat-msg bot" id="${typingId}"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+
+  setTimeout(() => {
+    const typingEl = document.getElementById(typingId);
+    if (typingEl) typingEl.remove();
+    
+    let response = '';
+    if (intentOrMessage === 'request_sales_callback') {
+      response = 'يسعدنا تواصلك معنا! 📞 يرجى كتابة اسمك ورقم هاتفك (مثال: أحمد محمد، 0555123456) ليقوم فريق المبيعات بالاتصال بك في أقرب وقت.';
+    } else {
+      response = generateBotResponse(intentOrMessage);
+    }
+    messagesEl.innerHTML += `<div class="chat-msg bot">${response}</div>`;
+    
+    if (chatState !== 'waiting_name_phone') {
+      showQuickReplies();
+    }
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }, 600 + Math.random() * 800);
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  if (!input) return;
+  const msg = input.value.trim();
+  if (!msg) return;
+  
+  const messagesEl = document.getElementById('chatMessages');
+  if (!messagesEl) return;
+  
+  const qr = document.querySelector('.chat-quick-replies');
+  if (qr) qr.remove();
+
+  messagesEl.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+  input.value = '';
+  
+  if (chatState === 'waiting_name_phone') {
+    chatState = 'idle';
+    
+    const typingId = 'typing-' + Date.now();
+    messagesEl.innerHTML += `<div class="chat-msg bot" id="${typingId}"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    
+    setTimeout(() => {
+      const typingEl = document.getElementById(typingId);
+      if (typingEl) typingEl.remove();
+      
+      let name = 'عميل مهتم';
+      let phone = msg;
+      
+      const phoneMatch = msg.match(/(?:\+?\d{1,3}[ -]?)?\d{9,14}/);
+      if (phoneMatch) {
+        phone = phoneMatch[0];
+        name = msg.replace(phone, '').replace(/[,،\-]/g, '').trim() || 'عميل من البوت';
+      }
+      
+      // Save to ERP DB
+      if (companyId) {
+        let companyDb = { wbSiteData: {}, erpInvoices: [], erpStock: [], erpClients: [], erpTasks: [], wbServices: [] };
+        try {
+          const stored = localStorage.getItem('nx_wb_' + companyId);
+          if (stored) companyDb = JSON.parse(stored);
+        } catch(err){}
+        
+        companyDb.erpClients = companyDb.erpClients || [];
+        companyDb.erpClients.push({
+          name: name,
+          company: '—',
+          email: '—',
+          phone: phone,
+          status: 'lead',
+          notes: `طلب اتصال مبيعات من البوت. نص الرسالة: "${msg}"`,
+          date: new Date().toISOString().slice(0, 10)
+        });
+        
+        companyDb.erpTasks = companyDb.erpTasks || [];
+        companyDb.erpTasks.push({
+          title: `📞 اتصال مبيعات بالزبون: ${name}`,
+          assign: 'المبيعات',
+          date: new Date().toISOString().slice(0, 10),
+          priority: 'high',
+          status: 'pending'
+        });
+        
+        localStorage.setItem('nx_wb_' + companyId, JSON.stringify(companyDb));
+        
+        try {
+          const notifs = JSON.parse(localStorage.getItem('nx_wb_notifs_' + companyId) || '[]');
+          notifs.push({
+            id: 'NOTIF_' + Date.now(),
+            type: 'message',
+            title: `طلب اتصال مبيعات: ${name}`,
+            desc: `رقم الهاتف: ${phone}. سجل من البوت.`,
+            time: new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' }),
+            read: false
+          });
+          localStorage.setItem('nx_wb_notifs_' + companyId, JSON.stringify(notifs));
+        } catch(err){}
+      }
+      
+      const response = `شكراً لك يا ${name}! 😊 تم تسجيل طلبك بنجاح، وسيتواصل معك أحد ممثلي المبيعات على الرقم ${phone} قريباً.`;
+      messagesEl.innerHTML += `<div class="chat-msg bot">${response}</div>`;
+      showQuickReplies();
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }, 1000 + Math.random() * 800);
+    
+    return;
+  }
+  
+  const typingId = 'typing-' + Date.now();
+  messagesEl.innerHTML += `<div class="chat-msg bot" id="${typingId}"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  
+  setTimeout(() => {
+    const response = generateBotResponse(msg);
+    const typingEl = document.getElementById(typingId);
+    if (typingEl) typingEl.remove();
+    messagesEl.innerHTML += `<div class="chat-msg bot">${response}</div>`;
+    showQuickReplies();
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }, 800 + Math.random() * 1200);
+}
+
+function generateBotResponse(question) {
+  if (!db || !db.wbSiteData) return 'عذراً، لا تتوفر بيانات حالياً.';
+  const data = db.wbSiteData;
+  const services = data.services || [];
+  const products = db.erpStock || [];
+  const q = question.toLowerCase();
+  
+  if (q.match(/مرحب|سلام|اهلا|هلا|أهلا|صباح|مساء/))
+    return `أهلاً وسهلاً بك في ${data.name}! 😊 كيف يمكنني مساعدتك؟ يمكنك السؤال عن خدماتنا أو منتجاتنا أو معلومات التواصل.`;
+  
+  if (q.match(/خدم|عروض|باقة/)) {
+    if (services.length === 0) return 'لا توجد خدمات متاحة حالياً. تابعنا لمعرفة آخر العروض!';
+    const list = services.map(s => `• ${s.name} — ${Number(s.price).toLocaleString()} DA`).join('\n');
+    return `خدماتنا المتاحة:\n${list}\n\nيمكنك طلب أي خدمة بالضغط على زر "طلب الخدمة" في الأعلى.`;
+  }
+  
+  if (q.match(/منتج|متجر|شراء|منتوج|سلع/)) {
+    if (products.length === 0) return 'لا توجد منتجات متاحة حالياً في المتجر.';
+    const list = products.map(p => `• ${p.name} — ${Number(p.price).toLocaleString()} DA (${p.qty > 0 ? 'متوفر: ' + p.qty + ' وحدة' : 'نفذت الكمية'})`).join('\n');
+    return `منتجاتنا:\n${list}\n\nيمكنك الشراء مباشرة من قسم المنتجات.`;
+  }
+  
+  if (q.match(/سعر|أسعار|كم|ثمن|تكلف/)) {
+    const allItems = [...services.map(s => `${s.name}: ${Number(s.price).toLocaleString()} DA`), ...products.map(p => `${p.name}: ${Number(p.price).toLocaleString()} DA`)];
+    if (allItems.length === 0) return 'لا توجد أسعار متاحة حالياً.';
+    return `قائمة الأسعار:\n${allItems.map(i => '• ' + i).join('\n')}`;
+  }
+  
+  if (q.match(/هاتف|اتصل|رقم|تواصل|تليفون/)) {
+    let info = '';
+    if (data.phone) info += `📞 الهاتف: ${data.phone}\n`;
+    if (data.email) info += `📧 البريد: ${data.email}\n`;
+    if (data.city) info += `📍 الموقع: ${data.address ? data.address + '، ' : ''}${data.city}\n`;
+    if (data.hours) info += `🕐 أوقات العمل: ${data.hours}\n`;
+    return info || 'لا توجد معلومات تواصل متاحة حالياً.';
+  }
+  
+  if (q.match(/عنوان|موقع|أين|فين|وين/)) {
+    if (data.city) return `📍 نحن في: ${data.address ? data.address + '، ' : ''}${data.city}`;
+    return 'لم يتم تحديد عنوان المؤسسة بعد.';
+  }
+  
+  if (q.match(/من أنتم|عنكم|نبذة|تعريف|شو هاي/))
+    return `${data.name} — ${data.slogan || ''}\n\n${data.desc || 'مؤسسة رائدة في مجال ' + (data.industry || 'الأعمال')}`;
+  
+  if (q.match(/ساعات|أوقات|مفتوح|مغلق|دوام/)) {
+    if (data.hours) return `🕐 أوقات عملنا: ${data.hours}`;
+    return 'لم يتم تحديد أوقات العمل بعد.';
+  }
+  
+  if (q.match(/كوبون|قسيمة|خصم|تخفيض|عرض/)) {
+    const coupons = db.erpCoupons || [];
+    const active = coupons.filter(c => c.status === 'active');
+    if (active.length === 0) return 'لا توجد عروض تخفيض متاحة حالياً. تابعنا لمعرفة آخر العروض!';
+    return `🎟️ القسائم المتاحة:\n${active.map(c => `• ${c.code} — خصم ${c.discount}%`).join('\n')}\n\nيمكنك استخدام الكود عند الطلب للحصول على الخصم.`;
+  }
+  
+  if (q.match(/شكر|ممتاز|رائع|حلو/))
+    return `شكراً لك! 😊 نحن سعداء بخدمتك. لا تتردد في السؤال عن أي شيء آخر!`;
+  
+  return `شكراً على سؤالك! يمكنني مساعدتك في:\n• معلومات الخدمات والمنتجات\n• الأسعار\n• معلومات التواصل والعنوان\n• أوقات العمل\n• العروض والخصومات\n\nجرّب أن تسألني عن أي من هذه المواضيع! 😊`;
+}
+
+// Coupon validation
+let appliedDiscount = 0;
+function applyCoupon() {
+  const code = document.getElementById('o-coupon').value.trim().toUpperCase();
+  const resultEl = document.getElementById('coupon-result');
+  appliedDiscount = 0;
+  
+  if (!code) { resultEl.style.display = 'none'; return; }
+  
+  if (!db || !db.erpCoupons) {
+    resultEl.style.display = 'block';
+    resultEl.style.color = '#f87171';
+    resultEl.textContent = '❌ كود غير صالح';
+    return;
+  }
+  
+  const coupon = db.erpCoupons.find(c => c.code === code && c.status === 'active');
+  if (coupon) {
+    appliedDiscount = coupon.discount;
+    resultEl.style.display = 'block';
+    resultEl.style.color = '#34d399';
+    resultEl.textContent = `✓ تم تطبيق خصم ${coupon.discount}% بنجاح!`;
+  } else {
+    resultEl.style.display = 'block';
+    resultEl.style.color = '#f87171';
+    resultEl.textContent = '❌ كود غير صالح أو منتهي الصلاحية';
+  }
+}
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

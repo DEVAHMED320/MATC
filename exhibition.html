@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="virtual career exhibition, online career fair, professional networking event, B2B exhibition">
+  <meta name="robots" content="index, follow">
+<title>NexaRise Showroom — المعرض الافتراضي العالمي B2B</title>
+<meta name="description" content="تصفح أجنحة الشركات من جميع أنحاء العالم، شاهد عروض المنتجات والخدمات الحية، وقم بطلب عروض تسعير بالجملة.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #10b981;
+  --primary-glow: rgba(16, 185, 129, 0.25);
+  --secondary: #6366f1;
+  --secondary-glow: rgba(99, 102, 241, 0.2);
+  --cyan: #06b6d4;
+  --cyan-glow: rgba(6, 182, 212, 0.2);
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --bg: #03030c;
+  --card-bg: rgba(10, 10, 25, 0.7);
+  --border: rgba(255, 255, 255, 0.06);
+  --glass: rgba(255, 255, 255, 0.02);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', 'Outfit', sans-serif;
+  background-color: var(--bg);
+  color: #ffffff;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ═══ Scrollbar ═══ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(6, 182, 212, 0.3); border-radius: 10px; }
+
+/* ═══ Background Canvas ═══ */
+#canvas { position: fixed; inset: 0; z-index: 0; }
+.orbs { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+.orb { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.10; animation: orbFloat 20s ease-in-out infinite; }
+.o1 { width: 700px; height: 700px; background: radial-gradient(circle, var(--primary), transparent 70%); top: -200px; left: -200px; }
+.o2 { width: 600px; height: 600px; background: radial-gradient(circle, var(--secondary), transparent 70%); bottom: -150px; right: -150px; animation-delay: -10s; }
+.o3 { width: 400px; height: 400px; background: radial-gradient(circle, var(--cyan), transparent 70%); top: 40%; left: 50%; animation-delay: -5s; }
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+/* ═══ Container ═══ */
+.container { max-width: 1260px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 10; }
+
+/* ═══ Navbar ═══ */
+header {
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(3, 3, 12, 0.8);
+  transition: all 0.4s;
+}
+header.scrolled { box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+.nav-wrapper { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+.logo {
+  font-size: 1.3rem; font-weight: 900; text-decoration: none;
+  background: linear-gradient(135deg, var(--cyan), var(--primary));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  display: flex; align-items: center; gap: 10px;
+}
+.logo-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--cyan), var(--secondary));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+.nav-links a {
+  color: rgba(255, 255, 255, 0.6); text-decoration: none;
+  font-size: 0.82rem; font-weight: 700; transition: all 0.3s;
+  position: relative; padding-bottom: 4px;
+}
+.nav-links a:hover { color: #fff; }
+.nav-links a.active { color: var(--cyan); }
+.nav-links a.active::after {
+  content: ''; position: absolute; bottom: 0; right: 0; left: 0; height: 2px;
+  background: linear-gradient(90deg, var(--cyan), transparent); border-radius: 2px;
+}
+.nav-btn {
+  padding: 9px 22px; background: linear-gradient(135deg, var(--cyan), var(--secondary));
+  color: #fff; border-radius: 50px; text-decoration: none;
+  font-size: 0.8rem; font-weight: 700;
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.2);
+  transition: all 0.3s; border: none; cursor: pointer;
+}
+.nav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(6, 182, 212, 0.35); }
+
+/* Mobile menu */
+.mobile-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; }
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+  .nav-links.open {
+    display: flex; flex-direction: column; position: absolute;
+    top: 72px; left: 0; right: 0; background: rgba(3,3,12,0.97);
+    backdrop-filter: blur(20px); padding: 20px; gap: 16px;
+    border-bottom: 1px solid var(--border); animation: slideDown 0.3s ease;
+  }
+}
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ═══ Hero Section ═══ */
+.hero { padding: 100px 0 50px; text-align: center; position: relative; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 20px; border-radius: 50px;
+  background: rgba(6, 182, 212, 0.07); border: 1px solid rgba(6, 182, 212, 0.18);
+  font-size: 0.72rem; font-weight: 800; color: var(--cyan);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 22px;
+}
+.hero-tag .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--cyan); box-shadow: 0 0 10px var(--cyan);
+  animation: blink 1.2s infinite;
+}
+.hero h1 {
+  font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 900;
+  line-height: 1.25; margin-bottom: 18px;
+  background: linear-gradient(135deg, #ffffff 30%, var(--cyan) 80%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero h1 em {
+  font-family: 'Outfit', sans-serif; font-style: normal;
+  background: linear-gradient(135deg, var(--cyan), var(--secondary));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-size: 1rem; color: rgba(255, 255, 255, 0.5);
+  max-width: 680px; margin: 0 auto 36px; font-weight: 500;
+}
+
+/* Search Bar */
+.search-bar {
+  max-width: 560px; margin: 0 auto 50px; position: relative;
+}
+.search-bar input {
+  width: 100%; padding: 14px 50px 14px 20px;
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 60px; color: #fff; font-family: inherit;
+  font-size: 0.88rem; outline: none; transition: all 0.3s;
+  backdrop-filter: blur(10px);
+}
+.search-bar input:focus {
+  border-color: var(--cyan); background: rgba(6, 182, 212, 0.04);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+}
+.search-bar input::placeholder { color: rgba(255,255,255,0.3); }
+.search-bar .search-icon {
+  position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+  font-size: 1.1rem; color: rgba(255,255,255,0.3); pointer-events: none;
+}
+
+/* ═══ Stats Row ═══ */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px; margin-bottom: 50px;
+}
+@media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 400px) { .stats-grid { grid-template-columns: 1fr; } }
+
+.stat-card {
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: 20px; padding: 22px 16px; text-align: center;
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s; position: relative; overflow: hidden;
+}
+.stat-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0, var(--stat-glow, rgba(6,182,212,0.06)), transparent 60%);
+  pointer-events: none;
+}
+.stat-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.1); }
+.stat-val { font-size: 1.8rem; font-weight: 900; margin-bottom: 4px; }
+.stat-lbl { font-size: 0.68rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+
+/* ═══ Featured Booths Marquee ═══ */
+.featured-section { margin-bottom: 50px; }
+.section-title {
+  font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 1.5px; color: var(--cyan); margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(6,182,212,0.2), transparent);
+}
+.featured-scroll {
+  display: flex; gap: 16px; overflow-x: auto;
+  padding-bottom: 12px; scroll-snap-type: x mandatory;
+  -ms-overflow-style: none; scrollbar-width: none;
+}
+.featured-scroll::-webkit-scrollbar { display: none; }
+.featured-card {
+  flex: 0 0 300px; scroll-snap-align: start;
+  background: linear-gradient(135deg, rgba(6,182,212,0.06), rgba(99,102,241,0.04));
+  border: 1px solid rgba(6,182,212,0.15); border-radius: 20px;
+  padding: 22px; cursor: pointer; transition: all 0.4s;
+  position: relative; overflow: hidden;
+}
+.featured-card:hover {
+  border-color: rgba(6,182,212,0.4);
+  box-shadow: 0 10px 40px rgba(6,182,212,0.15);
+  transform: translateY(-4px);
+}
+.featured-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--primary));
+}
+.featured-card.live::before { background: linear-gradient(90deg, #ef4444, #ec4899); }
+
+/* ═══ Filter Controls ═══ */
+.filter-section {
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: 24px; padding: 20px 24px; margin-bottom: 36px;
+  backdrop-filter: blur(10px);
+}
+.pills-container {
+  display: flex; gap: 6px; overflow-x: auto;
+  padding-bottom: 14px; margin-bottom: 16px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+  -ms-overflow-style: none; scrollbar-width: none;
+}
+.pills-container::-webkit-scrollbar { display: none; }
+.pill {
+  padding: 7px 16px; border-radius: 50px;
+  background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border);
+  color: rgba(255, 255, 255, 0.55); font-size: 0.75rem; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: all 0.3s;
+  font-family: inherit;
+}
+.pill:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.pill.active {
+  background: linear-gradient(135deg, var(--cyan), var(--secondary));
+  color: #fff; border-color: transparent;
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.2);
+}
+
+.filter-selects {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px; direction: rtl; text-align: right;
+}
+.filter-label {
+  display: block; font-size: 0.68rem; color: rgba(255,255,255,0.35);
+  font-weight: 700; margin-bottom: 5px;
+}
+.filter-select {
+  width: 100%; padding: 10px 14px;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  border-radius: 12px; color: #fff; font-family: inherit;
+  font-size: 0.78rem; outline: none; cursor: pointer;
+  -webkit-appearance: none; appearance: none; transition: all 0.3s;
+}
+.filter-select:focus { border-color: var(--cyan); background: rgba(6, 182, 212, 0.04); }
+.filter-select option { background: #090914; color: #fff; }
+
+/* ═══ Booth Grid ═══ */
+.booth-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: 22px; margin-bottom: 80px;
+}
+.booth-card {
+  background: rgba(10, 10, 30, 0.55); border: 1px solid rgba(6, 182, 212, 0.10);
+  border-radius: 22px; overflow: hidden; position: relative;
+  transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex; flex-direction: column;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.3); backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(25px);
+  animation: revealCard 0.6s ease forwards;
+}
+.booth-card:nth-child(1) { animation-delay: 0s; }
+.booth-card:nth-child(2) { animation-delay: 0.08s; }
+.booth-card:nth-child(3) { animation-delay: 0.16s; }
+.booth-card:nth-child(4) { animation-delay: 0.24s; }
+.booth-card:nth-child(5) { animation-delay: 0.32s; }
+.booth-card:nth-child(6) { animation-delay: 0.4s; }
+
+@keyframes revealCard {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.booth-card:hover {
+  border-color: rgba(6, 182, 212, 0.45);
+  box-shadow: 0 14px 50px rgba(6, 182, 212, 0.18);
+  transform: translateY(-6px);
+}
+.booth-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--primary));
+}
+.booth-card.live::before { background: linear-gradient(90deg, #ef4444, #ec4899); }
+.booth-card.live { border-color: rgba(239, 68, 68, 0.15); }
+.booth-card.live:hover { border-color: rgba(239, 68, 68, 0.35); box-shadow: 0 14px 50px rgba(239, 68, 68, 0.12); }
+
+.booth-badge {
+  position: absolute; top: 14px; right: 14px;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 50px; padding: 4px 12px;
+  font-size: 0.58rem; font-weight: 900; letter-spacing: 0.5px;
+  z-index: 5; color: rgba(255,255,255,0.6); text-transform: uppercase;
+}
+.booth-badge.live {
+  background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.25);
+  color: #f87171;
+}
+.booth-badge.live .live-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #ef4444; box-shadow: 0 0 8px #ef4444;
+  animation: blink 1.2s infinite;
+}
+
+.booth-header { padding: 24px 20px 14px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+.booth-cat-tag {
+  background: rgba(6, 182, 212, 0.07); border: 1px solid rgba(6, 182, 212, 0.18);
+  color: #22d3ee; padding: 2px 9px; border-radius: 50px;
+  font-size: 0.6rem; font-weight: 700;
+}
+.booth-origin {
+  font-size: 0.62rem; color: rgba(255,255,255,0.4); font-weight: 700;
+  display: flex; align-items: center; gap: 4px;
+}
+.booth-company { font-size: 1.05rem; font-weight: 800; margin: 8px 0 4px; color: #fff; }
+.booth-slogan { font-size: 0.7rem; color: rgba(255,255,255,0.4); font-weight: 500; line-height: 1.5; }
+
+.booth-body { padding: 18px 20px 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.booth-product-box {
+  background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.03);
+  border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
+}
+.booth-product-label {
+  font-size: 0.6rem; color: rgba(255,255,255,0.25); text-transform: uppercase;
+  letter-spacing: 0.5px; margin-bottom: 5px; font-weight: 700;
+}
+.booth-product-name { font-weight: 700; font-size: 0.83rem; color: #f3f4f6; margin-bottom: 5px; }
+.booth-product-price { font-weight: 900; color: var(--cyan); font-size: 0.95rem; }
+
+.booth-btn {
+  width: 100%; padding: 11px 16px; font-size: 0.78rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--cyan), var(--secondary));
+  color: #fff; border: none; border-radius: 12px; cursor: pointer;
+  transition: all 0.3s; font-family: inherit;
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.2);
+}
+.booth-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(6, 182, 212, 0.3); }
+.booth-btn.live-btn { background: linear-gradient(135deg, #ef4444, #ec4899); box-shadow: 0 4px 15px rgba(244,63,94,0.2); }
+.booth-btn.live-btn:hover { box-shadow: 0 6px 20px rgba(244,63,94,0.3); }
+
+/* ═══ Empty State ═══ */
+.empty-state {
+  text-align: center; color: rgba(255,255,255,0.15); padding: 80px 20px;
+  grid-column: 1 / -1; font-size: 0.9rem;
+}
+.empty-state .empty-icon { font-size: 3rem; margin-bottom: 12px; opacity: 0.3; }
+
+/* ═══ Modals ═══ */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(3,3,15,0.92);
+  backdrop-filter: blur(18px); z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeIn .3s ease;
+}
+.modal-box {
+  width: 95%; max-width: 1020px; max-height: 90vh;
+  background: #060616; border: 1px solid rgba(6, 182, 212, 0.18);
+  border-radius: 28px; padding: 32px; overflow-y: auto;
+  position: relative;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.85), 0 0 60px rgba(6, 182, 212, 0.08);
+  animation: cardIn .4s cubic-bezier(0.2, 1, 0.4, 1);
+}
+.modal-close {
+  position: absolute; top: 22px; left: 22px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.5); width: 38px; height: 38px;
+  border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s; z-index: 10; font-size: 0.9rem;
+}
+.modal-close:hover { background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.25); color: #f87171; }
+
+.booth-layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; height: 460px; }
+@media (max-width: 900px) {
+  .booth-layout { grid-template-columns: 1fr; height: auto; }
+  .chat-panel { height: 340px; }
+}
+
+.video-player-box {
+  background: #000; border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 20px; overflow: hidden; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  aspect-ratio: 16/9;
+}
+
+/* Chat Panel */
+.chat-panel {
+  background: rgba(12,12,28,0.85); border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 20px; display: flex; flex-direction: column;
+  overflow: hidden; backdrop-filter: blur(10px);
+}
+.chat-header { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); background: rgba(0,0,0,0.25); }
+.chat-msgs {
+  flex: 1; overflow-y: auto; padding: 14px;
+  display: flex; flex-direction: column; gap: 8px; font-size: 0.76rem;
+}
+.chat-msg {
+  background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.035);
+  padding: 8px 12px; border-radius: 12px; line-height: 1.4;
+  direction: rtl; text-align: right; animation: fadeIn 0.3s ease;
+}
+.chat-user { font-weight: 700; color: #38bdf8; margin-bottom: 2px; font-size: 0.72rem; }
+.chat-txt { color: rgba(255,255,255,0.8); }
+.chat-input-row {
+  padding: 10px 14px; border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; gap: 8px;
+}
+.chat-input-row input {
+  flex: 1; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px; padding: 9px 14px; color: #fff;
+  font-size: 0.76rem; outline: none; font-family: inherit; transition: border 0.3s;
+}
+.chat-input-row input:focus { border-color: var(--primary); }
+.chat-input-row button {
+  background: linear-gradient(135deg, var(--cyan), var(--primary));
+  border: none; border-radius: 10px; color: #fff; padding: 0 16px;
+  cursor: pointer; font-size: 0.78rem; font-weight: 700; font-family: inherit;
+  transition: all 0.3s;
+}
+.chat-input-row button:hover { transform: scale(1.05); }
+
+/* Poll */
+.poll-box {
+  background: rgba(99, 102, 241, 0.06); border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: 14px; padding: 12px 14px; margin: 10px 14px; direction: rtl; text-align: right;
+}
+.poll-opt {
+  background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04);
+  padding: 8px 10px; border-radius: 8px; margin-top: 6px; cursor: pointer;
+  font-size: 0.72rem; transition: all 0.3s;
+}
+.poll-opt:hover { background: rgba(99, 102, 241, 0.12); border-color: rgba(99, 102, 241, 0.25); }
+
+/* Deal Form */
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+@media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+.form-label { display: block; font-size: 0.7rem; color: rgba(255,255,255,0.35); font-weight: 700; margin-bottom: 5px; }
+.form-input {
+  width: 100%; padding: 11px 14px; background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border); border-radius: 12px; color: #fff;
+  font-family: inherit; font-size: 0.82rem; outline: none; transition: all 0.3s;
+}
+.form-input:focus { border-color: var(--cyan); background: rgba(6,182,212,0.04); }
+.form-textarea { min-height: 90px; resize: vertical; }
+.form-select { cursor: pointer; -webkit-appearance: none; appearance: none; }
+.form-select option { background: #090914; color: #fff; }
+.form-submit {
+  width: 100%; padding: 13px; border: none; border-radius: 14px;
+  color: #fff; font-family: inherit; font-size: 0.88rem; font-weight: 800;
+  cursor: pointer; transition: all 0.3s;
+}
+.form-submit:hover { transform: translateY(-2px); }
+.form-submit:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ═══ CTA Banner ═══ */
+.cta-banner {
+  background: linear-gradient(135deg, rgba(16,185,129,0.05) 0%, rgba(99,102,241,0.04) 100%);
+  border: 1px solid var(--border); border-radius: 28px;
+  padding: 50px 40px; text-align: center; margin-bottom: 60px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  position: relative; overflow: hidden; backdrop-filter: blur(10px);
+}
+.cta-banner::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 50%, var(--primary-glow), transparent 60%);
+  opacity: 0.25; pointer-events: none;
+}
+
+/* ═══ Footer ═══ */
+footer {
+  border-top: 1px solid var(--border); padding: 40px 0 30px;
+  text-align: center; position: relative; z-index: 10;
+}
+.footer-links { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; flex-wrap: wrap; }
+.footer-links a { color: rgba(255,255,255,0.35); font-size: 0.78rem; text-decoration: none; transition: color 0.3s; }
+.footer-links a:hover { color: var(--cyan); }
+.footer-copy { font-size: 0.7rem; color: rgba(255,255,255,0.2); }
+
+/* ═══ Scroll to Top ═══ */
+.scroll-top {
+  position: fixed; bottom: 24px; left: 24px; z-index: 500;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--secondary));
+  color: #fff; border: none; cursor: pointer; font-size: 1.1rem;
+  display: none; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(6,182,212,0.3);
+  transition: all 0.3s; animation: fadeIn 0.3s ease;
+}
+.scroll-top:hover { transform: translateY(-3px); }
+.scroll-top.visible { display: flex; }
+
+/* ═══ Animations ═══ */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(25px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes countUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<!-- Header -->
+<header id="main-header">
+  <div class="container">
+    <div class="nav-wrapper">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🏢</div>
+        NexaRise B2B
+      </a>
+      <button class="mobile-toggle" onclick="document.getElementById('nav-menu').classList.toggle('open')">☰</button>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="#" class="active">🎪 المعرض العالمي</a></li>
+        <li><a href="#stats-section">إحصائيات</a></li>
+        <li><a href="#booths-section">الأجنحة</a></li>
+        <li><a href="b2b-auth.html" class="nav-btn">🚀 احجز جناحك</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-tag"><span class="dot"></span> المعرض الافتراضي العالمي مفتوح الآن</div>
+    <h1>اكتشف أجنحة الشركات العالمية<br>في معرض <em>NexaRise B2B</em> الافتراضي</h1>
+    <p>بوابتك للتجارة العابرة للحدود. تصفح المنتجات، شاهد العروض بالفيديو، تواصل مع المصانع والشركات الدولية واحصل على صفقات التوريد المباشرة.</p>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="🔍 ابحث عن شركة أو منتج أو خدمة..." oninput="renderExhibitionFloor()">
+      <span class="search-icon">⌕</span>
+    </div>
+  </section>
+
+  <!-- Live Stats -->
+  <section class="stats-grid" id="stats-section">
+    <div class="stat-card" style="--stat-glow:rgba(6,182,212,0.08)">
+      <div class="stat-val" style="color:var(--cyan)" id="lbl-total-booths">0</div>
+      <div class="stat-lbl">أجنحة الشركات النشطة</div>
+    </div>
+    <div class="stat-card" style="--stat-glow:rgba(16,185,129,0.08)">
+      <div class="stat-val" style="color:#10b981;display:flex;align-items:center;justify-content:center;gap:6px">
+        <span style="width:9px;height:9px;border-radius:50%;background:#10b981;box-shadow:0 0 10px #10b981;animation:blink 1.2s infinite"></span>
+        <span id="lbl-live-booths">0</span>
+      </div>
+      <div class="stat-lbl">أجنحة في بث حي مباشر</div>
+    </div>
+    <div class="stat-card" style="--stat-glow:rgba(99,102,241,0.08)">
+      <div class="stat-val" style="color:#6366f1" id="lbl-total-countries">0</div>
+      <div class="stat-lbl">الدول المشاركة بالمنصة</div>
+    </div>
+    <div class="stat-card" style="--stat-glow:rgba(245,158,11,0.08)">
+      <div class="stat-val" style="color:#f59e0b" id="lbl-total-deals">0</div>
+      <div class="stat-lbl">صفقات B2B تمت هذا الشهر</div>
+    </div>
+  </section>
+
+  <!-- Featured Booths -->
+  <section class="featured-section" id="featured-section">
+    <div class="section-title">⭐ أبرز العارضين المميزين (Featured Exhibitors)</div>
+    <div class="featured-scroll" id="featured-booths-scroll">
+      <!-- Dynamically generated -->
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filter-section" id="booths-section">
+    <div class="pills-container" id="pills-hall-selector"></div>
+    <div class="filter-selects">
+      <div>
+        <label class="filter-label">📍 تصفية حسب بلد الشركة:</label>
+        <select class="filter-select" id="filter-origin-country" onchange="renderExhibitionFloor()">
+          <option value="all">كل الدول المشاركة 🌍</option>
+          <option value="DZ">🇩🇿 الجزائر</option>
+          <option value="TN">🇹🇳 تونس</option>
+          <option value="MA">🇲🇦 المغرب</option>
+          <option value="EG">🇪🇬 مصر</option>
+          <option value="AE">🇦🇪 الإمارات</option>
+          <option value="SA">🇸🇦 السعودية</option>
+          <option value="FR">🇫🇷 فرنسا</option>
+          <option value="DE">🇩🇪 ألمانيا</option>
+          <option value="US">🇺🇸 الولايات المتحدة</option>
+          <option value="CN">🇨🇳 الصين</option>
+        </select>
+      </div>
+      <div>
+        <label class="filter-label">📦 تصفية حسب نطاق التوصيل:</label>
+        <select class="filter-select" id="filter-shipping-scope" onchange="renderExhibitionFloor()">
+          <option value="all">كل مناطق الشحن 🌍</option>
+          <option value="local">محلي فقط</option>
+          <option value="na">شمال إفريقيا</option>
+          <option value="mena">الشرق الأوسط وشمال إفريقيا (MENA)</option>
+          <option value="eu">أوروبا</option>
+          <option value="eu_na">أوروبا وشمال إفريقيا</option>
+          <option value="mena_eu">الشرق الأوسط وأوروبا</option>
+          <option value="worldwide">العالم بأكمله (Worldwide)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booths Grid -->
+  <section class="booth-grid" id="exhibition-showroom-grid">
+    <!-- Generated dynamically -->
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <h2 style="font-size:1.7rem;font-weight:900;margin-bottom:12px;position:relative">هل تمتلك شركة وترغب في عرض سلعك في المعرض؟</h2>
+    <p style="color:rgba(255,255,255,0.55);max-width:600px;margin:0 auto 28px;font-size:0.9rem;position:relative">
+      انضم إلى منصة NexaRise B2B، وتحكّم في مخزونك ومحاسبتك، وأنشئ جناحك التفاعلي وعروض الفيديو والبث المباشر لتبدأ باستلام الصفقات التجارية بالجملة من المشترين الدوليين!
+    </p>
+    <a href="b2b-auth.html" class="nav-btn" style="padding:14px 36px;font-size:0.92rem;position:relative">🚀 سجل شركتك الآن مجاناً</a>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-links">
+      <a href="index.html">الرئيسية</a>
+      <a href="b2b-auth.html">تسجيل الدخول</a>
+      <a href="#">شروط الاستخدام</a>
+      <a href="#">سياسة الخصوصية</a>
+      <a href="#">اتصل بنا</a>
+    </div>
+    <div class="footer-copy">© 2026 NexaRise B2B — جميع الحقوق محفوظة. منصة المعارض التجارية الافتراضية.</div>
+  </div>
+</footer>
+
+<!-- Modals -->
+<div id="public-booth-modal" style="display:none"></div>
+<div id="public-deal-modal" style="display:none"></div>
+
+<!-- Scroll to Top -->
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ═══ Particle Canvas ═══ */
+const cvs = document.getElementById('canvas');
+if(cvs) {
+  const ctx = cvs.getContext('2d');
+  let W, H, pts=[];
+  function resize(){ W=cvs.width=innerWidth; H=cvs.height=innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  function rand(a,b){return a+Math.random()*(b-a)}
+  for(let i=0;i<50;i++){
+    pts.push({
+      x:rand(0,innerWidth), y:rand(0,innerHeight),
+      vx:rand(-.12,.12), vy:rand(-.12,.12),
+      r:rand(.6,2), a:rand(.04,.25)
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    pts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+      if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(6,182,212,${p.a})`;
+      ctx.fill();
+    });
+    // Draw connections
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x,pts[i].y);
+          ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle=`rgba(6,182,212,${0.04*(1-d/120)})`;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* ═══ Scroll Effects ═══ */
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('main-header');
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  if(window.scrollY > 60) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+  if(window.scrollY > 400) scrollBtn.classList.add('visible');
+  else scrollBtn.classList.remove('visible');
+});
+
+/* ═══ Animated Counter ═══ */
+function animateCounter(el, target, duration=1200) {
+  let start = 0;
+  const step = (timestamp) => {
+    if(!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target);
+    if(progress < 1) requestAnimationFrame(step);
+    else el.textContent = target;
+  };
+  requestAnimationFrame(step);
+}
+
+/* ═══ Data ═══ */
+const exhCountries = {
+  'DZ': { name: 'الجزائر', flag: '🇩🇿' },
+  'TN': { name: 'تونس', flag: '🇹🇳' },
+  'MA': { name: 'المغرب', flag: '🇲🇦' },
+  'EG': { name: 'مصر', flag: '🇪🇬' },
+  'AE': { name: 'الإمارات', flag: '🇦🇪' },
+  'SA': { name: 'السعودية', flag: '🇸🇦' },
+  'FR': { name: 'فرنسا', flag: '🇫🇷' },
+  'DE': { name: 'ألمانيا', flag: '🇩🇪' },
+  'US': { name: 'الولايات المتحدة', flag: '🇺🇸' },
+  'CN': { name: 'الصين', flag: '🇨🇳' }
+};
+const exhScopes = {
+  'local': 'محلي فقط',
+  'na': 'شمال إفريقيا',
+  'mena': 'الشرق الأوسط وشمال إفريقيا (MENA)',
+  'eu': 'أوروبا',
+  'eu_na': 'أوروبا وشمال إفريقيا',
+  'mena_eu': 'الشرق الأوسط وأوروبا',
+  'worldwide': 'العالم بأكمله (Worldwide)'
+};
+const categories = [
+  { key: 'all', name: '🌍 الكل (Showroom Floor)' },
+  { key: 'tech', name: '💻 التكنولوجيا والبرمجيات' },
+  { key: 'services', name: '🛠️ الخدمات المهنية' },
+  { key: 'manufacturing', name: '⚙️ الصناعة والعتاد' },
+  { key: 'logistics', name: '🚚 النقل واللوجستيات' },
+  { key: 'food', name: '🌾 الزراعة والأغذية' }
+];
+
+let activeCategory = 'all';
+let exhChatInterval = null;
+let currentBooth = null;
+
+/* ═══ Seed Mock Data ═══ */
+function seedMockSellersIfNeeded() {
+  let companies = [];
+  try { companies = JSON.parse(localStorage.getItem('nx_b2b_companies') || '[]'); } catch(e) { companies = []; }
+  if (companies.length === 0) {
+    const mockSellers = [
+      {
+        id: 'mock_seller_tech', company: 'NexaTech Solutions', name: 'سليم بن يوسف',
+        email: 'tech@nexatech.dz', sector: 'Consulting & Finance', plan: 'pro',
+        booth: { published: 'yes', category: 'tech',
+          slogan: 'مستقبل التحول الرقمي وأتمتة العمليات السحابية للشركات',
+          video: 'https://www.w3schools.com/html/mov_bbb.mp4',
+          desc: 'نحن شركة رائدة في تطوير الحلول البرمجية ونظم تخطيط الموارد سريعة التجاوب للمؤسسات. نوفر واجهات برمجة تطبيقات متطورة ومزامنة سحابية آمنة 100%.',
+          item: { name: 'نظام ERP سحابي متكامل للمؤسسات', price: '45000' },
+          originCountry: 'TN', deliveryScope: 'worldwide', shippingCost: 0
+        }
+      },
+      {
+        id: 'mock_seller_manuf', company: 'Industrial Dynamics', name: 'كمال الدين بن عيسى',
+        email: 'manuf@ind-dyn.dz', sector: 'Technology', plan: 'pro',
+        booth: { published: 'yes', category: 'manufacturing',
+          slogan: 'خطوط الإنتاج المؤتمتة وحلول مصانع الغد الذكية',
+          video: 'https://www.w3schools.com/html/mov_bbb.mp4',
+          desc: 'متخصصون في توريد وبرمجة الروبوتات الصناعية وأذرع الفرز والتعبئة الآلية للمصانع والورش الكبرى. نقدم دعماً فنياً ميدانياً وعقود صيانة دورية شاملة.',
+          item: { name: 'ذراع روبوت صناعي خفيف (Cobot)', price: '380000' },
+          originCountry: 'DE', deliveryScope: 'eu_na', shippingCost: 80000
+        }
+      },
+      {
+        id: 'mock_seller_logistics', company: 'LogiTrans Express', name: 'عبد القادر شلالي',
+        email: 'logi@logitrans.dz', sector: 'Services', plan: 'free',
+        booth: { published: 'yes', category: 'logistics',
+          slogan: 'نقل آمن وتوصيل ذكي سريع عبر 58 ولاية مع تتبع حي',
+          video: 'https://www.w3schools.com/html/mov_bbb.mp4',
+          desc: 'نوفر باقات نقل لوجستي متكاملة لشركات التجارة الإلكترونية والمصانع. أسطول بري حديث مجهز بأجهزة تتبع GPS مع مستشعرات حرارة للشحنات الحساسة.',
+          item: { name: 'باقة النقل واللوجستيك السنوية للشركات', price: '12000' },
+          originCountry: 'DZ', deliveryScope: 'local', shippingCost: 3500
+        }
+      },
+      {
+        id: 'mock_seller_food', company: 'BioFood Morocco', name: 'عمر بن زيتون',
+        email: 'food@biofood.ma', sector: 'Agriculture & Food', plan: 'pro',
+        booth: { published: 'yes', category: 'food',
+          slogan: 'منتجات زراعية وغذائية بيئية 100% من مزارعنا العريقة',
+          video: 'https://www.w3schools.com/html/mov_bbb.mp4',
+          desc: 'ننتج زيت زيتون بكر ممتاز وتوابل طبيعية خالية من الإضافات الكيميائية. نلبي طلبيات الفنادق والمحلات الكبرى مع شهادات الجودة المعتمدة.',
+          item: { name: 'شحنة زيت زيتون بكر ممتاز - 500 لتر جملة', price: '450000' },
+          originCountry: 'MA', deliveryScope: 'mena_eu', shippingCost: 24000
+        }
+      },
+      {
+        id: 'mock_seller_consulting', company: 'FinServ Emirates', name: 'خالد المنصوري',
+        email: 'info@finserv.ae', sector: 'Finance', plan: 'pro',
+        booth: { published: 'yes', category: 'services',
+          slogan: 'استشارات مالية وتدقيق محاسبي دولي للشركات الناشئة والمتوسطة',
+          video: 'https://www.w3schools.com/html/mov_bbb.mp4',
+          desc: 'فريق من المحاسبين القانونيين والمستشارين الماليين المعتمدين دولياً. خبرة 15 سنة في تأسيس الشركات وإعداد الميزانيات والتقارير المالية الدولية.',
+          item: { name: 'باقة التدقيق المالي والاستشارات السنوية', price: '85000' },
+          originCountry: 'AE', deliveryScope: 'mena', shippingCost: 0
+        }
+      }
+    ];
+    localStorage.setItem('nx_b2b_companies', JSON.stringify(mockSellers));
+    mockSellers.forEach(ms => localStorage.setItem('nx_exh_booth_settings_' + ms.id, JSON.stringify(ms.booth)));
+  }
+}
+
+/* ═══ Video Embed Helper ═══ */
+function getExhVideoEmbedHtml(videoUrl, isLive = false) {
+  if (!videoUrl) videoUrl = 'https://www.w3schools.com/html/mov_bbb.mp4';
+  let youtubeId = null;
+  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+  const match = videoUrl.match(regExp);
+  if (match && match[2].length === 11) youtubeId = match[2];
+  if (youtubeId) {
+    const params = isLive ? '?autoplay=1&mute=1&loop=1&playlist=' + youtubeId : '';
+    return `<iframe src="https://www.youtube.com/embed/${youtubeId}${params}" frameborder="0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen style="width:100%;height:100%;border:none;display:block;${isLive?'opacity:0.35;pointer-events:none;':''}"></iframe>`;
+  } else {
+    const attrs = isLive ? 'autoplay loop muted playsinline' : 'controls';
+    return `<video src="${videoUrl}" ${attrs} style="width:100%;height:100%;object-fit:cover;${isLive?'opacity:0.35;':''}display:block"></video>`;
+  }
+}
+
+/* ═══ Render Filters ═══ */
+function renderPillSelectors() {
+  const container = document.getElementById('pills-hall-selector');
+  if (!container) return;
+  container.innerHTML = categories.map(c => {
+    const isActive = activeCategory === c.key;
+    return `<button class="pill ${isActive ? 'active' : ''}" onclick="filterCategory('${c.key}')">${c.name}</button>`;
+  }).join('');
+}
+
+function filterCategory(key) {
+  activeCategory = key;
+  renderPillSelectors();
+  renderExhibitionFloor();
+}
+
+/* ═══ Render Featured Booths ═══ */
+function renderFeaturedBooths(booths) {
+  const scroll = document.getElementById('featured-booths-scroll');
+  if (!scroll) return;
+  const featured = booths.filter(b => b.isLive || Number(b.itemPrice) > 40000).slice(0, 6);
+  if (featured.length === 0) {
+    document.getElementById('featured-section').style.display = 'none';
+    return;
+  }
+  document.getElementById('featured-section').style.display = 'block';
+  scroll.innerHTML = featured.map(b => {
+    const countryData = exhCountries[b.originCountry] || { name: b.originCountry, flag: '📍' };
+    return `
+      <div class="featured-card ${b.isLive ? 'live' : ''}" onclick="openPublicBooth('${b.companyId}', ${b.isLive ? 1 : 0})">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--secondary));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;color:#fff;flex-shrink:0">${b.companyName.charAt(0)}</div>
+          <div>
+            <div style="font-weight:800;font-size:0.88rem;color:#fff">${b.companyName}</div>
+            <div style="font-size:0.65rem;color:rgba(255,255,255,0.4)">${countryData.flag} ${countryData.name} ${b.isLive ? '• <span style="color:#f87171">🔴 بث مباشر</span>' : ''}</div>
+          </div>
+        </div>
+        <div style="font-size:0.72rem;color:rgba(255,255,255,0.5);margin-bottom:10px;line-height:1.5">${b.slogan}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:900;color:var(--cyan);font-size:0.88rem">${Number(b.itemPrice).toLocaleString()} DA</span>
+          <span style="font-size:0.65rem;color:rgba(255,255,255,0.3);font-weight:700">عرض الجناح ↗</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ═══ Main Render ═══ */
+function renderExhibitionFloor() {
+  seedMockSellersIfNeeded();
+  const grid = document.getElementById('exhibition-showroom-grid');
+  if (!grid) return;
+
+  const originFilter = document.getElementById('filter-origin-country').value;
+  const shippingFilter = document.getElementById('filter-shipping-scope').value;
+  const searchQuery = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+
+  let companies = [];
+  try { companies = JSON.parse(localStorage.getItem('nx_b2b_companies') || '[]'); } catch(e) { companies = []; }
+
+  const booths = [];
+  let totalBooths = 0, liveCount = 0;
+  const countriesSet = new Set();
+
+  companies.forEach((c, idx) => {
+    const bSettings = c.booth;
+    if (bSettings && bSettings.published === 'yes') {
+      const isLive = c.plan === 'pro' && (idx % 2 === 0);
+      booths.push({
+        companyId: c.id, companyName: c.company, ownerName: c.name,
+        category: bSettings.category,
+        slogan: bSettings.slogan || 'شريكك الموثوق في قطاع الأعمال',
+        video: bSettings.video,
+        desc: bSettings.desc || 'معلومات وتفاصيل ممتازة عن السلع والخدمات المتاحة.',
+        itemName: bSettings.item ? bSettings.item.name : 'منتج مميز',
+        itemPrice: bSettings.item ? bSettings.item.price : '0',
+        isLive, originCountry: bSettings.originCountry || 'DZ',
+        deliveryScope: bSettings.deliveryScope || 'worldwide',
+        shippingCost: bSettings.shippingCost || 0
+      });
+      totalBooths++;
+      if (isLive) liveCount++;
+      countriesSet.add(bSettings.originCountry || 'DZ');
+    }
+  });
+
+  // Animated counters
+  animateCounter(document.getElementById('lbl-total-booths'), totalBooths);
+  animateCounter(document.getElementById('lbl-live-booths'), liveCount);
+  animateCounter(document.getElementById('lbl-total-countries'), countriesSet.size);
+  animateCounter(document.getElementById('lbl-total-deals'), Math.floor(totalBooths * 3.2 + 7));
+
+  // Render featured
+  renderFeaturedBooths(booths);
+
+  // Filter
+  const filtered = booths.filter(b => {
+    const matchCat = activeCategory === 'all' || b.category === activeCategory;
+    const matchOrigin = originFilter === 'all' || b.originCountry === originFilter;
+    const matchShipping = shippingFilter === 'all' || b.deliveryScope === shippingFilter;
+    const matchSearch = !searchQuery ||
+      b.companyName.toLowerCase().includes(searchQuery) ||
+      b.slogan.toLowerCase().includes(searchQuery) ||
+      b.itemName.toLowerCase().includes(searchQuery) ||
+      b.desc.toLowerCase().includes(searchQuery);
+    return matchCat && matchOrigin && matchShipping && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div>لا توجد أجنحة مطابقة لخيارات التصفية أو البحث حالياً.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(b => {
+    const catName = categories.find(c => c.key === b.category)?.name.split(' ').slice(1).join(' ') || b.category;
+    const countryData = exhCountries[b.originCountry] || { name: b.originCountry, flag: '📍' };
+    const deliveryText = exhScopes[b.deliveryScope] || b.deliveryScope;
+
+    const badgeHtml = b.isLive
+      ? `<div class="booth-badge live"><span class="live-dot"></span> بث حي</div>`
+      : `<div class="booth-badge">◀ فيديو عرض</div>`;
+
+    return `
+      <div class="booth-card ${b.isLive ? 'live' : ''}">
+        ${badgeHtml}
+        <div class="booth-header">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <span class="booth-cat-tag">${catName}</span>
+            <span class="booth-origin">${countryData.flag} ${countryData.name} ➔ 📦 ${deliveryText.split(' ')[0]}</span>
+          </div>
+          <h3 class="booth-company">${b.companyName}</h3>
+          <p class="booth-slogan">${b.slogan}</p>
+        </div>
+        <div class="booth-body">
+          <div class="booth-product-box">
+            <div class="booth-product-label">المنتج المميز للبيع بالجملة</div>
+            <div class="booth-product-name">${b.itemName}</div>
+            <div class="booth-product-price">${Number(b.itemPrice).toLocaleString()} DA</div>
+          </div>
+          <button class="booth-btn ${b.isLive ? 'live-btn' : ''}" onclick="openPublicBooth('${b.companyId}', ${b.isLive ? 1 : 0})">
+            ${b.isLive ? '🚀 دخول البث المباشر (B2B)' : '👁️ تصفح جناح العارض'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ═══ Open Booth Modal ═══ */
+function openPublicBooth(companyId, isLive) {
+  let companies = [];
+  try { companies = JSON.parse(localStorage.getItem('nx_b2b_companies') || '[]'); } catch(e) { companies = []; }
+  const targetCompany = companies.find(c => c.id === companyId);
+  if (!targetCompany) return;
+  const bSettings = targetCompany.booth;
+  if (!bSettings) return;
+
+  currentBooth = {
+    companyId: targetCompany.id, companyName: targetCompany.company,
+    ownerName: targetCompany.name, category: bSettings.category,
+    slogan: bSettings.slogan || 'شريكك الموثوق',
+    video: bSettings.video,
+    desc: bSettings.desc || 'معلومات وتفاصيل ممتازة عن الخدمات والحلول المتكاملة.',
+    itemName: bSettings.item ? bSettings.item.name : 'منتج مميز',
+    itemPrice: bSettings.item ? bSettings.item.price : '0',
+    isLive: Number(isLive) === 1,
+    originCountry: bSettings.originCountry || 'DZ',
+    deliveryScope: bSettings.deliveryScope || 'worldwide',
+    shippingCost: bSettings.shippingCost || 0
+  };
+
+  const modal = document.getElementById('public-booth-modal');
+  modal.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+
+  let mediaHtml = '', rightPanelHtml = '';
+  const countryData = exhCountries[currentBooth.originCountry] || { name: currentBooth.originCountry, flag: '📍' };
+  const deliveryText = exhScopes[currentBooth.deliveryScope] || currentBooth.deliveryScope;
+
+  if (currentBooth.isLive) {
+    mediaHtml = `
+      <div class="video-player-box">
+        ${getExhVideoEmbedHtml(currentBooth.video, true)}
+        <div style="position:absolute;top:14px;right:14px;background:rgba(239,68,68,0.85);color:#fff;font-size:.62rem;font-weight:900;padding:4px 12px;border-radius:50px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(239,68,68,0.4)">
+          <span style="width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 0.8s infinite"></span>
+          LIVE B2B PITCH
+        </div>
+        <div style="position:absolute;top:14px;left:14px;background:rgba(0,0,0,0.6);color:rgba(255,255,255,0.8);font-size:.6rem;font-weight:700;padding:4px 10px;border-radius:50px">
+          👥 <span id="exh-live-viewers">45</span> زائر
+        </div>
+        <div style="position:absolute;bottom:18px;left:18px;right:18px;background:rgba(10,10,25,0.85);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px">
+          <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--secondary));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;color:#fff;flex-shrink:0">${currentBooth.companyName.charAt(0)}</div>
+          <div style="flex:1;direction:rtl;text-align:right">
+            <div style="font-size:.62rem;color:var(--cyan);font-weight:700;margin-bottom:2px">التقديم المباشر من طرف</div>
+            <div style="font-weight:800;font-size:.82rem;color:#fff">${currentBooth.ownerName} (${currentBooth.companyName})</div>
+          </div>
+        </div>
+      </div>`;
+    rightPanelHtml = `
+      <div class="chat-panel">
+        <div class="chat-header"><div style="font-weight:800;font-size:.78rem;color:#fff">💬 شات تفاعلي مباشر (Live B2B Chat)</div></div>
+        <div class="chat-msgs" id="exh-live-chat-messages">
+          <div class="chat-msg">
+            <div class="chat-user">نظام المعرض</div>
+            <div class="chat-txt">مرحباً بك في البث المباشر! اطرح أسئلتك أو اطلب عروض بالجملة بالأسفل.</div>
+          </div>
+        </div>
+        <div class="poll-box" id="exh-live-poll">
+          <div style="font-weight:800;font-size:.68rem;color:#a5b4fc">📊 استفتاء العارض:</div>
+          <div style="font-size:.66rem;color:rgba(255,255,255,0.5);margin-top:2px">هل شركتك مهتمة بخصم B2B خاص للتجربة؟</div>
+          <div class="poll-opt" onclick="voteExhPoll('yes')">نعم، نريد تجربة مجانية وعقد اجتماع</div>
+          <div class="poll-opt" onclick="voteExhPoll('no')">نريد تصفح كتالوج الأسعار أولاً</div>
+        </div>
+        <div class="chat-input-row">
+          <input id="exhChatInput" placeholder="اكتب سؤالك للبائع..." onkeydown="if(event.key==='Enter')sendLiveMessage()">
+          <button onclick="sendLiveMessage()">إرسال</button>
+        </div>
+      </div>`;
+  } else {
+    mediaHtml = `
+      <div class="video-player-box" style="background:#0a0a1a">
+        ${getExhVideoEmbedHtml(currentBooth.video, false)}
+        <div style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.6);color:rgba(255,255,255,0.5);font-size:.58rem;font-weight:700;padding:3px 8px;border-radius:4px">PREVIEW VIDEO</div>
+      </div>`;
+    rightPanelHtml = `
+      <div style="background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.04);border-radius:18px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;height:100%;direction:rtl;text-align:right">
+        <div>
+          <div style="font-size:.68rem;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">نبذة تعريفية بالصفقة</div>
+          <h2 style="font-size:1.15rem;font-weight:900;color:#fff;margin-bottom:12px">${currentBooth.itemName}</h2>
+          <p style="font-size:.82rem;color:rgba(255,255,255,0.45);line-height:1.6;margin-bottom:20px">${currentBooth.desc}</p>
+        </div>
+        <div>
+          <div style="font-size:.7rem;color:rgba(255,255,255,0.3);margin-bottom:4px">سعر الوحدة بالجملة:</div>
+          <div style="font-size:1.5rem;font-weight:900;color:var(--cyan);margin-bottom:6px">${Number(currentBooth.itemPrice).toLocaleString()} DA</div>
+          <div style="font-size:.7rem;color:rgba(255,255,255,0.3);margin-bottom:4px">تكلفة الشحن المقدرة: <strong style="color:#fff">${currentBooth.shippingCost > 0 ? Number(currentBooth.shippingCost).toLocaleString() + ' DA' : 'شحن مجاني / رقمي'}</strong></div>
+          <div style="font-size:.62rem;color:rgba(255,255,255,0.25)">* الأسعار خاضعة للتفاوض B2B بناءً على حجم الطلبية.</div>
+        </div>
+      </div>`;
+  }
+
+  modal.innerHTML = `
+    <div class="modal-overlay">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closePublicBooth()">✕</button>
+        <div style="direction:rtl;text-align:right;margin-bottom:22px;padding-left:40px">
+          <div style="font-size:.68rem;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px">
+            ${currentBooth.category.toUpperCase()} PAVILION • ${countryData.flag} ${countryData.name} ➔ 📦 ${deliveryText}
+          </div>
+          <h1 style="font-size:1.45rem;font-weight:900;color:#fff">${currentBooth.companyName}</h1>
+          <p style="font-size:.8rem;color:rgba(255,255,255,0.4)">المسؤول العارض: ${currentBooth.ownerName}</p>
+        </div>
+        <div class="booth-layout" style="margin-bottom:28px">${mediaHtml}${rightPanelHtml}</div>
+        <div style="border-top:1px solid rgba(255,255,255,0.05);padding-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;direction:rtl">
+          <div>
+            <h3 style="font-size:.88rem;font-weight:800;color:#fff;margin-bottom:3px">🤝 هل ترغب في إتمام صفقة مع هذا العارض؟</h3>
+            <p style="font-size:.72rem;color:rgba(255,255,255,0.35)">اختر طريقة التواصل المناسبة لشركتك.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="booth-btn" style="width:auto;padding:10px 18px;background:none;border:1px solid rgba(255,255,255,0.12);box-shadow:none;font-size:.75rem" onclick="openB2BPublicDealModal('meeting')">📅 جدولة اجتماع</button>
+            <button class="booth-btn" style="width:auto;padding:10px 18px;background:none;border:1px solid rgba(255,255,255,0.12);box-shadow:none;font-size:.75rem" onclick="openB2BPublicDealModal('chat')">💬 استفسار مباشر</button>
+            <button class="booth-btn" style="width:auto;padding:10px 24px;font-size:.78rem;font-weight:800" onclick="openB2BPublicDealModal('quote')">💰 طلب تسعيرة بالجملة</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  if (currentBooth.isLive) startLiveChatSimulator();
+}
+
+function closePublicBooth() {
+  const modal = document.getElementById('public-booth-modal');
+  modal.style.display = 'none'; modal.innerHTML = '';
+  document.body.style.overflow = '';
+  if (exhChatInterval) { clearInterval(exhChatInterval); exhChatInterval = null; }
+  currentBooth = null;
+}
+
+/* ═══ Live Chat Simulator ═══ */
+function startLiveChatSimulator() {
+  if (exhChatInterval) clearInterval(exhChatInterval);
+  const el = document.getElementById('exh-live-chat-messages');
+  if (!el) return;
+  const users = [
+    { name: 'فوزي الحميدي (مجموعة حميد للتوزيع)', text: 'هل تدعمون عقود التوريد طويلة المدى؟' },
+    { name: 'سليم بلحاج (شركة رتاج للمحلات)', text: 'ما هو الحد الأدنى لكمية الطلب (MOQ) للحصول على خصم 20%؟' },
+    { name: 'أمينة بن يحيى (تسهيلات الاستيراد)', text: 'طراز ممتاز، هل يتوفر كتالوج تفصيلي للمقاسات؟' },
+    { name: 'المهندس مراد (مجموعة البناء الوطنية)', text: 'هل يتوفر دعم وتركيب ميداني للمعدات؟' },
+    { name: 'سمير الساسي (مستودعات الغد)', text: 'سعر رائع! سنتواصل معكم لجدولة مكالمة غداً.' }
+  ];
+  let i = 0;
+  exhChatInterval = setInterval(() => {
+    if (!el) return;
+    const v = document.getElementById('exh-live-viewers');
+    if (v) { const c = parseInt(v.textContent); v.textContent = Math.max(10, c + (Math.random()>0.5?2:-1)); }
+    if (i < users.length) {
+      el.innerHTML += `<div class="chat-msg"><div class="chat-user">${users[i].name}</div><div class="chat-txt">${users[i].text}</div></div>`;
+      i++; el.scrollTop = el.scrollHeight;
+    }
+  }, 4000 + Math.random()*3000);
+}
+
+function sendLiveMessage() {
+  const input = document.getElementById('exhChatInput');
+  if (!input) return;
+  const msg = input.value.trim();
+  if (!msg) return;
+  const el = document.getElementById('exh-live-chat-messages');
+  if (!el) return;
+  el.innerHTML += `<div class="chat-msg" style="border-color:rgba(6,182,212,0.25);background:rgba(6,182,212,0.02)"><div class="chat-user" style="color:var(--cyan)">شركة زائرة (أنت)</div><div class="chat-txt">${msg}</div></div>`;
+  input.value = ''; el.scrollTop = el.scrollHeight;
+  setTimeout(() => {
+    if (!el || !currentBooth) return;
+    let answer = `مرحباً! شكراً لسؤالك. يمكنك الضغط على "طلب تسعيرة" بالأسفل لخدمتك بشكل أسرع.`;
+    if (msg.includes('سعر') || msg.includes('كم') || msg.includes('خصم'))
+      answer = `سعر الجملة المعلن هو ${Number(currentBooth.itemPrice).toLocaleString()} DA وهناك تخفيضات إضافية بناءً على حجم الطلبية.`;
+    else if (msg.includes('توصيل') || msg.includes('شحن'))
+      answer = `نعم، نوفر شحن آمن لجميع المناطق ضمن نطاق التغطية الجغرافية.`;
+    el.innerHTML += `<div class="chat-msg" style="border-color:rgba(16,185,129,0.25);background:rgba(16,185,129,0.02)"><div class="chat-user" style="color:#10b981">${currentBooth.ownerName} (${currentBooth.companyName})</div><div class="chat-txt">${answer}</div></div>`;
+    el.scrollTop = el.scrollHeight;
+  }, 800 + Math.random()*800);
+}
+
+function voteExhPoll() {
+  const el = document.getElementById('exh-live-poll');
+  if (!el) return;
+  el.innerHTML = `<div style="font-weight:800;font-size:.7rem;color:#34d399;text-align:center">✓ تم تسجيل صوتك!</div><div style="font-size:.62rem;color:rgba(255,255,255,0.4);margin-top:3px;text-align:center">شكراً لمشاركتك.</div>`;
+}
+
+/* ═══ Deal Modal ═══ */
+function openB2BPublicDealModal(dealType) {
+  if (!currentBooth) return;
+  const modal = document.getElementById('public-deal-modal');
+  modal.style.display = 'block';
+  let title = '', content = '';
+
+  if (dealType === 'quote') {
+    title = '💰 طلب تسعيرة B2B بالجملة';
+    content = `
+      <div style="margin-bottom:14px;background:rgba(6,182,212,0.04);border:1px solid rgba(6,182,212,0.15);border-radius:12px;padding:12px;font-size:.78rem;color:var(--cyan);direction:rtl;text-align:right">
+        سيتم إرسال هذا الطلب مباشرة إلى لوحة تحكم شركة <strong>${currentBooth.companyName}</strong>.
+      </div>
+      <div class="form-row">
+        <div><label class="form-label">اسم شركتك *</label><input class="form-input" id="exh-deal-buyer" placeholder="مثال: شركة الحميد للتوزيع"></div>
+        <div><label class="form-label">البريد الإلكتروني *</label><input class="form-input" id="exh-deal-email" type="email" placeholder="partner@company.com"></div>
+      </div>
+      <div class="form-row">
+        <div><label class="form-label">الكمية المطلوبة *</label><input class="form-input" id="exh-deal-qty" type="number" min="1" value="10" oninput="updateQuoteEstimate()"></div>
+        <div>
+          <label class="form-label">بلد التوصيل *</label>
+          <select class="form-input form-select" id="exh-deal-country" onchange="updateQuoteEstimate()">
+            <option value="DZ">🇩🇿 الجزائر</option><option value="TN">🇹🇳 تونس</option>
+            <option value="MA">🇲🇦 المغرب</option><option value="EG">🇪🇬 مصر</option>
+            <option value="AE">🇦🇪 الإمارات</option><option value="SA">🇸🇦 السعودية</option>
+            <option value="FR">🇫🇷 فرنسا</option><option value="DE">🇩🇪 ألمانيا</option>
+            <option value="US">🇺🇸 الولايات المتحدة</option><option value="CN">🇨🇳 الصين</option>
+          </select>
+        </div>
+      </div>
+      <div id="quote-estimate-box" style="margin-bottom:14px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:12px;font-size:0.75rem;direction:rtl;text-align:right"></div>
+      <div style="margin-bottom:14px"><label class="form-label">ملاحظات خاصة</label><textarea class="form-input form-textarea" id="exh-deal-notes" placeholder="مثال: نريد الشحن مع ضمان سنتين..."></textarea></div>
+      <button class="form-submit" id="quote-submit-btn" style="background:linear-gradient(135deg,var(--cyan),var(--primary))" onclick="submitPublicB2BDeal('quote')">⚡ إرسال طلب عرض السعر</button>`;
+  } else if (dealType === 'meeting') {
+    title = '📅 جدولة اجتماع عمل B2B';
+    content = `
+      <div style="margin-bottom:14px;background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.15);border-radius:12px;padding:12px;font-size:.78rem;color:#a5b4fc;direction:rtl;text-align:right">
+        احجز موعد اجتماع مع إدارة <strong>${currentBooth.companyName}</strong>.
+      </div>
+      <div class="form-row">
+        <div><label class="form-label">اسم شركتك *</label><input class="form-input" id="exh-deal-buyer" placeholder="مثال: شركة الحميد للتوزيع"></div>
+        <div><label class="form-label">البريد الإلكتروني *</label><input class="form-input" id="exh-deal-email" type="email" placeholder="partner@company.com"></div>
+      </div>
+      <div class="form-row">
+        <div><label class="form-label">تاريخ الاجتماع *</label><input class="form-input" id="exh-deal-date" type="date" value="${new Date(Date.now()+86400000).toISOString().slice(0,10)}"></div>
+        <div><label class="form-label">الوقت *</label><input class="form-input" id="exh-deal-time" type="time" value="10:00"></div>
+      </div>
+      <div style="margin-bottom:14px"><label class="form-label">هدف الاجتماع</label><input class="form-input" id="exh-deal-notes" placeholder="مثال: مناقشة عقد توريد سنوي"></div>
+      <button class="form-submit" style="background:linear-gradient(135deg,var(--primary),var(--secondary))" onclick="submitPublicB2BDeal('meeting')">📅 تأكيد الموعد</button>`;
+  } else if (dealType === 'chat') {
+    title = '💬 إرسال استفسار مباشر';
+    content = `
+      <div style="margin-bottom:14px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);border-radius:12px;padding:12px;font-size:.78rem;color:rgba(255,255,255,0.6);direction:rtl;text-align:right">
+        أرسل رسالة إلى المشرف العارض لشركة <strong>${currentBooth.companyName}</strong>.
+      </div>
+      <div class="form-row">
+        <div><label class="form-label">اسم شركتك *</label><input class="form-input" id="exh-deal-buyer" placeholder="مثال: شركة الحميد للتوزيع"></div>
+        <div><label class="form-label">البريد الإلكتروني *</label><input class="form-input" id="exh-deal-email" type="email" placeholder="partner@company.com"></div>
+      </div>
+      <div style="margin-bottom:14px"><label class="form-label">موضوع الاستفسار *</label><input class="form-input" id="exh-deal-subject" placeholder="مثال: طلب كتالوج الأسعار"></div>
+      <div style="margin-bottom:14px"><label class="form-label">نص الرسالة *</label><textarea class="form-input form-textarea" id="exh-deal-notes" placeholder="اكتب استفسارك بالتفصيل..."></textarea></div>
+      <button class="form-submit" style="background:linear-gradient(135deg,var(--secondary),var(--cyan))" onclick="submitPublicB2BDeal('chat')">✉️ إرسال الاستفسار</button>`;
+  }
+
+  modal.innerHTML = `
+    <div class="modal-overlay" onclick="if(event.target===this)closePublicDealModal()">
+      <div class="modal-box" style="direction:rtl;text-align:right;max-width:560px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+          <div style="font-size:1.05rem;font-weight:900;color:#fff">${title}</div>
+          <button class="modal-close" onclick="closePublicDealModal()" style="position:static;width:32px;height:32px;font-size:.85rem">✕</button>
+        </div>
+        ${content}
+      </div>
+    </div>`;
+  if (dealType === 'quote') updateQuoteEstimate();
+}
+
+function closePublicDealModal() {
+  const modal = document.getElementById('public-deal-modal');
+  modal.style.display = 'none'; modal.innerHTML = '';
+}
+
+function updateQuoteEstimate() {
+  const qty = parseInt(document.getElementById('exh-deal-qty')?.value) || 0;
+  const country = document.getElementById('exh-deal-country')?.value;
+  const box = document.getElementById('quote-estimate-box');
+  const btn = document.getElementById('quote-submit-btn');
+  if (!box || !currentBooth) return;
+
+  const scope = currentBooth.deliveryScope;
+  const origin = currentBooth.originCountry;
+  let ok = true;
+  if (scope === 'local' && country !== origin) ok = false;
+  else if (scope === 'na' && !['DZ','TN','MA','EG'].includes(country)) ok = false;
+  else if (scope === 'mena' && !['DZ','TN','MA','EG','AE','SA'].includes(country)) ok = false;
+  else if (scope === 'eu' && !['FR','DE'].includes(country)) ok = false;
+  else if (scope === 'eu_na' && !['DZ','TN','MA','EG','FR','DE'].includes(country)) ok = false;
+  else if (scope === 'mena_eu' && !['DZ','TN','MA','EG','AE','SA','FR','DE'].includes(country)) ok = false;
+
+  let shipping = currentBooth.shippingCost * qty;
+  if (ok && country !== origin && currentBooth.shippingCost > 0) shipping = Math.round(shipping * 1.5);
+
+  if (!ok) {
+    box.innerHTML = `<div style="color:#ef4444;font-weight:700">⚠️ العارض لا يشحن إلى ${exhCountries[country]?.name||country} حالياً!</div><div style="color:rgba(255,255,255,0.35);margin-top:4px;font-size:.67rem">نطاق التوصيل: ${exhScopes[scope]}</div>`;
+    if(btn){btn.disabled=true;btn.style.opacity='0.35';}
+  } else {
+    const items = (Number(currentBooth.itemPrice)||0)*qty;
+    const total = items + shipping;
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>قيمة السلع (${qty} وحدة):</span><strong style="color:#fff">${items.toLocaleString()} DA</strong></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>تكلفة الشحن:</span><strong style="color:var(--cyan)">${shipping>0?shipping.toLocaleString()+' DA':'شحن مجاني'}</strong></div>
+      <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.07);padding-top:6px;font-weight:800;font-size:.8rem"><span>الإجمالي المتوقع:</span><strong style="color:#34d399">${total.toLocaleString()} DA</strong></div>`;
+    if(btn){btn.disabled=false;btn.style.opacity='1';}
+  }
+}
+
+function submitPublicB2BDeal(dealType) {
+  if (!currentBooth) return;
+  const buyer = document.getElementById('exh-deal-buyer')?.value.trim();
+  const email = document.getElementById('exh-deal-email')?.value.trim();
+  if (!buyer || !email) { alert('الرجاء إدخال اسم شركتك والبريد الإلكتروني.'); return; }
+
+  const sellerId = currentBooth.companyId;
+  let details = {};
+
+  if (dealType === 'quote') {
+    const qty = document.getElementById('exh-deal-qty').value;
+    const notes = document.getElementById('exh-deal-notes')?.value.trim();
+    const country = document.getElementById('exh-deal-country').value;
+    if (!qty) { alert('الرجاء إدخال الكمية.'); return; }
+    let s = currentBooth.shippingCost * qty;
+    if (country !== currentBooth.originCountry && currentBooth.shippingCost > 0) s = Math.round(s * 1.5);
+    details = { type:'quote', itemName:currentBooth.itemName, itemPrice:currentBooth.itemPrice, qty, notes, targetCountry:country, shippingCost:s, title:`طلب تسعير بالجملة (عام): ${currentBooth.itemName}` };
+  } else if (dealType === 'meeting') {
+    const d = document.getElementById('exh-deal-date')?.value;
+    const t = document.getElementById('exh-deal-time')?.value;
+    const notes = document.getElementById('exh-deal-notes')?.value.trim();
+    if (!d||!t) { alert('الرجاء إدخال التاريخ والوقت.'); return; }
+    details = { type:'meeting', date:d, time:t, notes, title:'طلب موعد اجتماع B2B (عام)' };
+  } else if (dealType === 'chat') {
+    const subject = document.getElementById('exh-deal-subject')?.value.trim();
+    const notes = document.getElementById('exh-deal-notes')?.value.trim();
+    if (!subject||!notes) { alert('الرجاء إدخال الموضوع والرسالة.'); return; }
+    details = { type:'chat', notes, title:`استفسار مباشر (عام): ${subject}` };
+  }
+
+  // Save lead
+  let leads = [];
+  try { leads = JSON.parse(localStorage.getItem('nx_exh_leads_' + sellerId) || '[]'); } catch(e) { leads = []; }
+  leads.push({ id:'LEAD_'+Date.now(), buyerName:buyer, buyerEmail:email, buyerPhone:'— (طلب عام)', date:new Date().toISOString().slice(0,10), details, read:false });
+  localStorage.setItem('nx_exh_leads_' + sellerId, JSON.stringify(leads));
+
+  // Notification
+  let notifs = [];
+  try { notifs = JSON.parse(localStorage.getItem('nx_wb_notifs_' + sellerId) || '[]'); } catch(e) { notifs = []; }
+  notifs.push({ id:'NOTIF_'+Date.now(), type:'order', title:details.title, desc:`طلب من شركة زائرة ${buyer} في المعرض الافتراضي العام.`, time:new Date().toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'}), read:false });
+  localStorage.setItem('nx_wb_notifs_' + sellerId, JSON.stringify(notifs));
+
+  closePublicDealModal();
+  closePublicBooth();
+  alert('تهانينا! 🎉 تم إرسال طلبك بنجاح إلى العارض. سيصلهم إشعار فوري في لوحة تحكم ERP الخاصة بهم.');
+}
+
+/* ═══ Startup ═══ */
+window.onload = () => {
+  renderPillSelectors();
+  renderExhibitionFloor();
+
+  // Auto-open booth if ID is in URL query parameters
+  const urlParams = new URLSearchParams(window.location.search);
+  const boothId = urlParams.get('booth');
+  if (boothId) {
+    let companies = [];
+    try { companies = JSON.parse(localStorage.getItem('nx_b2b_companies') || '[]'); } catch(e) { companies = []; }
+    const idx = companies.findIndex(c => c.id === boothId);
+    if (idx !== -1 && companies[idx].booth && companies[idx].booth.published === 'yes') {
+      const isLive = companies[idx].plan === 'pro' && (idx % 2 === 0);
+      setTimeout(() => {
+        openPublicBooth(boothId, isLive);
+      }, 500);
+    }
+  }
+};
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Generate personalized AI training syllabuses. Create custom learning paths with exercises, quizzes, and competency tracking.">
+  <meta name="keywords" content="AI training generator, custom syllabus creator, personalized learning path, AI course builder">
+  <meta name="robots" content="index, follow">
+<title>NexaRise | AI Training Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="training-styles.css">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  window.addEventListener('load', () => {
+    if (typeof mermaid !== 'undefined') {
+      mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
+    }
+  });
+</script>
+</head>
+<body>
+<canvas id="cvs"></canvas>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+
+<nav>
+  <div class="nl">
+    <div class="nice">🎓</div>
+    <span class="nlogo">NexaRise</span>
+    <span style="color:rgba(255,255,255,.12);margin:0 6px">|</span>
+    <span class="ntool">AI Training Academy</span>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <div class="live-badge" id="liveBadge"><span class="live-dot"></span> LIVE SESSION</div>
+    <button class="nbtn" id="backBtn" onclick="NxCareer.backToDashboard()">&#8592; My Tools</button>
+  </div>
+</nav>
+
+<div class="layout">
+<div class="main-area" id="mainArea">
+
+  <!-- PHASE 0: SETUP -->
+  <div class="phase active" id="phase0">
+    <div class="setup-hero">
+      <div class="hero-glow"></div>
+      <div class="hero-badge"><span class="hb-dot"></span> AI-POWERED TRAINING CENTER</div>
+      <h1 class="hero-title">Your Personal <span>Training Academy</span></h1>
+      <p class="hero-sub">Enter your learning goals — our AI instructor will build a complete professional training program with interactive modules, exercises, and real-time coaching.</p>
+    </div>
+
+    <!-- Active Session Resume Card -->
+    <div id="resumeCard" class="resume-card" style="display:none">
+      <div class="rc-icon">🕒</div>
+      <div class="rc-info">
+        <h4>Active Training Session Found</h4>
+        <p id="resumeDetails">Topic: React.js (Unit 2 of 4)</p>
+      </div>
+      <div class="rc-actions">
+        <button class="btn-resume-action" onclick="resumeActiveSession()">Resume Session</button>
+        <button class="btn-clear-action" onclick="clearActiveSession()">Start New</button>
+      </div>
+    </div>
+
+    <div class="setup-card">
+      <div class="sc-header">
+        <div class="sc-icon">🎯</div>
+        <div><h3>Configure Your Training</h3><p>Tell us what you want to learn</p></div>
+      </div>
+      <div class="fg">
+        <div class="f"><label>Your Domain / Field</label><div class="fw"><select id="i_domain">
+          <option value="">Select your domain...</option>
+          <option value="IT / Software Development">IT / Software Development</option>
+          <option value="QHSE / Safety">QHSE / Safety</option>
+          <option value="Marketing / Digital">Marketing / Digital</option>
+          <option value="Finance / Accounting">Finance / Accounting</option>
+          <option value="Engineering / Industrial">Engineering / Industrial</option>
+          <option value="Human Resources">Human Resources</option>
+          <option value="Project Management">Project Management</option>
+          <option value="Data Science / AI">Data Science / AI</option>
+          <option value="Design / UX">Design / UX</option>
+          <option value="Sales / Business Dev">Sales / Business Dev</option>
+          <option value="Healthcare">Healthcare</option>
+          <option value="Education">Education</option>
+          <option value="Cybersecurity">Cybersecurity</option>
+          <option value="Cloud Computing">Cloud Computing</option>
+          <option value="Other">Other</option>
+        </select></div></div>
+        <div class="f"><label>Topic You Want to Learn</label><div class="fw"><input id="i_topic" placeholder="e.g. React.js, ISO 45001, Financial Analysis..."></div></div>
+        <div class="f"><label>Your Current Level</label><div class="fw"><select id="i_level">
+          <option value="">Select your level...</option>
+          <option value="Complete Beginner">Complete Beginner</option>
+          <option value="Basic Knowledge">Basic Knowledge</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+          <option value="Expert (Refresh)">Expert (Refresh)</option>
+        </select></div></div>
+        <div class="f"><label>Training Type</label><div class="fw"><select id="i_type">
+          <option value="">Select training type...</option>
+          <option value="fundamentals">📚 Fundamentals — Core concepts & theory basics</option>
+          <option value="theoretical">🧠 Theoretical — Deep academic understanding</option>
+          <option value="practical">⚡ Practical — Hands-on applied training</option>
+          <option value="mixed">🔥 Complete — Theory + Practice combined</option>
+        </select></div></div>
+        <div class="f full"><label>Specific Goals (Optional)</label><div class="fw"><textarea id="i_goals" rows="2" placeholder="What specifically do you want to achieve with this training?"></textarea></div></div>
+        <div class="f full"><label>AI Trainer Archetype</label><div class="fw"><select id="i_trainer">
+          <option value="pragmatic" selected>⚡ Pragmatic Bootcamp Coach — Hands-on, templates, practical cheat sheets</option>
+          <option value="socratic">🤔 Socratic Guide — Asks guided questions to help you discover answers</option>
+          <option value="corporate">💼 Corporate Consultant — Focuses on compliance, QHSE standards, management ROI, and business application</option>
+          <option value="academic">🎓 Academic Scholar — Deep theoretical foundations, formal frameworks, structures, and mathematical models</option>
+        </select></div></div>
+      </div>
+      <div style="display:flex; gap:12px; margin-top:18px;">
+        <button class="btn-main btn-start" onclick="generateTraining()" style="margin-top:0; flex:2;">
+          <span class="btn-icon">🚀</span> Generate My Training Program
+        </button>
+        <button class="btn-main btn-next" onclick="startPreTest()" style="margin-top:0; flex:1;">
+          <span class="btn-icon">🧠</span> Test My Level
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 0B: DIAGNOSTIC PRE-TEST -->
+  <div class="phase" id="phase0b">
+    <div class="setup-hero">
+      <div class="hero-badge"><span class="hb-dot"></span> DIAGNOSTIC ASSESSMENT</div>
+      <h2 class="hero-title">Assess Your <span>Current Level</span></h2>
+      <p class="hero-sub">Answer these 3 quick questions. Our AI will analyze your knowledge to configure the training program to your exact level.</p>
+    </div>
+    
+    <div class="setup-card" id="pretestCard" style="max-width:600px;">
+      <div id="pretestQuestionArea">
+        <!-- Questions will be injected here dynamically -->
+      </div>
+      <div id="pretestProgress" style="font-size:0.75rem; color:rgba(255,255,255,0.4); text-align:center; margin-top:16px;">
+        Question 1 of 3
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 1: SYLLABUS -->
+  <div class="phase" id="phase1">
+    <div class="syllabus-header">
+      <div class="sh-badge">📋 YOUR TRAINING SYLLABUS</div>
+      <h2 class="sh-title" id="syllabusTitle">Loading...</h2>
+      <p class="sh-sub" id="syllabusSub"></p>
+      <div class="sh-stats" id="syllabusStats"></div>
+    </div>
+    <div id="syllabusArea"></div>
+    <button class="btn-main btn-begin" onclick="startUnit(0)" id="btnBegin" style="display:none">
+      <span class="btn-icon">🎓</span> Begin Training — Unit 1
+    </button>
+  </div>
+
+  <!-- PHASE 2: UNIT TRAINING -->
+  <div class="phase" id="phase2">
+    <div class="unit-header" id="unitHeader"></div>
+    <div id="unitContent"></div>
+    <div id="unitChat" style="display:none">
+      <div class="chat-box">
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-area" style="position:relative;">
+          <input type="text" id="chatInput" placeholder="Ask your trainer a question..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="voice-btn mic-btn" id="chatMic" onclick="toggleSpeechInput('chatInput', 'chatMic')">🎙️</button>
+          <button class="chat-send" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+    <div id="exerciseArea" style="display:none"></div>
+  </div>
+
+  <!-- PHASE 3: REPORT -->
+  <div class="phase" id="phase3">
+    <div class="report-header">
+      <div class="rh-badge">🏆 TRAINING COMPLETE</div>
+      <h2 class="rh-title">Training <span>Report</span></h2>
+    </div>
+    <div id="reportArea"></div>
+    <div id="attestation" style="display:none"></div>
+    <div id="certActions" class="cert-actions-wrapper" style="display:none; gap:12px; margin-top:20px;">
+      <button class="btn-main btn-report" onclick="printCertificate()" style="flex:1; margin-top:10px;"><span class="btn-icon">🖨️</span> Save Certificate as PDF</button>
+      <button class="btn-main btn-next" onclick="shareCertificate()" style="flex:1; margin-top:10px;"><span class="btn-icon">🔗</span> Share Certificate</button>
+      <button class="btn-main btn-start" onclick="addToLinkedIn()" style="flex:1; margin-top:10px;"><span class="btn-icon">💼</span> Add to LinkedIn</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="trainer-card">
+    <div class="trainer-avatar">🧑‍🏫</div>
+    <div class="trainer-name">AI Instructor</div>
+    <div class="trainer-status" id="trainerStatus">Waiting for setup...</div>
+  </div>
+  <div class="stat-box"><h5>📚 Training Info</h5>
+    <div class="stat-row"><span class="sl">Domain</span><span class="sv" id="sbDomain">—</span></div>
+    <div class="stat-row"><span class="sl">Topic</span><span class="sv cyan" id="sbTopic">—</span></div>
+    <div class="stat-row"><span class="sl">Level</span><span class="sv" id="sbLevel">—</span></div>
+    <div class="stat-row"><span class="sl">Type</span><span class="sv amber" id="sbType">—</span></div>
+  </div>
+  <div class="stat-box"><h5>📊 Progress</h5>
+    <div class="progress-ring-container" id="progressRing">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="5"/>
+        <circle id="progCircle" cx="40" cy="40" r="34" fill="none" stroke="url(#progGrad)" stroke-width="5" stroke-dasharray="213.6" stroke-dashoffset="213.6" stroke-linecap="round" style="transition:1s;transform:rotate(-90deg);transform-origin:center"/>
+        <defs><linearGradient id="progGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366f1"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+      </svg>
+      <div class="prog-val" id="progVal">0%</div>
+    </div>
+    <div class="stat-row"><span class="sl">Unit</span><span class="sv green" id="sbUnit">—</span></div>
+    <div class="stat-row"><span class="sl">Exercises</span><span class="sv cyan" id="sbExercises">0/0</span></div>
+    <div class="stat-row"><span class="sl">Score</span><span class="sv amber" id="sbScore">—</span></div>
+  </div>
+  <div class="stat-box" id="sbGamificationBox">
+    <h5>🏆 Achievements</h5>
+    <div class="stat-row"><span class="sl">XP Points</span><span class="sv green font-bold" id="sbXP">0 XP</span></div>
+    <div class="stat-row"><span class="sl">Daily Streak</span><span class="sv amber font-bold" id="sbStreak">🔥 1 Day</span></div>
+  </div>
+  <div class="stat-box" id="sbBadgesBox" style="display:none">
+    <h5>🏅 Unlocked Badges</h5>
+    <div class="badge-grid" id="sbBadges"></div>
+  </div>
+  <div class="stat-box" id="sbSkillsBox" style="display:none"><h5>🔑 Competencies</h5><div id="sbSkills"></div></div>
+  <div class="stat-box" id="sbUnitsBox" style="display:none"><h5>📑 Units</h5><div id="sbUnits"></div></div>
+</div>
+</div>
+
+<script src="training-app.js"></script>
+<script src="token-system.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>
+

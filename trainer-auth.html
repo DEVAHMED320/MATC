@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register as a training provider on NexaRise. Publish courses, reach qualified professionals, and grow your training business with AI-powered matching.">
+  <meta name="keywords" content="training provider registration, publish courses online, trainer portal, training center registration, professional course marketplace">
+  <meta name="robots" content="index, follow">
+<title>NexaRise — Trainer Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--orange:#f59e0b;--amber:#d97706;--gold:#fbbf24;--bg:#04040f}
+body{font-family:'Inter',sans-serif;background:var(--bg);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+
+#canvas{position:fixed;inset:0;z-index:0}
+.orbs{position:fixed;inset:0;pointer-events:none;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(90px)}
+.o1{width:600px;height:600px;background:radial-gradient(circle,rgba(245,158,11,.25),transparent 70%);top:-180px;left:-180px;animation:drift1 12s ease-in-out infinite}
+.o2{width:500px;height:500px;background:radial-gradient(circle,rgba(217,119,6,.2),transparent 70%);bottom:-120px;right:-100px;animation:drift2 15s ease-in-out infinite}
+.o3{width:350px;height:350px;background:radial-gradient(circle,rgba(251,191,36,.15),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:drift3 10s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,-40px)}}
+@keyframes drift3{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.15)}}
+
+.scene{position:relative;z-index:10;perspective:1200px}
+.card{
+  width:520px;max-width:95vw;
+  background:rgba(255,255,255,.04);
+  border-radius:32px;padding:44px 42px;
+  position:relative;transform-style:preserve-3d;
+  transition:transform .1s ease;
+  animation:cardIn .9s cubic-bezier(.2,1.2,.4,1) both
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(60px) rotateX(10deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+.card::before{
+  content:'';position:absolute;inset:-1.5px;border-radius:33px;z-index:-1;
+  background:linear-gradient(135deg,rgba(245,158,11,.6),rgba(217,119,6,.3),rgba(251,191,36,.5),rgba(245,158,11,.4));
+  background-size:300% 300%;animation:borderAnim 6s ease infinite;opacity:.7
+}
+@keyframes borderAnim{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.card::after{
+  content:'';position:absolute;inset:0;border-radius:32px;z-index:-1;
+  background:rgba(10,10,28,.75);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)
+}
+
+.logo{text-align:center;margin-bottom:36px;transform:translateZ(20px)}
+.logo-ring{
+  width:64px;height:64px;border-radius:50%;margin:0 auto 16px;
+  background:linear-gradient(135deg,var(--orange),var(--amber));
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+  box-shadow:0 0 40px rgba(245,158,11,.5),0 0 80px rgba(245,158,11,.2);
+  animation:logoFloat 3s ease-in-out infinite
+}
+@keyframes logoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.03)}}
+.logo-name{
+  font-size:1.9rem;font-weight:900;letter-spacing:-1.5px;
+  background:linear-gradient(135deg,#fff 30%,var(--gold));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+}
+.logo-sub{font-size:.7rem;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-top:4px}
+.trainer-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);
+  border-radius:50px;padding:5px 14px;margin-top:10px;
+  font-size:.68rem;font-weight:700;color:#fbbf24;letter-spacing:1.5px;text-transform:uppercase
+}
+.trainer-badge .dot{width:6px;height:6px;border-radius:50%;background:#fbbf24;animation:blk 1.5s ease-in-out infinite}
+@keyframes blk{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.5)}}
+
+.tabs{
+  display:flex;gap:4px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:4px;margin-bottom:32px;transform:translateZ(15px)
+}
+.tab{
+  flex:1;padding:10px;text-align:center;font-size:.83rem;font-weight:600;
+  color:rgba(255,255,255,.3);cursor:pointer;border-radius:12px;
+  transition:all .4s cubic-bezier(.2,1,.4,1);position:relative;overflow:hidden
+}
+.tab.active{color:#fff}
+.tab.active::before{
+  content:'';position:absolute;inset:0;border-radius:12px;
+  background:linear-gradient(135deg,var(--orange),var(--amber));z-index:-1;
+  box-shadow:0 4px 20px rgba(245,158,11,.5)
+}
+
+.form{display:none;transform:translateZ(10px)}
+.form.active{display:block;animation:formIn .45s cubic-bezier(.2,1,.4,1)}
+@keyframes formIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.field{margin-bottom:14px;position:relative}
+.fl-wrap{position:relative}
+.fl-wrap input,.fl-wrap select,.fl-wrap textarea{
+  width:100%;padding:18px 18px 8px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;
+  outline:none;transition:all .35s;-webkit-appearance:none;appearance:none
+}
+.fl-wrap textarea{resize:vertical;min-height:70px;padding-top:24px}
+.fl-wrap select{cursor:pointer}
+.fl-wrap select option{background:#1a1a2e;color:#fff}
+.fl-wrap label{
+  position:absolute;top:50%;left:18px;transform:translateY(-50%);
+  font-size:.8rem;font-weight:500;color:rgba(255,255,255,.3);
+  pointer-events:none;transition:all .3s cubic-bezier(.2,1,.4,1);transform-origin:left top
+}
+.fl-wrap textarea~label{top:18px;transform:translateY(0)}
+.fl-wrap input:focus~label,.fl-wrap input:not(:placeholder-shown)~label,
+.fl-wrap select:focus~label,.fl-wrap select:valid~label,
+.fl-wrap textarea:focus~label,.fl-wrap textarea:not(:placeholder-shown)~label{
+  top:10px;transform:translateY(0) scale(.75);color:var(--gold)
+}
+.fl-wrap input:focus,.fl-wrap select:focus,.fl-wrap textarea:focus{
+  border-color:rgba(245,158,11,.55);background:rgba(245,158,11,.07);
+  box-shadow:0 0 0 3px rgba(245,158,11,.13)
+}
+.fl-wrap input::placeholder,.fl-wrap textarea::placeholder{color:transparent}
+.fl-wrap::after{
+  content:'';position:absolute;bottom:0;left:10%;right:10%;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--orange),var(--gold));
+  transform:scaleX(0);transform-origin:center;transition:transform .4s cubic-bezier(.2,1,.4,1)
+}
+.fl-wrap:focus-within::after{transform:scaleX(1)}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.error-msg{font-size:.72rem;color:#f87171;margin-top:5px;padding-left:4px;display:none}
+.error-msg.show{display:block;animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.btn-auth{
+  width:100%;padding:15px;margin-top:10px;
+  background:linear-gradient(135deg,var(--orange) 0%,var(--amber) 50%,var(--orange) 100%);
+  background-size:200% 100%;color:#fff;border:none;border-radius:14px;
+  font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;
+  cursor:pointer;transition:all .4s;
+  box-shadow:0 8px 32px rgba(245,158,11,.45),0 0 0 0 rgba(245,158,11,.3);
+  letter-spacing:.3px;position:relative;overflow:hidden;transform:translateZ(25px)
+}
+.btn-auth::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
+  transform:translateX(-100%);transition:transform .5s
+}
+.btn-auth:hover{background-position:100% 0;box-shadow:0 12px 40px rgba(245,158,11,.6),0 0 60px rgba(245,158,11,.2);transform:translateY(-2px) translateZ(25px)}
+.btn-auth:hover::before{transform:translateX(100%)}
+
+.divider{display:flex;align-items:center;gap:14px;margin:20px 0}
+.divider-line{flex:1;height:1px;background:rgba(255,255,255,.06)}
+.divider-text{font-size:.7rem;color:rgba(255,255,255,.2);font-weight:600;letter-spacing:1px}
+
+.back{text-align:center;margin-top:24px;transform:translateZ(5px)}
+.back a{color:rgba(255,255,255,.2);font-size:.76rem;text-decoration:none;transition:color .3s;letter-spacing:.5px}
+.back a:hover{color:rgba(255,255,255,.5)}
+.user-link{text-align:center;margin-top:10px}
+.user-link a{color:rgba(245,158,11,.4);font-size:.72rem;text-decoration:none;transition:color .3s}
+.user-link a:hover{color:#fbbf24}
+
+.toast{
+  position:fixed;top:28px;right:28px;z-index:9999;
+  background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(217,119,6,.1));
+  border:1px solid rgba(245,158,11,.35);border-radius:16px;padding:14px 24px;
+  color:#fbbf24;font-size:.83rem;font-weight:600;backdrop-filter:blur(20px);
+  transform:translateX(120%);opacity:0;transition:all .6s cubic-bezier(.2,1.2,.4,1);
+  display:flex;align-items:center;gap:10px
+}
+.toast.show{transform:translateX(0);opacity:1}
+.toast-dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;animation:tdot 1s ease-in-out infinite}
+@keyframes tdot{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<div class="scene">
+  <div class="card" id="card">
+    <div class="logo">
+      <div class="logo-ring">🏢</div>
+      <div class="logo-name">NexaRise</div>
+      <div class="logo-sub">Trainer Portal</div>
+      <div class="trainer-badge"><span class="dot"></span> Training Provider Access</div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" id="tab-login" onclick="switchTab('login')">Sign In</div>
+      <div class="tab" id="tab-register" onclick="switchTab('register')">Register Company</div>
+    </div>
+
+    <!-- LOGIN -->
+    <form class="form active" id="form-login" onsubmit="handleLogin(event)">
+      <div class="field">
+        <div class="fl-wrap">
+          <input type="email" id="login-email" placeholder="Email" required autocomplete="email">
+          <label>Company Email</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="fl-wrap">
+          <input type="password" id="login-password" placeholder="Password" required>
+          <label>Password</label>
+        </div>
+        <div class="error-msg" id="login-error">⚠ Incorrect email or password.</div>
+      </div>
+      <button type="submit" class="btn-auth">Sign In to Dashboard →</button>
+    </form>
+
+    <!-- REGISTER -->
+    <form class="form" id="form-register" onsubmit="handleRegister(event)">
+      <div class="field">
+        <div class="fl-wrap">
+          <input type="text" id="reg-company" placeholder="Company" required>
+          <label>Company / Center Name</label>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <div class="fl-wrap">
+            <input type="text" id="reg-name" placeholder="Name" required>
+            <label>Contact Name</label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fl-wrap">
+            <input type="text" id="reg-phone" placeholder="Phone" required>
+            <label>Phone</label>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="fl-wrap">
+          <input type="email" id="reg-email" placeholder="Email" required autocomplete="email">
+          <label>Company Email</label>
+        </div>
+        <div class="error-msg" id="reg-error">⚠ This email is already registered.</div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <div class="fl-wrap">
+            <select id="reg-sector" required>
+              <option value="" disabled selected></option>
+              <option>Information Technology</option>
+              <option>Marketing & Sales</option>
+              <option>Finance & Accounting</option>
+              <option>Healthcare</option>
+              <option>Engineering</option>
+              <option>Education</option>
+              <option>Management & Leadership</option>
+              <option>Design & Creative</option>
+              <option>Languages</option>
+              <option>Other</option>
+            </select>
+            <label>Sector</label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fl-wrap">
+            <input type="text" id="reg-location" placeholder="Location" required>
+            <label>Location / City</label>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="fl-wrap">
+          <input type="password" id="reg-password" placeholder="Password" required minlength="6">
+          <label>Password (min 6 chars)</label>
+        </div>
+      </div>
+      <button type="submit" class="btn-auth">Create Trainer Account →</button>
+    </form>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-text">OR</div><div class="divider-line"></div></div>
+    <div class="user-link"><a href="auth.html">← I'm a user, not a trainer</a></div>
+    <div class="back"><a href="index.html">← Back to Home</a></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="toast-dot"></span> Account created! Redirecting…</div>
+
+<script>
+/* ── PARTICLE CANVAS ── */
+const cvs=document.getElementById('canvas'),ctx=cvs.getContext('2d');
+let W,H,pts=[];
+function resize(){W=cvs.width=innerWidth;H=cvs.height=innerHeight}
+resize();window.addEventListener('resize',resize);
+function rand(a,b){return a+Math.random()*(b-a)}
+for(let i=0;i<90;i++){
+  pts.push({x:rand(0,innerWidth),y:rand(0,innerHeight),vx:rand(-.3,.3),vy:rand(-.3,.3),r:rand(.8,2),a:rand(.1,.5)});
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(245,158,11,${p.a})`;ctx.fill();
+  });
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<130){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(245,158,11,${.18*(1-d/130)})`;ctx.lineWidth=.6;ctx.stroke();}
+    }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ── 3D TILT ── */
+const card=document.getElementById('card');
+document.addEventListener('mousemove',e=>{
+  const cx=innerWidth/2,cy=innerHeight/2;
+  card.style.transform=`rotateX(${(e.clientY-cy)/cy*8}deg) rotateY(${(e.clientX-cx)/cx*-8}deg)`;
+});
+
+/* ── AUTH LOGIC ── */
+function switchTab(t){
+  ['login','register'].forEach(n=>{
+    document.getElementById('tab-'+n).classList.toggle('active',n===t);
+    document.getElementById('form-'+n).classList.toggle('active',n===t);
+  });
+}
+
+const getTrainers=()=>JSON.parse(localStorage.getItem('nx_trainers')||'[]');
+const saveTrainers=u=>localStorage.setItem('nx_trainers',JSON.stringify(u));
+const setTrainerSession=u=>localStorage.setItem('nx_trainer_session',JSON.stringify(u));
+
+const params = new URLSearchParams(window.location.search);
+const redirectParam = params.get('redirect');
+
+function getRedirectUrl() {
+  return redirectParam === 'jobs-portal' ? 'jobs-portal.html?role=recruiter' : 'trainer-dashboard.html';
+}
+
+function handleLogin(e){
+  e.preventDefault();
+  const email=document.getElementById('login-email').value.trim();
+  const pass=document.getElementById('login-password').value;
+  const trainer=getTrainers().find(t=>t.email===email&&t.password===pass);
+  const err=document.getElementById('login-error');
+  if(!trainer){err.classList.add('show');return;}
+  err.classList.remove('show');
+  setTrainerSession(trainer);
+  window.location.href=getRedirectUrl();
+}
+
+function handleRegister(e){
+  e.preventDefault();
+  const company=document.getElementById('reg-company').value.trim();
+  const name=document.getElementById('reg-name').value.trim();
+  const phone=document.getElementById('reg-phone').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const sector=document.getElementById('reg-sector').value;
+  const location=document.getElementById('reg-location').value.trim();
+  const pass=document.getElementById('reg-password').value;
+  const trainers=getTrainers();
+  const err=document.getElementById('reg-error');
+  if(trainers.find(t=>t.email===email)){err.classList.add('show');return;}
+  err.classList.remove('show');
+  const t={
+    id:'trainer_'+Date.now(),
+    company,name,phone,email,sector,location,password:pass,
+    verified:true,
+    trainings:[],
+    plan:'free',
+    tokens:500,
+    tokensUsed:0,
+    createdAt:new Date().toISOString()
+  };
+  trainers.push(t);
+  saveTrainers(trainers);
+  setTrainerSession(t);
+  const toast=document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>window.location.href=getRedirectUrl(),1600);
+}
+
+if(localStorage.getItem('nx_trainer_session'))window.location.href=getRedirectUrl();
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

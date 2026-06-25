@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare your CV qualifications against any job description. Identify skill gaps and get a personalized roadmap to bridge them with AI guidance.">
+  <meta name="keywords" content="skill gap analysis, CV vs job description, career gap finder, qualification matcher, upskilling roadmap, AI skill assessment">
+  <meta name="robots" content="index, follow">
+<title>NexaRise | AI Gap Analysis</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#04040f;--card:rgba(255,255,255,.035);--border:rgba(255,255,255,.07);--orange:#f59e0b;--amber:#d97706;--purple:#8b5cf6}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(245,158,11,.12),transparent 70%);top:-200px;left:-100px}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,rgba(139,92,246,.08),transparent 70%);bottom:-100px;right:-100px}
+
+nav{position:relative;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 36px;background:rgba(4,4,15,.8);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);flex-shrink:0}
+.nl{display:flex;align-items:center;gap:10px}
+.nlogo{font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#fff 30%,#fbbf24);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nice{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:.75rem;box-shadow:0 4px 14px rgba(245,158,11,.5)}
+.ntool{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.35);margin-left:4px}
+.nbtn{background:transparent;border:1px solid var(--border);color:rgba(255,255,255,.3);padding:6px 16px;border-radius:50px;font-size:.75rem;cursor:pointer;transition:.3s;font-family:'Inter',sans-serif}
+.nbtn:hover{border-color:rgba(245,158,11,.4);color:rgba(255,255,255,.7)}
+
+.layout{display:grid;grid-template-columns:1fr 1fr;flex:1;overflow:hidden;position:relative;z-index:1}
+
+/* LEFT */
+.left{padding:28px 36px;border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.left::-webkit-scrollbar{width:4px}
+.left::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:4px}
+.slabel{font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.25);margin-bottom:5px}
+.stitle{font-size:1.35rem;font-weight:800;letter-spacing:-.5px;margin-bottom:10px;line-height:1.2}
+.stitle span{background:linear-gradient(135deg,#f59e0b,#fbbf24);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sdesc{font-size:.81rem;color:rgba(255,255,255,.42);line-height:1.7;margin-bottom:6px}
+
+/* CV Summary Cards */
+.cv-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px}
+.cv-card h4{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(245,158,11,.7);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.cv-card p,.cv-card li{font-size:.81rem;color:rgba(255,255,255,.65);line-height:1.6}
+.cv-card ul{list-style:none;padding:0}
+.cv-card ul li{padding:3px 0 3px 14px;position:relative}
+.cv-card ul li::before{content:'▸';position:absolute;left:0;color:#f59e0b}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tag{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);border-radius:50px;padding:3px 10px;font-size:.68rem;color:#fbbf24}
+
+/* Credibility Traffic Light */
+.claim-item{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:10px;margin-bottom:6px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02);transition:.3s}
+.claim-light{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.claim-light.green{background:#10b981;box-shadow:0 0 6px rgba(16,185,129,.5)}
+.claim-light.yellow{background:#f59e0b;box-shadow:0 0 6px rgba(245,158,11,.5)}
+.claim-light.red{background:#ef4444;box-shadow:0 0 6px rgba(239,68,68,.5)}
+.claim-light.pending{background:rgba(255,255,255,.2)}
+.claim-text{font-size:.78rem;color:rgba(255,255,255,.7);line-height:1.5;flex:1}
+.claim-badge{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:2px 7px;border-radius:4px;flex-shrink:0}
+.badge-verified{background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.2)}
+.badge-pending{background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.2)}
+.badge-gap{background:rgba(239,68,68,.12);color:#f87171;border:1px solid rgba(239,68,68,.2)}
+
+/* Audit Progress */
+.audit-progress{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.ap-title{font-size:.63rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.28);margin-bottom:12px}
+.ap-bar-wrap{margin-bottom:6px}
+.ap-bar-labels{display:flex;justify-content:space-between;margin-bottom:5px}
+.ap-bar-label{font-size:.7rem;font-weight:600;color:rgba(255,255,255,.5)}
+.ap-bar-val{font-size:.7rem;font-weight:800;color:#fbbf24}
+.ap-track{height:6px;background:rgba(255,255,255,.05);border-radius:6px;overflow:hidden}
+.ap-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#8b5cf6);border-radius:6px;transition:width 1s cubic-bezier(.2,1,.4,1);width:0}
+.ap-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.ap-stat{text-align:center;padding:8px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px}
+.ap-stat-val{font-size:1.2rem;font-weight:900;margin-bottom:2px}
+.ap-stat-lbl{font-size:.6rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.8px}
+
+/* Gap Report */
+.gap-report{background:var(--card);border:1px solid rgba(239,68,68,.2);border-radius:14px;padding:18px;display:none}
+.gap-report h4{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#f87171;margin-bottom:10px}
+.gap-list{list-style:none;padding:0}
+.gap-list li{padding:6px 0 6px 18px;position:relative;font-size:.81rem;color:rgba(255,255,255,.75);line-height:1.6;border-bottom:1px solid rgba(255,255,255,.04)}
+.gap-list li:last-child{border:none}
+.gap-list li::before{content:'⚠';position:absolute;left:0;font-size:.7rem}
+
+.start-btn{width:100%;padding:13px;border:none;border-radius:12px;font-family:'Inter',sans-serif;font-size:.88rem;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;box-shadow:0 6px 24px rgba(245,158,11,.35);transition:.35s;display:flex;align-items:center;justify-content:center;gap:8px}
+.start-btn:hover{box-shadow:0 8px 32px rgba(245,158,11,.55);transform:translateY(-2px)}
+.start-btn:disabled{opacity:.5;cursor:default;transform:none}
+
+/* RIGHT - CHAT */
+.right{display:flex;flex-direction:column;background:rgba(0,0,0,.2);overflow:hidden;min-height:0}
+.chat-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);flex-shrink:0;background:rgba(255,255,255,.01)}
+.chat-header-left{display:flex;align-items:center;gap:10px}
+.chat-av{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:.9rem;box-shadow:0 3px 10px rgba(245,158,11,.35)}
+.chat-title{font-size:.9rem;font-weight:800}
+.chat-subtitle{font-size:.7rem;color:rgba(255,255,255,.35);margin-top:1px}
+.status-pill{display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:50px;font-size:.68rem;font-weight:700;transition:.3s}
+.status-pill.active{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:#fbbf24}
+.status-pill.idle{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.3)}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#f59e0b;animation:blink 1.5s infinite}
+.status-pill.idle .status-dot{background:rgba(255,255,255,.2);animation:none}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.pbody{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:18px 18px 0}
+.chatbox{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-right:6px;margin-bottom:12px;scroll-behavior:smooth}
+.chatbox::-webkit-scrollbar{width:4px}
+.chatbox::-webkit-scrollbar-thumb{background:rgba(245,158,11,.2);border-radius:10px}
+.msg{display:flex;gap:12px;max-width:90%;animation:msgIn .35s cubic-bezier(.2,1,.4,1)}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.mav{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;box-shadow:0 4px 12px rgba(245,158,11,.3)}
+.msg.user .mav{background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 4px 12px rgba(99,102,241,.3)}
+.mbub{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:13px 17px;border-radius:16px;border-top-left-radius:4px;font-size:.84rem;line-height:1.75;color:rgba(255,255,255,.88)}
+.msg.user .mbub{border-top-left-radius:16px;border-top-right-radius:4px;background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.18)}
+.msg.ai .mbub{background:linear-gradient(135deg,rgba(245,158,11,.06),rgba(217,119,6,.02));border-color:rgba(245,158,11,.15)}
+.mbub strong{color:#fbbf24}
+.mbub em{color:rgba(255,255,255,.5);font-style:italic}
+.mbub h3{font-size:.88rem;font-weight:800;color:#fff;margin:10px 0 5px}
+.mbub h4{font-size:.8rem;font-weight:700;color:#fbbf24;margin:8px 0 4px}
+.mbub ul{list-style:none;padding:0;margin:5px 0}
+.mbub ul li{padding:3px 0 3px 16px;position:relative;color:rgba(255,255,255,.8)}
+.mbub ul li::before{content:'▸';position:absolute;left:0;color:#f59e0b}
+.mbub hr{border:none;border-top:1px solid rgba(255,255,255,.08);margin:10px 0}
+.mbub .gap-flag{background:rgba(239,68,68,.06);border-left:3px solid #ef4444;border-radius:0 8px 8px 0;padding:7px 12px;margin:7px 0;font-size:.78rem;color:rgba(255,255,255,.75)}
+.mbub .gap-flag strong{color:#f87171}
+.mbub .verify-ok{background:rgba(16,185,129,.05);border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:7px 12px;margin:7px 0;font-size:.78rem;color:rgba(255,255,255,.75)}
+.mbub .verify-ok strong{color:#34d399}
+.mbub .next-probe{background:rgba(245,158,11,.05);border-left:3px solid #f59e0b;border-radius:0 8px 8px 0;padding:7px 12px;margin:7px 0;font-size:.84rem;color:rgba(255,255,255,.88)}
+
+.typing-dots{display:flex;align-items:center;gap:4px;padding:4px 0}
+.typing-dots span{width:7px;height:7px;border-radius:50%;background:#f59e0b;animation:typingBounce 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s;background:#fbbf24}
+.typing-dots span:nth-child(3){animation-delay:.4s;background:#8b5cf6}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+.chat-controls{flex-shrink:0;display:flex;flex-direction:column;gap:7px;padding:0 18px 14px}
+.chat-inp{display:flex;gap:8px;align-items:flex-end}
+.chat-inp textarea{flex:1;padding:11px 15px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;color:#fff;font-family:'Inter',sans-serif;font-size:.84rem;outline:none;transition:.3s;resize:none;min-height:46px;max-height:110px;line-height:1.5}
+.chat-inp textarea:focus{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.04)}
+.chat-inp textarea::placeholder{color:rgba(255,255,255,.18)}
+.send-btn{padding:0 17px;height:46px;border:none;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;cursor:pointer;font-size:.95rem;transition:.3s;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.send-btn:hover{box-shadow:0 4px 14px rgba(245,158,11,.4);transform:scale(1.05)}
+.send-btn:disabled{opacity:.4;cursor:default;transform:none}
+.end-btn{width:100%;padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:800;cursor:pointer;transition:.3s;display:none;align-items:center;justify-content:center;gap:6px}
+.end-btn:hover{box-shadow:0 6px 20px rgba(16,185,129,.4);transform:translateY(-1px)}
+.end-btn:disabled{opacity:.5;cursor:default;transform:none}
+
+/* Drop Zone & File Upload */
+.cv-input-wrap{display:flex;flex-direction:column;gap:14px}
+.drop-zone{min-height:150px;border:2px dashed rgba(245,158,11,.25);border-radius:16px;background:rgba(245,158,11,.03);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:all .4s cubic-bezier(.2,1,.4,1);position:relative;overflow:hidden}
+.drop-zone::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(245,158,11,.06),transparent 70%);opacity:0;transition:opacity .4s}
+.drop-zone:hover,.drop-zone.drag-over{border-color:rgba(245,158,11,.6);background:rgba(245,158,11,.07);transform:scale(1.01)}
+.drop-zone:hover::before,.drop-zone.drag-over::before{opacity:1}
+.dz-icon{font-size:2.2rem;filter:drop-shadow(0 4px 12px rgba(245,158,11,.3));animation:floatIcon 3s ease-in-out infinite}
+@keyframes floatIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.dz-title{font-size:.88rem;font-weight:700;color:rgba(255,255,255,.85)}
+.dz-sub{font-size:.73rem;color:rgba(255,255,255,.35);text-align:center;line-height:1.5}
+.dz-formats{display:flex;gap:7px;margin-top:2px}
+.dz-fmt{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:3px 8px;font-size:.63rem;font-weight:600;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px}
+.file-loaded{border-color:rgba(245,158,11,.5)!important;background:rgba(245,158,11,.06)!important}
+.file-info{display:none;align-items:center;gap:12px;padding:12px 16px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.2);border-radius:12px}
+.file-info.visible{display:flex}
+.fi-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;box-shadow:0 4px 14px rgba(245,158,11,.3)}
+.fi-details{flex:1;min-width:0}
+.fi-name{font-size:.78rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-size{font-size:.68rem;color:rgba(255,255,255,.4);margin-top:2px}
+.fi-remove{background:none;border:1px solid rgba(239,68,68,.2);color:rgba(239,68,68,.6);width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:.75rem;display:flex;align-items:center;justify-content:center;transition:.3s}
+.fi-remove:hover{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.4);color:#f87171}
+.extract-bar{width:100%;height:3px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden;display:none}
+.extract-bar.visible{display:block}
+.extract-fill{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#8b5cf6);border-radius:3px;transition:width .3s}
+
+/* Choice Box */
+.choice-box{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.choice-title{font-size:.67rem;font-weight:800;text-transform:uppercase;color:rgba(255,255,255,.4);letter-spacing:1px}
+.choice-btn{width:100%;padding:9px 14px;border:1px solid rgba(245,158,11,.3);background:rgba(245,158,11,.08);color:#fbbf24;border-radius:10px;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.choice-btn:hover{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.5)}
+
+/* Section transitions */
+.sec{display:none;animation:slideIn .4s cubic-bezier(.2,1,.4,1)}
+.sec.active{display:block}
+@keyframes slideIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+
+/* Scanning Overlay */
+#analysisOverlay{position:absolute;inset:0;background:rgba(4,4,15,.93);backdrop-filter:blur(8px);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;border-radius:16px;gap:14px}
+.scan-bar{width:200px;height:4px;background:rgba(255,255,255,.08);border-radius:4px;position:relative;overflow:hidden}
+.scan-fill{position:absolute;top:0;left:-100%;height:100%;width:50%;background:linear-gradient(90deg,transparent,#f59e0b,transparent);animation:scan 1.5s infinite}
+@keyframes scan{100%{left:200%}}
+.scan-text{font-size:.88rem;font-weight:600;color:#fbbf24;letter-spacing:1px;animation:pulse 1.5s infinite}
+.scan-sub{font-size:.72rem;color:rgba(255,255,255,.3);letter-spacing:.5px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ====== GAP REPORT MODAL ====== */
+.report-modal-overlay{position:fixed;inset:0;background:rgba(4,4,15,.93);backdrop-filter:blur(16px);z-index:1000;display:none;align-items:center;justify-content:center;animation:fadeOverlay .4s}
+@keyframes fadeOverlay{from{opacity:0}to{opacity:1}}
+.report-modal-overlay.visible{display:flex}
+.report-modal{background:rgba(10,10,25,.97);border:1px solid rgba(245,158,11,.18);border-radius:24px;width:min(820px,96vw);max-height:92vh;overflow-y:auto;animation:modalSlide .4s cubic-bezier(.2,1,.4,1)}
+@keyframes modalSlide{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.report-modal::-webkit-scrollbar{width:4px}
+.report-modal::-webkit-scrollbar-thumb{background:rgba(245,158,11,.2);border-radius:4px}
+
+.rm-header{padding:28px 32px 20px;text-align:center;position:relative;border-bottom:1px solid rgba(255,255,255,.05)}
+.rm-close{position:absolute;top:20px;right:22px;background:rgba(255,255,255,.06);border:none;color:rgba(255,255,255,.5);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:1rem;transition:.2s}
+.rm-close:hover{background:rgba(245,158,11,.15);color:#fbbf24}
+
+/* Authenticity Score Ring */
+.score-ring-wrap{margin:0 auto 12px;position:relative;width:110px;height:110px}
+.score-ring-wrap svg{transform:rotate(-90deg)}
+.score-ring-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-ring-num{font-size:1.8rem;font-weight:900;line-height:1}
+.score-ring-lbl{font-size:.58rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.rm-title{font-size:1.1rem;font-weight:800;margin-bottom:4px}
+.rm-subtitle{font-size:.78rem;color:rgba(255,255,255,.38);margin-bottom:6px}
+
+/* Authenticity Level Badge */
+.auth-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:50px;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+.auth-high{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);color:#34d399}
+.auth-medium{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:#fbbf24}
+.auth-low{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#f87171}
+
+.rm-body{padding:20px 30px 28px;display:flex;flex-direction:column;gap:18px}
+
+/* Gap Heatmap */
+.gap-heatmap{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+.section-label{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.28);margin-bottom:14px}
+.gap-heatmap-grid{display:flex;flex-direction:column;gap:8px}
+.gap-bar-row{display:flex;align-items:center;gap:12px}
+.gap-bar-area{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.7);width:130px;flex-shrink:0}
+.gap-bar-track{flex:1;height:8px;background:rgba(255,255,255,.05);border-radius:8px;overflow:hidden}
+.gap-bar-fill{height:100%;border-radius:8px;transition:width 1.2s cubic-bezier(.2,1,.4,1);width:0}
+.gap-bar-fill.high{background:linear-gradient(90deg,#ef4444,#f87171)}
+.gap-bar-fill.medium{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.gap-bar-fill.low{background:linear-gradient(90deg,#10b981,#34d399)}
+.gap-bar-label{font-size:.65rem;font-weight:800;width:40px;text-align:right;flex-shrink:0}
+.gap-bar-label.high{color:#f87171}
+.gap-bar-label.medium{color:#fbbf24}
+.gap-bar-label.low{color:#34d399}
+
+/* Detailed Gaps */
+.gaps-detailed{display:flex;flex-direction:column;gap:10px}
+.gap-detail-card{border-radius:12px;padding:14px 16px;border:1px solid}
+.gap-detail-card.high{background:rgba(239,68,68,.04);border-color:rgba(239,68,68,.18)}
+.gap-detail-card.medium{background:rgba(245,158,11,.04);border-color:rgba(245,158,11,.18)}
+.gap-detail-card.low{background:rgba(16,185,129,.04);border-color:rgba(16,185,129,.18)}
+.gap-card-header{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.gap-severity-pill{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;padding:2px 8px;border-radius:4px}
+.gap-severity-pill.high{background:rgba(239,68,68,.15);color:#f87171}
+.gap-severity-pill.medium{background:rgba(245,158,11,.15);color:#fbbf24}
+.gap-severity-pill.low{background:rgba(16,185,129,.15);color:#34d399}
+.gap-area-name{font-size:.82rem;font-weight:800;color:#fff;flex:1}
+.gap-detail-text{font-size:.78rem;color:rgba(255,255,255,.6);line-height:1.6}
+
+/* IDP - Individual Development Plan */
+.idp-section{background:linear-gradient(135deg,rgba(245,158,11,.05),rgba(139,92,246,.03));border:1px solid rgba(245,158,11,.12);border-radius:16px;padding:18px 20px}
+.idp-item{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.idp-item:last-child{border:none}
+.idp-num{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;flex-shrink:0;box-shadow:0 2px 8px rgba(245,158,11,.3)}
+.idp-content{flex:1}
+.idp-title{font-size:.8rem;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:2px}
+.idp-desc{font-size:.73rem;color:rgba(255,255,255,.45);line-height:1.5}
+.idp-timeline{font-size:.63rem;color:rgba(245,158,11,.7);font-weight:700;margin-top:4px;text-transform:uppercase;letter-spacing:.8px}
+
+/* Summary */
+.rm-summary{font-size:.81rem;color:rgba(255,255,255,.58);line-height:1.75;padding:15px 18px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:14px}
+
+/* Actions */
+.rm-actions{display:flex;gap:10px}
+.rm-action-btn{flex:1;padding:12px;border:none;border-radius:11px;font-family:'Inter',sans-serif;font-size:.81rem;font-weight:700;cursor:pointer;transition:.3s}
+.rm-action-btn.primary{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;box-shadow:0 4px 16px rgba(245,158,11,.3)}
+.rm-action-btn.primary:hover{box-shadow:0 6px 22px rgba(245,158,11,.5);transform:translateY(-1px)}
+.rm-action-btn.secondary{background:rgba(255,255,255,.05);border:1px solid var(--border);color:rgba(255,255,255,.6)}
+.rm-action-btn.secondary:hover{background:rgba(255,255,255,.08);color:#fff}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<canvas id="cvs"></canvas>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+
+<nav>
+  <div class="nl">
+    <div class="nice">🔍</div>
+    <span class="nlogo">NexaRise</span>
+    <span style="color:rgba(255,255,255,.12);margin:0 6px">|</span>
+    <span class="ntool">AI Gap Analysis</span>
+  </div>
+  <button class="nbtn" id="backBtn" onclick="NxCareer.backToDashboard()">&#8592; My Tools</button>
+</nav>
+
+<div class="layout">
+  <!-- LEFT: CV Summary -->
+  <div class="left" id="leftPanel" style="position:relative">
+
+    <!-- PHASE 1: Upload -->
+    <div class="sec active" id="sec-input" style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div class="slabel">Stage 1</div>
+        <h2 class="stitle"><span>Upload</span> CV for Audit</h2>
+        <p class="sdesc">Upload your CV (PDF or Word) or use your profile CV. The AI will extract content, identify key claims to verify, and begin a structured credibility audit.</p>
+      </div>
+
+      <!-- Profile CV option -->
+      <div id="profileCvOption" class="choice-box" style="display:none">
+        <div class="choice-title">Found Profile CV</div>
+        <div id="profileCvName" style="font-size:.78rem;color:rgba(255,255,255,.65);margin-bottom:2px">...</div>
+        <button class="choice-btn" id="btnUseProfileCv" onclick="useProfileCV()">📄 Use Profile CV</button>
+      </div>
+
+      <!-- File Upload -->
+      <div class="cv-input-wrap">
+        <input type="file" id="cvFileInput" accept=".pdf,.doc,.docx" style="display:none">
+        <div class="drop-zone" id="dropZone" onclick="document.getElementById('cvFileInput').click()">
+          <div class="dz-icon">📁</div>
+          <div class="dz-title">Drag & Drop your CV here</div>
+          <div class="dz-sub">or click to browse files (PDF, DOCX)</div>
+          <div class="dz-formats"><span class="dz-fmt">PDF</span><span class="dz-fmt">DOCX</span></div>
+        </div>
+        <div class="file-info" id="fileInfo">
+          <div class="fi-icon">📎</div>
+          <div class="fi-details">
+            <div class="fi-name" id="fileName">—</div>
+            <div class="fi-size" id="fileSize">—</div>
+          </div>
+          <button class="fi-remove" onclick="removeFile(event)" title="Remove">✕</button>
+        </div>
+        <div class="extract-bar" id="extractBar"><div class="extract-fill" id="extractFill"></div></div>
+        <button class="start-btn" id="btnAnalyze" onclick="analyzeCV()" disabled>🔍 Analyze CV Content</button>
+      </div>
+    </div>
+
+    <!-- PHASE 2: Audit Summary -->
+    <div class="sec" id="sec-summary" style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <div class="slabel">Stage 2</div>
+        <h2 class="stitle"><span>Audit</span> Summary</h2>
+        <p class="sdesc">Extracted CV summary and credibility claims identified for verification. Proceed with the AI Auditor interview to discover gaps.</p>
+      </div>
+
+      <!-- Audit Progress -->
+      <div class="audit-progress" id="auditProgress" style="display:none">
+        <div class="ap-title">🔍 Audit Progress</div>
+        <div class="ap-bar-wrap">
+          <div class="ap-bar-labels">
+            <span class="ap-bar-label">Claims Audited</span>
+            <span class="ap-bar-val" id="apVal">0%</span>
+          </div>
+          <div class="ap-track"><div class="ap-fill" id="apFill"></div></div>
+        </div>
+        <div class="ap-stats">
+          <div class="ap-stat"><div class="ap-stat-val" id="statVerified" style="color:#34d399">0</div><div class="ap-stat-lbl">Verified</div></div>
+          <div class="ap-stat"><div class="ap-stat-val" id="statPending" style="color:#fbbf24">0</div><div class="ap-stat-lbl">Pending</div></div>
+          <div class="ap-stat"><div class="ap-stat-val" id="statGaps" style="color:#f87171">0</div><div class="ap-stat-lbl">Gaps</div></div>
+        </div>
+      </div>
+
+      <div id="cvSummary"></div>
+
+      <!-- Claims Traffic Light -->
+      <div id="claimsPanel" style="display:none">
+        <div style="font-size:.63rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.28);margin-bottom:10px">🚦 Credibility Tracker</div>
+        <div id="claimsList"></div>
+      </div>
+
+      <button class="start-btn" id="btnStart" onclick="startAnalysis()">🔍 Start Auditor Interview</button>
+      <a onclick="resetToUpload()" style="font-size:.73rem;color:rgba(255,255,255,.35);text-align:center;text-decoration:underline;cursor:pointer;display:block;margin-top:-8px">← Upload another CV</a>
+
+      <div class="gap-report" id="gapReport" style="margin-top:10px">
+        <h4>🔴 Identified Gaps</h4>
+        <ul class="gap-list" id="gapList"></ul>
+      </div>
+    </div>
+
+    <!-- Scanning Overlay -->
+    <div id="analysisOverlay">
+      <div class="scan-bar"><div class="scan-fill"></div></div>
+      <div class="scan-text" id="scanText">AI is scanning your CV...</div>
+      <div class="scan-sub" id="scanSub">Extracting key claims and credentials</div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Chat -->
+  <div class="right">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-av">🔍</div>
+        <div>
+          <div class="chat-title">AI Gap Auditor</div>
+          <div class="chat-subtitle">Professional CV Credibility Analysis</div>
+        </div>
+      </div>
+      <div class="status-pill idle" id="statusPill">
+        <div class="status-dot"></div>
+        <span id="statusText">Ready</span>
+      </div>
+    </div>
+
+    <div class="pbody">
+      <div class="chatbox" id="chatBox">
+        <div class="msg ai">
+          <div class="mav">🔍</div>
+          <div class="mbub">Welcome! I am your <strong>AI Gap Auditor</strong> — trained on professional HR verification methodology.<br><br>
+          I will review your CV systematically and ask <strong>targeted probing questions</strong> to:<br>
+          <ul>
+            <li>Verify accuracy of your experience claims</li>
+            <li>Identify inflated titles or vague achievements</li>
+            <li>Detect skill claims without concrete evidence</li>
+            <li>Find timeline inconsistencies or gaps</li>
+          </ul><br>
+          Upload your CV on the left and click <strong>"Start Auditor Interview"</strong> to begin your audit.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-controls">
+      <button class="end-btn" id="btnEnd" onclick="endAnalysis()">📊 Generate Full Gap Report</button>
+      <div class="chat-inp">
+        <textarea id="chatInput" placeholder="Answer the auditor's questions... (Enter to send)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
+        <button class="send-btn" id="btnSend" onclick="sendMsg()" disabled>➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GAP REPORT MODAL -->
+<div class="report-modal-overlay" id="reportModal">
+  <div class="report-modal">
+    <div class="rm-header">
+      <button class="rm-close" onclick="closeReportModal()">✕</button>
+      <div class="score-ring-wrap">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="46" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="8"/>
+          <circle id="authCircle" cx="55" cy="55" r="46" fill="none" stroke="#f59e0b" stroke-width="8"
+            stroke-dasharray="289.0" stroke-dashoffset="289.0" stroke-linecap="round"
+            style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,1,.4,1)"/>
+        </svg>
+        <div class="score-ring-text">
+          <div class="score-ring-num" id="authScoreNum">0</div>
+          <div class="score-ring-lbl">Authenticity</div>
+        </div>
+      </div>
+      <div class="auth-badge" id="authBadge">–</div>
+      <div class="rm-title">CV Gap Analysis Report</div>
+      <div class="rm-subtitle" id="rmSubtitle">Comprehensive Credibility Audit</div>
+    </div>
+
+    <div class="rm-body">
+      <!-- Summary -->
+      <div class="rm-summary" id="rmSummary"></div>
+
+      <!-- Gap Heatmap -->
+      <div class="gap-heatmap">
+        <div class="section-label">📊 Gap Severity Heatmap</div>
+        <div class="gap-heatmap-grid" id="gapHeatmap"></div>
+      </div>
+
+      <!-- Detailed Gaps -->
+      <div>
+        <div class="section-label">🔍 Detailed Gap Analysis</div>
+        <div class="gaps-detailed" id="gapsDetailed"></div>
+      </div>
+
+      <!-- IDP -->
+      <div class="idp-section">
+        <div class="section-label">🚀 Individual Development Plan (IDP)</div>
+        <div id="idpContent"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="rm-actions">
+        <button class="rm-action-btn secondary" onclick="closeReportModal()">← Review Conversation</button>
+        <button class="rm-action-btn primary" onclick="resetToUpload();closeReportModal()">🔄 Audit Another CV</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const NxCareer = {
+  saveModule(id, data) {
+    const career = JSON.parse(localStorage.getItem('nx_career_data') || '{}');
+    career['module' + id] = { ...data, savedAt: new Date().toISOString() };
+    if (!career.completedModules) career.completedModules = [];
+    if (!career.completedModules.includes(id)) career.completedModules.push(id);
+    localStorage.setItem('nx_career_data', JSON.stringify(career));
+  },
+  getAll() { return JSON.parse(localStorage.getItem('nx_career_data') || '{}'); },
+  isComplete(id) { return (this.getAll().completedModules || []).includes(id); },
+  getModule(id) { return this.getAll()['module' + id] || null; },
+  backToDashboard() {
+    const fromDash = localStorage.getItem('nx_from_dashboard') === 'true';
+    const s = JSON.parse(localStorage.getItem('nx_session') || 'null');
+    const isPro = s?.plan === 'pro' || s?.plan === 'enterprise';
+    if (fromDash || isPro) { localStorage.removeItem('nx_from_dashboard'); window.location.href = 'pro-dashboard.html'; }
+    else { window.location.href = 'tools.html'; }
+  }
+};
+
+const GEMINI_API_KEY = 'AIzaSyC-iEceNhSZ-h1O_4KRDJvai-43dePmP7Y';
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+let chatCtx = [], baseCV = null, profileData = null, allSubs = [];
+let msgCount = 0, cvDataText = "", isProfileCV = false;
+let claimsData = [], verifiedCount = 0, gapCount = 0;
+
+window.onload = () => {
+  try { baseCV = JSON.parse(localStorage.getItem('nexaCV') || 'null'); } catch(e){}
+  try { allSubs = JSON.parse(localStorage.getItem('nx_tool_submissions') || '[]'); } catch(e){}
+  try { profileData = JSON.parse(localStorage.getItem('nx_profile_data') || 'null'); } catch(e){}
+
+  if (baseCV && (baseCV.fn || baseCV.jt)) {
+    const opt = document.getElementById('profileCvOption');
+    if(opt) {
+      opt.style.display = 'flex';
+      opt.style.flexDirection = 'column';
+      document.getElementById('profileCvName').innerHTML = `<strong>${baseCV.fn||''} ${baseCV.ln||''}</strong> — ${baseCV.jt||'No Title'}`;
+    }
+  }
+
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('cvFileInput');
+  if (dropZone && fileInput) {
+    ['dragenter','dragover'].forEach(evt => {
+      dropZone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); dropZone.classList.add('drag-over'); });
+    });
+    ['dragleave','drop'].forEach(evt => {
+      dropZone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); dropZone.classList.remove('drag-over'); });
+    });
+    dropZone.addEventListener('drop', e => { const f = e.dataTransfer.files; if(f.length) handleFile(f[0]); });
+    fileInput.addEventListener('change', e => { if(e.target.files.length) handleFile(e.target.files[0]); });
+  }
+
+  const backBtn = document.getElementById('backBtn');
+  const fromDash = localStorage.getItem('nx_from_dashboard') === 'true';
+  const s = JSON.parse(localStorage.getItem('nx_session') || 'null');
+  if (fromDash || s?.plan === 'pro' || s?.plan === 'enterprise') backBtn.innerHTML = '&#8592; Dashboard';
+};
+
+function setStatus(text, active) {
+  const pill = document.getElementById('statusPill');
+  const txt = document.getElementById('statusText');
+  txt.textContent = text;
+  pill.className = 'status-pill ' + (active ? 'active' : 'idle');
+}
+
+function useProfileCV() {
+  isProfileCV = true;
+  cvDataText = getCVText();
+  const overlay = document.getElementById('analysisOverlay');
+  overlay.style.display = 'flex';
+  document.getElementById('scanText').textContent = 'Loading your profile CV...';
+  document.getElementById('scanSub').textContent = 'Preparing audit framework';
+  setTimeout(() => {
+    overlay.style.display = 'none';
+    document.getElementById('sec-input').classList.remove('active');
+    document.getElementById('sec-summary').classList.add('active');
+    renderCVSummary();
+  }, 1200);
+}
+
+function formatSize(bytes) {
+  if(bytes < 1024) return bytes + ' B';
+  if(bytes < 1048576) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1048576).toFixed(1) + ' MB';
+}
+
+async function handleFile(file) {
+  const ext = file.name.split('.').pop().toLowerCase();
+  if(!['pdf','doc','docx'].includes(ext)) { alert('Unsupported format. Please upload PDF or Word.'); return; }
+  if(file.size > 10 * 1048576) { alert('File too large (max 10MB).'); return; }
+
+  document.getElementById('fileName').textContent = file.name;
+  document.getElementById('fileSize').textContent = formatSize(file.size);
+  document.getElementById('fileInfo').classList.add('visible');
+  document.getElementById('dropZone').classList.add('file-loaded');
+  const extractBar = document.getElementById('extractBar');
+  const extractFill = document.getElementById('extractFill');
+  extractBar.classList.add('visible');
+  extractFill.style.width = '30%';
+
+  try {
+    let text = ext === 'pdf' ? await extractPDF(file) : await extractDOCX(file);
+    extractFill.style.width = '100%';
+    if(!text || text.trim().length < 30) { alert('Could not extract enough text. Please try another file.'); removeFile(); return; }
+    cvDataText = text.trim();
+    document.getElementById('btnAnalyze').disabled = false;
+    setTimeout(() => { extractBar.classList.remove('visible'); extractFill.style.width = '0'; }, 800);
+  } catch(err) {
+    console.error('Extraction error:', err);
+    alert('Failed to read the file. Please try a different format.');
+    removeFile();
+  }
+}
+
+async function extractPDF(file) {
+  const fillEl = document.getElementById('extractFill');
+  const arrayBuffer = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  let fullText = '';
+  for(let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    fullText += content.items.map(item => item.str).join(' ') + '\n';
+    fillEl.style.width = (30 + 70 * i / pdf.numPages) + '%';
+  }
+  return fullText;
+}
+
+async function extractDOCX(file) {
+  document.getElementById('extractFill').style.width = '60%';
+  const arrayBuffer = await file.arrayBuffer();
+  const result = await mammoth.extractRawText({ arrayBuffer });
+  return result.value;
+}
+
+function removeFile(e) {
+  if(e) e.stopPropagation();
+  document.getElementById('cvFileInput').value = '';
+  document.getElementById('fileInfo').classList.remove('visible');
+  document.getElementById('dropZone').classList.remove('file-loaded');
+  document.getElementById('extractBar').classList.remove('visible');
+  document.getElementById('extractFill').style.width = '0';
+  cvDataText = '';
+  document.getElementById('btnAnalyze').disabled = true;
+}
+
+async function analyzeCV() {
+  if (!cvDataText || cvDataText.length < 30) { alert("Please upload a valid CV file first."); return; }
+  const overlay = document.getElementById('analysisOverlay');
+  overlay.style.display = 'flex';
+  document.getElementById('scanText').textContent = 'AI is extracting CV content...';
+  document.getElementById('scanSub').textContent = 'Identifying claims and credentials';
+
+  const prompt = `You are a Senior HR auditor and credibility analyst. Analyze this CV and extract structured information.
+Return ONLY valid JSON (no markdown):
+{
+  "name": "Full Name",
+  "title": "Job Title",
+  "location": "City, Country",
+  "summary": "Brief professional summary",
+  "skills": ["Skill1","Skill2","Skill3","Skill4","Skill5"],
+  "languages": "Language list",
+  "experience_years": estimated years as number,
+  "claims_to_verify": [
+    {"claim":"specific claim text","priority":"high|medium|low","category":"experience|education|skill|achievement"}
+  ],
+  "red_flags": ["potential red flag 1","red flag 2"]
+}
+
+CV TEXT:
+"""
+${cvDataText}
+"""`;
+
+  try {
+    const reply = await fetchAI([{ role: 'system', content: prompt }], true, 'cv_analyze');
+    overlay.style.display = 'none';
+    if (!reply) { alert("Failed to analyze CV. Please try again."); return; }
+
+    const data = JSON.parse(reply.replace(/```json/g,'').replace(/```/g,'').trim());
+    baseCV = {
+      fn: data.name?.split(' ')[0] || '',
+      ln: data.name?.split(' ').slice(1).join(' ') || '',
+      jt: data.title || '',
+      lo: data.location || '',
+      su: data.summary || '',
+      skills: data.skills || [],
+      langs: data.languages || '',
+      claims: (data.claims_to_verify || []).map(c => typeof c === 'string' ? c : c.claim),
+      claimsData: data.claims_to_verify || [],
+      redFlags: data.red_flags || [],
+      expYears: data.experience_years || 0
+    };
+    isProfileCV = false;
+    claimsData = data.claims_to_verify || [];
+    document.getElementById('sec-input').classList.remove('active');
+    document.getElementById('sec-summary').classList.add('active');
+    renderCVSummary();
+  } catch(err) {
+    overlay.style.display = 'none';
+    console.error("Parse/fetch failed:", err);
+    alert("AI returned malformed data. Please try again.");
+  }
+}
+
+function resetToUpload() {
+  document.getElementById('sec-summary').classList.remove('active');
+  document.getElementById('sec-input').classList.add('active');
+  removeFile();
+  chatCtx = []; msgCount = 0; verifiedCount = 0; gapCount = 0; claimsData = [];
+  document.getElementById('btnStart').disabled = false;
+  document.getElementById('btnStart').innerHTML = '🔍 Start Auditor Interview';
+  document.getElementById('btnSend').disabled = true;
+  document.getElementById('btnEnd').style.display = 'none';
+  document.getElementById('gapReport').style.display = 'none';
+  document.getElementById('gapList').innerHTML = '';
+  document.getElementById('auditProgress').style.display = 'none';
+  document.getElementById('claimsPanel').style.display = 'none';
+  setStatus('Ready', false);
+  document.getElementById('chatBox').innerHTML = `
+    <div class="msg ai">
+      <div class="mav">🔍</div>
+      <div class="mbub">Welcome! I am your <strong>AI Gap Auditor</strong> — trained on professional HR verification methodology.<br><br>
+      I will review your CV systematically and ask <strong>targeted probing questions</strong> to:<br>
+      <ul>
+        <li>Verify accuracy of your experience claims</li>
+        <li>Identify inflated titles or vague achievements</li>
+        <li>Detect skill claims without concrete evidence</li>
+        <li>Find timeline inconsistencies or gaps</li>
+      </ul><br>
+      Upload your CV on the left and click <strong>"Start Auditor Interview"</strong> to begin your audit.</div>
+    </div>`;
+}
+
+function renderCVSummary() {
+  if (!baseCV) return;
+  let html = '';
+  html += `<div class="cv-card"><h4>👤 Identity</h4><p><strong>${(baseCV.fn||'')} ${(baseCV.ln||'')}</strong><br>${baseCV.jt||'No title'}<br><span style="color:rgba(255,255,255,.4)">${baseCV.lo||''}</span>${baseCV.expYears ? '<br><span style="color:#fbbf24;font-size:.75rem">~' + baseCV.expYears + ' years experience</span>' : ''}</p></div>`;
+  if(baseCV.su) html += `<div class="cv-card"><h4>📝 Summary</h4><p>${baseCV.su}</p></div>`;
+  if(baseCV.skills?.length) html += `<div class="cv-card"><h4>🛠 Skills</h4><div class="tags">${baseCV.skills.map(s=>`<span class="tag">${s}</span>`).join('')}</div></div>`;
+  if(baseCV.langs) html += `<div class="cv-card"><h4>🌍 Languages</h4><p>${baseCV.langs}</p></div>`;
+
+  // Red Flags
+  if(baseCV.redFlags?.length) {
+    html += `<div class="cv-card" style="border-color:rgba(239,68,68,.2)"><h4 style="color:rgba(239,68,68,.7)">🚨 Red Flags Detected</h4><ul>${baseCV.redFlags.map(f=>`<li style="color:rgba(248,113,113,.8)">${f}</li>`).join('')}</ul></div>`;
+  }
+
+  document.getElementById('cvSummary').innerHTML = html;
+
+  // Render claims traffic light
+  if (claimsData.length > 0) {
+    document.getElementById('claimsPanel').style.display = 'block';
+    renderClaimsTrafficLight();
+  } else if (baseCV.claims?.length) {
+    claimsData = baseCV.claims.map(c => ({ claim: c, priority: 'medium', category: 'experience' }));
+    document.getElementById('claimsPanel').style.display = 'block';
+    renderClaimsTrafficLight();
+  }
+}
+
+function renderClaimsTrafficLight() {
+  const container = document.getElementById('claimsList');
+  container.innerHTML = claimsData.map((c, i) => {
+    const claim = typeof c === 'string' ? c : c.claim;
+    return `<div class="claim-item" id="claim-${i}">
+      <div class="claim-light pending" id="claimLight-${i}"></div>
+      <div class="claim-text">${claim}</div>
+      <div class="claim-badge badge-pending" id="claimBadge-${i}">Pending</div>
+    </div>`;
+  }).join('');
+
+  // Show audit progress
+  document.getElementById('auditProgress').style.display = 'block';
+  updateAuditProgress();
+}
+
+function updateClaimStatus(index, status) {
+  const light = document.getElementById('claimLight-' + index);
+  const badge = document.getElementById('claimBadge-' + index);
+  if (!light || !badge) return;
+  if (status === 'verified') {
+    light.className = 'claim-light green';
+    badge.className = 'claim-badge badge-verified';
+    badge.textContent = 'Verified';
+  } else if (status === 'gap') {
+    light.className = 'claim-light red';
+    badge.className = 'claim-badge badge-gap';
+    badge.textContent = 'Gap Found';
+  } else if (status === 'yellow') {
+    light.className = 'claim-light yellow';
+    badge.className = 'claim-badge badge-pending';
+    badge.textContent = 'Unclear';
+  }
+}
+
+function updateAuditProgress() {
+  const total = claimsData.length;
+  if (!total) return;
+  const audited = verifiedCount + gapCount;
+  const pct = Math.round((audited / total) * 100);
+  document.getElementById('apFill').style.width = pct + '%';
+  document.getElementById('apVal').textContent = pct + '%';
+  document.getElementById('statVerified').textContent = verifiedCount;
+  document.getElementById('statGaps').textContent = gapCount;
+  document.getElementById('statPending').textContent = Math.max(0, total - audited);
+}
+
+function getCVText() {
+  if (!baseCV) return "";
+  let t = `Name: ${baseCV.fn||''} ${baseCV.ln||''}`;
+  t += `\nJob Title: ${baseCV.jt||''}`;
+  t += `\nLocation: ${baseCV.lo||''}`;
+  t += `\nEmail: ${baseCV.em||''}`;
+  t += `\nSummary: ${baseCV.su||''}`;
+  t += `\nSkills: ${(baseCV.skills||[]).join(', ')}`;
+  t += `\nLanguages: ${baseCV.langs||''}`;
+  t += `\nCertifications: ${baseCV.certs||''}`;
+  if (baseCV.expYears) t += `\nEstimated Experience: ${baseCV.expYears} years`;
+  const userSubs = allSubs.filter(s => {
+    const session = JSON.parse(localStorage.getItem('nx_session')||'null');
+    return session && (s.userName === session.name || s.userEmail === session.email);
+  });
+  if(userSubs.length) {
+    t += '\n\nPrevious tool submissions:\n';
+    userSubs.forEach(s => {
+      t += `- Tool: ${s.tool}, Score: ${s.report?.score||'N/A'}, Date: ${s.timestamp}\n`;
+      if(s.report?.strengths) t += `  Strengths: ${s.report.strengths.join('; ')}\n`;
+      if(s.report?.weaknesses) t += `  Weaknesses: ${s.report.weaknesses.join('; ')}\n`;
+    });
+  }
+  return t;
+}
+
+async function fetchAI(messages, jsonMode=false, operationType='chat_message') {
+  if (operationType !== 'none' && typeof NexaTokens !== 'undefined') {
+    if (!NexaTokens.check(operationType)) throw new Error('TOKEN_LIMIT');
+  }
+  let prompt = "";
+  messages.forEach(m => {
+    const role = m.role === 'system' ? 'SYSTEM' : m.role === 'user' ? 'USER' : 'AI';
+    prompt += `[${role}]: ${m.content}\n\n`;
+  });
+  if (jsonMode) prompt += "\nResponse must be valid JSON only, no markdown.";
+  try {
+    const payload = { contents: [{ parts: [{ text: prompt }] }] };
+    if (jsonMode) payload.generationConfig = { responseMimeType: "application/json" };
+    const res = await fetch(GEMINI_API_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.error) {
+      throw new Error(`API Error ${data.error.code}: ${data.error.message}`);
+    }
+    if (!data.candidates || !data.candidates[0]) {
+      throw new Error("No candidates returned from Gemini API.");
+    }
+    const text = data.candidates[0].content.parts[0].text;
+    if (operationType !== 'none' && typeof NexaTokens !== 'undefined') NexaTokens.consume(operationType);
+    return text;
+  } catch (geminiError) {
+    if (geminiError.message === 'TOKEN_LIMIT') throw geminiError;
+    console.warn("Gemini API call failed, falling back to DeepSeek: ", geminiError);
+
+    try {
+      const deepseekMsgs = messages.map(m => {
+        let role = m.role;
+        if (role === 'model' || role === 'ai' || role === 'assistant') role = 'assistant';
+        if (role === 'system') role = 'system';
+        if (role === 'user') role = 'user';
+        return { role: role, content: m.content };
+      });
+      if (jsonMode && deepseekMsgs.length > 0 && deepseekMsgs[0].role === 'system') {
+        deepseekMsgs[0].content += "\nResponse must be valid JSON.";
+      }
+      const res = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json', 
+          'Authorization': 'Bearer sk-f848439efe7943c0801343d0e9de4def' 
+        },
+        body: JSON.stringify({ 
+          model: 'deepseek-chat', 
+          messages: deepseekMsgs, 
+          temperature: jsonMode ? 0.2 : 0.7, 
+          max_tokens: 1500 
+        })
+      });
+      if (!res.ok) {
+        throw new Error(`DeepSeek HTTP Error ${res.status}`);
+      }
+      const data = await res.json();
+      if (data.error) {
+        throw new Error(`DeepSeek API Error: ${data.error.message}`);
+      }
+      const text = data.choices[0].message.content;
+      if (operationType !== 'none' && typeof NexaTokens !== 'undefined') NexaTokens.consume(operationType);
+      return text;
+    } catch (deepseekError) {
+      console.error("DeepSeek API call also failed: ", deepseekError);
+      alert(`AI Error:\n- Gemini: ${geminiError.message}\n- DeepSeek: ${deepseekError.message}`);
+      return null;
+    }
+  }
+}
+
+function formatAI(text) {
+  return text
+    .replace(/### (.+)/g,'<h3>$1</h3>')
+    .replace(/#### (.+)/g,'<h4>$1</h4>')
+    .replace(/\*\*\*(.+?)\*\*\*/g,'<strong><em>$1</em></strong>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,'<em>$1</em>')
+    .replace(/^[-•]\s+(.+)/gm,'<ul><li>$1</li></ul>')
+    .replace(/<\/ul>\s*<ul>/g,'')
+    // Gap flag: lines with ⚠️ or 🔴
+    .replace(/(?:⚠️|🔴)\s*([^\n<]+)/g,'<div class="gap-flag"><strong>⚠️ Gap Detected:</strong> $1</div>')
+    // Verified: lines with ✅ or 🟢
+    .replace(/(?:✅|🟢)\s*([^\n<]+)/g,'<div class="verify-ok"><strong>✅ Verified:</strong> $1</div>')
+    // Next probe question
+    .replace(/❓\s*(.+)/g,'<div class="next-probe">❓ $1</div>')
+    .replace(/\n{2,}/g,'<br><br>')
+    .replace(/\n/g,'<br>');
+}
+
+function addMsg(text, isUser) {
+  const box = document.getElementById('chatBox');
+  const d = document.createElement('div');
+  d.className = 'msg ' + (isUser ? 'user' : 'ai');
+  const content = isUser ? text.replace(/</g,'&lt;') : formatAI(text);
+  d.innerHTML = `<div class="mav">${isUser ? '👤' : '🔍'}</div><div class="mbub">${content}</div>`;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function addTyping() {
+  const box = document.getElementById('chatBox');
+  const d = document.createElement('div');
+  d.className = 'msg ai';
+  d.id = 'typingMsg';
+  d.innerHTML = '<div class="mav">🔍</div><div class="mbub"><div class="typing-dots"><span></span><span></span><span></span></div></div>';
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  return d;
+}
+
+async function startAnalysis() {
+  const btn = document.getElementById('btnStart');
+  btn.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px"></span> Starting...';
+  btn.disabled = true;
+  document.getElementById('btnSend').disabled = false;
+  setStatus('Audit Active', true);
+
+  const cvText = isProfileCV ? getCVText() : cvDataText;
+  const claimsStr = claimsData.length
+    ? '\n\nPRIORITY CLAIMS TO AUDIT:\n' + claimsData.map((c, i) => {
+        const claim = typeof c === 'string' ? c : c.claim;
+        const priority = typeof c === 'object' ? c.priority : 'medium';
+        const category = typeof c === 'object' ? c.category : 'experience';
+        return `${i+1}. [${priority.toUpperCase()}][${category}] ${claim}`;
+      }).join('\n')
+    : '';
+
+  const redFlagsStr = baseCV?.redFlags?.length
+    ? '\n\nRED FLAGS TO INVESTIGATE:\n' + baseCV.redFlags.map(f => `- ${f}`).join('\n')
+    : '';
+
+  const sysPrompt = `You are **Dr. Karim**, a Senior HR Auditor and Career Intelligence Specialist with 18 years of experience in talent verification at Fortune 500 companies. You are conducting a rigorous but professional CV credibility audit for NexaRise platform.
+
+YOUR MISSION: Conduct a structured audit interview to verify CV claims, detect inconsistencies, and identify gaps — with the precision of a seasoned recruiter.
+
+CV DATA:
+"""
+${cvText}
+"""
+${claimsStr}
+${redFlagsStr}
+
+AUDIT METHODOLOGY — Follow STRICTLY:
+1. Ask ONE focused probing question at a time — never multiple questions
+2. Start with the HIGHEST priority claims first, then move to medium and low
+3. After each answer:
+   - If credible: Respond with ✅ [brief note of what was verified], then ask next question starting with ❓
+   - If a gap/inconsistency: Respond with ⚠️ [specific gap identified], then probe deeper with ❓
+   - If unclear: Ask a sharpening follow-up starting with ❓
+4. Look specifically for:
+   - Timeline inconsistencies (gaps between jobs, overlapping dates)
+   - Vague quantifiers ("managed a team" — how many? what results?)
+   - Skill claims without evidence ("expert in X" — when did you last use it?)
+   - Title inflation ("Director" with no direct reports)
+   - Achievement exaggeration ("increased revenue by 200%" — over what period?)
+5. Be professional, neutral, not accusatory — like a rigorous but fair HR panel
+6. After 8-10 exchanges, you have enough data — signal readiness for final report
+7. Respond ALWAYS in the same language the candidate writes in
+
+Begin with a brief professional introduction, then launch directly into your first audit question about the MOST critical claim.`;
+
+  chatCtx = [{role:'system', content: sysPrompt}];
+  const typing = addTyping();
+  try {
+    const reply = await fetchAI(chatCtx, false, 'gap_analysis');
+    typing.remove();
+    if(reply) {
+      chatCtx.push({role:'assistant', content:reply});
+      addMsg(reply, false);
+      document.getElementById('btnEnd').style.display = 'flex';
+    } else {
+      addMsg("Could not connect to AI. Please try again.", false);
+      btn.disabled = false;
+      btn.innerHTML = '🔍 Start Auditor Interview';
+      setStatus('Ready', false);
+    }
+  } catch(err) {
+    typing.remove();
+    btn.disabled = false;
+    btn.innerHTML = '🔍 Start Auditor Interview';
+    document.getElementById('btnSend').disabled = true;
+    setStatus('Error', false);
+  }
+}
+
+async function sendMsg() {
+  const inp = document.getElementById('chatInput');
+  const text = inp.value.trim();
+  if(!text) return;
+  inp.value = '';
+  addMsg(text, true);
+  chatCtx.push({role:'user', content:text});
+  msgCount++;
+
+  // Update claim statuses heuristically based on msg count
+  if (claimsData.length > 0) {
+    const claimIndex = Math.floor((msgCount - 1) / 1.5);
+    if (claimIndex < claimsData.length) {
+      // We alternate verified/unclear based on response keywords
+      // Will be updated properly after AI reply
+    }
+  }
+
+  if(msgCount >= 3) document.getElementById('btnEnd').style.display = 'flex';
+
+  setStatus('Analyzing...', true);
+  const typing = addTyping();
+  document.getElementById('btnSend').disabled = true;
+
+  try {
+    const reply = await fetchAI(chatCtx, false, 'chat_message');
+    typing.remove();
+    document.getElementById('btnSend').disabled = false;
+    setStatus('Your Turn', false);
+
+    if(reply) {
+      addMsg(reply, false);
+      chatCtx.push({role:'assistant', content:reply});
+
+      // Update traffic light based on AI response content
+      const isGap = reply.includes('⚠️') || reply.includes('🔴') || reply.toLowerCase().includes('gap') || reply.toLowerCase().includes('inconsisten');
+      const isVerified = reply.includes('✅') || reply.includes('🟢');
+      const claimIdx = Math.min(Math.floor(msgCount / 1.5), claimsData.length - 1);
+      if (claimIdx >= 0 && claimIdx < claimsData.length) {
+        if (isGap) { updateClaimStatus(claimIdx, 'gap'); gapCount = Math.min(gapCount + 1, claimsData.length); }
+        else if (isVerified) { updateClaimStatus(claimIdx, 'verified'); verifiedCount = Math.min(verifiedCount + 1, claimsData.length); }
+        else { updateClaimStatus(claimIdx, 'yellow'); }
+        updateAuditProgress();
+      }
+    } else {
+      addMsg("Connection error. Please try again.", false);
+    }
+  } catch(err) {
+    typing.remove();
+    document.getElementById('btnSend').disabled = false;
+    setStatus('Error', false);
+    if (err.message === 'TOKEN_LIMIT') {
+      addMsg("⚠️ Token limit reached. Contact admin@nexarise.com to upgrade to Pro and get unlimited access.", false);
+    } else {
+      addMsg("Connection error. Please try again.", false);
+    }
+  }
+}
+
+async function endAnalysis() {
+  const btn = document.getElementById('btnEnd');
+  btn.innerHTML = '<span style="display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;margin-right:6px"></span> Generating Report...';
+  btn.disabled = true;
+  setStatus('Generating Report...', true);
+
+  const reportPrompt = [...chatCtx, {
+    role:'system',
+    content:`Based on the ENTIRE audit conversation, generate a comprehensive gap analysis report.
+Return ONLY valid JSON (no markdown):
+{
+  "gaps": [
+    {"area":"string","severity":"high|medium|low","detail":"detailed explanation of the gap found","recommendation":"specific action to address this gap"}
+  ],
+  "overall_authenticity_score": 0-100,
+  "credibility_level": "High|Medium|Low",
+  "summary": "4-5 sentence professional HR assessment of the candidate's CV credibility",
+  "verified_claims": ["claim that was verified"],
+  "idp": [
+    {"title":"development action","description":"specific actionable step","timeline":"1-2 weeks|1 month|3 months|6 months"}
+  ]
+}`
+  }];
+
+  try {
+    const reply = await fetchAI(reportPrompt, true, 'none');
+    btn.innerHTML = '📊 Generate Full Gap Report';
+    btn.disabled = false;
+    setStatus('Complete', false);
+    if(!reply) { alert("Error generating report."); return; }
+
+    const data = JSON.parse(reply.replace(/```json/g,'').replace(/```/g,'').trim());
+    showReportModal(data);
+    saveToAdmin(data);
+
+    // Mark all remaining claims
+    claimsData.forEach((_, i) => {
+      const light = document.getElementById('claimLight-' + i);
+      if (light && light.className.includes('pending')) updateClaimStatus(i, 'yellow');
+    });
+
+    NxCareer.saveModule(4, {
+      gapsFound: data.gaps?.length || 0,
+      criticalGaps: data.gaps?.filter(g => g.severity === 'high') || [],
+      report: data.summary || '',
+      score: data.overall_authenticity_score || 0
+    });
+  } catch(e) {
+    console.error(e);
+    alert("Failed to generate report. Please try again.");
+    btn.innerHTML = '📊 Generate Full Gap Report';
+    btn.disabled = false;
+    setStatus('Ready', false);
+  }
+}
+
+function showReportModal(data) {
+  const modal = document.getElementById('reportModal');
+  modal.classList.add('visible');
+
+  // Authenticity score ring
+  const score = data.overall_authenticity_score || 0;
+  const circumference = 289.0;
+  const offset = circumference - (score / 100) * circumference;
+  const scoreColor = score >= 75 ? '#10b981' : score >= 50 ? '#f59e0b' : '#ef4444';
+  document.getElementById('authScoreNum').textContent = score;
+  document.getElementById('authScoreNum').style.color = scoreColor;
+  const circle = document.getElementById('authCircle');
+  circle.style.stroke = scoreColor;
+  setTimeout(() => { circle.style.strokeDashoffset = offset; }, 200);
+
+  // Auth badge
+  const level = data.credibility_level || (score >= 75 ? 'High' : score >= 50 ? 'Medium' : 'Low');
+  const badge = document.getElementById('authBadge');
+  badge.textContent = level === 'High' ? '✅ High Credibility' : level === 'Low' ? '🔴 Low Credibility' : '⚠️ Medium Credibility';
+  badge.className = 'auth-badge ' + (level === 'High' ? 'auth-high' : level === 'Low' ? 'auth-low' : 'auth-medium');
+
+  document.getElementById('rmSubtitle').textContent = `${data.gaps?.length || 0} gaps found · ${data.verified_claims?.length || 0} claims verified`;
+  document.getElementById('rmSummary').textContent = data.summary || '';
+
+  // Gap Heatmap
+  const heatmapEl = document.getElementById('gapHeatmap');
+  const severityWeight = { high: 100, medium: 60, low: 30 };
+  heatmapEl.innerHTML = (data.gaps || []).map(g => {
+    const w = severityWeight[g.severity] || 50;
+    return `<div class="gap-bar-row">
+      <div class="gap-bar-area">${g.area}</div>
+      <div class="gap-bar-track"><div class="gap-bar-fill ${g.severity}" style="width:0" data-w="${w}%"></div></div>
+      <div class="gap-bar-label ${g.severity}">${g.severity.toUpperCase()}</div>
+    </div>`;
+  }).join('');
+  setTimeout(() => {
+    heatmapEl.querySelectorAll('.gap-bar-fill').forEach(el => {
+      el.style.width = el.dataset.w;
+    });
+  }, 300);
+
+  // Detailed Gaps
+  const detailEl = document.getElementById('gapsDetailed');
+  if (data.gaps?.length) {
+    detailEl.innerHTML = data.gaps.map(g => `
+      <div class="gap-detail-card ${g.severity}">
+        <div class="gap-card-header">
+          <div class="gap-severity-pill ${g.severity}">${g.severity.toUpperCase()}</div>
+          <div class="gap-area-name">${g.area}</div>
+        </div>
+        <div class="gap-detail-text">${g.detail}</div>
+        ${g.recommendation ? `<div style="margin-top:8px;font-size:.74rem;color:rgba(245,158,11,.8);border-top:1px solid rgba(255,255,255,.06);padding-top:7px"><strong>💡 Recommendation:</strong> ${g.recommendation}</div>` : ''}
+      </div>`).join('');
+  } else {
+    detailEl.innerHTML = '<div class="gap-detail-card low"><div class="gap-card-header"><div class="gap-severity-pill low">CLEAN</div><div class="gap-area-name">No significant gaps detected</div></div></div>';
+  }
+
+  // IDP
+  const idpEl = document.getElementById('idpContent');
+  if (data.idp?.length) {
+    idpEl.innerHTML = data.idp.map((item, i) => `
+      <div class="idp-item">
+        <div class="idp-num">${i + 1}</div>
+        <div class="idp-content">
+          <div class="idp-title">${item.title}</div>
+          <div class="idp-desc">${item.description}</div>
+          ${item.timeline ? `<div class="idp-timeline">⏱ ${item.timeline}</div>` : ''}
+        </div>
+      </div>`).join('');
+  } else {
+    idpEl.innerHTML = '<div class="idp-item"><div class="idp-num">✓</div><div class="idp-content"><div class="idp-title">CV looks strong — continue building your portfolio</div></div></div>';
+  }
+}
+
+function closeReportModal() {
+  document.getElementById('reportModal').classList.remove('visible');
+}
+
+function saveToAdmin(data) {
+  const session = JSON.parse(localStorage.getItem('nx_session')||'null');
+  const subs = JSON.parse(localStorage.getItem('nx_tool_submissions')||'[]');
+  subs.push({
+    id: Date.now().toString(),
+    tool: 'gap-analysis',
+    userName: session ? session.name : (baseCV?.fn ? baseCV.fn+' '+baseCV.ln : 'Unknown'),
+    userEmail: session ? session.email : (baseCV?.em || 'unknown'),
+    timestamp: new Date().toISOString(),
+    cvText: JSON.stringify(data, null, 2),
+    fileName: 'Gap Analysis Report',
+    report: {
+      score: data.overall_authenticity_score || 0,
+      strengths: data.verified_claims || [],
+      weaknesses: (data.gaps||[]).filter(g=>g.severity==='high').map(g=>g.area+': '+g.detail),
+      improvements: (data.idp||[]).map(i=>i.title)
+    }
+  });
+  localStorage.setItem('nx_tool_submissions', JSON.stringify(subs));
+}
+
+// Particles
+const cvs=document.getElementById('cvs'),ctx=cvs.getContext('2d');
+let W,H,pts=[];
+function resize(){W=cvs.width=innerWidth;H=cvs.height=innerHeight;}
+resize(); window.addEventListener('resize',resize);
+for(let i=0;i<45;i++) pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.5+.5,a:Math.random()*.2+.04});
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(245,158,11,${p.a})`;ctx.fill();});
+  requestAnimationFrame(draw);
+})();
+</script>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+<script src="token-system.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get personalized AI career strategy sessions. Receive expert-level guidance on career transitions, salary negotiation, and professional growth paths.">
+  <meta name="keywords" content="AI career strategist, career planning tool, career transition advisor, salary negotiation AI, professional growth planner">
+  <meta name="robots" content="index, follow">
+  <title>NexaRise — AI Career Strategist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #04040f;
+      --panel-bg: rgba(255,255,255,0.03);
+      --border: rgba(255,255,255,0.08);
+      --accent1: #a78bfa;
+      --accent2: #ec4899;
+      --text: rgba(255,255,255,0.85);
+      --text-muted: rgba(255,255,255,0.45);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    
+    /* Background Canvas */
+    #bgCanvas { position: fixed; top: 0; left: 0; z-index: -1; pointer-events: none; }
+    
+    /* Navigation */
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 32px; background: rgba(4,4,15,0.8); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border); z-index: 10;
+    }
+    .logo { font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .logo-icon {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      width: 32px; height: 32px; border-radius: 8px; display: flex;
+      align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .nav-title { color: var(--text-muted); font-size: 0.9rem; font-weight: 600; }
+    .back-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: 0.3s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.15); }
+
+    /* Main Layout */
+    .layout {
+      display: flex; flex: 1; overflow: hidden; position: relative; z-index: 1;
+    }
+
+    /* Left Panel: Profile Data Hub */
+    .data-panel {
+      width: 320px; background: rgba(10,10,20,0.6); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow-y: auto;
+    }
+    .data-panel::-webkit-scrollbar { width: 4px; }
+    .data-panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+    
+    .panel-header {
+      padding: 24px; border-bottom: 1px solid var(--border); position: sticky; top: 0;
+      background: rgba(10,10,20,0.9); backdrop-filter: blur(10px); z-index: 2;
+    }
+    .panel-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent1); margin-bottom: 4px; }
+    .panel-subtitle { font-size: 0.75rem; color: var(--text-muted); }
+
+    .data-section { padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .ds-title { font-size: 0.75rem; font-weight: 700; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+    .ds-item { 
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border); 
+      border-radius: 8px; padding: 12px; margin-bottom: 8px; font-size: 0.75rem; color: var(--text-muted);
+    }
+    .ds-item-title { color: #fff; font-weight: 600; margin-bottom: 4px; font-size: 0.8rem; }
+    .ds-score { display: inline-block; padding: 2px 8px; border-radius: 4px; background: rgba(167,139,250,0.15); color: var(--accent1); font-weight: 700; font-size: 0.7rem; margin-top: 6px; }
+    .ds-badge { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 6px; background: rgba(255,255,255,0.05); font-size: 0.8rem; margin-right: 8px; }
+
+    /* Center: Chat Strategist */
+    .chat-container {
+      flex: 1; display: flex; flex-direction: column; position: relative;
+    }
+    .chat-header {
+      padding: 20px 32px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ch-info h2 { font-size: 1.2rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .ch-info p { font-size: 0.8rem; color: var(--text-muted); }
+    
+    .chat-messages {
+      flex: 1; overflow-y: auto; padding: 32px; display: flex; flex-direction: column; gap: 24px;
+      scroll-behavior: smooth;
+    }
+    .chat-messages::-webkit-scrollbar { width: 6px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: rgba(167,139,250,0.3); border-radius: 6px; }
+    
+    .msg { display: flex; gap: 16px; max-width: 85%; }
+    .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+    .msg-avatar {
+      width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .msg.ai .msg-avatar { background: linear-gradient(135deg, var(--accent1), var(--accent2)); }
+    .msg.user .msg-avatar { background: rgba(255,255,255,0.1); border: 1px solid var(--border); }
+    
+    .msg-bubble {
+      background: var(--panel-bg); border: 1px solid var(--border); padding: 18px 24px;
+      border-radius: 16px; border-top-left-radius: 4px; font-size: 0.9rem; line-height: 1.6; color: var(--text);
+    }
+    .msg.user .msg-bubble {
+      border-top-left-radius: 16px; border-top-right-radius: 4px;
+      background: rgba(167,139,250,0.1); border-color: rgba(167,139,250,0.2);
+    }
+    
+    .msg-bubble h3 { font-size: 1.05rem; font-weight: 700; color: #fff; margin: 16px 0 8px; }
+    .msg-bubble h3:first-child { margin-top: 0; }
+    .msg-bubble h4 { font-size: 0.9rem; font-weight: 600; color: var(--accent1); margin: 12px 0 6px; }
+    .msg-bubble ul { margin: 8px 0 8px 20px; }
+    .msg-bubble li { margin-bottom: 6px; }
+    .msg-bubble p { margin-bottom: 12px; }
+    .msg-bubble p:last-child { margin-bottom: 0; }
+    .msg-bubble strong { color: #fff; }
+
+    .chat-input-area {
+      padding: 24px 32px; background: rgba(10,10,20,0.8); border-top: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+    }
+    .input-wrapper {
+      display: flex; gap: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 8px 8px 8px 20px; transition: 0.3s;
+    }
+    .input-wrapper:focus-within { border-color: var(--accent1); background: rgba(255,255,255,0.05); box-shadow: 0 0 0 4px rgba(167,139,250,0.1); }
+    .chat-input {
+      flex: 1; background: transparent; border: none; outline: none; color: #fff;
+      font-family: 'Inter', sans-serif; font-size: 0.95rem; resize: none;
+      padding: 12px 0; max-height: 120px; overflow-y: auto;
+    }
+    .chat-input::placeholder { color: rgba(255,255,255,0.3); }
+    .send-btn {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2)); color: #fff;
+      border: none; border-radius: 10px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1.2rem; transition: 0.3s; flex-shrink: 0; align-self: flex-end;
+    }
+    .send-btn:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(167,139,250,0.4); }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    /* Right Panel: Roadmap */
+    .roadmap-panel {
+      width: 400px; background: rgba(10,10,20,0.7); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow-y: auto; position: relative;
+    }
+    .roadmap-panel::-webkit-scrollbar { width: 4px; }
+    .roadmap-panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+    
+    .rm-header {
+      padding: 24px; border-bottom: 1px solid var(--border); position: sticky; top: 0;
+      background: rgba(10,10,20,0.95); backdrop-filter: blur(10px); z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .gen-rm-btn {
+      width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px dashed var(--accent1);
+      border-radius: 12px; color: var(--accent1); font-family: 'Inter', sans-serif; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: 0.3s;
+    }
+    .gen-rm-btn:hover { background: rgba(167,139,250,0.1); }
+    .gen-rm-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .rm-content { padding: 24px; position: relative; }
+    .rm-line { position: absolute; left: 40px; top: 24px; bottom: 24px; width: 2px; background: rgba(255,255,255,0.05); }
+    .rm-fill { position: absolute; left: 0; top: 0; width: 100%; background: linear-gradient(180deg, var(--accent1), var(--accent2)); transition: height 1s ease; }
+    
+    .rm-step { position: relative; margin-bottom: 32px; padding-left: 44px; opacity: 0; transform: translateY(20px); transition: 0.5s ease; }
+    .rm-step.visible { opacity: 1; transform: translateY(0); }
+    .rm-node {
+      position: absolute; left: -11px; top: 0; width: 24px; height: 24px; border-radius: 50%;
+      background: #04040f; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center;
+      z-index: 2; transition: 0.3s;
+    }
+    .rm-step:hover .rm-node { border-color: var(--accent1); box-shadow: 0 0 15px rgba(167,139,250,0.4); }
+    .rm-node-inner { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+    .rm-step.active .rm-node { border-color: var(--accent1); }
+    .rm-step.active .rm-node-inner { background: var(--accent1); box-shadow: 0 0 10px var(--accent1); }
+    
+    .rm-card {
+      background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; transition: 0.3s; position: relative; overflow: hidden;
+    }
+    .rm-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--border); transition: 0.3s; }
+    .rm-step:hover .rm-card { border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); }
+    .rm-step.active .rm-card::before { background: var(--accent1); }
+    
+    .rm-time { font-size: 0.7rem; font-weight: 700; color: var(--accent2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .rm-title { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .rm-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    
+    .loader { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.2); border-top-color: var(--accent1); border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .pulse { animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(167,139,250,0.4); } 70% { box-shadow: 0 0 0 10px rgba(167,139,250,0); } 100% { box-shadow: 0 0 0 0 rgba(167,139,250,0); } }
+
+  </style>
+</head>
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">🧠</div>
+      <span>NexaRise <span class="nav-title">| AI Career Strategist</span></span>
+    </div>
+    <button class="back-btn" id="backBtn" onclick="NxCareer.backToDashboard()">← Back to Tools</button>
+  </nav>
+
+  <div class="layout">
+    
+    <!-- LEFT: Data Hub -->
+    <div class="data-panel">
+      <div class="panel-header">
+        <div class="panel-title">Data Hub</div>
+        <div class="panel-subtitle">Aggregated platform context</div>
+      </div>
+      <div id="dataContainer">
+        <!-- Dynamically populated -->
+        <div style="padding:24px; text-align:center; color:rgba(255,255,255,0.3); font-size:0.8rem;">
+          Loading profile data...
+        </div>
+      </div>
+    </div>
+
+    <!-- CENTER: Chat -->
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="ch-info">
+          <h2>The Strategist</h2>
+          <p>Your personal AI Career Consultant</p>
+        </div>
+        <button class="gen-rm-btn" id="genRmBtn" style="width:auto; padding:8px 16px;" onclick="generateRoadmap()" disabled>
+          🗺️ Generate Roadmap
+        </button>
+      </div>
+      
+      <div class="chat-messages" id="chatBox">
+        <div class="msg ai">
+          <div class="msg-avatar">🧠</div>
+          <div class="msg-bubble">
+            <h3>Welcome to your Career Command Center.</h3>
+            <p>I have successfully connected to your NexaRise data hub. I'm currently analyzing your CV, interview performances, assessment scores, and training history.</p>
+            <p>Before I build your 3D Career Roadmap, tell me: <strong>What is your ultimate career goal for the next 2-3 years?</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="input-wrapper">
+          <textarea class="chat-input" id="chatInput" placeholder="Type your career goals or ask for advice..." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">↑</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Roadmap -->
+    <div class="roadmap-panel">
+      <div class="rm-header">
+        <div class="panel-title" style="margin:0;">Career Roadmap</div>
+      </div>
+      <div class="rm-content" id="roadmapContent">
+        <div style="text-align:center; margin-top:40px; color:rgba(255,255,255,0.3); font-size:0.85rem;">
+          <div style="font-size:2rem; margin-bottom:12px;">🗺️</div>
+          Chat with the Strategist to define your goals,<br>then generate your roadmap.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // --- central NxCareer Helper ---
+    const NxCareer = {
+      saveModule(id, data) {
+        const career = JSON.parse(localStorage.getItem('nx_career_data') || '{}');
+        career['module' + id] = { ...data, savedAt: new Date().toISOString() };
+        if (!career.completedModules) career.completedModules = [];
+        if (!career.completedModules.includes(id)) career.completedModules.push(id);
+        localStorage.setItem('nx_career_data', JSON.stringify(career));
+      },
+      getAll() { return JSON.parse(localStorage.getItem('nx_career_data') || '{}'); },
+      isComplete(id) { return (this.getAll().completedModules || []).includes(id); },
+      getModule(id) { return this.getAll()['module' + id] || null; },
+      backToDashboard() {
+        const fromDash = localStorage.getItem('nx_from_dashboard') === 'true';
+        const s = JSON.parse(localStorage.getItem('nx_session') || 'null');
+        const isPro = s?.plan === 'pro' || s?.plan === 'enterprise';
+        if (fromDash || isPro) {
+          localStorage.removeItem('nx_from_dashboard');
+          window.location.href = 'pro-dashboard.html';
+        } else {
+          window.location.href = 'tools.html';
+        }
+      }
+    };
+
+    const GEMINI_API_KEY = 'AIzaSyC-iEceNhSZ-h1O_4KRDJvai-43dePmP7Y';
+    const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+
+    let aggregatedData = {};
+    let chatHistory = [];
+
+    // --- Init ---
+    window.onload = () => {
+      initCanvas();
+      loadData();
+    };
+
+    // --- Background Canvas ---
+    function initCanvas() {
+      const cvs = document.getElementById('bgCanvas');
+      const ctx = cvs.getContext('2d');
+      let w, h, particles = [];
+      
+      function resize() {
+        w = cvs.width = window.innerWidth;
+        h = cvs.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 50; i++) {
+        particles.push({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5,
+          size: Math.random() * 2, alpha: Math.random() * 0.5 + 0.1
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach(p => {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(167, 139, 250, ${p.alpha})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // --- Data Aggregation ---
+    function loadData() {
+      const session = JSON.parse(localStorage.getItem('nx_session') || '{"name":"User"}');
+      const cvData = JSON.parse(localStorage.getItem('nexaCV') || '{}');
+      const profileData = JSON.parse(localStorage.getItem('nx_profile_data') || '{}');
+      const onboardingData = JSON.parse(localStorage.getItem('nx_onboarding_data') || '{}');
+      const careerData = NxCareer.getAll();
+
+      // Gather aggregated information
+      aggregatedData = {
+        user: session.name || profileData.fullName || 'User',
+        profile: {
+          title: profileData.jobTitle || onboardingData.targetRole || cvData.jt || 'Not specified',
+          experience: profileData.experience || onboardingData.experienceLevel || 'Not specified',
+          industry: onboardingData.industry || 'Not specified',
+          skills: cvData.skills || (profileData.skills ? profileData.skills.split(',').map(s=>s.trim()) : []),
+          summary: cvData.su || profileData.summary || 'Not specified'
+        },
+        modules: {}
+      };
+
+      let html = '';
+
+      // Base Profile Section
+      html += `
+        <div class="data-section">
+          <div class="ds-title"><span class="ds-badge">📄</span> Base Profile</div>
+          <div class="ds-item">
+            <div class="ds-item-title">${aggregatedData.profile.title}</div>
+            <div style="margin-bottom: 4px;">Experience: ${aggregatedData.profile.experience}</div>
+            <div>${aggregatedData.profile.skills.length > 0 ? aggregatedData.profile.skills.slice(0,6).join(', ') + '...' : 'No skills listed'}</div>
+          </div>
+        </div>
+      `;
+
+      // Display the status/scores of Modules 1-8 from nx_career_data
+      const moduleMeta = [
+        { id: 1, name: 'CV Builder', icon: '📝', desc: 'Base Resume Creation' },
+        { id: 2, name: 'CV Analyzer', icon: '🔍', desc: 'ATS Score & Optimization' },
+        { id: 3, name: 'Motivation Letter', icon: '✉️', desc: 'AI Custom Cover Letter' },
+        { id: 4, name: 'Gap Analysis', icon: '📊', desc: 'Skills & Market Gap Analysis' },
+        { id: 5, name: 'Company Interview', icon: '🏢', desc: 'Role-Specific Simulator' },
+        { id: 6, name: 'Mock Interview', icon: '🎤', desc: 'Behavioral & Tech Interview' },
+        { id: 7, name: 'Skill Assessment', icon: '🧪', desc: 'Technical Assessment' },
+        { id: 8, name: 'AI Training Academy', icon: '🎓', desc: 'Curated Course Enrollment' }
+      ];
+
+      moduleMeta.forEach(m => {
+        const modData = careerData['module' + m.id];
+        if (modData) {
+          aggregatedData.modules['module' + m.id] = modData;
+          let scoreDisplay = '';
+          if (m.id === 1) {
+            scoreDisplay = `<div class="ds-score">Completed</div>`;
+          } else if (m.id === 2) {
+            scoreDisplay = `<div class="ds-score">ATS Score: ${modData.score || 0}%</div>`;
+          } else if (m.id === 3) {
+            scoreDisplay = `<div class="ds-score">Generated</div>`;
+          } else if (m.id === 4) {
+            scoreDisplay = `<div class="ds-score">${modData.gapsCount || modData.gaps?.length || 0} Gaps Identified</div>`;
+          } else if (m.id === 5) {
+            scoreDisplay = `<div class="ds-score">Score: ${modData.score || 0}/100 (${modData.verdict || 'Completed'})</div>`;
+          } else if (m.id === 6) {
+            scoreDisplay = `<div class="ds-score">Score: ${modData.score || 0}/100 (${modData.verdict || 'Completed'})</div>`;
+          } else if (m.id === 7) {
+            scoreDisplay = `<div class="ds-score">Score: ${modData.score || 0}/100</div>`;
+          } else if (m.id === 8) {
+            scoreDisplay = `<div class="ds-score">Cert: ${modData.courseName || 'Completed'}</div>`;
+          }
+
+          html += `
+            <div class="data-section">
+              <div class="ds-title"><span class="ds-badge">${m.icon}</span> ${m.name}</div>
+              <div class="ds-item">
+                <div class="ds-item-title">${m.desc}</div>
+                <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom: 4px;">Saved: ${new Date(modData.savedAt).toLocaleDateString()}</div>
+                ${scoreDisplay}
+              </div>
+            </div>
+          `;
+        } else {
+          // Fallback check legacy tool_submissions for compatibility
+          const toolSubs = JSON.parse(localStorage.getItem('nx_tool_submissions') || '[]');
+          let legacyMap = {
+            1: 'cv-builder',
+            2: 'cv-analyzer',
+            3: 'motivation-letter',
+            4: 'gap-analysis',
+            5: 'company-interview',
+            6: 'mock-interview',
+            7: 'skill-assessment',
+            8: 'training-academy'
+          };
+          const matchingSubs = toolSubs.filter(sub => sub.tool === legacyMap[m.id]);
+          if (matchingSubs.length > 0) {
+            const latest = matchingSubs[matchingSubs.length - 1];
+            let scoreDisplay = '';
+            if (m.id === 2) scoreDisplay = `<div class="ds-score">Score: ${latest.report?.score || 0}%</div>`;
+            else if (m.id === 4) scoreDisplay = `<div class="ds-score">${latest.report?.gapsFound || 0} gaps</div>`;
+            else if (m.id === 5 || m.id === 6) scoreDisplay = `<div class="ds-score">${latest.report?.overallScore || latest.report?.score || 0}/100</div>`;
+            else if (m.id === 7) scoreDisplay = `<div class="ds-score">Avg: ${latest.report?.averages?.overall || 0}/100</div>`;
+            else scoreDisplay = `<div class="ds-score">Completed</div>`;
+
+            // Back-save to nx_career_data for consolidation
+            NxCareer.saveModule(m.id, {
+              score: latest.report?.overallScore || latest.report?.score || latest.report?.averages?.overall || 0,
+              legacy: true,
+              details: latest.report || {}
+            });
+
+            html += `
+              <div class="data-section">
+                <div class="ds-title"><span class="ds-badge">${m.icon}</span> ${m.name}</div>
+                <div class="ds-item">
+                  <div class="ds-item-title">${latest.fileName || m.desc}</div>
+                  <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom: 4px;">${new Date(latest.timestamp).toLocaleDateString()}</div>
+                  ${scoreDisplay}
+                </div>
+              </div>
+            `;
+          } else {
+            // Uncompleted module
+            html += `
+              <div class="data-section" style="opacity: 0.5;">
+                <div class="ds-title"><span class="ds-badge">${m.icon}</span> ${m.name}</div>
+                <div class="ds-item">
+                  <div class="ds-item-title" style="color: var(--text-muted);">${m.desc}</div>
+                  <div style="font-size:0.7rem; color: var(--accent2);">Not completed yet</div>
+                </div>
+              </div>
+            `;
+          }
+        }
+      });
+
+      document.getElementById('dataContainer').innerHTML = html;
+
+      // Update the Back Button text based on user plan
+      const backBtn = document.getElementById('backBtn');
+      const fromDash = localStorage.getItem('nx_from_dashboard') === 'true';
+      if (fromDash || session?.plan === 'pro' || session?.plan === 'enterprise') {
+        backBtn.innerHTML = '← Back to Dashboard';
+      } else {
+        backBtn.innerHTML = '← Back to Tools';
+      }
+
+      // Initialize AI chat context with rich profile and modules context
+      chatHistory = [
+        { 
+          role: 'system', 
+          content: `You are an expert AI Career Strategist for NexaRise. You have access to the user's aggregated platform data: ${JSON.stringify(aggregatedData)}. 
+          Your goal is to coach them, analyze their performance across all 8 preceding modules, and help them define career goals.
+          Be professional, strategic, and concise. Format output cleanly in Markdown.` 
+        }
+      ];
+    }
+
+    // --- Chat Logic ---
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+    }
+
+    function handleKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    }
+
+    function appendMessage(role, content) {
+      const box = document.getElementById('chatBox');
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      
+      const isAI = role === 'ai';
+      const icon = isAI ? '🧠' : '👤';
+      const formatted = isAI ? content
+        .replace(/###\s*(.+)/g, '<h3>$1</h3>')
+        .replace(/####\s*(.+)/g, '<h4>$1</h4>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/^- \s*(.+)/gm, '<li>$1</li>')
+        .replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>')
+        .replace(/\n\n/g, '<br><br>') : content.replace(/\n/g, '<br>');
+
+      div.innerHTML = `
+        <div class="msg-avatar">${icon}</div>
+        <div class="msg-bubble">${formatted}</div>
+      `;
+      
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function fetchAI(messages, jsonMode=false, operationType='chat_message') {
+      if (typeof NexaTokens !== 'undefined') {
+        if (!NexaTokens.check(operationType)) {
+          throw new Error('TOKEN_LIMIT');
+        }
+      }
+
+      let prompt = "";
+      messages.forEach(m => {
+        const role = m.role === 'system' ? 'SYSTEM' : m.role === 'user' ? 'USER' : 'AI';
+        prompt += `[${role}]: ${m.content}\n\n`;
+      });
+      if (jsonMode) {
+        prompt += "\nResponse must be valid JSON.";
+      }
+
+      try {
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }]
+        };
+        if (jsonMode) {
+          payload.generationConfig = { responseMimeType: "application/json" };
+        }
+        const res = await fetch(GEMINI_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.error) {
+          throw new Error(`API Error ${data.error.code}: ${data.error.message}`);
+        }
+        if (!data.candidates || !data.candidates[0]) {
+          throw new Error("No candidates returned from Gemini API.");
+        }
+        const text = data.candidates[0].content.parts[0].text;
+
+        if (typeof NexaTokens !== 'undefined') {
+          NexaTokens.consume(operationType);
+        }
+
+        return text;
+      } catch (geminiError) {
+        if (geminiError.message === 'TOKEN_LIMIT') throw geminiError;
+        console.warn("Gemini API call failed, falling back to DeepSeek: ", geminiError);
+
+        try {
+          const deepseekMsgs = messages.map(m => {
+            let role = m.role;
+            if (role === 'model' || role === 'ai' || role === 'assistant') role = 'assistant';
+            if (role === 'system') role = 'system';
+            if (role === 'user') role = 'user';
+            return { role: role, content: m.content };
+          });
+          if (jsonMode && deepseekMsgs.length > 0 && deepseekMsgs[0].role === 'system') {
+            deepseekMsgs[0].content += "\nResponse must be valid JSON.";
+          }
+          const res = await fetch('https://api.deepseek.com/chat/completions', {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json', 
+              'Authorization': 'Bearer sk-f848439efe7943c0801343d0e9de4def' 
+            },
+            body: JSON.stringify({ 
+              model: 'deepseek-chat', 
+              messages: deepseekMsgs, 
+              temperature: jsonMode ? 0.2 : 0.7, 
+              max_tokens: 1500 
+            })
+          });
+          if (!res.ok) {
+            throw new Error(`DeepSeek HTTP Error ${res.status}`);
+          }
+          const data = await res.json();
+          if (data.error) {
+            throw new Error(`DeepSeek API Error: ${data.error.message}`);
+          }
+          const text = data.choices[0].message.content;
+          if (typeof NexaTokens !== 'undefined') {
+            NexaTokens.consume(operationType);
+          }
+          return text;
+        } catch (deepseekError) {
+          console.error("DeepSeek API call also failed: ", deepseekError);
+          alert(`AI Error:\n- Gemini: ${geminiError.message}\n- DeepSeek: ${deepseekError.message}`);
+          return null;
+        }
+      }
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      document.getElementById('genRmBtn').disabled = false;
+      document.getElementById('genRmBtn').classList.add('pulse');
+
+      appendMessage('user', text);
+      input.value = '';
+      input.style.height = 'auto';
+      document.getElementById('sendBtn').disabled = true;
+
+      chatHistory.push({ role: 'user', content: text });
+
+      const box = document.getElementById('chatBox');
+      const loadDiv = document.createElement('div');
+      loadDiv.className = 'msg ai';
+      loadDiv.id = 'loadingMsg';
+      loadDiv.innerHTML = `<div class="msg-avatar">🧠</div><div class="msg-bubble"><span class="loader"></span></div>`;
+      box.appendChild(loadDiv);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const reply = await fetchAI(chatHistory, false, 'chat_message');
+        if (document.getElementById('loadingMsg')) {
+          document.getElementById('loadingMsg').remove();
+        }
+        
+        if (!reply) throw new Error('API Error');
+        
+        appendMessage('ai', reply);
+        chatHistory.push({ role: 'assistant', content: reply });
+        
+      } catch (e) {
+        if (document.getElementById('loadingMsg')) {
+          document.getElementById('loadingMsg').remove();
+        }
+        if (e.message === 'TOKEN_LIMIT') {
+          appendMessage('ai', '⚠️ Chat message blocked due to token limits. Contact admin@nexarise.com to upgrade to Pro and get unlimited access.');
+        } else {
+          appendMessage('ai', 'Connection Error. Please try again.');
+        }
+      }
+
+      document.getElementById('sendBtn').disabled = false;
+    }
+
+    async function generateRoadmap() {
+      const btn = document.getElementById('genRmBtn');
+      const container = document.getElementById('roadmapContent');
+      
+      btn.innerHTML = '<span class="loader" style="width:14px;height:14px;border-width:2px;margin-right:6px"></span> Generating...';
+      btn.disabled = true;
+      btn.classList.remove('pulse');
+
+      container.innerHTML = `<div style="text-align:center; margin-top:40px;"><span class="loader"></span><div style="margin-top:12px; font-size:0.8rem; color:var(--text-muted)">Synthesizing chat history and platform data into a 3D timeline...</div></div>`;
+
+      const prompt = `Based on our conversation history and the user's data, generate a concrete Career Roadmap JSON. 
+      Return ONLY a JSON array of exactly 4 steps. Do not wrap it in markdown. Just return the JSON itself.
+      Format: [ { "timeframe": "Short-term (0-3 months)", "title": "...", "description": "..." }, ... ]`;
+
+      const rmHistory = [...chatHistory, { role: 'user', content: prompt }];
+
+      try {
+        const reply = await fetchAI(rmHistory, true, 'career_strategist');
+        
+        if (!reply) throw new Error('API Error');
+        
+        let parsed;
+        try {
+          const cleaned = reply.replace(/```json/gi, '').replace(/```/g, '').trim();
+          const obj = JSON.parse(cleaned);
+          parsed = Array.isArray(obj) ? obj : (obj.steps || obj.roadmap || Object.values(obj)[0]);
+          if(!Array.isArray(parsed)) throw new Error('Not an array');
+        } catch(e) {
+          const match = reply.match(/\[[\s\S]*\]/);
+          parsed = JSON.parse(match[0]);
+        }
+
+        renderRoadmap(parsed);
+        
+        NxCareer.saveModule(9, {
+          roadmap: parsed,
+          chatHistory: chatHistory,
+          generatedAt: new Date().toISOString()
+        });
+
+        const session = JSON.parse(localStorage.getItem('nx_session') || '{}');
+        const subs = JSON.parse(localStorage.getItem('nx_tool_submissions') || '[]');
+        subs.push({
+          id: Date.now().toString(),
+          tool: 'career-strategist',
+          userName: session.name || 'Pro User',
+          userEmail: session.email || 'pro@nexarise.com',
+          timestamp: new Date().toISOString(),
+          fileName: 'Career Strategy Roadmap',
+          report: {
+            roadmap: parsed
+          }
+        });
+        localStorage.setItem('nx_tool_submissions', JSON.stringify(subs));
+
+        btn.innerHTML = '🗺️ Update Roadmap';
+        btn.disabled = false;
+
+      } catch (e) {
+        console.error("Roadmap generation failed:", e);
+        if (e.message === 'TOKEN_LIMIT') {
+          container.innerHTML = `<div style="text-align:center; color:#f87171; margin-top:40px;">⚠️ Roadmap generation blocked due to token limits. Contact admin@nexarise.com to upgrade to Pro and get unlimited access.</div>`;
+        } else {
+          container.innerHTML = `<div style="text-align:center; color:#f87171; margin-top:40px;">Error generating roadmap. Try again.</div>`;
+        }
+        btn.innerHTML = '🗺️ Generate Roadmap';
+        btn.disabled = false;
+      }
+    }
+
+    function renderRoadmap(steps) {
+      let html = `<div class="rm-line"><div class="rm-fill" id="rmFill" style="height:0%"></div></div>`;
+      
+      steps.forEach((s, i) => {
+        html += `
+          <div class="rm-step" id="rms-${i}">
+            <div class="rm-node"><div class="rm-node-inner"></div></div>
+            <div class="rm-card">
+              <div class="rm-time">${s.timeframe}</div>
+              <div class="rm-title">${s.title}</div>
+              <div class="rm-desc">${s.description}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById('roadmapContent').innerHTML = html;
+
+      setTimeout(() => {
+        document.getElementById('rmFill').style.height = '100%';
+        steps.forEach((s, i) => {
+          setTimeout(() => {
+            const el = document.getElementById(`rms-${i}`);
+            el.classList.add('visible');
+            el.classList.add('active');
+          }, i * 400 + 200);
+        });
+      }, 100);
+    }
+  </script>
+<script src="token-system.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>
+

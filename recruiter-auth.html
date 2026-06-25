@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="recruiter registration, hiring portal login, job posting platform, recruitment account">
+  <meta name="robots" content="index, follow">
+<title>NexaRise — Recruiter Portal</title>
+<meta name="description" content="Post job offers and find top talent with AI-powered recruitment on NexaRise.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--emerald:#10b981;--green:#059669;--mint:#34d399;--teal:#14b8a6;--bg:#04040f}
+body{font-family:'Inter',sans-serif;background:var(--bg);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+
+#canvas{position:fixed;inset:0;z-index:0}
+.orbs{position:fixed;inset:0;pointer-events:none;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(90px)}
+.o1{width:600px;height:600px;background:radial-gradient(circle,rgba(16,185,129,.25),transparent 70%);top:-180px;left:-180px;animation:drift1 12s ease-in-out infinite}
+.o2{width:500px;height:500px;background:radial-gradient(circle,rgba(5,150,105,.2),transparent 70%);bottom:-120px;right:-100px;animation:drift2 15s ease-in-out infinite}
+.o3{width:350px;height:350px;background:radial-gradient(circle,rgba(20,184,166,.15),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:drift3 10s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,-40px)}}
+@keyframes drift3{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.15)}}
+
+.scene{position:relative;z-index:10;perspective:1200px}
+.card{
+  width:540px;max-width:95vw;
+  background:rgba(255,255,255,.04);
+  border-radius:32px;padding:44px 42px;
+  position:relative;transform-style:preserve-3d;
+  transition:transform .1s ease;
+  animation:cardIn .9s cubic-bezier(.2,1.2,.4,1) both
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(60px) rotateX(10deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+.card::before{
+  content:'';position:absolute;inset:-1.5px;border-radius:33px;z-index:-1;
+  background:linear-gradient(135deg,rgba(16,185,129,.6),rgba(5,150,105,.3),rgba(20,184,166,.5),rgba(16,185,129,.4));
+  background-size:300% 300%;animation:borderAnim 6s ease infinite;opacity:.7
+}
+@keyframes borderAnim{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.card::after{
+  content:'';position:absolute;inset:0;border-radius:32px;z-index:-1;
+  background:rgba(10,10,28,.75);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px)
+}
+
+.logo{text-align:center;margin-bottom:36px;transform:translateZ(20px)}
+.logo-ring{
+  width:64px;height:64px;border-radius:50%;margin:0 auto 16px;
+  background:linear-gradient(135deg,var(--emerald),var(--green));
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+  box-shadow:0 0 40px rgba(16,185,129,.5),0 0 80px rgba(16,185,129,.2);
+  animation:logoFloat 3s ease-in-out infinite
+}
+@keyframes logoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.03)}}
+.logo-name{
+  font-size:1.9rem;font-weight:900;letter-spacing:-1.5px;
+  background:linear-gradient(135deg,#fff 30%,var(--mint));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+}
+.logo-sub{font-size:.7rem;letter-spacing:3.5px;text-transform:uppercase;color:rgba(255,255,255,.25);margin-top:4px}
+.recruiter-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25);
+  border-radius:50px;padding:5px 14px;margin-top:10px;
+  font-size:.68rem;font-weight:700;color:#34d399;letter-spacing:1.5px;text-transform:uppercase
+}
+.recruiter-badge .dot{width:6px;height:6px;border-radius:50%;background:#34d399;animation:blk 1.5s ease-in-out infinite}
+@keyframes blk{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.5)}}
+
+.tabs{
+  display:flex;gap:4px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:4px;margin-bottom:32px;transform:translateZ(15px)
+}
+.tab{
+  flex:1;padding:10px;text-align:center;font-size:.83rem;font-weight:600;
+  color:rgba(255,255,255,.3);cursor:pointer;border-radius:12px;
+  transition:all .4s cubic-bezier(.2,1,.4,1);position:relative;overflow:hidden
+}
+.tab.active{color:#fff}
+.tab.active::before{
+  content:'';position:absolute;inset:0;border-radius:12px;
+  background:linear-gradient(135deg,var(--emerald),var(--green));z-index:-1;
+  box-shadow:0 4px 20px rgba(16,185,129,.5)
+}
+
+.form{display:none;transform:translateZ(10px)}
+.form.active{display:block;animation:formIn .45s cubic-bezier(.2,1,.4,1)}
+@keyframes formIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.field{margin-bottom:14px;position:relative}
+.fl-wrap{position:relative}
+.fl-wrap input,.fl-wrap select,.fl-wrap textarea{
+  width:100%;padding:18px 18px 8px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;
+  outline:none;transition:all .35s;-webkit-appearance:none;appearance:none
+}
+.fl-wrap textarea{resize:vertical;min-height:70px;padding-top:24px}
+.fl-wrap select{cursor:pointer}
+.fl-wrap select option{background:#1a1a2e;color:#fff}
+.fl-wrap label{
+  position:absolute;top:50%;left:18px;transform:translateY(-50%);
+  font-size:.8rem;font-weight:500;color:rgba(255,255,255,.3);
+  pointer-events:none;transition:all .3s cubic-bezier(.2,1,.4,1);transform-origin:left top
+}
+.fl-wrap textarea~label{top:18px;transform:translateY(0)}
+.fl-wrap input:focus~label,.fl-wrap input:not(:placeholder-shown)~label,
+.fl-wrap select:focus~label,.fl-wrap select:valid~label,
+.fl-wrap textarea:focus~label,.fl-wrap textarea:not(:placeholder-shown)~label{
+  top:10px;transform:translateY(0) scale(.75);color:var(--mint)
+}
+.fl-wrap input:focus,.fl-wrap select:focus,.fl-wrap textarea:focus{
+  border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.07);
+  box-shadow:0 0 0 3px rgba(16,185,129,.13)
+}
+.fl-wrap input::placeholder,.fl-wrap textarea::placeholder{color:transparent}
+.fl-wrap::after{
+  content:'';position:absolute;bottom:0;left:10%;right:10%;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--emerald),var(--teal));
+  transform:scaleX(0);transform-origin:center;transition:transform .4s cubic-bezier(.2,1,.4,1)
+}
+.fl-wrap:focus-within::after{transform:scaleX(1)}
+
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.error-msg{font-size:.72rem;color:#f87171;margin-top:5px;padding-left:4px;display:none}
+.error-msg.show{display:block;animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+.btn-auth{
+  width:100%;padding:15px;margin-top:10px;
+  background:linear-gradient(135deg,var(--emerald) 0%,var(--green) 50%,var(--emerald) 100%);
+  background-size:200% 100%;color:#fff;border:none;border-radius:14px;
+  font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;
+  cursor:pointer;transition:all .4s;
+  box-shadow:0 8px 32px rgba(16,185,129,.45),0 0 0 0 rgba(16,185,129,.3);
+  letter-spacing:.3px;position:relative;overflow:hidden;transform:translateZ(25px)
+}
+.btn-auth::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);
+  transform:translateX(-100%);transition:transform .5s
+}
+.btn-auth:hover{background-position:100% 0;box-shadow:0 12px 40px rgba(16,185,129,.6),0 0 60px rgba(16,185,129,.2);transform:translateY(-2px) translateZ(25px)}
+.btn-auth:hover::before{transform:translateX(100%)}
+
+.divider{display:flex;align-items:center;gap:14px;margin:20px 0}
+.divider-line{flex:1;height:1px;background:rgba(255,255,255,.06)}
+.divider-text{font-size:.7rem;color:rgba(255,255,255,.2);font-weight:600;letter-spacing:1px}
+
+.back{text-align:center;margin-top:24px;transform:translateZ(5px)}
+.back a{color:rgba(255,255,255,.2);font-size:.76rem;text-decoration:none;transition:color .3s;letter-spacing:.5px}
+.back a:hover{color:rgba(255,255,255,.5)}
+.alt-link{text-align:center;margin-top:10px}
+.alt-link a{color:rgba(16,185,129,.4);font-size:.72rem;text-decoration:none;transition:color .3s}
+.alt-link a:hover{color:#34d399}
+
+.toast{
+  position:fixed;top:28px;right:28px;z-index:9999;
+  background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(5,150,105,.1));
+  border:1px solid rgba(16,185,129,.35);border-radius:16px;padding:14px 24px;
+  color:#34d399;font-size:.83rem;font-weight:600;backdrop-filter:blur(20px);
+  transform:translateX(120%);opacity:0;transition:all .6s cubic-bezier(.2,1.2,.4,1);
+  display:flex;align-items:center;gap:10px
+}
+.toast.show{transform:translateX(0);opacity:1}
+.toast-dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:tdot 1s ease-in-out infinite}
+@keyframes tdot{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+
+/* ── COMPANY SIZE SELECTOR ── */
+.size-selector{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.size-option{
+  padding:8px 14px;border-radius:10px;font-size:.72rem;font-weight:600;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  color:rgba(255,255,255,.35);cursor:pointer;transition:all .3s
+}
+.size-option:hover{border-color:rgba(16,185,129,.3);color:rgba(255,255,255,.6)}
+.size-option.selected{
+  background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.5);color:#34d399;
+  box-shadow:0 0 15px rgba(16,185,129,.15)
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<div class="scene">
+  <div class="card" id="card">
+    <div class="logo">
+      <div class="logo-ring">💼</div>
+      <div class="logo-name">NexaRise</div>
+      <div class="logo-sub">Recruiter Hub</div>
+      <div class="recruiter-badge"><span class="dot"></span> Hiring & Talent Acquisition</div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" id="tab-login" onclick="switchTab('login')">Sign In</div>
+      <div class="tab" id="tab-register" onclick="switchTab('register')">Register Company</div>
+    </div>
+
+    <!-- LOGIN -->
+    <form class="form active" id="form-login" onsubmit="handleLogin(event)">
+      <div class="field">
+        <div class="fl-wrap">
+          <input type="email" id="login-email" placeholder="Email" required autocomplete="email">
+          <label>Company Email</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="fl-wrap">
+          <input type="password" id="login-password" placeholder="Password" required>
+          <label>Password</label>
+        </div>
+        <div class="error-msg" id="login-error">⚠ Incorrect email or password.</div>
+      </div>
+      <button type="submit" class="btn-auth">Sign In to Recruiter Dashboard →</button>
+    </form>
+
+    <!-- REGISTER -->
+    <form class="form" id="form-register" onsubmit="handleRegister(event)">
+      <div class="field">
+        <div class="fl-wrap">
+          <input type="text" id="reg-company" placeholder="Company" required>
+          <label>Company Name</label>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <div class="fl-wrap">
+            <input type="text" id="reg-name" placeholder="Name" required>
+            <label>HR Contact Name</label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fl-wrap">
+            <input type="text" id="reg-phone" placeholder="Phone" required>
+            <label>Phone</label>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="fl-wrap">
+          <input type="email" id="reg-email" placeholder="Email" required autocomplete="email">
+          <label>Company Email</label>
+        </div>
+        <div class="error-msg" id="reg-error">⚠ This email is already registered.</div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <div class="fl-wrap">
+            <select id="reg-sector" required>
+              <option value="" disabled selected></option>
+              <option>Information Technology</option>
+              <option>Software & SaaS</option>
+              <option>Artificial Intelligence</option>
+              <option>Finance & Banking</option>
+              <option>Marketing & Advertising</option>
+              <option>Healthcare & Pharma</option>
+              <option>Engineering & Manufacturing</option>
+              <option>E-Commerce & Retail</option>
+              <option>Consulting</option>
+              <option>Telecom</option>
+              <option>Education</option>
+              <option>Other</option>
+            </select>
+            <label>Industry</label>
+          </div>
+        </div>
+        <div class="field">
+          <div class="fl-wrap">
+            <input type="text" id="reg-location" placeholder="Location" required>
+            <label>Headquarters / City</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Company Size -->
+      <div class="field">
+        <label style="position:relative;top:auto;left:auto;transform:none;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.3);margin-bottom:4px;display:block;letter-spacing:.5px">Company Size</label>
+        <div class="size-selector" id="sizeSelector">
+          <div class="size-option selected" onclick="selectSize(this,'1-10')">1–10</div>
+          <div class="size-option" onclick="selectSize(this,'11-50')">11–50</div>
+          <div class="size-option" onclick="selectSize(this,'51-200')">51–200</div>
+          <div class="size-option" onclick="selectSize(this,'201-500')">201–500</div>
+          <div class="size-option" onclick="selectSize(this,'500+')">500+</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="fl-wrap">
+          <input type="url" id="reg-website" placeholder="Website">
+          <label>Company Website (optional)</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="fl-wrap">
+          <input type="password" id="reg-password" placeholder="Password" required minlength="6">
+          <label>Password (min 6 chars)</label>
+        </div>
+      </div>
+      <button type="submit" class="btn-auth">Create Recruiter Account →</button>
+    </form>
+
+    <div class="divider"><div class="divider-line"></div><div class="divider-text">OR</div><div class="divider-line"></div></div>
+    <div class="alt-link"><a href="trainer-auth.html">🎓 I'm a trainer, not a recruiter</a></div>
+    <div class="alt-link" style="margin-top:6px"><a href="auth.html" style="color:rgba(99,102,241,.4)">👤 I'm a job seeker / candidate</a></div>
+    <div class="back"><a href="index.html">← Back to Home</a></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="toast-dot"></span> <span id="toastMsg">Recruiter account created! Redirecting…</span></div>
+
+<script>
+/* ─── PARTICLE CANVAS ─── */
+const cvs = document.getElementById('canvas');
+const ctx = cvs.getContext('2d');
+let W, H, pts=[];
+
+function resize(){
+  W=cvs.width=innerWidth;
+  H=cvs.height=innerHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+
+function rand(a,b){return a+Math.random()*(b-a)}
+
+for(let i=0;i<90;i++){
+  pts.push({
+    x:rand(0,innerWidth),y:rand(0,innerHeight),
+    vx:rand(-.3,.3),vy:rand(-.3,.3),
+    r:rand(.8,2),
+    a:rand(.1,.5)
+  });
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(16,185,129,${p.a})`;
+    ctx.fill();
+  });
+  for(let i=0;i<pts.length;i++){
+    for(let j=i+1;j<pts.length;j++){
+      const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<130){
+        ctx.beginPath();
+        ctx.moveTo(pts[i].x,pts[i].y);
+        ctx.lineTo(pts[j].x,pts[j].y);
+        ctx.strokeStyle=`rgba(16,185,129,${.18*(1-d/130)})`;
+        ctx.lineWidth=.6;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* ─── 3D TILT ─── */
+const card = document.getElementById('card');
+document.addEventListener('mousemove', e=>{
+  const cx=innerWidth/2, cy=innerHeight/2;
+  const rx=(e.clientY-cy)/cy * 6;
+  const ry=(e.clientX-cx)/cx * -6;
+  card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+});
+document.addEventListener('mouseleave',()=>{
+  card.style.transform='rotateX(0) rotateY(0)';
+});
+
+/* ─── AUTH LOGIC ─── */
+let selectedSize = '1-10';
+
+function switchTab(t){
+  ['login','register'].forEach(n=>{
+    document.getElementById('tab-'+n).classList.toggle('active',n===t);
+    document.getElementById('form-'+n).classList.toggle('active',n===t);
+  });
+}
+
+function selectSize(el, size){
+  selectedSize = size;
+  document.querySelectorAll('.size-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+const getRecruiters=()=>JSON.parse(localStorage.getItem('nx_recruiters')||'[]');
+const saveRecruiters=u=>localStorage.setItem('nx_recruiters',JSON.stringify(u));
+const setRecruiterSession=u=>localStorage.setItem('nx_recruiter_session',JSON.stringify(u));
+
+function handleLogin(e){
+  e.preventDefault();
+  const email=document.getElementById('login-email').value.trim();
+  const pass=document.getElementById('login-password').value;
+  const recruiter=getRecruiters().find(r=>r.email===email&&r.password===pass);
+  const err=document.getElementById('login-error');
+  if(!recruiter){err.classList.add('show');return;}
+  err.classList.remove('show');
+  setRecruiterSession(recruiter);
+  window.location.href='jobs-portal.html?role=recruiter';
+}
+
+function handleRegister(e){
+  e.preventDefault();
+  const company=document.getElementById('reg-company').value.trim();
+  const name=document.getElementById('reg-name').value.trim();
+  const phone=document.getElementById('reg-phone').value.trim();
+  const email=document.getElementById('reg-email').value.trim();
+  const sector=document.getElementById('reg-sector').value;
+  const location=document.getElementById('reg-location').value.trim();
+  const website=document.getElementById('reg-website').value.trim();
+  const pass=document.getElementById('reg-password').value;
+  const recruiters=getRecruiters();
+  const err=document.getElementById('reg-error');
+  if(recruiters.find(r=>r.email===email)){err.classList.add('show');return;}
+  err.classList.remove('show');
+  const r={
+    id:'recruiter_'+Date.now(),
+    company,name,phone,email,sector,location,website,
+    companySize:selectedSize,
+    password:pass,
+    tokens:200,
+    maxTokens:200,
+    postedCount:0,
+    postedJobs:[],
+    createdAt:new Date().toISOString()
+  };
+  recruiters.push(r);
+  saveRecruiters(recruiters);
+  setRecruiterSession(r);
+  const toast=document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>window.location.href='jobs-portal.html?role=recruiter',1600);
+}
+
+if(localStorage.getItem('nx_recruiter_session'))window.location.href='jobs-portal.html?role=recruiter';
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Practice job interviews with NexaRise AI Mock Interview simulator. Get real-time feedback on behavioral and technical interview responses.">
+  <meta name="keywords" content="AI mock interview, interview practice tool, job interview simulator, behavioral interview prep, technical interview practice">
+  <meta name="robots" content="index, follow">
+<title>NexaRise | General Mock Interview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#04040f;--card:rgba(255,255,255,.035);--border:rgba(255,255,255,.07);--red:#ef4444;--rose:#e11d48;--pink:#ec4899;--green:#10b981;--amber:#f59e0b}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(239,68,68,.12),transparent 70%);top:-200px;left:-100px}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,rgba(236,72,153,.08),transparent 70%);bottom:-100px;right:-100px}
+
+nav{position:relative;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 36px;background:rgba(4,4,15,.8);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);flex-shrink:0}
+.nl{display:flex;align-items:center;gap:10px}
+.nlogo{font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#fff 30%,#fb7185);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nice{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#ef4444,#e11d48);display:flex;align-items:center;justify-content:center;font-size:.75rem;box-shadow:0 4px 14px rgba(239,68,68,.5)}
+.ntool{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.35);margin-left:4px}
+.nbtn{background:transparent;border:1px solid var(--border);color:rgba(255,255,255,.3);padding:6px 16px;border-radius:50px;font-size:.75rem;cursor:pointer;transition:.3s;font-family:'Inter',sans-serif}
+.nbtn:hover{border-color:rgba(239,68,68,.4);color:rgba(255,255,255,.7)}
+
+.layout{display:grid;grid-template-columns:360px 1fr;flex:1;overflow:hidden;position:relative;z-index:1}
+
+/* LEFT PANEL */
+.left{padding:24px 28px;border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.left::-webkit-scrollbar{width:4px}
+.left::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:4px}
+.slabel{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.25);margin-bottom:4px}
+.stitle{font-size:1.3rem;font-weight:800;letter-spacing:-.5px;margin-bottom:6px;line-height:1.2}
+.stitle span{background:linear-gradient(135deg,#ef4444,#fb7185);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sdesc{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.7}
+
+/* Interview Stage Tracker */
+.stage-tracker{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.stage-tracker-title{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.3);margin-bottom:12px}
+.stages{display:flex;flex-direction:column;gap:7px}
+.stage-item{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;transition:.3s}
+.stage-item.active{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2)}
+.stage-item.done{background:rgba(16,185,129,.05);border:1px solid rgba(16,185,129,.15)}
+.stage-item.pending{border:1px solid transparent}
+.stage-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:800;flex-shrink:0;transition:.3s}
+.stage-item.active .stage-dot{background:linear-gradient(135deg,#ef4444,#e11d48);box-shadow:0 2px 8px rgba(239,68,68,.4);color:#fff}
+.stage-item.done .stage-dot{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+.stage-item.pending .stage-dot{background:rgba(255,255,255,.06);color:rgba(255,255,255,.3)}
+.stage-info{flex:1}
+.stage-name{font-size:.75rem;font-weight:700;color:rgba(255,255,255,.85)}
+.stage-item.pending .stage-name{color:rgba(255,255,255,.3)}
+.stage-item.done .stage-name{color:rgba(16,185,129,.8)}
+.stage-sub{font-size:.65rem;color:rgba(255,255,255,.3);margin-top:1px}
+
+/* Tips Panel */
+.tips-card{background:linear-gradient(135deg,rgba(245,158,11,.06),rgba(239,68,68,.03));border:1px solid rgba(245,158,11,.15);border-radius:14px;padding:14px 16px}
+.tips-title{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(245,158,11,.7);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.tip-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.tip-item:last-child{border:none}
+.tip-icon{font-size:.8rem;flex-shrink:0;margin-top:1px}
+.tip-text{font-size:.75rem;color:rgba(255,255,255,.6);line-height:1.5}
+.tip-text strong{color:rgba(245,158,11,.9)}
+
+/* Fiche Candidat Card */
+.fiche{background:linear-gradient(135deg,rgba(239,68,68,.06),rgba(236,72,153,.03));border:1px solid rgba(239,68,68,.2);border-radius:16px;padding:18px;display:none;animation:fadeIn .5s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fiche-header{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.06)}
+.fiche-avatar{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#ef4444,#e11d48);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;box-shadow:0 6px 20px rgba(239,68,68,.3)}
+.fiche-name{font-size:1rem;font-weight:900}
+.fiche-role{font-size:.75rem;color:rgba(255,255,255,.45);margin-top:2px}
+.fiche-section{margin-bottom:12px}
+.fiche-section h5{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(239,68,68,.7);margin-bottom:6px}
+.fiche-section p{font-size:.78rem;color:rgba(255,255,255,.7);line-height:1.6}
+.fiche-tags{display:flex;flex-wrap:wrap;gap:4px}
+.fiche-tag{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.2);border-radius:50px;padding:2px 9px;font-size:.67rem;color:#fb7185}
+.readiness-bar-wrap{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
+.readiness-label{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.3);margin-bottom:6px;display:flex;justify-content:space-between}
+.readiness-label span{color:#fb7185;font-size:.8rem}
+.readiness-bar{height:6px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden}
+.readiness-fill{height:100%;background:linear-gradient(90deg,#ef4444,#fb7185);border-radius:6px;transition:width 1.2s cubic-bezier(.2,1,.4,1)}
+
+.gen-btn{width:100%;padding:13px;border:none;border-radius:12px;font-family:'Inter',sans-serif;font-size:.88rem;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#ef4444,#e11d48);color:#fff;box-shadow:0 6px 24px rgba(239,68,68,.35);transition:.35s;display:flex;align-items:center;justify-content:center;gap:8px}
+.gen-btn:hover{box-shadow:0 8px 32px rgba(239,68,68,.55);transform:translateY(-2px)}
+.gen-btn:disabled{opacity:.5;cursor:default;transform:none}
+
+/* RIGHT PANEL - CHAT */
+.right{display:flex;flex-direction:column;background:rgba(0,0,0,.2);overflow:hidden;min-height:0}
+.chat-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);flex-shrink:0;background:rgba(255,255,255,.01)}
+.chat-header-left{display:flex;align-items:center;gap:10px}
+.chat-av{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ef4444,#e11d48);display:flex;align-items:center;justify-content:center;font-size:.9rem;box-shadow:0 3px 10px rgba(239,68,68,.3)}
+.chat-title{font-size:.9rem;font-weight:800}
+.chat-subtitle{font-size:.7rem;color:rgba(255,255,255,.35);margin-top:1px}
+.status-pill{display:flex;align-items:center;gap:5px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:50px;padding:4px 10px;font-size:.68rem;font-weight:700;color:#34d399}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#10b981;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.status-pill.idle{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08);color:rgba(255,255,255,.3)}
+.status-pill.idle .status-dot{background:rgba(255,255,255,.2);animation:none}
+
+.pbody{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:20px 20px 0}
+.chatbox{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding-right:6px;margin-bottom:14px;scroll-behavior:smooth}
+.chatbox::-webkit-scrollbar{width:4px}
+.chatbox::-webkit-scrollbar-thumb{background:rgba(239,68,68,.2);border-radius:10px}
+
+.msg{display:flex;gap:12px;max-width:88%;animation:msgIn .35s cubic-bezier(.2,1,.4,1)}
+@keyframes msgIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.mav{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#ef4444,#e11d48);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;box-shadow:0 4px 12px rgba(239,68,68,.3)}
+.msg.user .mav{background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 4px 12px rgba(99,102,241,.3)}
+.mbub{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:13px 17px;border-radius:16px;border-top-left-radius:4px;font-size:.84rem;line-height:1.75;color:rgba(255,255,255,.88)}
+.msg.user .mbub{border-top-left-radius:16px;border-top-right-radius:4px;background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.18)}
+.msg.ai .mbub{background:linear-gradient(135deg,rgba(239,68,68,.06),rgba(236,72,153,.02));border-color:rgba(239,68,68,.15)}
+.mbub strong{color:#fb7185}
+.mbub em{color:rgba(255,255,255,.5);font-style:italic}
+.mbub h3{font-size:.88rem;font-weight:800;color:#fff;margin:10px 0 5px}
+.mbub h4{font-size:.8rem;font-weight:700;color:#fb7185;margin:8px 0 4px}
+.mbub ul{list-style:none;padding:0;margin:5px 0}
+.mbub ul li{padding:3px 0 3px 16px;position:relative;color:rgba(255,255,255,.8)}
+.mbub ul li::before{content:'▸';position:absolute;left:0;color:#ef4444}
+.mbub hr{border:none;border-top:1px solid rgba(255,255,255,.08);margin:10px 0}
+.mbub .feedback-note{background:rgba(16,185,129,.06);border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;font-size:.78rem;color:rgba(255,255,255,.7)}
+.mbub .feedback-note strong{color:#34d399}
+.mbub .next-q{background:rgba(239,68,68,.06);border-left:3px solid #ef4444;border-radius:0 8px 8px 0;padding:8px 12px;margin:8px 0;font-size:.84rem;color:rgba(255,255,255,.9)}
+
+/* Typing indicator */
+.typing-dots{display:flex;align-items:center;gap:4px;padding:4px 0}
+.typing-dots span{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:typingBounce 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s;background:#fb7185}
+.typing-dots span:nth-child(3){animation-delay:.4s;background:#ec4899}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+
+.chat-controls{flex-shrink:0;display:flex;flex-direction:column;gap:8px;padding:0 20px 16px}
+.chat-inp{display:flex;gap:8px;align-items:flex-end}
+.chat-inp textarea{flex:1;padding:12px 16px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;color:#fff;font-family:'Inter',sans-serif;font-size:.84rem;outline:none;transition:.3s;resize:none;min-height:48px;max-height:120px;line-height:1.5}
+.chat-inp textarea:focus{border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.04)}
+.chat-inp textarea::placeholder{color:rgba(255,255,255,.18)}
+.send-btn{padding:0 18px;height:48px;border:none;border-radius:10px;background:linear-gradient(135deg,#ef4444,#e11d48);color:#fff;cursor:pointer;font-size:1rem;transition:.3s;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.send-btn:hover{box-shadow:0 4px 14px rgba(239,68,68,.4);transform:scale(1.05)}
+.send-btn:disabled{opacity:.4;cursor:default;transform:none}
+.end-btn{width:100%;padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:800;cursor:pointer;transition:.3s;display:none;align-items:center;justify-content:center;gap:6px}
+.end-btn:hover{box-shadow:0 6px 20px rgba(16,185,129,.4);transform:translateY(-1px)}
+.end-btn:disabled{opacity:.5;cursor:default;transform:none}
+.msg-counter{font-size:.68rem;color:rgba(255,255,255,.2);text-align:right;padding-right:4px}
+
+/* ====== EVALUATION MODAL ====== */
+.eval-modal-overlay{position:fixed;inset:0;background:rgba(4,4,15,.92);backdrop-filter:blur(16px);z-index:1000;display:none;align-items:center;justify-content:center;animation:fadeOverlay .4s}
+@keyframes fadeOverlay{from{opacity:0}to{opacity:1}}
+.eval-modal-overlay.visible{display:flex}
+.eval-modal{background:rgba(10,10,25,.95);border:1px solid rgba(239,68,68,.2);border-radius:24px;width:min(780px,95vw);max-height:90vh;overflow-y:auto;animation:modalSlide .4s cubic-bezier(.2,1,.4,1)}
+@keyframes modalSlide{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.eval-modal::-webkit-scrollbar{width:4px}
+.eval-modal::-webkit-scrollbar-thumb{background:rgba(239,68,68,.2);border-radius:4px}
+
+.eval-header{padding:28px 32px 0;text-align:center;position:relative}
+.eval-close{position:absolute;top:20px;right:24px;background:rgba(255,255,255,.06);border:none;color:rgba(255,255,255,.5);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:1rem;transition:.2s}
+.eval-close:hover{background:rgba(239,68,68,.15);color:#fb7185}
+.eval-verdict-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:50px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.verdict-hire{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#34d399}
+.verdict-maybe{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);color:#fbbf24}
+.verdict-no{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);color:#f87171}
+.eval-score-ring{margin:0 auto 8px;position:relative;width:100px;height:100px}
+.eval-score-ring svg{transform:rotate(-90deg)}
+.eval-score-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.eval-score-num{font-size:1.6rem;font-weight:900}
+.eval-score-lbl{font-size:.6rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:1px}
+.eval-title{font-size:1.1rem;font-weight:800;margin-bottom:4px}
+.eval-subtitle{font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:20px}
+
+.eval-body{padding:20px 32px 28px;display:grid;gap:20px}
+
+/* Skill Bars */
+.skill-bars-section{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:16px;padding:18px 20px}
+.section-title{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.3);margin-bottom:14px}
+.skill-bar-row{margin-bottom:12px}
+.skill-bar-row:last-child{margin-bottom:0}
+.skill-bar-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.skill-bar-name{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.75)}
+.skill-bar-score{font-size:.75rem;font-weight:800;color:#fb7185}
+.skill-bar-track{height:7px;background:rgba(255,255,255,.05);border-radius:10px;overflow:hidden}
+.skill-bar-fill{height:100%;border-radius:10px;transition:width 1.2s cubic-bezier(.2,1,.4,1);width:0}
+
+/* Strengths & Weaknesses */
+.sw-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sw-card{background:rgba(255,255,255,.02);border-radius:14px;padding:16px}
+.sw-card.strengths{border:1px solid rgba(16,185,129,.15)}
+.sw-card.weaknesses{border:1px solid rgba(239,68,68,.15)}
+.sw-card-title{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.sw-card.strengths .sw-card-title{color:rgba(52,211,153,.7)}
+.sw-card.weaknesses .sw-card-title{color:rgba(248,113,113,.7)}
+.sw-item{display:flex;align-items:flex-start;gap:7px;padding:5px 0;font-size:.78rem;color:rgba(255,255,255,.7);line-height:1.4;border-bottom:1px solid rgba(255,255,255,.04)}
+.sw-item:last-child{border:none}
+.sw-icon{font-size:.75rem;flex-shrink:0;margin-top:1px}
+
+/* Action Plan */
+.action-plan{background:linear-gradient(135deg,rgba(239,68,68,.05),rgba(245,158,11,.03));border:1px solid rgba(239,68,68,.12);border-radius:16px;padding:18px 20px}
+.action-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.action-item:last-child{border:none}
+.action-num{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#ef4444,#e11d48);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;flex-shrink:0;box-shadow:0 2px 8px rgba(239,68,68,.3)}
+.action-content{flex:1}
+.action-title{font-size:.8rem;font-weight:700;color:rgba(255,255,255,.9);margin-bottom:2px}
+.action-desc{font-size:.73rem;color:rgba(255,255,255,.45);line-height:1.5}
+
+.eval-summary-text{font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.7;padding:16px 20px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:14px}
+
+.eval-actions{display:flex;gap:10px;margin-top:4px}
+.eval-action-btn{flex:1;padding:12px;border:none;border-radius:12px;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:.3s}
+.eval-action-btn.primary{background:linear-gradient(135deg,#ef4444,#e11d48);color:#fff;box-shadow:0 4px 16px rgba(239,68,68,.3)}
+.eval-action-btn.primary:hover{box-shadow:0 6px 22px rgba(239,68,68,.5);transform:translateY(-1px)}
+.eval-action-btn.secondary{background:rgba(255,255,255,.05);border:1px solid var(--border);color:rgba(255,255,255,.6)}
+.eval-action-btn.secondary:hover{background:rgba(255,255,255,.08);color:#fff}
+</style>
+</head>
+<body>
+<canvas id="cvs"></canvas>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+
+<nav>
+  <div class="nl">
+    <div class="nice">🎤</div>
+    <span class="nlogo">NexaRise</span>
+    <span style="color:rgba(255,255,255,.12);margin:0 6px">|</span>
+    <span class="ntool">General Mock Interview</span>
+  </div>
+  <button class="nbtn" id="backBtn" onclick="NxCareer.backToDashboard()">&#8592; My Tools</button>
+</nav>
+
+<div class="layout">
+  <!-- LEFT PANEL -->
+  <div class="left">
+    <div>
+      <div class="slabel">Interview Prep</div>
+      <h2 class="stitle">Mock <span>Interview</span></h2>
+      <p class="sdesc">AI generates your candidate profile then conducts a realistic, professional interview using the STAR methodology.</p>
+    </div>
+
+    <!-- Interview Stage Tracker -->
+    <div class="stage-tracker">
+      <div class="stage-tracker-title">📊 Interview Progress</div>
+      <div class="stages" id="stagesContainer">
+        <div class="stage-item active" id="stage-0">
+          <div class="stage-dot">1</div>
+          <div class="stage-info">
+            <div class="stage-name">Ice Breaker</div>
+            <div class="stage-sub">Introduction & background</div>
+          </div>
+        </div>
+        <div class="stage-item pending" id="stage-1">
+          <div class="stage-dot">2</div>
+          <div class="stage-info">
+            <div class="stage-name">Behavioral</div>
+            <div class="stage-sub">STAR method questions</div>
+          </div>
+        </div>
+        <div class="stage-item pending" id="stage-2">
+          <div class="stage-dot">3</div>
+          <div class="stage-info">
+            <div class="stage-name">Technical / Competency</div>
+            <div class="stage-sub">Domain-specific depth</div>
+          </div>
+        </div>
+        <div class="stage-item pending" id="stage-3">
+          <div class="stage-dot">4</div>
+          <div class="stage-info">
+            <div class="stage-name">Situational</div>
+            <div class="stage-sub">Problem-solving scenarios</div>
+          </div>
+        </div>
+        <div class="stage-item pending" id="stage-4">
+          <div class="stage-dot">5</div>
+          <div class="stage-info">
+            <div class="stage-name">Wrap-Up</div>
+            <div class="stage-sub">Your questions & closing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tips Panel -->
+    <div class="tips-card">
+      <div class="tips-title">💡 Interview Tips</div>
+      <div class="tip-item">
+        <div class="tip-icon">⭐</div>
+        <div class="tip-text"><strong>STAR Method:</strong> Situation → Task → Action → Result</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🎯</div>
+        <div class="tip-text"><strong>Be specific</strong> — use real numbers and concrete examples</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">⏱️</div>
+        <div class="tip-text">Keep answers <strong>60–90 seconds</strong> in length</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">💬</div>
+        <div class="tip-text">Ask <strong>clarifying questions</strong> if needed — shows engagement</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">✅</div>
+        <div class="tip-text">End with <strong>what you learned</strong> from each experience</div>
+      </div>
+    </div>
+
+    <!-- Fiche Candidat -->
+    <div class="fiche" id="fiche"></div>
+
+    <button class="gen-btn" id="btnGen" onclick="generateFiche()">🎤 Generate Profile & Start Interview</button>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right">
+    <div class="chat-header">
+      <div class="chat-header-left">
+        <div class="chat-av">🎤</div>
+        <div>
+          <div class="chat-title">AI HR Interviewer</div>
+          <div class="chat-subtitle">Professional Mock Interview Session</div>
+        </div>
+      </div>
+      <div class="status-pill idle" id="statusPill">
+        <div class="status-dot"></div>
+        <span id="statusText">Ready</span>
+      </div>
+    </div>
+
+    <div class="pbody">
+      <div class="chatbox" id="chatBox">
+        <div class="msg ai">
+          <div class="mav">🎤</div>
+          <div class="mbub">Welcome! I'm your <strong>AI HR Interviewer</strong> — trained on professional interview methodologies.<br><br>
+          I'll conduct a structured interview across <strong>5 stages</strong>: Ice Breaker → Behavioral → Technical → Situational → Wrap-Up.<br><br>
+          After each of your answers, I'll give you <strong>instant feedback</strong> and then continue with the next question.<br><br>
+          Click <strong>"Generate Profile & Start Interview"</strong> on the left to begin your session.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-controls">
+      <div class="msg-counter" id="msgCounter"></div>
+      <button class="end-btn" id="btnEnd" onclick="endInterview()">📊 End Interview & Get Full Evaluation</button>
+      <div class="chat-inp">
+        <textarea id="chatInput" placeholder="Type your answer here... (Enter to send, Shift+Enter for new line)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
+        <button class="send-btn" id="btnSend" onclick="sendMsg()" disabled>➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EVALUATION MODAL -->
+<div class="eval-modal-overlay" id="evalModal">
+  <div class="eval-modal">
+    <div class="eval-header">
+      <button class="eval-close" onclick="closeEvalModal()">✕</button>
+      <div class="eval-verdict-badge" id="verdictBadge">–</div>
+      <div class="eval-score-ring">
+        <svg width="100" height="100" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="8"/>
+          <circle id="scoreCircle" cx="50" cy="50" r="42" fill="none" stroke="#ef4444" stroke-width="8"
+            stroke-dasharray="263.9" stroke-dashoffset="263.9" stroke-linecap="round" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,1,.4,1)"/>
+        </svg>
+        <div class="eval-score-text">
+          <div class="eval-score-num" id="evalScoreNum">0</div>
+          <div class="eval-score-lbl">Score</div>
+        </div>
+      </div>
+      <div class="eval-title">Interview Evaluation Report</div>
+      <div class="eval-subtitle" id="evalSubtitle">Session Complete</div>
+    </div>
+
+    <div class="eval-body">
+      <!-- Summary -->
+      <div class="eval-summary-text" id="evalSummaryText"></div>
+
+      <!-- Skill Bars -->
+      <div class="skill-bars-section">
+        <div class="section-title">📊 Competency Breakdown</div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label">
+            <span class="skill-bar-name">💬 Communication</span>
+            <span class="skill-bar-score" id="scoreComm">-</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" id="barComm" style="background:linear-gradient(90deg,#6366f1,#8b5cf6)"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label">
+            <span class="skill-bar-name">🔧 Technical Knowledge</span>
+            <span class="skill-bar-score" id="scoreTech">-</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" id="barTech" style="background:linear-gradient(90deg,#ef4444,#fb7185)"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label">
+            <span class="skill-bar-name">🧠 Problem Solving</span>
+            <span class="skill-bar-score" id="scorePS">-</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" id="barPS" style="background:linear-gradient(90deg,#f59e0b,#fbbf24)"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label">
+            <span class="skill-bar-name">🤝 Cultural Fit</span>
+            <span class="skill-bar-score" id="scoreCF">-</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" id="barCF" style="background:linear-gradient(90deg,#10b981,#34d399)"></div></div>
+        </div>
+        <div class="skill-bar-row">
+          <div class="skill-bar-label">
+            <span class="skill-bar-name">⭐ STAR Method Usage</span>
+            <span class="skill-bar-score" id="scoreStar">-</span>
+          </div>
+          <div class="skill-bar-track"><div class="skill-bar-fill" id="barStar" style="background:linear-gradient(90deg,#ec4899,#f472b6)"></div></div>
+        </div>
+      </div>
+
+      <!-- Strengths & Weaknesses -->
+      <div class="sw-grid">
+        <div class="sw-card strengths">
+          <div class="sw-card-title">✅ Strengths</div>
+          <div id="evalStrengths"></div>
+        </div>
+        <div class="sw-card weaknesses">
+          <div class="sw-card-title">⚠️ Areas to Improve</div>
+          <div id="evalWeaknesses"></div>
+        </div>
+      </div>
+
+      <!-- Action Plan -->
+      <div class="action-plan">
+        <div class="section-title">🚀 Your Personal Action Plan</div>
+        <div id="evalActionPlan"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="eval-actions">
+        <button class="eval-action-btn secondary" onclick="closeEvalModal()">← Review Interview</button>
+        <button class="eval-action-btn primary" onclick="restartInterview()">🔄 New Interview Session</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const NxCareer = {
+  saveModule(id, data) {
+    const career = JSON.parse(localStorage.getItem('nx_career_data') || '{}');
+    career['module' + id] = { ...data, savedAt: new Date().toISOString() };
+    if (!career.completedModules) career.completedModules = [];
+    if (!career.completedModules.includes(id)) career.completedModules.push(id);
+    localStorage.setItem('nx_career_data', JSON.stringify(career));
+  },
+  getAll() { return JSON.parse(localStorage.getItem('nx_career_data') || '{}'); },
+  isComplete(id) { return (this.getAll().completedModules || []).includes(id); },
+  getModule(id) { return this.getAll()['module' + id] || null; },
+  backToDashboard() {
+    const fromDash = localStorage.getItem('nx_from_dashboard') === 'true';
+    const s = JSON.parse(localStorage.getItem('nx_session') || 'null');
+    const isPro = s?.plan === 'pro' || s?.plan === 'enterprise';
+    if (fromDash || isPro) {
+      localStorage.removeItem('nx_from_dashboard');
+      window.location.href = 'pro-dashboard.html';
+    } else {
+      window.location.href = 'tools.html';
+    }
+  }
+};
+
+const GEMINI_API_KEY = 'AIzaSyC-iEceNhSZ-h1O_4KRDJvai-43dePmP7Y';
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+
+let chatCtx = [], baseCV = null, profileData = null, onboardingData = null, ficheData = null;
+let msgCount = 0, currentStage = 0, interviewActive = false;
+
+// Interview stage thresholds (cumulative messages to advance stage)
+const STAGE_THRESHOLDS = [2, 5, 8, 11, 13];
+
+window.onload = () => {
+  try { baseCV = JSON.parse(localStorage.getItem('nexaCV') || 'null'); } catch(e){}
+  try { profileData = JSON.parse(localStorage.getItem('nx_profile_data') || 'null'); } catch(e){}
+  try { onboardingData = JSON.parse(localStorage.getItem('nx_onboarding_data') || 'null'); } catch(e){}
+
+  const hasCV = baseCV && (baseCV.jt || baseCV.skills);
+  const hasProfile = profileData && profileData.jobTitle;
+  const hasOnboard = onboardingData && onboardingData.targetRole;
+
+  if(!hasCV && !hasProfile && !hasOnboard) {
+    document.getElementById('btnGen').disabled = true;
+    alert("Please build your CV or set up your Profile first.");
+  }
+
+  const backBtn = document.getElementById('backBtn');
+  const fromDash = localStorage.getItem('nx_from_dashboard') === 'true';
+  const s = JSON.parse(localStorage.getItem('nx_session') || 'null');
+  if (fromDash || s?.plan === 'pro' || s?.plan === 'enterprise') {
+    backBtn.innerHTML = '&#8592; Dashboard';
+  }
+};
+
+function getCVText() {
+  let t = '';
+  if (baseCV) {
+    t += 'Name: ' + (baseCV.fn||'') + ' ' + (baseCV.ln||'');
+    t += '\nJob Title: ' + (baseCV.jt||'');
+    t += '\nSummary: ' + (baseCV.su||'');
+    t += '\nSkills: ' + (baseCV.skills||[]).join(', ');
+    t += '\nLanguages: ' + (baseCV.langs||'');
+    t += '\nCertifications: ' + (baseCV.certs||'');
+    if (baseCV.exp) t += '\nExperience: ' + JSON.stringify(baseCV.exp);
+    if (baseCV.edu) t += '\nEducation: ' + JSON.stringify(baseCV.edu);
+  }
+  if (profileData) {
+    if (profileData.fullName) t += '\nFull Name: ' + profileData.fullName;
+    if (profileData.jobTitle) t += '\nTarget Job: ' + profileData.jobTitle;
+    if (profileData.experience) t += '\nYears of Experience: ' + profileData.experience;
+    if (profileData.skills) t += '\nSkills: ' + profileData.skills;
+    if (profileData.education) t += '\nEducation: ' + profileData.education;
+  }
+  if (onboardingData) {
+    if (onboardingData.targetRole) t += '\nTarget Role: ' + onboardingData.targetRole;
+    if (onboardingData.experienceLevel) t += '\nLevel: ' + onboardingData.experienceLevel;
+    if (onboardingData.industry) t += '\nIndustry: ' + onboardingData.industry;
+  }
+  return t;
+}
+
+async function fetchAI(messages, jsonMode=false, operationType='chat_message') {
+  if (operationType !== 'none' && typeof NexaTokens !== 'undefined') {
+    if (!NexaTokens.check(operationType)) throw new Error('TOKEN_LIMIT');
+  }
+
+  let prompt = "";
+  messages.forEach(m => {
+    const role = m.role === 'system' ? 'SYSTEM' : m.role === 'user' ? 'USER' : 'AI';
+    prompt += `[${role}]: ${m.content}\n\n`;
+  });
+  if (jsonMode) prompt += "\nResponse must be valid JSON only, no markdown.";
+
+  try {
+    const payload = { contents: [{ parts: [{ text: prompt }] }] };
+    if (jsonMode) payload.generationConfig = { responseMimeType: "application/json" };
+    const res = await fetch(GEMINI_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.error) {
+      throw new Error(`API Error ${data.error.code}: ${data.error.message}`);
+    }
+    if (!data.candidates || !data.candidates[0]) {
+      throw new Error("No candidates returned from Gemini API.");
+    }
+    const text = data.candidates[0].content.parts[0].text;
+    if (operationType !== 'none' && typeof NexaTokens !== 'undefined') NexaTokens.consume(operationType);
+    return text;
+  } catch (geminiError) {
+    if (geminiError.message === 'TOKEN_LIMIT') throw geminiError;
+    console.warn("Gemini API call failed, falling back to DeepSeek: ", geminiError);
+
+    try {
+      const deepseekMsgs = messages.map(m => {
+        let role = m.role;
+        if (role === 'model' || role === 'ai' || role === 'assistant') role = 'assistant';
+        if (role === 'system') role = 'system';
+        if (role === 'user') role = 'user';
+        return { role: role, content: m.content };
+      });
+      if (jsonMode && deepseekMsgs.length > 0 && deepseekMsgs[0].role === 'system') {
+        deepseekMsgs[0].content += "\nResponse must be valid JSON.";
+      }
+      const res = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json', 
+          'Authorization': 'Bearer sk-f848439efe7943c0801343d0e9de4def' 
+        },
+        body: JSON.stringify({ 
+          model: 'deepseek-chat', 
+          messages: deepseekMsgs, 
+          temperature: jsonMode ? 0.2 : 0.7, 
+          max_tokens: 1500 
+        })
+      });
+      if (!res.ok) {
+        throw new Error(`DeepSeek HTTP Error ${res.status}`);
+      }
+      const data = await res.json();
+      if (data.error) {
+        throw new Error(`DeepSeek API Error: ${data.error.message}`);
+      }
+      const text = data.choices[0].message.content;
+      if (operationType !== 'none' && typeof NexaTokens !== 'undefined') NexaTokens.consume(operationType);
+      return text;
+    } catch (deepseekError) {
+      console.error("DeepSeek API call also failed: ", deepseekError);
+      alert(`AI Error:\n- Gemini: ${geminiError.message}\n- DeepSeek: ${deepseekError.message}`);
+      return null;
+    }
+  }
+}
+
+function formatAI(t){
+  return t
+    .replace(/### (.+)/g,'<h3>$1</h3>')
+    .replace(/#### (.+)/g,'<h4>$1</h4>')
+    .replace(/\*\*\*(.+?)\*\*\*/g,'<strong><em>$1</em></strong>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,'<em>$1</em>')
+    .replace(/^[-•]\s+(.+)/gm,'<ul><li>$1</li></ul>')
+    .replace(/<\/ul>\s*<ul>/g,'')
+    // Feedback notes: lines starting with ✅ or 👍
+    .replace(/(?:✅|👍)\s*\*?\*?([^<\n]+)\*?\*?/g,'<div class="feedback-note"><strong>✅ Feedback:</strong> $1</div>')
+    // Next question: lines starting with ❓
+    .replace(/❓\s*(.+)/g,'<div class="next-q">❓ $1</div>')
+    .replace(/\n{2,}/g,'<br><br>')
+    .replace(/\n/g,'<br>');
+}
+
+function addMsg(text, isUser){
+  const box = document.getElementById('chatBox');
+  const d = document.createElement('div');
+  d.className = 'msg ' + (isUser ? 'user' : 'ai');
+  const content = isUser ? text.replace(/</g,'&lt;') : formatAI(text);
+  d.innerHTML = '<div class="mav">' + (isUser ? '👤' : '🎤') + '</div><div class="mbub">' + content + '</div>';
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+function addTyping() {
+  const box = document.getElementById('chatBox');
+  const d = document.createElement('div');
+  d.className = 'msg ai';
+  d.id = 'typingMsg';
+  d.innerHTML = '<div class="mav">🎤</div><div class="mbub"><div class="typing-dots"><span></span><span></span><span></span></div></div>';
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  return d;
+}
+
+function setStatus(text, active) {
+  const pill = document.getElementById('statusPill');
+  const txt = document.getElementById('statusText');
+  txt.textContent = text;
+  if (active) {
+    pill.classList.remove('idle');
+  } else {
+    pill.classList.add('idle');
+  }
+}
+
+function updateStage() {
+  // Determine current stage based on message count
+  let stage = 0;
+  for (let i = 0; i < STAGE_THRESHOLDS.length; i++) {
+    if (msgCount >= STAGE_THRESHOLDS[i]) stage = i + 1;
+  }
+  stage = Math.min(stage, 4);
+
+  if (stage !== currentStage) {
+    // Mark previous stage as done
+    for (let i = 0; i < stage; i++) {
+      const el = document.getElementById('stage-' + i);
+      if (el) { el.className = 'stage-item done'; el.querySelector('.stage-dot').textContent = '✓'; }
+    }
+    currentStage = stage;
+    // Mark current as active
+    const current = document.getElementById('stage-' + currentStage);
+    if (current) current.className = 'stage-item active';
+  }
+}
+
+function updateMsgCounter() {
+  const counter = document.getElementById('msgCounter');
+  counter.textContent = msgCount > 0 ? `${msgCount} response${msgCount > 1 ? 's' : ''} recorded` : '';
+}
+
+async function generateFiche() {
+  const btn = document.getElementById('btnGen');
+  btn.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px"></span> Preparing your profile...';
+  btn.disabled = true;
+  setStatus('Generating...', true);
+
+  const prompt = [{role:'system',content:`You are an expert HR consultant. Generate a professional candidate profile for a mock interview based on this CV/profile data.
+Return ONLY valid JSON (no markdown blocks):
+{
+  "name":"string",
+  "role":"string",
+  "domain":"string",
+  "experience_level":"Junior|Mid|Senior|Expert",
+  "years_experience": number,
+  "key_strengths":["str","str","str"],
+  "areas_to_probe":["str","str","str"],
+  "profile_summary":"2-3 sentence professional summary",
+  "readiness_score": 0-100,
+  "industry_context":"brief industry context for interviewer"
+}
+
+CANDIDATE DATA:
+${getCVText()}`}];
+
+  try {
+    const reply = await fetchAI(prompt, true, 'mock_interview');
+    if(!reply){ alert("Error connecting. Try again."); btn.disabled=false; btn.innerHTML='🎤 Generate Profile & Start Interview'; setStatus('Ready', false); return; }
+
+    ficheData = JSON.parse(reply.replace(/```json/g,'').replace(/```/g,'').trim());
+    renderFiche(ficheData);
+    await startInterview(ficheData);
+    btn.innerHTML = '🔄 Restart Interview';
+    btn.disabled = false;
+    btn.onclick = restartInterview;
+  } catch(e){
+    if (e.message !== 'TOKEN_LIMIT') alert("Error preparing interview. Please try again.");
+    btn.disabled = false;
+    btn.innerHTML = '🎤 Generate Profile & Start Interview';
+    setStatus('Ready', false);
+  }
+}
+
+function renderFiche(d) {
+  const el = document.getElementById('fiche');
+  el.style.display = 'block';
+  el.innerHTML = `
+    <div class="fiche-header">
+      <div class="fiche-avatar">${(d.name||'?').charAt(0).toUpperCase()}</div>
+      <div>
+        <div class="fiche-name">${d.name||'Candidate'}</div>
+        <div class="fiche-role">${d.role||''} · ${d.domain||''}</div>
+      </div>
+    </div>
+    <div class="fiche-section"><h5>📋 Profile</h5><p>${d.profile_summary||''}</p></div>
+    <div class="fiche-section"><h5>⚡ Level</h5><p>${d.experience_level||'N/A'} ${d.years_experience ? '· ' + d.years_experience + ' years exp.' : ''}</p></div>
+    <div class="fiche-section"><h5>💪 Strengths</h5><div class="fiche-tags">${(d.key_strengths||[]).map(s=>'<span class="fiche-tag">'+s+'</span>').join('')}</div></div>
+    <div class="fiche-section"><h5>🔍 Areas to Probe</h5><div class="fiche-tags">${(d.areas_to_probe||[]).map(s=>'<span class="fiche-tag" style="border-color:rgba(245,158,11,.3);color:#fbbf24;background:rgba(245,158,11,.1)">'+s+'</span>').join('')}</div></div>
+    <div class="readiness-bar-wrap">
+      <div class="readiness-label">Interview Readiness <span>${d.readiness_score||0}%</span></div>
+      <div class="readiness-bar"><div class="readiness-fill" id="readinessFill" style="width:0"></div></div>
+    </div>`;
+  // Animate readiness bar
+  setTimeout(() => {
+    const fill = document.getElementById('readinessFill');
+    if(fill) fill.style.width = (d.readiness_score||0) + '%';
+  }, 400);
+}
+
+async function startInterview(fiche) {
+  document.getElementById('btnSend').disabled = false;
+  document.getElementById('chatBox').innerHTML = '';
+  interviewActive = true;
+  msgCount = 0;
+  currentStage = 0;
+  updateMsgCounter();
+
+  // Reset all stages to pending first
+  for (let i = 1; i < 5; i++) {
+    const el = document.getElementById('stage-' + i);
+    if (el) { el.className = 'stage-item pending'; el.querySelector('.stage-dot').textContent = (i+1).toString(); }
+  }
+  document.getElementById('stage-0').className = 'stage-item active';
+  document.getElementById('stage-0').querySelector('.stage-dot').textContent = '1';
+
+  setStatus('Live Session', true);
+
+  const systemPrompt = `You are **Sarah**, a Senior HR Manager with 15 years of experience at top-tier companies. You are conducting a professional mock job interview for NexaRise platform.
+
+CANDIDATE PROFILE:
+- Name: ${fiche.name}
+- Role: ${fiche.role}  
+- Domain: ${fiche.domain}
+- Level: ${fiche.experience_level} (${fiche.years_experience || 'N/A'} years)
+- Strengths: ${(fiche.key_strengths||[]).join(', ')}
+- Areas to probe: ${(fiche.areas_to_probe||[]).join(', ')}
+- Industry context: ${fiche.industry_context || 'N/A'}
+
+INTERVIEW STRUCTURE (follow this STRICTLY):
+Stage 1 - Ice Breaker (2 exchanges): Warm welcome, "Tell me about yourself", background overview
+Stage 2 - Behavioral (3 exchanges): Use STAR method — ask for specific past situations/actions/results
+Stage 3 - Technical/Competency (2-3 exchanges): Domain-specific depth questions
+Stage 4 - Situational (2 exchanges): "What would you do if..." scenarios
+Stage 5 - Wrap-Up (1-2 exchanges): Invite candidate questions, close professionally
+
+CRITICAL RULES — Follow EVERY rule:
+1. Ask EXACTLY ONE question per message — never two
+2. After each answer: Give a SHORT feedback comment starting with ✅, then ask next question starting with ❓
+3. Use STAR probing: if answer lacks Situation/Task/Action/Result, ask a follow-up
+4. Be warm but professional — like a real senior recruiter on a screening call
+5. Track answer quality mentally — note strong vs weak responses
+6. NEVER repeat a question already asked
+7. Respond in the SAME LANGUAGE the candidate writes in
+8. If the answer is vague, probe deeper with "Can you be more specific about..."
+9. Maintain interview realism — don't break character
+
+Start now: Warm introduction as Sarah, welcome the candidate, then ask your first Ice Breaker question.`;
+
+  chatCtx = [{role:'system', content: systemPrompt}];
+
+  const typing = addTyping();
+  try {
+    const reply = await fetchAI(chatCtx, false, 'none');
+    typing.remove();
+    if(reply) {
+      chatCtx.push({role:'assistant', content:reply});
+      addMsg(reply, false);
+      document.getElementById('btnEnd').style.display = 'flex';
+    }
+    setStatus('Your Turn', false);
+  } catch(e) {
+    typing.remove();
+    setStatus('Error', false);
+  }
+}
+
+async function sendMsg(){
+  const inp = document.getElementById('chatInput');
+  const text = inp.value.trim();
+  if(!text || !interviewActive) return;
+  inp.value = '';
+  addMsg(text, true);
+  chatCtx.push({role:'user', content:text});
+  msgCount++;
+  updateStage();
+  updateMsgCounter();
+
+  if(msgCount >= 4) document.getElementById('btnEnd').style.display = 'flex';
+
+  setStatus('Thinking...', true);
+  const typing = addTyping();
+  document.getElementById('btnSend').disabled = true;
+
+  try {
+    const reply = await fetchAI(chatCtx, false, 'chat_message');
+    typing.remove();
+    document.getElementById('btnSend').disabled = false;
+    setStatus('Your Turn', false);
+    if(reply) {
+      addMsg(reply, false);
+      chatCtx.push({role:'assistant', content:reply});
+    } else {
+      addMsg("Connection error. Please try again.", false);
+    }
+  } catch(err) {
+    typing.remove();
+    document.getElementById('btnSend').disabled = false;
+    setStatus('Error', false);
+    if (err.message === 'TOKEN_LIMIT') {
+      addMsg("⚠️ Token limit reached. Contact admin@nexarise.com to upgrade to Pro and get unlimited access.", false);
+    } else {
+      addMsg("Connection error. Please try again.", false);
+    }
+  }
+}
+
+async function endInterview(){
+  const btn = document.getElementById('btnEnd');
+  btn.innerHTML = '<span style="display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;margin-right:6px"></span> Evaluating...';
+  btn.disabled = true;
+  setStatus('Evaluating...', true);
+
+  // Mark all stages as done
+  for (let i = 0; i <= 4; i++) {
+    const el = document.getElementById('stage-' + i);
+    if (el) { el.className = 'stage-item done'; el.querySelector('.stage-dot').textContent = '✓'; }
+  }
+
+  const evalPrompt = [...chatCtx, {role:'system', content:`You are now generating the final evaluation report for this mock interview.
+Analyze ALL candidate answers and return ONLY valid JSON (no markdown):
+{
+  "overall_score": 0-100,
+  "communication": 0-10,
+  "technical_knowledge": 0-10,
+  "problem_solving": 0-10,
+  "cultural_fit": 0-10,
+  "star_method_usage": 0-10,
+  "strengths": ["specific strength 1", "specific strength 2", "specific strength 3"],
+  "weaknesses": ["specific area 1", "specific area 2", "specific area 3"],
+  "verdict": "Hire|Maybe|No Hire",
+  "summary": "3-4 sentence professional HR summary of the candidate performance",
+  "action_plan": [
+    {"title": "action title", "description": "specific actionable advice"},
+    {"title": "action title", "description": "specific actionable advice"},
+    {"title": "action title", "description": "specific actionable advice"}
+  ]
+}`}];
+
+  try {
+    const reply = await fetchAI(evalPrompt, true, 'none');
+    btn.innerHTML = '📊 End Interview & Get Full Evaluation';
+    btn.disabled = false;
+    setStatus('Complete', false);
+    interviewActive = false;
+
+    if(!reply) { alert("Error getting evaluation."); return; }
+    const data = JSON.parse(reply.replace(/```json/g,'').replace(/```/g,'').trim());
+    showEvalModal(data);
+
+    NxCareer.saveModule(6, {
+      score: data.overall_score || 0,
+      verdict: data.verdict || '',
+      strengths: data.strengths || [],
+      weaknesses: data.weaknesses || [],
+      summary: data.summary || '',
+      details: data
+    });
+
+    const session = JSON.parse(localStorage.getItem('nx_session')||'null');
+    const subs = JSON.parse(localStorage.getItem('nx_tool_submissions')||'[]');
+    subs.push({
+      id: Date.now().toString(),
+      tool: 'mock-interview',
+      userName: session ? session.name : (baseCV?.fn ? baseCV.fn+' '+baseCV.ln : 'Unknown'),
+      userEmail: session ? session.email : (baseCV?.em||'unknown'),
+      timestamp: new Date().toISOString(),
+      cvText: JSON.stringify(data, null, 2),
+      fileName: 'Mock Interview: '+(ficheData?.domain||'General'),
+      report: {
+        score: data.overall_score||0,
+        strengths: data.strengths||[],
+        weaknesses: data.weaknesses||[],
+        improvements: (data.action_plan||[]).map(a => a.title)
+      }
+    });
+    localStorage.setItem('nx_tool_submissions', JSON.stringify(subs));
+  } catch(e) {
+    console.error("Evaluation error:", e);
+    alert("Error getting interview evaluation.");
+    btn.innerHTML = '📊 End Interview & Get Full Evaluation';
+    btn.disabled = false;
+    setStatus('Ready', false);
+  }
+}
+
+function showEvalModal(data) {
+  const modal = document.getElementById('evalModal');
+  modal.classList.add('visible');
+
+  // Verdict badge
+  const badge = document.getElementById('verdictBadge');
+  const verdict = data.verdict || 'Maybe';
+  badge.textContent = verdict === 'Hire' ? '🎉 ' + verdict : verdict === 'No Hire' ? '❌ ' + verdict : '🤔 ' + verdict;
+  badge.className = 'eval-verdict-badge ' + (verdict === 'Hire' ? 'verdict-hire' : verdict === 'No Hire' ? 'verdict-no' : 'verdict-maybe');
+
+  // Animated score ring
+  const score = data.overall_score || 0;
+  const circumference = 263.9;
+  const offset = circumference - (score / 100) * circumference;
+  const scoreColor = score >= 75 ? '#10b981' : score >= 50 ? '#f59e0b' : '#ef4444';
+  document.getElementById('evalScoreNum').textContent = score;
+  document.getElementById('evalScoreNum').style.color = scoreColor;
+  const circle = document.getElementById('scoreCircle');
+  circle.style.stroke = scoreColor;
+  setTimeout(() => { circle.style.strokeDashoffset = offset; }, 200);
+
+  document.getElementById('evalSubtitle').textContent = `${msgCount} questions answered · ${ficheData?.domain || 'General'} Interview`;
+  document.getElementById('evalSummaryText').textContent = data.summary || '';
+
+  // Skill bars
+  const bars = [
+    ['Comm', data.communication, 'barComm', 'scoreComm'],
+    ['Tech', data.technical_knowledge, 'barTech', 'scoreTech'],
+    ['PS', data.problem_solving, 'barPS', 'scorePS'],
+    ['CF', data.cultural_fit, 'barCF', 'scoreCF'],
+    ['Star', data.star_method_usage, 'barStar', 'scoreStar']
+  ];
+  bars.forEach(([_, val, barId, scoreId]) => {
+    document.getElementById(scoreId).textContent = (val||0) + '/10';
+    setTimeout(() => {
+      document.getElementById(barId).style.width = ((val||0) * 10) + '%';
+    }, 400);
+  });
+
+  // Strengths
+  const strengthsEl = document.getElementById('evalStrengths');
+  strengthsEl.innerHTML = (data.strengths||[]).map(s =>
+    `<div class="sw-item"><div class="sw-icon">✅</div><div>${s}</div></div>`
+  ).join('');
+
+  // Weaknesses
+  const weakEl = document.getElementById('evalWeaknesses');
+  weakEl.innerHTML = (data.weaknesses||[]).map(w =>
+    `<div class="sw-item"><div class="sw-icon">⚠️</div><div>${w}</div></div>`
+  ).join('');
+
+  // Action Plan
+  const apEl = document.getElementById('evalActionPlan');
+  apEl.innerHTML = (data.action_plan||[]).map((a, i) =>
+    `<div class="action-item">
+      <div class="action-num">${i+1}</div>
+      <div class="action-content">
+        <div class="action-title">${a.title}</div>
+        <div class="action-desc">${a.description}</div>
+      </div>
+    </div>`
+  ).join('');
+}
+
+function closeEvalModal() {
+  document.getElementById('evalModal').classList.remove('visible');
+}
+
+function restartInterview() {
+  closeEvalModal();
+  chatCtx = []; msgCount = 0; currentStage = 0; ficheData = null; interviewActive = false;
+  document.getElementById('chatBox').innerHTML = '<div class="msg ai"><div class="mav">🎤</div><div class="mbub">Ready for a new session! Click <strong>"Generate Profile & Start Interview"</strong> to begin.</div></div>';
+  document.getElementById('fiche').style.display = 'none';
+  document.getElementById('btnEnd').style.display = 'none';
+  document.getElementById('btnSend').disabled = true;
+  document.getElementById('msgCounter').textContent = '';
+  setStatus('Ready', false);
+  updateMsgCounter();
+  // Reset stages
+  for (let i = 0; i < 5; i++) {
+    const el = document.getElementById('stage-' + i);
+    if (el) {
+      el.className = i === 0 ? 'stage-item active' : 'stage-item pending';
+      el.querySelector('.stage-dot').textContent = (i+1).toString();
+    }
+  }
+  const btn = document.getElementById('btnGen');
+  btn.innerHTML = '🎤 Generate Profile & Start Interview';
+  btn.disabled = false;
+  btn.onclick = generateFiche;
+}
+
+// Particles
+const cvs=document.getElementById('cvs'),ctx2d=cvs.getContext('2d');let W,H,pts=[];
+function resize(){W=cvs.width=innerWidth;H=cvs.height=innerHeight;}resize();window.addEventListener('resize',resize);
+for(let i=0;i<45;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.5+.5,a:Math.random()*.2+.04});
+(function draw(){ctx2d.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx2d.beginPath();ctx2d.arc(p.x,p.y,p.r,0,Math.PI*2);ctx2d.fillStyle=`rgba(239,68,68,${p.a})`;ctx2d.fill();});requestAnimationFrame(draw);})();
+</script>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+<script src="token-system.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>

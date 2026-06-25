@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore NexaRise's complete suite of AI career tools. Resume builder, CV analyzer, mock interviews, skill assessments, career coaching and more.">
+  <meta name="keywords" content="AI career tools, resume builder, CV analyzer, mock interview, skill assessment, career coaching, job search tools">
+  <meta name="robots" content="index, follow">
+<title>NexaRise — My AI Tools</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#04040f}
+body{font-family:'Inter',sans-serif;background:var(--bg);min-height:100vh;color:#fff;overflow-x:hidden}
+
+/* ── CANVAS ── */
+#canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── ORBS ── */
+.orbs{position:fixed;inset:0;z-index:1;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(100px)}
+.o1{width:700px;height:700px;background:radial-gradient(circle,rgba(99,102,241,.18),transparent 70%);top:-200px;left:-200px;animation:f1 14s ease-in-out infinite}
+.o2{width:600px;height:600px;background:radial-gradient(circle,rgba(139,92,246,.14),transparent 70%);bottom:-150px;right:-150px;animation:f2 16s ease-in-out infinite}
+@keyframes f1{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,40px)}}
+@keyframes f2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-50px)}}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 52px;
+  background:rgba(4,4,15,.7);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  backdrop-filter:blur(32px);
+  -webkit-backdrop-filter:blur(32px)
+}
+.nav-logo{
+  font-size:1.3rem;font-weight:900;letter-spacing:-1px;
+  background:linear-gradient(135deg,#fff 30%,#a78bfa);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  display:flex;align-items:center;gap:10px
+}
+.nav-logo-icon{
+  width:32px;height:32px;border-radius:10px;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6);
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;
+  box-shadow:0 4px 16px rgba(99,102,241,.5)
+}
+.nav-right{display:flex;align-items:center;gap:14px}
+.user-pill{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:50px;padding:6px 16px 6px 8px;
+  transition:all .3s
+}
+.user-pill:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+.avatar{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,#6366f1,#a78bfa);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:700;color:#fff;
+  box-shadow:0 0 16px rgba(99,102,241,.5)
+}
+.uname{font-size:.8rem;font-weight:500;color:rgba(255,255,255,.65)}
+.btn-out{
+  background:transparent;border:1px solid rgba(255,255,255,.08);
+  color:rgba(255,255,255,.3);padding:7px 18px;
+  border-radius:50px;font-family:'Inter',sans-serif;font-size:.75rem;
+  cursor:pointer;transition:all .3s;letter-spacing:.4px
+}
+.btn-out:hover{border-color:rgba(239,68,68,.4);color:#f87171;background:rgba(239,68,68,.06)}
+
+/* ── MAIN ── */
+main{position:relative;z-index:2;padding:64px 40px 100px;max-width:1700px;margin:0 auto}
+
+/* ── GROUPS ROW ── */
+.groups-row{
+  display:flex;gap:0;align-items:stretch
+}
+.groups-row .tool-group{flex:1;min-width:0}
+.groups-row .flow-connector-v{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0 8px;min-width:60px;position:relative
+}
+.flow-v-line{width:1px;flex:1;background:linear-gradient(180deg,rgba(99,102,241,.3),rgba(245,158,11,.3))}
+.flow-v-pill{
+  writing-mode:vertical-lr;text-orientation:mixed;
+  background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);
+  border-radius:50px;padding:14px 8px;
+  font-size:.68rem;font-weight:700;color:#a78bfa;
+  white-space:nowrap;
+  animation:flowPulse 2s ease-in-out infinite
+}
+.flow-v-pill .arrow-flow{display:inline-block;animation:arrowBounceV 1.5s ease-in-out infinite}
+@keyframes arrowBounceV{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+
+/* ── HEADER ── */
+.hdr{margin-bottom:64px;animation:hdrIn .8s cubic-bezier(.2,1,.4,1) both}
+@keyframes hdrIn{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.hdr-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);
+  border-radius:50px;padding:6px 18px;
+  font-size:.7rem;font-weight:700;color:#a78bfa;
+  letter-spacing:2.5px;text-transform:uppercase;margin-bottom:20px
+}
+.tag-dot{width:5px;height:5px;border-radius:50%;background:#a78bfa;animation:blk 1.5s ease-in-out infinite}
+@keyframes blk{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.5)}}
+.hdr-title{font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:900;letter-spacing:-2px;line-height:1.15;margin-bottom:12px}
+.hdr-title span{
+  background:linear-gradient(135deg,#6366f1,#a78bfa 50%,#06b6d4);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+}
+.hdr-sub{font-size:.93rem;color:rgba(255,255,255,.38);max-width:460px;line-height:1.7}
+
+/* ── GRID ── */
+.grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+  perspective:1200px
+}
+
+/* ── CARD ── */
+.card{
+  background:rgba(255,255,255,.035);
+  border-radius:26px;
+  padding:34px;
+  position:relative;overflow:hidden;
+  cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.2,1,.3,1),box-shadow .5s,border-color .4s;
+  border:1px solid rgba(255,255,255,.07);
+  animation:cardIn .7s cubic-bezier(.2,1,.3,1) both
+}
+.card:nth-child(1){animation-delay:.05s}.card:nth-child(2){animation-delay:.1s}.card:nth-child(3){animation-delay:.15s}
+.card:nth-child(4){animation-delay:.2s}.card:nth-child(5){animation-delay:.25s}.card:nth-child(6){animation-delay:.3s}
+@keyframes cardIn{from{opacity:0;transform:translateY(30px) rotateX(8deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+
+/* Gradient sweep BG */
+.card::before{
+  content:'';position:absolute;inset:0;border-radius:26px;
+  background:var(--c-glow);
+  opacity:0;transition:opacity .5s
+}
+/* Glow border on hover */
+.card::after{
+  content:'';position:absolute;inset:-1px;border-radius:27px;z-index:-1;
+  background:var(--c-border);
+  opacity:0;transition:opacity .5s
+}
+
+.card:hover{
+  transform:translateY(-12px) rotateX(4deg) rotateY(-2deg);
+  box-shadow:var(--c-shadow);
+  border-color:transparent
+}
+.card:hover::before{opacity:1}
+.card:hover::after{opacity:1}
+
+/* Shimmer */
+.card .shimmer{
+  position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);
+  transform:skewX(-20deg);transition:left .6s ease
+}
+.card:hover .shimmer{left:160%}
+
+/* Spotlight */
+.card .spot{
+  position:absolute;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,var(--c-spot) 0%,transparent 70%);
+  pointer-events:none;opacity:0;transition:opacity .3s;transform:translate(-50%,-50%);
+  top:0;left:0
+}
+.card:hover .spot{opacity:1}
+
+/* ── CARD CONTENT ── */
+.ctop{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:26px;position:relative;z-index:2}
+.cicon{
+  width:60px;height:60px;border-radius:18px;
+  background:var(--c-grad);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;
+  box-shadow:var(--c-ico-shadow);
+  transition:transform .4s cubic-bezier(.2,1.4,.4,1),box-shadow .4s;
+  transform-style:preserve-3d
+}
+.card:hover .cicon{
+  transform:translateZ(20px) scale(1.1) rotate(-5deg);
+  box-shadow:var(--c-ico-shadow-hover)
+}
+.cbadge{
+  font-size:.63rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+  padding:5px 13px;border-radius:50px;
+  background:var(--b-bg);color:var(--b-color);border:1px solid var(--b-border)
+}
+.cname{font-size:1.08rem;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:-.3px;position:relative;z-index:2;transition:transform .4s}
+.card:hover .cname{transform:translateZ(8px)}
+.cdesc{font-size:.83rem;color:rgba(255,255,255,.38);line-height:1.7;margin-bottom:26px;position:relative;z-index:2}
+.cfoot{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.ccta{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:600;color:rgba(255,255,255,.4);
+  transition:all .3s
+}
+.arrow{display:inline-block;transition:transform .3s}
+.card:hover .ccta{color:#fff}
+.card:hover .arrow{transform:translateX(5px)}
+.cstatus{font-size:.68rem;color:rgba(255,255,255,.18);font-weight:500;text-transform:uppercase;letter-spacing:1px}
+
+/* Soon overlay */
+.card.soon{cursor:default}
+.card.soon .soon-veil{
+  position:absolute;inset:0;border-radius:26px;
+  background:rgba(4,4,15,.6);
+  backdrop-filter:blur(3px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .3s;z-index:10
+}
+.card.soon:hover .soon-veil{opacity:1}
+.soon-veil-text{font-size:.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3)}
+
+/* ── COLOR TOKENS PER CARD ── */
+.cv {
+  --c-grad:linear-gradient(135deg,#6366f1,#8b5cf6);
+  --c-glow:linear-gradient(135deg,rgba(99,102,241,.1),rgba(139,92,246,.06));
+  --c-border:linear-gradient(135deg,rgba(99,102,241,.5),rgba(139,92,246,.3));
+  --c-shadow:0 24px 60px rgba(99,102,241,.25),0 0 0 1px rgba(99,102,241,.2);
+  --c-ico-shadow:0 8px 24px rgba(99,102,241,.5);
+  --c-ico-shadow-hover:0 12px 40px rgba(99,102,241,.7);
+  --c-spot:rgba(99,102,241,.12);
+  --b-bg:rgba(16,185,129,.1);--b-color:#34d399;--b-border:rgba(16,185,129,.25)
+}
+.letter {
+  --c-grad:linear-gradient(135deg,#06b6d4,#0ea5e9);
+  --c-glow:linear-gradient(135deg,rgba(6,182,212,.1),rgba(14,165,233,.05));
+  --c-border:linear-gradient(135deg,rgba(6,182,212,.5),rgba(14,165,233,.3));
+  --c-shadow:0 24px 60px rgba(6,182,212,.2),0 0 0 1px rgba(6,182,212,.15);
+  --c-ico-shadow:0 8px 24px rgba(6,182,212,.5);
+  --c-ico-shadow-hover:0 12px 40px rgba(6,182,212,.7);
+  --c-spot:rgba(6,182,212,.12);
+  --b-bg:rgba(255,255,255,.05);--b-color:rgba(255,255,255,.28);--b-border:rgba(255,255,255,.08)
+}
+.jobs {
+  --c-grad:linear-gradient(135deg,#10b981,#059669);
+  --c-glow:linear-gradient(135deg,rgba(16,185,129,.1),rgba(5,150,105,.05));
+  --c-border:linear-gradient(135deg,rgba(16,185,129,.5),rgba(5,150,105,.3));
+  --c-shadow:0 24px 60px rgba(16,185,129,.2),0 0 0 1px rgba(16,185,129,.15);
+  --c-ico-shadow:0 8px 24px rgba(16,185,129,.5);
+  --c-ico-shadow-hover:0 12px 40px rgba(16,185,129,.7);
+  --c-spot:rgba(16,185,129,.12);
+  --b-bg:rgba(255,255,255,.05);--b-color:rgba(255,255,255,.28);--b-border:rgba(255,255,255,.08)
+}
+.skills {
+  --c-grad:linear-gradient(135deg,#f59e0b,#d97706);
+  --c-glow:linear-gradient(135deg,rgba(245,158,11,.1),rgba(217,119,6,.05));
+  --c-border:linear-gradient(135deg,rgba(245,158,11,.5),rgba(217,119,6,.3));
+  --c-shadow:0 24px 60px rgba(245,158,11,.2),0 0 0 1px rgba(245,158,11,.15);
+  --c-ico-shadow:0 8px 24px rgba(245,158,11,.5);
+  --c-ico-shadow-hover:0 12px 40px rgba(245,158,11,.7);
+  --c-spot:rgba(245,158,11,.12);
+  --b-bg:rgba(245,158,11,.1);--b-color:#fbbf24;--b-border:rgba(245,158,11,.25)
+}
+.profile {
+  --c-grad:linear-gradient(135deg,#ef4444,#dc2626);
+  --c-glow:linear-gradient(135deg,rgba(239,68,68,.1),rgba(220,38,38,.05));
+  --c-border:linear-gradient(135deg,rgba(239,68,68,.5),rgba(220,38,38,.3));
+  --c-shadow:0 24px 60px rgba(239,68,68,.2),0 0 0 1px rgba(239,68,68,.15);
+  --c-ico-shadow:0 8px 24px rgba(239,68,68,.5);
+  --c-ico-shadow-hover:0 12px 40px rgba(239,68,68,.7);
+  --c-spot:rgba(239,68,68,.12);
+  --b-bg:rgba(255,255,255,.05);--b-color:rgba(255,255,255,.28);--b-border:rgba(255,255,255,.08)
+}
+.career {
+  --c-grad:linear-gradient(135deg,#a78bfa,#7c3aed);
+  --c-glow:linear-gradient(135deg,rgba(167,139,250,.1),rgba(124,58,237,.05));
+  --c-border:linear-gradient(135deg,rgba(167,139,250,.5),rgba(124,58,237,.3));
+  --c-shadow:0 24px 60px rgba(167,139,250,.2),0 0 0 1px rgba(167,139,250,.15);
+  --c-ico-shadow:0 8px 24px rgba(167,139,250,.5);
+  --c-ico-shadow-hover:0 12px 40px rgba(167,139,250,.7);
+  --c-spot:rgba(167,139,250,.12);
+  --b-bg:rgba(245,158,11,.1);--b-color:#fbbf24;--b-border:rgba(245,158,11,.25)
+}
+
+/* ── BADGE FREE (green) ── */
+.badge-free{--b-bg:rgba(16,185,129,.1);--b-color:#34d399;--b-border:rgba(16,185,129,.25)}
+.badge-prem{--b-bg:rgba(245,158,11,.1);--b-color:#fbbf24;--b-border:rgba(245,158,11,.25)}
+.badge-soon{--b-bg:rgba(255,255,255,.04);--b-color:rgba(255,255,255,.25);--b-border:rgba(255,255,255,.07)}
+
+/* ── TOKEN COST BADGE on cards ── */
+.card-token-cost{
+  position:absolute;bottom:12px;right:14px;z-index:5;
+  display:flex;align-items:center;gap:4px;
+  font-size:.6rem;font-weight:700;color:rgba(255,255,255,.25);
+  letter-spacing:.5px;transition:all .3s;pointer-events:none
+}
+.card:hover .card-token-cost{color:rgba(167,139,250,.7)}
+.card-token-cost .tc-icon{font-size:.75rem}
+.card.pro-plan .card-token-cost{color:rgba(245,158,11,.5)}
+.card.pro-plan .card-token-cost .tc-icon{content:'👑'}
+
+/* ── TOOL GROUP ── */
+.tool-group{
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(99,102,241,.15);
+  border-radius:32px;
+  padding:28px;
+  position:relative;
+  overflow:hidden;
+  animation:groupIn .8s cubic-bezier(.2,1,.4,1) both;
+  animation-delay:.2s
+}
+.tool-group::before{
+  content:'';position:absolute;inset:-1px;border-radius:33px;
+  background:linear-gradient(135deg,rgba(99,102,241,.25),rgba(16,185,129,.15),rgba(6,182,212,.2));
+  z-index:-1;opacity:.6
+}
+.tool-group::after{
+  content:'';position:absolute;top:0;right:0;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(99,102,241,.06),transparent 70%);
+  pointer-events:none
+}
+@keyframes groupIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.tg-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:32px;padding-bottom:24px;
+  border-bottom:1px solid rgba(255,255,255,.06)
+}
+.tg-left{display:flex;align-items:center;gap:16px}
+.tg-icon{
+  width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(139,92,246,.1));
+  border:1px solid rgba(99,102,241,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;flex-shrink:0
+}
+.tg-title{font-size:1.2rem;font-weight:800;color:#fff;letter-spacing:-.3px;margin-bottom:4px}
+.tg-sub{font-size:.82rem;color:rgba(255,255,255,.4);line-height:1.5}
+.tg-badge{
+  font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;
+  padding:8px 18px;border-radius:50px;
+  background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(139,92,246,.1));
+  border:1px solid rgba(99,102,241,.3);
+  color:#a78bfa;white-space:nowrap
+}
+
+/* ── GROUP DESC ── */
+.tg-desc{
+  background:rgba(255,255,255,.02);
+  border:1px solid rgba(255,255,255,.05);
+  border-radius:14px;
+  padding:18px 22px;
+  margin-bottom:28px;
+  display:flex;flex-direction:column;gap:10px
+}
+.tg-desc p{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.7}
+.tg-desc-highlight{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.72rem;font-weight:700;color:#a78bfa;
+  background:rgba(99,102,241,.08);
+  border:1px solid rgba(99,102,241,.15);
+  border-radius:50px;padding:5px 14px
+}
+.tg-desc-highlight.orange{color:#fbbf24;background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.15)}
+.tg-features{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tg-feat{font-size:.7rem;font-weight:600;color:rgba(255,255,255,.35);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:5px 12px;display:flex;align-items:center;gap:5px}
+.tg-feat span{font-size:.85rem}
+
+/* ── FLOW CONNECTOR ── */
+.flow-connector{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  padding:24px 0;margin:0;
+  position:relative
+}
+.flow-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(99,102,241,.3),rgba(245,158,11,.3),transparent)}
+.flow-pill{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(99,102,241,.08);
+  border:1px solid rgba(99,102,241,.2);
+  border-radius:50px;padding:8px 20px;
+  font-size:.73rem;font-weight:700;color:#a78bfa;
+  white-space:nowrap;
+  animation:flowPulse 2s ease-in-out infinite
+}
+@keyframes flowPulse{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,.15)}50%{box-shadow:0 0 20px 4px rgba(99,102,241,.1)}}
+.flow-pill .arrow-flow{display:inline-block;animation:arrowBounce 1.5s ease-in-out infinite}
+@keyframes arrowBounce{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+
+/* ── CARD DETAIL TAG ── */
+.cdetail{
+  display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px;position:relative;z-index:2
+}
+.cdt{
+  font-size:.62rem;font-weight:600;padding:3px 8px;border-radius:6px;
+  display:inline-flex;align-items:center;gap:3px
+}
+.cdt.input{background:rgba(6,182,212,.08);color:rgba(6,182,212,.7);border:1px solid rgba(6,182,212,.15)}
+.cdt.output{background:rgba(16,185,129,.08);color:rgba(16,185,129,.7);border:1px solid rgba(16,185,129,.15)}
+.cdt.reads{background:rgba(245,158,11,.08);color:rgba(245,158,11,.7);border:1px solid rgba(245,158,11,.15)}
+
+/* ── RECOMMENDED TRAININGS ADS ── */
+.rec-section{margin-top:48px;animation:groupIn .8s cubic-bezier(.2,1,.4,1) both;animation-delay:.4s}
+.rec-section .tool-group{border-color:rgba(245,158,11,.2);background:rgba(245,158,11,.02)}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:18px}
+.rec-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:22px;
+  padding:26px;position:relative;overflow:hidden;cursor:default;
+  transition:all .4s cubic-bezier(.2,1,.3,1);animation:cardIn .7s cubic-bezier(.2,1,.3,1) both
+}
+.rec-card:hover{border-color:rgba(245,158,11,.3);transform:translateY(-6px);box-shadow:0 20px 50px rgba(245,158,11,.12)}
+.rec-shimmer{position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);transform:skewX(-20deg);transition:left .6s}
+.rec-card:hover .rec-shimmer{left:160%}
+.rec-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.rec-company{display:flex;align-items:center;gap:10px}
+.rec-company-avatar{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--org,#f59e0b),#d97706);display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:800;color:#fff;box-shadow:0 4px 16px rgba(245,158,11,.3)}
+.rec-company-name{font-size:.85rem;font-weight:700;color:#fff}
+.rec-company-sector{font-size:.68rem;color:rgba(255,255,255,.3)}
+.rec-match{text-align:center;padding:6px 14px;border-radius:14px;min-width:60px}
+.rec-match.high{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3)}
+.rec-match.mid{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3)}
+.rec-match.low{background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.3)}
+.rec-match-val{font-size:1.2rem;font-weight:900}
+.rec-match.high .rec-match-val{color:#34d399}
+.rec-match.mid .rec-match-val{color:#fbbf24}
+.rec-match.low .rec-match-val{color:#a78bfa}
+.rec-match-label{font-size:.58rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.3)}
+.rec-title{font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-.3px}
+.rec-desc{font-size:.78rem;color:rgba(255,255,255,.35);line-height:1.6;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rec-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.rec-badge{font-size:.63rem;font-weight:600;padding:4px 10px;border-radius:8px}
+.rec-badge.level{background:rgba(16,185,129,.1);color:#34d399;border:1px solid rgba(16,185,129,.2)}
+.rec-badge.format{background:rgba(6,182,212,.1);color:#67e8f9;border:1px solid rgba(6,182,212,.2)}
+.rec-badge.duration{background:rgba(99,102,241,.1);color:#a78bfa;border:1px solid rgba(99,102,241,.2)}
+.rec-badge.price{background:rgba(239,68,68,.08);color:#f87171;border:1px solid rgba(239,68,68,.15)}
+.rec-badge.free{background:rgba(16,185,129,.1);color:#34d399;border:1px solid rgba(16,185,129,.2)}
+.rec-badge.cert{background:rgba(245,158,11,.1);color:#fbbf24;border:1px solid rgba(245,158,11,.2)}
+.rec-reasons{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.rec-reasons-title{font-size:.7rem;font-weight:700;color:rgba(255,255,255,.45);margin-bottom:8px;text-transform:uppercase;letter-spacing:.8px}
+.rec-reason{font-size:.76rem;color:rgba(255,255,255,.5);padding:4px 0;display:flex;align-items:center;gap:6px;line-height:1.5}
+.rec-reason span{font-size:.9rem}
+.rec-skills{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+.rec-skill{font-size:.65rem;font-weight:600;padding:3px 9px;border-radius:6px;background:rgba(245,158,11,.08);color:rgba(245,158,11,.7);border:1px solid rgba(245,158,11,.15)}
+.rec-skill.more{background:rgba(255,255,255,.04);color:rgba(255,255,255,.3);border-color:rgba(255,255,255,.08)}
+.rec-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.05)}
+.rec-cta{display:flex;gap:6px}
+.rec-btn{font-size:.7rem;font-weight:600;padding:6px 14px;border-radius:10px;text-decoration:none;transition:all .3s;display:inline-flex;align-items:center;gap:4px}
+.rec-btn.phone{background:rgba(16,185,129,.1);color:#34d399;border:1px solid rgba(16,185,129,.2)}
+.rec-btn.phone:hover{background:rgba(16,185,129,.2)}
+.rec-btn.email{background:rgba(99,102,241,.1);color:#a78bfa;border:1px solid rgba(99,102,241,.2)}
+.rec-btn.email:hover{background:rgba(99,102,241,.2)}
+.rec-btn.web{background:rgba(6,182,212,.1);color:#67e8f9;border:1px solid rgba(6,182,212,.2)}
+.rec-btn.web:hover{background:rgba(6,182,212,.2)}
+.rec-verified{font-size:.65rem;color:rgba(255,255,255,.3)}
+.btn-trainer-link{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);color:#fbbf24;padding:7px 18px;border-radius:50px;font-family:'Inter',sans-serif;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .3s;text-decoration:none;letter-spacing:.3px}
+.btn-trainer-link:hover{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.4)}
+
+/* ── AI COACH CHAT BUTTON ── */
+.rec-btn.coach{background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(236,72,153,.1));color:#c4b5fd;border:1px solid rgba(167,139,250,.3);font-family:'Inter',sans-serif;cursor:pointer;font-weight:700;animation:coachPulse 2s ease-in-out infinite}
+.rec-btn.coach:hover{background:linear-gradient(135deg,rgba(167,139,250,.3),rgba(236,72,153,.2));color:#fff;box-shadow:0 4px 18px rgba(167,139,250,.3);transform:translateY(-1px)}
+@keyframes coachPulse{0%,100%{box-shadow:0 0 0 0 rgba(167,139,250,.2)}50%{box-shadow:0 0 12px 3px rgba(167,139,250,.15)}}
+
+/* ── TRAINING CHAT MODAL ── */
+.tc-overlay{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.88);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.tc-overlay.show{display:flex;opacity:1}
+.tc-modal{width:96%;max-width:1200px;height:92vh;background:#07071a;border:1px solid rgba(167,139,250,.2);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 60px rgba(167,139,250,.1)}
+.tc-overlay.show .tc-modal{animation:tcIn .4s cubic-bezier(.2,1,.4,1)}
+@keyframes tcIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+
+.tc-head{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid rgba(255,255,255,.06);background:linear-gradient(135deg,rgba(167,139,250,.06),rgba(236,72,153,.03));flex-shrink:0}
+.tc-head-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.tc-head-av{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#a78bfa,#ec4899);display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:800;color:#fff;box-shadow:0 4px 20px rgba(167,139,250,.4);flex-shrink:0}
+.tc-head-info{min-width:0}
+.tc-head-info h3{font-size:1rem;font-weight:800;color:#fff;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-head-info p{font-size:.72rem;color:rgba(255,255,255,.35)}
+.tc-head-right{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.tc-match-pill{text-align:center;padding:6px 16px;border-radius:12px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25)}
+.tc-match-pill .mv{font-size:1.2rem;font-weight:900;color:#34d399;line-height:1}
+.tc-match-pill .ml{font-size:.55rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.3)}
+.tc-close{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:.2s}
+.tc-close:hover{background:rgba(255,255,255,.12)}
+
+.tc-body{display:flex;flex:1;min-height:0;overflow:hidden}
+
+/* Sidebar */
+.tc-side{width:290px;border-right:1px solid rgba(255,255,255,.04);overflow-y:auto;padding:18px;flex-shrink:0;background:rgba(0,0,0,.2)}
+.tc-side::-webkit-scrollbar{width:3px}
+.tc-side::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:3px}
+.tc-ss{margin-bottom:16px}
+.tc-ss-title{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.22);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.tc-ss-title::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.04)}
+.tc-ss-box{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:10px 12px;margin-bottom:5px;font-size:.7rem;color:rgba(255,255,255,.45);line-height:1.6}
+.tc-ss-box strong{color:rgba(255,255,255,.75);font-weight:600}
+.tc-tags{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.tc-tag{font-size:.58rem;font-weight:600;padding:2px 7px;border-radius:5px}
+.tc-tag.skill{background:rgba(167,139,250,.08);color:rgba(167,139,250,.65);border:1px solid rgba(167,139,250,.12)}
+.tc-tag.gap{background:rgba(245,158,11,.08);color:rgba(245,158,11,.65);border:1px solid rgba(245,158,11,.12)}
+.tc-tag.tr{background:rgba(6,182,212,.08);color:rgba(6,182,212,.65);border:1px solid rgba(6,182,212,.12)}
+.tc-reason-item{display:flex;align-items:center;gap:5px;font-size:.68rem;color:rgba(255,255,255,.45);padding:4px 0;line-height:1.4}
+.tc-reason-item span{font-size:.8rem}
+
+/* Chat Area */
+.tc-chat{flex:1;display:flex;flex-direction:column;min-width:0}
+.tc-msgs{flex:1;overflow-y:auto;padding:22px 28px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+.tc-msgs::-webkit-scrollbar{width:5px}
+.tc-msgs::-webkit-scrollbar-thumb{background:rgba(167,139,250,.2);border-radius:5px}
+.tc-m{display:flex;gap:10px;max-width:85%;animation:tcMsgIn .3s ease}
+.tc-m.user{align-self:flex-end;flex-direction:row-reverse}
+@keyframes tcMsgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tc-m-av{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.tc-m.ai .tc-m-av{background:linear-gradient(135deg,#a78bfa,#ec4899);box-shadow:0 3px 10px rgba(167,139,250,.3)}
+.tc-m.user .tc-m-av{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.tc-m-bub{padding:14px 18px;border-radius:16px;font-size:.84rem;line-height:1.75;color:rgba(255,255,255,.85)}
+.tc-m.ai .tc-m-bub{background:linear-gradient(135deg,rgba(167,139,250,.08),rgba(236,72,153,.04));border:1px solid rgba(167,139,250,.15);border-top-left-radius:4px}
+.tc-m.user .tc-m-bub{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-top-right-radius:4px}
+.tc-m-bub strong{color:#fff}
+.tc-m-bub em{color:#c4b5fd;font-style:normal}
+.tc-m-bub h3{font-size:.9rem;font-weight:800;color:#fff;margin:10px 0 5px}
+.tc-m-bub h3:first-child{margin-top:0}
+.tc-m-bub h4{font-size:.82rem;font-weight:700;color:#a78bfa;margin:8px 0 4px}
+.tc-m-bub ul{list-style:none;padding:0;margin:4px 0}
+.tc-m-bub ul li{padding:2px 0 2px 14px;position:relative;font-size:.8rem}
+.tc-m-bub ul li::before{content:'▸';position:absolute;left:0;color:#a78bfa}
+.tc-m-bub hr{border:none;border-top:1px solid rgba(255,255,255,.06);margin:8px 0}
+.tc-loader{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.12);border-top-color:#a78bfa;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.tc-input{padding:16px 28px;background:rgba(10,10,25,.8);border-top:1px solid rgba(255,255,255,.05);flex-shrink:0;backdrop-filter:blur(10px)}
+.tc-input-wrap{display:flex;gap:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:6px 6px 6px 18px;transition:.3s}
+.tc-input-wrap:focus-within{border-color:rgba(167,139,250,.4);background:rgba(255,255,255,.04);box-shadow:0 0 0 3px rgba(167,139,250,.08)}
+.tc-input-wrap input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:'Inter',sans-serif;font-size:.88rem;padding:8px 0}
+.tc-input-wrap input::placeholder{color:rgba(255,255,255,.2)}
+.tc-send{background:linear-gradient(135deg,#a78bfa,#ec4899);color:#fff;border:none;border-radius:10px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;transition:.3s;flex-shrink:0}
+.tc-send:hover{transform:scale(1.05);box-shadow:0 6px 18px rgba(167,139,250,.4)}
+.tc-send:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+
+/* Quick action buttons */
+.tc-quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 28px 10px}
+.tc-qbtn{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:50px;padding:6px 14px;font-size:.7rem;font-weight:600;color:rgba(255,255,255,.35);cursor:pointer;transition:.3s;font-family:'Inter',sans-serif}
+.tc-qbtn:hover{background:rgba(167,139,250,.08);border-color:rgba(167,139,250,.2);color:#c4b5fd}
+
+/* ── MULTILINGUAL STYLES ── */
+.lang-overlay {
+  position: fixed; inset: 0; z-index: 99999;
+  background: rgba(4, 4, 15, 0.9); backdrop-filter: blur(20px);
+  display: none; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.4s ease;
+}
+.lang-overlay.show { display: flex; opacity: 1; }
+.lang-modal {
+  background: linear-gradient(160deg, #0d0d2b, #120c28);
+  border: 1px solid rgba(167, 139, 250, 0.25); border-radius: 28px;
+  padding: 44px 36px; max-width: 500px; width: 90%; text-align: center;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 60px rgba(167, 139, 250, 0.15);
+  transform: translateY(30px) scale(0.96); transition: transform 0.4s cubic-bezier(0.2, 1, 0.4, 1);
+}
+.lang-overlay.show .lang-modal { transform: translateY(0) scale(1); }
+.lang-logo {
+  width: 60px; height: 60px; border-radius: 16px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; margin: 0 auto 20px;
+  box-shadow: 0 8px 24px rgba(99,102,241,0.4);
+}
+.lang-modal h2 { font-size: 1.6rem; font-weight: 900; margin-bottom: 8px; letter-spacing: -0.5px; }
+.lang-modal p { font-size: 0.85rem; color: rgba(255, 255, 255, 0.45); margin-bottom: 32px; line-height: 1.5; }
+.lang-options { display: flex; flex-direction: column; gap: 12px; }
+.lang-opt-btn {
+  width: 100%; padding: 16px 24px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.08);
+  color: #fff; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.lang-opt-btn:hover {
+  background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.1));
+  border-color: rgba(167, 139, 250, 0.4); transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(99,102,241,0.15);
+}
+.lang-flag { font-size: 1.4rem; }
+
+/* Navbar switcher */
+.lang-switch-wrap { position: relative; }
+.lang-switch-btn {
+  background: transparent; border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.6); padding: 7px 14px; border-radius: 50px;
+  font-family: 'Inter', sans-serif; font-size: 0.75rem; font-weight: 600;
+  cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 6px;
+}
+.lang-switch-btn:hover { border-color: rgba(99,102,241,0.4); color: #fff; }
+.lang-dropdown {
+  position: absolute; top: calc(100% + 8px); right: 0; width: 140px;
+  background: rgba(10, 10, 28, 0.95); border: 1px solid rgba(99,102,241,0.2);
+  border-radius: 12px; padding: 6px; backdrop-filter: blur(20px);
+  display: none; flex-direction: column; gap: 4px; z-index: 999;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.lang-dropdown.open { display: flex; }
+.lang-dropdown button {
+  background: transparent; border: none; color: rgba(255,255,255,0.6);
+  padding: 8px 12px; border-radius: 8px; cursor: pointer; text-align: left;
+  font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 500;
+  transition: all 0.2s; display: flex; align-items: center; justify-content: space-between;
+}
+.lang-dropdown button:hover { background: rgba(99,102,241,0.15); color: #fff; }
+
+/* RTL support classes */
+body.rtl-layout { direction: rtl; text-align: right; }
+body.rtl-layout .nav-logo { flex-direction: row-reverse; }
+body.rtl-layout .nav-right { flex-direction: row-reverse; }
+body.rtl-layout .tg-header { flex-direction: row-reverse; }
+body.rtl-layout .tg-left { flex-direction: row-reverse; text-align: right; }
+body.rtl-layout .tg-badge { text-align: left; }
+body.rtl-layout .tg-desc p { text-align: right; }
+body.rtl-layout .tg-feat { flex-direction: row-reverse; }
+body.rtl-layout .tg-desc-highlight { flex-direction: row-reverse; }
+body.rtl-layout .card { text-align: right; }
+body.rtl-layout .ctop { flex-direction: row-reverse; }
+body.rtl-layout .cfoot { flex-direction: row-reverse; }
+body.rtl-layout .cdetail { flex-direction: row-reverse; }
+body.rtl-layout .cdt { flex-direction: row-reverse; }
+body.rtl-layout .arrow { transform: scaleX(-1); }
+body.rtl-layout .card:hover .arrow { transform: scaleX(-1) translateX(5px); }
+body.rtl-layout .rec-top { flex-direction: row-reverse; }
+body.rtl-layout .rec-company { flex-direction: row-reverse; }
+body.rtl-layout .rec-reason { flex-direction: row-reverse; text-align: right; }
+body.rtl-layout .rec-btn { flex-direction: row-reverse; }
+body.rtl-layout .tc-head { flex-direction: row-reverse; }
+body.rtl-layout .tc-head-left { flex-direction: row-reverse; }
+body.rtl-layout .tc-head-right { flex-direction: row-reverse; }
+body.rtl-layout .tc-body { flex-direction: row-reverse; }
+body.rtl-layout .tc-side { border-right: none; border-left: 1px solid rgba(255,255,255,.04); text-align: right; }
+body.rtl-layout .tc-ss-title { flex-direction: row-reverse; }
+body.rtl-layout .tc-ss-title::after { content: none; }
+body.rtl-layout .tc-ss-title::before { content:''; flex:1; height:1px; background:rgba(255,255,255,.04); }
+body.rtl-layout .tc-tag { flex-direction: row-reverse; }
+body.rtl-layout .tc-reason-item { flex-direction: row-reverse; text-align: right; }
+body.rtl-layout .tc-m { flex-direction: row-reverse; }
+body.rtl-layout .tc-m.user { flex-direction: row; }
+body.rtl-layout .tc-m-bub { border-top-left-radius: 16px; border-top-right-radius: 4px; }
+body.rtl-layout .tc-m.user .tc-m-bub { border-top-right-radius: 16px; border-top-left-radius: 4px; }
+body.rtl-layout .tc-quick { flex-direction: row-reverse; }
+body.rtl-layout .tc-input-wrap { flex-direction: row-reverse; padding: 6px 18px 6px 6px; }
+body.rtl-layout .tc-send { transform: scaleX(-1); }
+
+/* ═══════════════════════════════════════════════════════════
+   LIBRARY MODAL STYLES
+═══════════════════════════════════════════════════════════ */
+
+/* Library card color token */
+.library {
+  --c-grad:linear-gradient(135deg,#06b6d4,#3b82f6);
+  --c-glow:linear-gradient(135deg,rgba(6,182,212,.12),rgba(59,130,246,.07));
+  --c-border:linear-gradient(135deg,rgba(6,182,212,.55),rgba(59,130,246,.3));
+  --c-shadow:0 24px 60px rgba(6,182,212,.22),0 0 0 1px rgba(6,182,212,.15);
+  --c-ico-shadow:0 8px 24px rgba(6,182,212,.5);
+  --c-ico-shadow-hover:0 12px 40px rgba(6,182,212,.7);
+  --c-spot:rgba(6,182,212,.12);
+  --b-bg:rgba(6,182,212,.1);--b-color:#67e8f9;--b-border:rgba(6,182,212,.25)
+}
+
+/* Navbar library button */
+.btn-library {
+  background:linear-gradient(135deg,rgba(6,182,212,.15),rgba(59,130,246,.1));
+  border:1px solid rgba(6,182,212,.3);
+  color:#67e8f9;padding:7px 18px;
+  border-radius:50px;font-family:'Inter',sans-serif;font-size:.75rem;
+  cursor:pointer;transition:all .3s;letter-spacing:.4px;font-weight:600;
+  display:flex;align-items:center;gap:6px
+}
+.btn-library:hover{background:linear-gradient(135deg,rgba(6,182,212,.28),rgba(59,130,246,.18));border-color:rgba(6,182,212,.6);box-shadow:0 4px 18px rgba(6,182,212,.2)}
+
+/* ── LIBRARY OVERLAY & MODAL ── */
+.lib-overlay{
+  position:fixed;inset:0;z-index:9500;
+  background:rgba(0,0,0,.92);backdrop-filter:blur(18px);
+  display:none;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .35s
+}
+.lib-overlay.show{display:flex;opacity:1}
+.lib-modal{
+  width:98%;max-width:1400px;height:94vh;
+  background:linear-gradient(160deg,#060617,#0c0b25);
+  border:1px solid rgba(6,182,212,.2);
+  border-radius:28px;display:flex;flex-direction:column;
+  overflow:hidden;
+  box-shadow:0 50px 120px rgba(0,0,0,.8),0 0 80px rgba(6,182,212,.08);
+  animation:libIn .4s cubic-bezier(.2,1,.4,1)
+}
+@keyframes libIn{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ── HEADER ── */
+.lib-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 32px;border-bottom:1px solid rgba(255,255,255,.055);
+  background:linear-gradient(135deg,rgba(6,182,212,.07),rgba(59,130,246,.04));
+  flex-shrink:0
+}
+.lib-header-left{display:flex;align-items:center;gap:16px}
+.lib-header-icon{
+  width:48px;height:48px;border-radius:14px;
+  background:linear-gradient(135deg,#06b6d4,#3b82f6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;box-shadow:0 6px 20px rgba(6,182,212,.4)
+}
+.lib-header-title{font-size:1.25rem;font-weight:900;color:#fff;letter-spacing:-.4px}
+.lib-header-sub{font-size:.75rem;color:rgba(255,255,255,.35);margin-top:2px}
+.lib-header-stats{display:flex;gap:20px}
+.lib-stat{
+  text-align:center;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;padding:8px 18px
+}
+.lib-stat-val{font-size:1.3rem;font-weight:900;color:#67e8f9}
+.lib-stat-label{font-size:.62rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.3)}
+.lib-close{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.6);width:38px;height:38px;border-radius:12px;
+  cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  transition:.2s;font-family:'Inter',sans-serif
+}
+.lib-close:hover{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.3);color:#f87171}
+
+/* ── TABS ── */
+.lib-tabs{
+  display:flex;gap:4px;padding:0 32px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+  background:rgba(0,0,0,.2);flex-shrink:0
+}
+.lib-tab-btn{
+  background:transparent;border:none;color:rgba(255,255,255,.38);
+  padding:14px 22px;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;
+  cursor:pointer;border-bottom:2px solid transparent;transition:.25s;
+  display:flex;align-items:center;gap:7px;letter-spacing:.2px;margin-bottom:-1px
+}
+.lib-tab-btn:hover{color:rgba(255,255,255,.7)}
+.lib-tab-btn.active{color:#67e8f9;border-bottom-color:#06b6d4}
+
+/* ── BODY ── */
+.lib-body{
+  display:flex;flex:1;min-height:0;overflow:hidden
+}
+
+/* ── SIDEBAR ── */
+.lib-sidebar{
+  width:230px;border-right:1px solid rgba(255,255,255,.04);
+  padding:20px 14px;overflow-y:auto;flex-shrink:0;
+  background:rgba(0,0,0,.25);display:flex;flex-direction:column;gap:6px
+}
+.lib-sidebar::-webkit-scrollbar{width:3px}
+.lib-sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:3px}
+.lib-sidebar-label{
+  font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;
+  color:rgba(255,255,255,.2);padding:10px 8px 6px;margin-top:4px
+}
+.lib-filter-btn{
+  background:transparent;border:none;color:rgba(255,255,255,.45);
+  padding:9px 12px;border-radius:10px;cursor:pointer;
+  font-family:'Inter',sans-serif;font-size:.8rem;font-weight:500;
+  text-align:left;transition:.2s;display:flex;align-items:center;gap:9px;
+  width:100%
+}
+.lib-filter-btn:hover{background:rgba(255,255,255,.05);color:#fff}
+.lib-filter-btn.active{background:rgba(6,182,212,.1);color:#67e8f9;border:1px solid rgba(6,182,212,.2)}
+.lib-filter-count{
+  margin-left:auto;background:rgba(255,255,255,.08);
+  border-radius:50px;padding:1px 7px;font-size:.65rem;font-weight:700
+}
+
+/* ── MAIN CONTENT ── */
+.lib-content{
+  flex:1;overflow-y:auto;padding:24px 28px;min-width:0
+}
+.lib-content::-webkit-scrollbar{width:5px}
+.lib-content::-webkit-scrollbar-thumb{background:rgba(6,182,212,.2);border-radius:5px}
+
+/* ── TAB PANELS ── */
+.lib-tab-panel{display:none}
+.lib-tab-panel.active{display:block}
+
+/* ── TOOLBAR ── */
+.lib-toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:22px;flex-wrap:wrap;gap:12px
+}
+.lib-toolbar-left{display:flex;gap:8px}
+.lib-toolbar-right{display:flex;gap:8px;align-items:center}
+.lib-upload-btn{
+  background:linear-gradient(135deg,#06b6d4,#3b82f6);
+  border:none;color:#fff;padding:9px 20px;border-radius:12px;
+  font-family:'Inter',sans-serif;font-size:.8rem;font-weight:700;
+  cursor:pointer;transition:.3s;display:flex;align-items:center;gap:7px;
+  box-shadow:0 4px 18px rgba(6,182,212,.35)
+}
+.lib-upload-btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(6,182,212,.45)}
+.lib-view-btn,.lib-create-btn{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  color:rgba(255,255,255,.4);padding:8px 14px;border-radius:10px;
+  font-family:'Inter',sans-serif;font-size:.78rem;cursor:pointer;transition:.2s
+}
+.lib-view-btn:hover,.lib-create-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.lib-view-btn.active{background:rgba(6,182,212,.12);border-color:rgba(6,182,212,.3);color:#67e8f9}
+.lib-create-btn{
+  background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(139,92,246,.1));
+  border-color:rgba(167,139,250,.3);color:#c4b5fd;font-weight:600
+}
+.lib-create-btn:hover{background:linear-gradient(135deg,rgba(167,139,250,.25),rgba(139,92,246,.18));border-color:rgba(167,139,250,.5);color:#fff}
+
+/* ── UPLOAD ZONE ── */
+.lib-drop-zone{
+  border:2px dashed rgba(6,182,212,.25);border-radius:18px;
+  padding:36px 20px;text-align:center;cursor:pointer;
+  transition:all .3s;margin-bottom:22px;
+  background:rgba(6,182,212,.03)
+}
+.lib-drop-zone:hover,.lib-drop-zone.dragover{
+  border-color:rgba(6,182,212,.6);background:rgba(6,182,212,.08);
+  transform:scale(1.01)
+}
+.lib-drop-icon{font-size:2.5rem;margin-bottom:10px}
+.lib-drop-title{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:5px}
+.lib-drop-sub{font-size:.78rem;color:rgba(255,255,255,.35)}
+
+/* ── PROGRESS ── */
+.lib-progress-bar{
+  background:rgba(255,255,255,.06);border-radius:50px;
+  height:6px;overflow:hidden;margin-bottom:8px
+}
+.lib-progress-fill{
+  height:100%;background:linear-gradient(90deg,#06b6d4,#3b82f6);
+  border-radius:50px;transition:width .3s ease
+}
+.lib-progress-text{font-size:.78rem;color:rgba(255,255,255,.5);text-align:center}
+#libUploadProgress{display:none;padding:14px 20px;background:rgba(6,182,212,.05);border:1px solid rgba(6,182,212,.15);border-radius:14px;margin-bottom:18px}
+
+/* ── DOMAIN SECTION ── */
+.lib-domain-section{margin-bottom:32px}
+.lib-domain-header{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;padding:10px 14px;
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);
+  border-left:3px solid var(--dc,#06b6d4);
+  border-radius:0 10px 10px 0
+}
+.lib-domain-icon{font-size:1.1rem}
+.lib-domain-name{font-size:.88rem;font-weight:700;color:#fff;flex:1}
+.lib-domain-count{font-size:.7rem;color:rgba(255,255,255,.3);background:rgba(255,255,255,.05);padding:2px 9px;border-radius:50px}
+
+/* ── FILE GRID ── */
+.lib-files-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px
+}
+.lib-file-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:16px;overflow:hidden;transition:all .3s;
+  cursor:default
+}
+.lib-file-card:hover{border-color:rgba(6,182,212,.25);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.lib-fc-top{
+  height:90px;display:flex;align-items:center;justify-content:center;
+  position:relative;padding:16px
+}
+.lib-fc-icon{font-size:2.5rem}
+.lib-fc-ai-badge{
+  position:absolute;top:8px;left:8px;
+  background:linear-gradient(135deg,rgba(167,139,250,.25),rgba(236,72,153,.15));
+  border:1px solid rgba(167,139,250,.3);border-radius:50px;
+  font-size:.6rem;font-weight:800;padding:2px 8px;color:#c4b5fd;
+  letter-spacing:.5px
+}
+.lib-fc-actions{
+  position:absolute;top:8px;right:8px;
+  display:flex;gap:4px;opacity:0;transition:opacity .2s
+}
+.lib-file-card:hover .lib-fc-actions{opacity:1}
+.lib-fc-btn{
+  background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.7);width:28px;height:28px;border-radius:7px;
+  cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;
+  transition:.2s;font-family:'Inter',sans-serif
+}
+.lib-fc-btn:hover{background:rgba(255,255,255,.15);color:#fff}
+.lib-fc-body{padding:12px 14px}
+.lib-fc-name{
+  font-size:.78rem;font-weight:600;color:#fff;margin-bottom:6px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.lib-fc-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.lib-fc-type{font-size:.65rem;font-weight:700}
+.lib-fc-size{font-size:.65rem;color:rgba(255,255,255,.3)}
+.lib-fc-domain{font-size:.7rem;font-weight:600;margin-bottom:4px}
+.lib-fc-date{font-size:.62rem;color:rgba(255,255,255,.22)}
+
+/* ── FILE LIST ── */
+.lib-files-list{display:flex;flex-direction:column;gap:6px}
+.lib-file-row{
+  display:grid;grid-template-columns:32px 1fr 160px 90px 80px 100px 70px;
+  align-items:center;gap:12px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  border-radius:10px;padding:10px 14px;
+  transition:.25s;cursor:default
+}
+.lib-file-row:hover{border-color:rgba(6,182,212,.2);background:rgba(6,182,212,.04)}
+.lib-fr-icon{font-size:1.3rem;text-align:center}
+.lib-fr-name{font-size:.8rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-fr-domain{font-size:.72rem;font-weight:600}
+.lib-fr-type{font-size:.7rem}
+.lib-fr-size{font-size:.72rem;color:rgba(255,255,255,.35)}
+.lib-fr-date{font-size:.7rem;color:rgba(255,255,255,.25)}
+.lib-fr-actions{display:flex;gap:4px}
+
+/* ── EMPTY STATE ── */
+.lib-empty{
+  text-align:center;padding:80px 20px;
+  display:flex;flex-direction:column;align-items:center;gap:12px
+}
+.lib-empty-icon{font-size:3.5rem}
+.lib-empty-title{font-size:1.1rem;font-weight:800;color:#fff}
+.lib-empty-sub{font-size:.82rem;color:rgba(255,255,255,.35);max-width:340px;line-height:1.6}
+.lib-empty-btn{
+  background:linear-gradient(135deg,#06b6d4,#3b82f6);
+  border:none;color:#fff;padding:10px 24px;border-radius:12px;
+  font-family:'Inter',sans-serif;font-size:.82rem;font-weight:700;
+  cursor:pointer;transition:.3s;margin-top:8px
+}
+.lib-empty-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(6,182,212,.4)}
+
+/* ── COURSES GRID ── */
+.lib-courses-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px
+}
+.lib-course-card{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:20px;overflow:hidden;transition:all .3s;
+  display:flex;flex-direction:column
+}
+.lib-course-card:hover{border-color:rgba(167,139,250,.25);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.lib-cc-header{
+  height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;
+  border-bottom:1px solid rgba(255,255,255,.05)
+}
+.lib-cc-type-badge{
+  font-size:.72rem;font-weight:700;color:rgba(255,255,255,.7);
+  background:rgba(0,0,0,.3);border-radius:50px;padding:4px 12px;
+  border:1px solid rgba(255,255,255,.1)
+}
+.lib-cc-menu{display:flex;gap:5px}
+.lib-cc-body{padding:20px}
+.lib-cc-title{font-size:1rem;font-weight:800;color:#fff;margin-bottom:6px;letter-spacing:-.2px}
+.lib-cc-desc{font-size:.78rem;color:rgba(255,255,255,.4);line-height:1.6;margin-bottom:14px}
+.lib-cc-meta{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;
+  font-size:.7rem;color:rgba(255,255,255,.35)
+}
+.lib-cc-open-btn{
+  width:100%;background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(139,92,246,.1));
+  border:1px solid rgba(167,139,250,.3);color:#c4b5fd;
+  padding:10px;border-radius:10px;font-family:'Inter',sans-serif;
+  font-size:.82rem;font-weight:700;cursor:pointer;transition:.3s
+}
+.lib-cc-open-btn:hover{background:linear-gradient(135deg,rgba(167,139,250,.28),rgba(139,92,246,.2));color:#fff;border-color:rgba(167,139,250,.5)}
+
+/* ── AI GENERATOR ── */
+.lib-gen-panel{
+  max-width:860px;margin:0 auto
+}
+.lib-gen-providers{
+  display:flex;gap:12px;margin-bottom:24px
+}
+.lib-provider-card{
+  flex:1;padding:18px 20px;border-radius:16px;cursor:pointer;
+  border:2px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.02);transition:all .3s
+}
+.lib-provider-card:has(input:checked){
+  border-color:rgba(6,182,212,.5);
+  background:rgba(6,182,212,.07)
+}
+.lib-provider-card label{cursor:pointer;display:flex;align-items:center;gap:10px}
+.lib-provider-card input[type=radio]{accent-color:#06b6d4}
+.lib-provider-name{font-size:.9rem;font-weight:700;color:#fff}
+.lib-provider-desc{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:3px}
+.lib-gen-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.lib-gen-row.single{grid-template-columns:1fr}
+.lib-gen-label{
+  font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;
+  color:rgba(255,255,255,.4);margin-bottom:6px;display:block
+}
+.lib-gen-input,.lib-gen-select{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:11px 16px;color:#fff;
+  font-family:'Inter',sans-serif;font-size:.87rem;outline:none;
+  transition:.25s
+}
+.lib-gen-input:focus,.lib-gen-select:focus{border-color:rgba(6,182,212,.5);background:rgba(6,182,212,.05);box-shadow:0 0 0 3px rgba(6,182,212,.08)}
+.lib-gen-select option{background:#0d0d2b}
+.lib-gen-textarea{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:13px 16px;color:#fff;
+  font-family:'Inter',sans-serif;font-size:.87rem;outline:none;
+  min-height:90px;resize:vertical;transition:.25s
+}
+.lib-gen-textarea:focus{border-color:rgba(6,182,212,.5);background:rgba(6,182,212,.05)}
+.lib-gen-actions{display:flex;gap:12px;margin-top:20px;justify-content:center}
+#libGenBtn{
+  background:linear-gradient(135deg,#06b6d4,#6366f1);
+  border:none;color:#fff;padding:13px 36px;border-radius:14px;
+  font-family:'Inter',sans-serif;font-size:.93rem;font-weight:800;
+  cursor:pointer;transition:all .35s;letter-spacing:.3px;
+  box-shadow:0 6px 24px rgba(6,182,212,.4)
+}
+#libGenBtn:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(6,182,212,.55)}
+#libGenBtn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+#libGenSpinner{
+  display:none;width:18px;height:18px;border:2.5px solid rgba(255,255,255,.15);
+  border-top-color:#06b6d4;border-radius:50%;animation:spin .7s linear infinite;
+  margin:0 auto
+}
+#libGenOutput{
+  display:none;margin-top:24px;
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;overflow:hidden
+}
+.lib-gen-output-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.06);
+  background:rgba(6,182,212,.04)
+}
+.lib-gen-output-title{font-size:.88rem;font-weight:700;color:#67e8f9}
+.lib-gen-output-actions{display:flex;gap:8px}
+.lib-gen-save-btn,.lib-gen-copy-btn{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.65);padding:7px 16px;border-radius:9px;
+  font-family:'Inter',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer;transition:.25s
+}
+.lib-gen-save-btn:hover{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3);color:#34d399}
+.lib-gen-copy-btn:hover{background:rgba(6,182,212,.12);border-color:rgba(6,182,212,.3);color:#67e8f9}
+.lib-gen-content{
+  padding:24px 28px;max-height:50vh;overflow-y:auto;font-size:.86rem;line-height:1.85;
+  color:rgba(255,255,255,.8)
+}
+.lib-gen-content::-webkit-scrollbar{width:4px}
+.lib-gen-content::-webkit-scrollbar-thumb{background:rgba(6,182,212,.2);border-radius:4px}
+.lib-gen-error{padding:20px;color:#f87171;font-size:.85rem}
+/* doc formatting */
+.lib-doc-h1{font-size:1.35rem;font-weight:900;color:#fff;margin:0 0 16px;letter-spacing:-.3px}
+.lib-doc-h2{font-size:1.05rem;font-weight:800;color:#67e8f9;margin:20px 0 10px}
+.lib-doc-h3{font-size:.93rem;font-weight:700;color:#c4b5fd;margin:16px 0 8px}
+.lib-doc-p{color:rgba(255,255,255,.75);margin:8px 0;line-height:1.85}
+.lib-doc-ul{padding-left:20px;margin:8px 0}
+.lib-doc-ul li{color:rgba(255,255,255,.7);padding:3px 0;line-height:1.6}
+.lib-doc-quote{border-left:3px solid #06b6d4;padding:8px 16px;margin:12px 0;color:rgba(255,255,255,.55);font-style:italic}
+.lib-doc-code{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.2);border-radius:5px;padding:1px 6px;font-size:.82rem;color:#c4b5fd;font-family:monospace}
+
+/* ── COURSE BUILDER OVERLAY ── */
+.lib-cb-overlay{
+  position:fixed;inset:0;z-index:9800;
+  background:rgba(0,0,0,.94);backdrop-filter:blur(20px);
+  display:none;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .3s
+}
+.lib-cb-overlay.show{display:flex;opacity:1}
+.lib-cb-modal{
+  width:95%;max-width:720px;max-height:90vh;
+  background:linear-gradient(160deg,#08071e,#0f0c28);
+  border:1px solid rgba(167,139,250,.25);
+  border-radius:24px;overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.8);
+  animation:libIn .35s cubic-bezier(.2,1,.4,1);
+  display:flex;flex-direction:column
+}
+.lib-cb-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 28px;border-bottom:1px solid rgba(255,255,255,.06);
+  background:rgba(167,139,250,.05);flex-shrink:0
+}
+.lib-cb-head h3{font-size:1.1rem;font-weight:800;color:#fff}
+.lib-cb-body{overflow-y:auto;padding:24px 28px;flex:1}
+.lib-cb-body::-webkit-scrollbar{width:4px}
+.lib-cb-body::-webkit-scrollbar-thumb{background:rgba(167,139,250,.2);border-radius:4px}
+.lib-cb-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.38);margin-bottom:6px;display:block;margin-top:16px}
+.lib-cb-label:first-child{margin-top:0}
+.lib-cb-input,.lib-cb-select{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:11px 16px;color:#fff;
+  font-family:'Inter',sans-serif;font-size:.87rem;outline:none;transition:.25s
+}
+.lib-cb-input:focus,.lib-cb-select:focus{border-color:rgba(167,139,250,.5)}
+.lib-cb-select option{background:#0d0d2b}
+.lib-cb-files-title{font-size:.78rem;font-weight:700;color:rgba(255,255,255,.5);margin-bottom:10px;margin-top:6px}
+#cbFileList{display:flex;flex-direction:column;gap:5px;max-height:240px;overflow-y:auto}
+#cbFileList::-webkit-scrollbar{width:3px}
+#cbFileList::-webkit-scrollbar-thumb{background:rgba(167,139,250,.15);border-radius:3px}
+.cb-file-item{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  border-radius:10px;padding:9px 13px;cursor:pointer;transition:.2s
+}
+.cb-file-item:hover{background:rgba(255,255,255,.06)}
+.cb-file-item.selected{background:rgba(167,139,250,.08);border-color:rgba(167,139,250,.25)}
+.cb-file-item input[type=checkbox]{accent-color:#a78bfa;flex-shrink:0}
+.cb-fi-icon{font-size:1.1rem;flex-shrink:0}
+.cb-fi-name{flex:1;font-size:.78rem;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb-fi-size{font-size:.67rem;color:rgba(255,255,255,.3);flex-shrink:0}
+.lib-cb-footer{
+  display:flex;gap:10px;justify-content:flex-end;
+  padding:16px 28px;border-top:1px solid rgba(255,255,255,.05);
+  background:rgba(0,0,0,.2);flex-shrink:0
+}
+.lib-cb-cancel{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.5);padding:9px 22px;border-radius:10px;font-family:'Inter',sans-serif;font-size:.82rem;cursor:pointer;transition:.2s}
+.lib-cb-cancel:hover{background:rgba(255,255,255,.08);color:#fff}
+.lib-cb-save{
+  background:linear-gradient(135deg,#a78bfa,#7c3aed);
+  border:none;color:#fff;padding:9px 28px;border-radius:10px;
+  font-family:'Inter',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:.3s;
+  box-shadow:0 4px 16px rgba(167,139,250,.3)
+}
+.lib-cb-save:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(167,139,250,.45)}
+
+/* ── FILE VIEWER OVERLAY ── */
+.lib-viewer{
+  position:fixed;inset:0;z-index:9900;
+  background:rgba(0,0,0,.95);backdrop-filter:blur(24px);
+  display:none;flex-direction:column;
+  opacity:0;transition:opacity .25s
+}
+.lib-viewer.show{display:flex;opacity:1}
+.lib-viewer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 28px;border-bottom:1px solid rgba(255,255,255,.06);
+  background:rgba(10,10,30,.8);flex-shrink:0
+}
+.lib-viewer-title{font-size:1rem;font-weight:700;color:#fff;flex:1;margin-right:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-viewer-body{flex:1;overflow-y:auto;padding:28px;}
+.lib-viewer-body::-webkit-scrollbar{width:5px}
+.lib-viewer-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:5px}
+.lib-viewer-doc{max-width:800px;margin:0 auto}
+.lib-viewer-info{max-width:500px;margin:0 auto;padding:24px 0}
+.lib-course-viewer{max-width:700px;margin:0 auto}
+.lib-cv-desc{font-size:.85rem;color:rgba(255,255,255,.45);margin-bottom:20px;line-height:1.6}
+.lib-cv-list{display:flex;flex-direction:column;gap:8px}
+.lib-cv-item{
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;padding:14px 18px;cursor:pointer;transition:.25s
+}
+.lib-cv-item:hover{background:rgba(167,139,250,.07);border-color:rgba(167,139,250,.2);transform:translateX(4px)}
+.lib-cv-num{
+  width:28px;height:28px;border-radius:8px;
+  background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:800;color:rgba(255,255,255,.5);flex-shrink:0
+}
+.lib-cv-icon{font-size:1.4rem;flex-shrink:0}
+.lib-cv-name{flex:1;font-size:.88rem;font-weight:600;color:#fff}
+.lib-cv-meta{font-size:.7rem;color:rgba(255,255,255,.35)}
+.lib-cv-play{font-size:1.2rem;color:rgba(255,255,255,.3);transition:.2s}
+.lib-cv-item:hover .lib-cv-play{color:#a78bfa}
+</style>
+</head>
+<body>
+
+<!-- ═══ LANGUAGE SELECTOR MODAL ═══ -->
+<div class="lang-overlay" id="langOverlay">
+  <div class="lang-modal">
+    <div class="lang-logo">🌐</div>
+    <h2 id="langModalTitle">Choose Your Language</h2>
+    <p id="langModalDesc">Select a language to dynamically localize the entire AI platform, content, and instructions.</p>
+    <div class="lang-options">
+      <button class="lang-opt-btn" onclick="selectInitialLang('ar')">
+        <span>🇩🇿 العربية</span>
+        <span>←</span>
+      </button>
+      <button class="lang-opt-btn" onclick="selectInitialLang('fr')">
+        <span>🇫🇷 Français</span>
+        <span>→</span>
+      </button>
+      <button class="lang-opt-btn" onclick="selectInitialLang('en')">
+        <span>🇺🇸 English</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<canvas id="canvas"></canvas>
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div></div>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    NexaRise
+  </div>
+  <div class="nav-right">
+    <!-- Language Switcher -->
+    <div class="lang-switch-wrap">
+      <button class="lang-switch-btn" id="langSwitchBtn" onclick="toggleLangDropdown(event)">
+        <span>🌐</span> <span id="currentLangBtn">English</span>
+      </button>
+      <div class="lang-dropdown" id="langDropdown">
+        <button onclick="changeLang('en', event)"><span>🇺🇸</span> English</button>
+        <button onclick="changeLang('fr', event)"><span>🇫🇷</span> Français</button>
+        <button onclick="changeLang('ar', event)"><span>🇩🇿</span> العربية</button>
+      </div>
+    </div>
+
+    <div class="completeness-badge-nav" onclick="window.location.href='diagnostic-report.html'" style="display:flex; align-items:center; gap:8px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:12px; padding:6px 12px; cursor:pointer; font-size:.78rem; font-weight:600; margin-right:8px;" onmouseenter="this.style.background='rgba(99,102,241,.1)'; this.style.borderColor='rgba(99,102,241,.3)'" onmouseleave="this.style.background='rgba(255,255,255,.05)'; this.style.borderColor='rgba(255,255,255,.08)'">
+      <span id="navCompletenessLabel" style="color:#a78bfa;">📊 Profile:</span>
+      <span id="navCompletenessVal" style="color:#fff;">0%</span>
+    </div>
+
+    <div class="user-pill">
+      <div class="avatar" id="avatarInitial">?</div>
+      <div class="uname" id="userName">…</div>
+    </div>
+    <button class="btn-library" onclick="LIB.open()">📚 My Library</button>
+    <button class="btn-out" onclick="logout()">Sign Out</button>
+  </div>
+</nav>
+
+<main>
+  <div class="hdr">
+    <div class="hdr-tag"><span class="tag-dot"></span> AI Toolkit</div>
+    <h1 class="hdr-title">Your AI-Powered<br><span>Career Arsenal</span></h1>
+    <p class="hdr-sub">Choose the tool that fits your needs. All results are tracked by our AI system.</p>
+  </div>
+
+  <div class="groups-row">
+  <!-- GROUP 1: AI Career Tools -->
+  <div class="tool-group">
+    <div class="tg-header">
+      <div class="tg-left">
+        <div class="tg-icon">🚀</div>
+        <div>
+          <h2 class="tg-title">AI Career Tools</h2>
+          <p class="tg-sub">Build your profile first — this data feeds all advanced tools below.</p>
+        </div>
+      </div>
+      <div class="tg-badge">Step 1 · Foundation</div>
+    </div>
+
+    <div class="tg-desc">
+      <p>📌 <strong>Start here.</strong> These tools collect your career data (CV, skills, experience, scores) and save it automatically. The advanced Interview & Analysis tools below use this saved data to work — <strong>no need to re-enter anything.</strong></p>
+      <div class="tg-features">
+        <div class="tg-feat"><span>💾</span> Auto-saves to your profile</div>
+        <div class="tg-feat"><span>📊</span> ATS scores tracked</div>
+        <div class="tg-feat"><span>🔗</span> Data feeds Group 2 tools</div>
+        <div class="tg-feat"><span>🛡️</span> Admin dashboard reporting</div>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <!-- CV Builder -->
+      <div class="card cv" onclick="if(NexaTokens.check('cv_build'))window.location.href='cv-builder.html'" id="c0">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon">📄</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">AI CV Builder</div>
+        <div class="cdesc">Build your CV step by step with AI coaching. This is the main data source for all other tools.</div>
+        <div class="cdetail">
+          <span class="cdt output">💾 Saves CV Data</span>
+          <span class="cdt output">📊 ATS Score</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Open Tool <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+
+      <!-- Tailored CV & Letter -->
+      <div class="card letter" onclick="if(NexaTokens.check('motivation'))window.location.href='motivation-letter.html'" id="c1">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon">🎯</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">Targeted CV & Letter</div>
+        <div class="cdesc">Generate a tailored CV + motivation letter for a specific job offer using your saved profile.</div>
+        <div class="cdetail">
+          <span class="cdt reads">📥 Reads CV Data</span>
+          <span class="cdt output">📝 Letter + Score</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Open Tool <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+
+      <!-- CV Analyzer & Coach -->
+      <div class="card jobs" onclick="if(NexaTokens.check('cv_analyze'))window.location.href='cv-analyzer.html'" id="c2">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon">🔎</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">CV Analyzer & Coach</div>
+        <div class="cdesc">Upload a CV file (PDF/DOCX) — AI generates an HR report with strengths, weaknesses, and coaching.</div>
+        <div class="cdetail">
+          <span class="cdt input">📎 Upload CV File</span>
+          <span class="cdt output">📊 HR Report</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Open Tool <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+
+      <!-- Smart Library Card -->
+      <div class="card library" onclick="LIB.open()" id="cLib">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon">📚</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">Smart Library</div>
+        <div class="cdesc">Upload & organize files (video, PDF, docs) into courses. Auto-classify by domain with AI. Generate complete documents using DeepSeek or Gemini.</div>
+        <div class="cdetail">
+          <span class="cdt input">📎 Upload Files</span>
+          <span class="cdt output">🎓 Courses</span>
+          <span class="cdt output">✨ AI Docs</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Open Library <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- VERTICAL FLOW CONNECTOR -->
+  <div class="flow-connector-v">
+    <div class="flow-v-line"></div>
+    <div class="flow-v-pill">Data ➜ <span class="arrow-flow">→</span></div>
+    <div class="flow-v-line"></div>
+  </div>
+
+  <!-- GROUP 2: AI Interview & Analysis Tools -->
+  <div class="tool-group" style="border-color:rgba(239,68,68,.15)">
+    <div class="tg-header">
+      <div class="tg-left">
+        <div class="tg-icon" style="background:linear-gradient(135deg,rgba(239,68,68,.15),rgba(245,158,11,.1));border-color:rgba(239,68,68,.2)">🎯</div>
+        <div>
+          <h2 class="tg-title">AI Interview & Analysis</h2>
+          <p class="tg-sub">These tools automatically use your saved data from Group 1 — no need to re-enter anything.</p>
+        </div>
+      </div>
+      <div class="tg-badge" style="background:linear-gradient(135deg,rgba(239,68,68,.15),rgba(245,158,11,.1));border-color:rgba(239,68,68,.3);color:#fb7185">Step 2 · Advanced</div>
+    </div>
+
+    <div class="tg-desc">
+      <p>🔗 <strong>Powered by Group 1 data.</strong> These tools read your CV profile, past scores, and reports that were saved when you used the Career Tools above. They provide deep analysis, interview simulation, and company-specific preparation.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+        <div class="tg-desc-highlight">📄 Uses your saved CV</div>
+        <div class="tg-desc-highlight orange">📊 Uses your past scores & reports</div>
+      </div>
+      <div class="tg-features">
+        <div class="tg-feat"><span>🔍</span> Gap detection</div>
+        <div class="tg-feat"><span>🎤</span> Mock interviews</div>
+        <div class="tg-feat"><span>📋</span> Fiche Candidat</div>
+        <div class="tg-feat"><span>🏢</span> Company-specific prep</div>
+        <div class="tg-feat"><span>📊</span> Performance scoring</div>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <!-- Gap Analysis -->
+      <div class="card skills" onclick="if(NexaTokens.check('gap_analysis'))window.location.href='gap-analysis.html'" id="c3">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon">🔍</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">CV Gap Analysis</div>
+        <div class="cdesc">AI engages you in a discussion to find inconsistencies, exaggerations, and gaps between your CV claims and reality.</div>
+        <div class="cdetail">
+          <span class="cdt reads">📥 CV + Reports</span>
+          <span class="cdt output">🔴 Gap Report</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Open Tool <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+
+      <!-- General Mock Interview -->
+      <div class="card profile" onclick="if(NexaTokens.check('mock_interview'))window.location.href='mock-interview.html'" id="c4">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon">🎤</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">General Mock Interview</div>
+        <div class="cdesc">Generates a Fiche Candidat based on your domain, then conducts a full mock interview with evaluation.</div>
+        <div class="cdetail">
+          <span class="cdt reads">📥 CV Data</span>
+          <span class="cdt output">📋 Fiche Candidat</span>
+          <span class="cdt output">🎤 Interview Eval</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Open Tool <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+
+      <!-- Company-Specific Interview -->
+      <div class="card career" onclick="if(NexaTokens.check('company_interview'))window.location.href='company-interview.html'" id="c5">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon">🏢</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">Company Interview Prep</div>
+        <div class="cdesc">Enter company details — AI builds a tailored Fiche Candidat and interviews you as that company's recruiter.</div>
+        <div class="cdetail">
+          <span class="cdt reads">📥 CV + History</span>
+          <span class="cdt input">🏢 Company Info</span>
+          <span class="cdt output">📋 Fiche + Eval</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Open Tool <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+
+      <!-- AI Job Finder Card -->
+      <div class="card library" onclick="if(NexaTokens.check('job_search'))JOB_SEARCH.open()" id="cJobSearch" style="--c-grad:linear-gradient(135deg,#ec4899,#8b5cf6);--c-glow:linear-gradient(135deg,rgba(236,72,153,.12),rgba(139,92,246,.07));--c-border:linear-gradient(135deg,rgba(236,72,153,.55),rgba(139,92,246,.3));--c-shadow:0 24px 60px rgba(236,72,153,.22),0 0 0 1px rgba(236,72,153,.15);--c-ico-shadow:0 8px 24px rgba(236,72,153,.5);--c-ico-shadow-hover:0 12px 40px rgba(236,72,153,.7);--c-spot:rgba(236,72,153,.12)">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">🔍</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">AI Job Finder</div>
+        <div class="cdesc">Search active real-world job openings online using AIRecruiter. Analyze vacancies and instantly prepare mock interviews or tailored CVs.</div>
+        <div class="cdetail">
+          <span class="cdt input">🌍 Online Search</span>
+          <span class="cdt output">💼 Live Jobs</span>
+          <span class="cdt output">🎯 Ready Prep</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Search Jobs <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+
+      <!-- AI Recruiter & Job Board Card -->
+      <div class="card jobs" onclick="window.location.href='jobs-portal.html'" id="cRecruiterPortal" style="--c-grad:linear-gradient(135deg,#10b981,#059669);--c-glow:linear-gradient(135deg,rgba(16,185,129,.1),rgba(5,150,105,.05));--c-border:linear-gradient(135deg,rgba(16,185,129,.5),rgba(5,150,105,.3));--c-shadow:0 24px 60px rgba(16,185,129,.2),0 0 0 1px rgba(16,185,129,.15);--c-ico-shadow:0 8px 24px rgba(16,185,129,.5);--c-ico-shadow-hover:0 12px 40px rgba(16,185,129,.7);--c-spot:rgba(16,185,129,.12)">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon">🏢</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">AI Recruiter & Job Board</div>
+        <div class="cdesc">Post job offers with AI Coach support, screen candidates automatically, generate tailored CVs, and run AI first-stage selection interviews.</div>
+        <div class="cdetail">
+          <span class="cdt input">🏢 Post Job Offers</span>
+          <span class="cdt output">📝 Tailored CVs</span>
+          <span class="cdt output">🎤 Screening Eval</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Open Portal <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+
+      <!-- AI Work Coach & Case Studies Card -->
+      <div class="card" onclick="if(NexaTokens.check('work_coach'))window.location.href='work-coach.html'" id="cWorkCoach"
+        style="
+          --c-grad:linear-gradient(135deg,#f59e0b,#a78bfa);
+          --c-glow:linear-gradient(135deg,rgba(245,158,11,.12),rgba(167,139,250,.07));
+          --c-border:linear-gradient(135deg,rgba(245,158,11,.55),rgba(167,139,250,.3));
+          --c-shadow:0 24px 60px rgba(245,158,11,.22),0 0 0 1px rgba(245,158,11,.15);
+          --c-ico-shadow:0 8px 24px rgba(245,158,11,.5);
+          --c-ico-shadow-hover:0 12px 40px rgba(245,158,11,.7);
+          --c-spot:rgba(245,158,11,.12);
+          --b-bg:rgba(245,158,11,.1);--b-color:#fbbf24;--b-border:rgba(245,158,11,.25)">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon" style="background:linear-gradient(135deg,#f59e0b,#a78bfa)">🧠</div>
+          <div class="cbadge">New ✨</div>
+        </div>
+        <div class="cname">AI Work Coach</div>
+        <div class="cdesc">Enter your job &amp; sector — AI generates real case studies from your field and coaches you to master your work methods and professional skills.</div>
+        <div class="cdetail">
+          <span class="cdt input">💼 Job + Sector</span>
+          <span class="cdt output">📋 Case Studies</span>
+          <span class="cdt output">🎓 AI Coaching</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Start Coaching <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </div><!-- end groups-row -->
+
+  <!-- GROUPS ROW 2: Step 3 + Step 4 side by side -->
+  <div class="groups-row" style="margin-top:36px">
+
+  <!-- GROUP 3: SKILL ASSESSMENT -->
+  <div class="tool-group" style="border-color:rgba(6,182,212,.15)">
+    <div class="tg-header">
+      <div class="tg-left">
+        <div class="tg-icon" style="background:linear-gradient(135deg,rgba(6,182,212,.15),rgba(99,102,241,.1));border-color:rgba(6,182,212,.2)">🧪</div>
+        <div>
+          <h2 class="tg-title">AI Skill Assessment</h2>
+          <p class="tg-sub">Standalone competency evaluation — 4 progressive tests with a full HR career report.</p>
+        </div>
+      </div>
+      <div class="tg-badge" style="background:linear-gradient(135deg,rgba(6,182,212,.15),rgba(99,102,241,.1));border-color:rgba(6,182,212,.3);color:#67e8f9">Step 3 · Test Niveau</div>
+    </div>
+
+    <div class="tg-desc">
+      <p>🧪 <strong>Independent assessment.</strong> The candidate introduces themselves from scratch, then passes 3 timed tests: QCM (30s/question), Written (3min/question), and Professional Situations (5min/scenario). AI evaluates everything and generates a complete career report with job recommendations.</p>
+      <div class="tg-features">
+        <div class="tg-feat"><span>⏱</span> Timed questions (anti-cheat)</div>
+        <div class="tg-feat"><span>📝</span> QCM + Written + Scenarios</div>
+        <div class="tg-feat"><span>💼</span> Job matching</div>
+        <div class="tg-feat"><span>🚀</span> Career path projection</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card cv" onclick="if(NexaTokens.check('skill_assessment'))window.location.href='skill-assessment.html'" id="c6">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon">🧪</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">AI Skill Assessment</div>
+        <div class="cdesc">5-phase competency test: Intro → QCM → Written → Situations → Full HR Report with job matches and career path.</div>
+        <div class="cdetail">
+          <span class="cdt input">✍️ Self-Intro</span>
+          <span class="cdt output">📊 Full Report</span>
+          <span class="cdt output">💼 Job Matches</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Open Tool <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERTICAL FLOW CONNECTOR between Step 3 & 4 -->
+  <div class="flow-connector-v">
+    <div class="flow-v-line"></div>
+    <div class="flow-v-pill">Next <span class="arrow-flow">→</span></div>
+    <div class="flow-v-line"></div>
+  </div>
+
+  <!-- GROUP 4: AI TRAINING ACADEMY -->
+  <div class="tool-group" style="border-color:rgba(16,185,129,.15)">
+    <div class="tg-header">
+      <div class="tg-left">
+        <div class="tg-icon" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(6,182,212,.1));border-color:rgba(16,185,129,.2)">🎓</div>
+        <div>
+          <h2 class="tg-title">AI Training Academy</h2>
+          <p class="tg-sub">Immersive AI-powered training — like having a private instructor at a world-class center.</p>
+        </div>
+      </div>
+      <div class="tg-badge" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(6,182,212,.1));border-color:rgba(16,185,129,.3);color:#34d399">Step 4 · Education</div>
+    </div>
+    <div class="tg-desc">
+      <p>🎓 <strong>Your personal training center.</strong> Enter your domain and topic — AI builds a full professional training program with interactive modules, a live AI instructor who answers your questions, practical exercises with instant AI correction, and a final training report with certificate.</p>
+      <div class="tg-features">
+        <div class="tg-feat"><span>📚</span> Structured modules</div>
+        <div class="tg-feat"><span>🧑‍🏫</span> Live AI instructor</div>
+        <div class="tg-feat"><span>✏️</span> Practical exercises</div>
+        <div class="tg-feat"><span>🤖</span> AI correction & feedback</div>
+        <div class="tg-feat"><span>📊</span> Training report</div>
+        <div class="tg-feat"><span>🏆</span> Certificate / Attestation</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card jobs" onclick="if(NexaTokens.check('ai_training'))window.location.href='ai-training.html'" id="c7">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon" style="background:linear-gradient(135deg,#10b981,#059669)">🎓</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">AI Training Academy</div>
+        <div class="cdesc">Choose your domain & topic — AI generates a complete training program with modules, live instructor chat, exercises, and a certificate.</div>
+        <div class="cdetail">
+          <span class="cdt input">🎯 Domain + Topic</span>
+          <span class="cdt output">📚 Full Training</span>
+          <span class="cdt output">🏆 Certificate</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Open Tool <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+
+      <!-- Global Certification Prep Card -->
+      <div class="card career" onclick="if(NexaTokens.check('cert_prep'))window.location.href='cert-prep.html'" id="c9"
+        style="
+          --c-grad:linear-gradient(135deg,#f59e0b,#8b5cf6);
+          --c-glow:linear-gradient(135deg,rgba(245,158,11,.12),rgba(139,92,246,.07));
+          --c-border:linear-gradient(135deg,rgba(245,158,11,.55),rgba(139,92,246,.3));
+          --c-shadow:0 24px 60px rgba(245,158,11,.22),0 0 0 1px rgba(245,158,11,.15);
+          --c-ico-shadow:0 8px 24px rgba(245,158,11,.5);
+          --c-ico-shadow-hover:0 12px 40px rgba(245,158,11,.7);
+          --c-spot:rgba(245,158,11,.12);
+          --b-bg:rgba(245,158,11,.1);--b-color:#fbbf24;--b-border:rgba(245,158,11,.25)">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon" style="background:linear-gradient(135deg,#f59e0b,#8b5cf6)">🏅</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">Global Certification Prep</div>
+        <div class="cdesc">Prepare for all global certifications (PMP, AWS, IELTS, CFA, CISSP). AI builds your study plan, generates practice tests, and tutors you to pass.</div>
+        <div class="cdetail">
+          <span class="cdt input">🏅 Any Certificate</span>
+          <span class="cdt output">📅 Study Plan</span>
+          <span class="cdt output">📝 Practice Tests</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Open Tool <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- end groups-row 2 -->
+
+  <!-- FLOW CONNECTOR: Steps 3-4 → Step 5 -->
+  <div class="flow-connector">
+    <div class="flow-line"></div>
+    <div class="flow-pill">All Data Converges <span class="arrow-flow">→</span></div>
+    <div class="flow-line"></div>
+  </div>
+
+  <!-- GROUP 5: AI CAREER STRATEGIST — FINAL TOOL -->
+  <div class="tool-group" style="border-color:rgba(167,139,250,.2);background:rgba(167,139,250,.03)">
+    <div class="tg-header">
+      <div class="tg-left">
+        <div class="tg-icon" style="background:linear-gradient(135deg,rgba(167,139,250,.2),rgba(236,72,153,.1));border-color:rgba(167,139,250,.3)">🧠</div>
+        <div>
+          <h2 class="tg-title">AI Career Strategist</h2>
+          <p class="tg-sub">Your ultimate career command center — aggregates ALL platform data into one strategic AI coaching session.</p>
+        </div>
+      </div>
+      <div class="tg-badge" style="background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(236,72,153,.1));border-color:rgba(167,139,250,.3);color:#c4b5fd">Step 5 · Command Center</div>
+    </div>
+    <div class="tg-desc">
+      <p>🧠 <strong>The final piece.</strong> This tool automatically pulls every data point from your CV, assessments, training, interviews, and gap analysis. An AI Career Strategist engages you in a deep coaching conversation — asking about your ambitions, ideal role, and career vision — then generates a personalized 3D Career Roadmap with short, medium, and long-term action plans.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+        <div class="tg-desc-highlight">📄 CV Profile</div>
+        <div class="tg-desc-highlight">📊 Assessment Scores</div>
+        <div class="tg-desc-highlight orange">🎤 Interview Results</div>
+        <div class="tg-desc-highlight orange">🎓 Training Progress</div>
+      </div>
+      <div class="tg-features">
+        <div class="tg-feat"><span>🔗</span> Aggregates ALL tools data</div>
+        <div class="tg-feat"><span>🧠</span> AI Career Coach chat</div>
+        <div class="tg-feat"><span>🗺️</span> 3D Career Roadmap</div>
+        <div class="tg-feat"><span>🎯</span> Goal-setting & SWOT</div>
+        <div class="tg-feat"><span>📋</span> Action plan</div>
+        <div class="tg-feat"><span>💡</span> Personalized advice</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card career" onclick="if(NexaTokens.check('career_strategist'))window.location.href='career-strategist.html'" id="c8" style="max-width:520px">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon" style="background:linear-gradient(135deg,#a78bfa,#ec4899)">🧠</div>
+          <div class="cbadge badge-free">Free</div>
+        </div>
+        <div class="cname">AI Career Strategist</div>
+        <div class="cdesc">All your data in one place. AI analyzes your complete profile, coaches you through career decisions, and builds a visual 3D roadmap to your goals.</div>
+        <div class="cdetail">
+          <span class="cdt reads">📥 All Platform Data</span>
+          <span class="cdt output">🧠 Strategic Coaching</span>
+          <span class="cdt output">🗺️ 3D Career Roadmap</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta">Open Tool <span class="arrow">→</span></div>
+          <div class="cstatus">● Ready</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOW CONNECTOR: Step 5 → Step 6 -->
+  <div class="flow-connector">
+    <div class="flow-line"></div>
+    <div class="flow-pill" id="flowPillDiag">Diagnostic Output <span class="arrow-flow">→</span></div>
+    <div class="flow-line"></div>
+  </div>
+
+  <!-- GROUP 6: DIAGNOSTIC & STRATEGIC REPORT -->
+  <div class="tool-group" style="border-color:rgba(16,185,129,.2);background:rgba(16,185,129,.03)">
+    <div class="tg-header">
+      <div class="tg-left">
+        <div class="tg-icon" style="background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(6,182,212,.1));border-color:rgba(16,185,129,.3)">📊</div>
+        <div>
+          <h2 class="tg-title" id="tg6Title">AI Diagnostic & Advisory Report</h2>
+          <p class="tg-sub" id="tg6Sub">A unified expert-level career assessment compiled from all platform diagnostics and psychometrics.</p>
+        </div>
+      </div>
+      <div class="tg-badge" id="tg6Badge" style="background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(6,182,212,.1));border-color:rgba(16,185,129,.3);color:#34d399">Step 6 · Final Advisory</div>
+    </div>
+    <div class="tg-desc">
+      <p id="tg6Desc">📊 <strong>The ultimate career blueprint.</strong> This module aggregates all technical scores, interview assessments, training progress, and credibility audits. Together with psycho-behavioral and relational profiles, it drafts a comprehensive 7-section career advisory report complete with SWOT analysis, matching target positions, customized upskilling tracks, and a visual development milestones timeline.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+        <div class="tg-desc-highlight">🧠 Psychometrics</div>
+        <div class="tg-desc-highlight">📈 SWOT Analysis</div>
+        <div class="tg-desc-highlight orange">👥 Relational Metrics</div>
+        <div class="tg-desc-highlight orange">📅 Milestones Timeline</div>
+      </div>
+      <div class="tg-features">
+        <div class="tg-feat"><span>📊</span> 7-Section Comprehensive Report</div>
+        <div class="tg-feat"><span>🧠</span> Psycho-Behavioral Diagnostics</div>
+        <div class="tg-feat"><span>👥</span> Social & Relational Competencies</div>
+        <div class="tg-feat"><span>📈</span> SWOT Matrix Analysis</div>
+        <div class="tg-feat"><span>💡</span> Career Advice & Match %</div>
+        <div class="tg-feat"><span>📅</span> Print-ready PDF Export</div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card skills" onclick="window.location.href='diagnostic-report.html'" id="cDiagReport" style="max-width:520px">
+        <div class="shimmer"></div>
+        <div class="spot"></div>
+        <div class="ctop">
+          <div class="cicon" style="background:linear-gradient(135deg,#10b981,#06b6d4)">📊</div>
+          <div class="cbadge badge-free" id="cDiagFree">Free</div>
+        </div>
+        <div class="cname" id="cDiagName">AI Diagnostic & Advisory Report</div>
+        <div class="cdesc" id="cDiagDesc">Explore your consolidated 7-section career audit. View profiles, SWOT assessments, jobs compatibility, and export your final advisory roadmap to PDF.</div>
+        <div class="cdetail">
+          <span class="cdt reads">📥 All platform metrics</span>
+          <span class="cdt output">📊 7-Section Report</span>
+          <span class="cdt output">📥 PDF Print Export</span>
+        </div>
+        <div class="cfoot">
+          <div class="ccta" id="cDiagCta">Open Report <span class="arrow">→</span></div>
+          <div class="cstatus" id="cDiagStatus">● Ready</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ RECOMMENDED TRAINING ADS ══ -->
+  <div class="rec-section">
+    <div class="tool-group">
+      <div class="tg-header">
+        <div class="tg-left">
+          <div class="tg-icon" style="background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(217,119,6,.1));border-color:rgba(245,158,11,.3)">📢</div>
+          <div>
+            <h2 class="tg-title">Recommended Trainings For You</h2>
+            <p class="tg-sub">AI-matched training programs based on your profile, skills gaps, and career goals.</p>
+          </div>
+        </div>
+        <div class="tg-badge" style="background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(217,119,6,.1));border-color:rgba(245,158,11,.3);color:#fbbf24">🎯 AI Matched</div>
+      </div>
+      <div class="tg-desc">
+        <p>📢 <strong>Personalized for you.</strong> Our AI analyzes your CV data, skill assessments, gap analysis, career roadmap, and interview results to find training programs that will have the highest impact on your career growth. Each recommendation shows a match percentage and specific reasons.</p>
+        <div class="tg-features">
+          <div class="tg-feat"><span>🎯</span> AI-scored matching</div>
+          <div class="tg-feat"><span>🔧</span> Fills your skill gaps</div>
+          <div class="tg-feat"><span>🗺️</span> Career-aligned</div>
+          <div class="tg-feat"><span>📜</span> Verified providers</div>
+        </div>
+      </div>
+      <div class="rec-grid" id="recommendedAds"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══ AI COACH CHAT MODAL ═══ -->
+<div class="tc-overlay" id="tcOverlay" onclick="if(event.target===this)closeTrainingChat()">
+  <div class="tc-modal">
+    <div class="tc-head">
+      <div class="tc-head-left">
+        <div class="tc-head-av" id="tcAvatar">?</div>
+        <div class="tc-head-info">
+          <h3 id="tcTitle">Training Program</h3>
+          <p id="tcCompany">Company · Sector</p>
+        </div>
+      </div>
+      <div class="tc-head-right">
+        <div class="tc-match-pill">
+          <div class="mv" id="tcMatchVal">0%</div>
+          <div class="ml">match</div>
+        </div>
+        <button class="tc-close" onclick="closeTrainingChat()">✕</button>
+      </div>
+    </div>
+    <div class="tc-body">
+      <!-- Sidebar: User + Training Data -->
+      <div class="tc-side">
+        <div id="tcSideContent"></div>
+      </div>
+      <!-- Chat -->
+      <div class="tc-chat">
+        <div class="tc-msgs" id="tcMsgs"></div>
+        <div class="tc-quick" id="tcQuick"></div>
+        <div class="tc-input">
+          <div class="tc-input-wrap">
+            <input type="text" id="tcInput" placeholder="Ask about this training..." onkeydown="if(event.key==='Enter')sendTCMsg()">
+            <button class="tc-send" id="tcSendBtn" onclick="sendTCMsg()">↑</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── AUTH GUARD ── */
+const session=JSON.parse(localStorage.getItem('nx_session')||'null');
+if(!session){window.location.href='auth.html';}
+else{
+  document.getElementById('avatarInitial').textContent=(session.name||'?').charAt(0).toUpperCase();
+  document.getElementById('userName').textContent=session.name||session.email;
+  // Show Pro badge if Pro
+  if(session.plan==='pro'){
+    const pill=document.querySelector('.user-pill');
+    if(pill){
+      const badge=document.createElement('span');
+      badge.textContent='PRO';
+      badge.style.cssText='font-size:.55rem;font-weight:900;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:2px 7px;border-radius:50px;letter-spacing:1px;margin-left:2px';
+      pill.appendChild(badge);
+    }
+  }
+  // Calculate and show completeness score in navbar
+  if (typeof DiagnosticEngine !== 'undefined') {
+    const completeness = DiagnosticEngine.calculateCompleteness();
+    const navVal = document.getElementById('navCompletenessVal');
+    if (navVal) navVal.textContent = completeness.score + "%";
+  }
+}
+function logout(){localStorage.removeItem('nx_session');window.location.href='auth.html';}
+
+// ═══════════════════ MULTILINGUAL TRANSLATION SYSTEM ═══════════════════
+const T = {
+  ar: {
+    trainer_portal: "🏢 بوابة المدربين",
+    sign_out: "تسجيل الخروج",
+    hdr_tag: "<span class=\"tag-dot\"></span> حقيبة أدوات الذكاء الاصطناعي",
+    hdr_title: "ترسانة وظيفتك<br><span>المدعومة بالذكاء الاصطناعي</span>",
+    hdr_sub: "اختر الأداة التي تناسب احتياجاتك. يتم تتبع جميع النتائج بواسطة نظامنا الذكي.",
+    g1_title: "أدوات التوظيف بالذكاء الاصطناعي",
+    g1_sub: "قم ببناء ملفك الشخصي أولاً - هذه البيانات تغذي جميع الأدوات المتقدمة أدناه.",
+    g1_badge: "الخطوة 1 · التأسيس",
+    g1_desc: "📌 <strong>ابدأ من هنا.</strong> تقوم هذه الأدوات بجمع بيانات سيرتك الذاتية ومهاراتك وخبراتك وحفظها تلقائياً. تستخدم أدوات المقابلة والتحليل المتقدمة أدناه هذه البيانات المحفوظة للعمل — <strong>لا حاجة لإعادة إدخال أي شيء.</strong>",
+    g1_feats: ["💾 حفظ تلقائي للملف الشخصي", "📊 تتبع نقاط ATS", "🔗 البيانات تغذي أدوات الخطوة 2", "🛡️ إعداد تقارير المدير"],
+    c0_name: "مساعد بناء السيرة الذاتية",
+    c0_desc: "ابنِ سيرتك الذاتية خطوة بخطوة بتوجيه من الذكاء الاصطناعي. هذا هو المصدر الرئيسي للبيانات لجميع الأدوات الأخرى.",
+    c0_details: ["💾 حفظ بيانات السيرة الذاتية", "📊 نقاط ATS"],
+    c1_name: "السيرة الذاتية ورسالة التغطية المخصصة",
+    c1_desc: "أنشئ سيرة ذاتية ورسالة تغطية مخصصة لعرض عمل معين باستخدام ملفك الشخصي المحفوظ.",
+    c1_details: ["📥 قراءة بيانات السيرة الذاتية", "📝 رسالة تغطية + تقييم"],
+    c2_name: "محلل ومدرب السيرة الذاتية",
+    c2_desc: "قم بتحميل ملف السيرة الذاتية (PDF/DOCX) - يولد الذكاء الاصطناعي تقرير موارد بشرية مع نقاط القوة والضعف والتوجيه المهني.",
+    c2_details: ["📎 تحميل ملف السيرة الذاتية", "📊 تقرير الموارد البشرية"],
+    g2_title: "المقابلات والتحليلات بالذكاء الاصطناعي",
+    g2_sub: "تستخدم هذه الأدوات تلقائياً بياناتك المحفوظة من الخطوة 1 — لا حاجة لإعادة إدخال أي شيء.",
+    g2_badge: "الخطوة 2 · متقدم",
+    g2_desc: "🔗 <strong>مدعوم ببيانات الخطوة 1.</strong> تقرأ هذه الأدوات ملف سيرتك الذاتية والتقارير السابقة التي تم حفظها عند استخدام أدوات التطوير المهني أعلاه. وتوفر تحليلاً عميقاً ومحاكاة للمقابلات وتحضيراً مخصصاً لشركات معينة.",
+    g2_feats: ["🔍 كشف الفجوات المهارية", "🎤 مقابلات تجريبية", "📋 إعداد ملف المترشح", "🏢 التحضير لشركات معينة", "📊 تقييم الأداء"],
+    c3_name: "تحليل فجوات السيرة الذاتية",
+    c3_desc: "يناقشك الذكاء الاصطناعي للعثور على التناقضات والمبالغات والفجوات بين ادعاءات سيرتك الذاتية والواقع.",
+    c3_details: ["📥 سيرة ذاتية + تقارير", "🔴 تقرير الفجوات"],
+    c4_name: "مقابلة تجريبية عامة",
+    c4_desc: "يولد ملف تعريف المترشح بناءً على مجالك، ثم يجري مقابلة تجريبية كاملة مع التقييم والنصائح.",
+    c4_details: ["📥 بيانات السيرة الذاتية", "📋 ملف المترشح", "🎤 تقييم المقابلة"],
+    c5_name: "التحضير لمقابلة شركة معينة",
+    c5_desc: "أدخل تفاصيل الشركة - يبني الذكاء الاصطناعي ملفاً مخصصاً ويقابلك كمسؤول التوظيف في تلك الشركة.",
+    c5_details: ["📥 سيرة ذاتية + تاريخ", "🏢 معلومات الشركة", "📋 ملف + تقييم"],
+    g3_title: "تقييم المهارات بالذكاء الاصطناعي",
+    g3_sub: "تقييم مستقل للكفاءة — 4 اختبارات تدريجية مع تقرير مهني كامل للموارد البشرية.",
+    g3_badge: "الخطوة 3 · تقييم",
+    g3_desc: "🧪 <strong>تقييم مستقل.</strong> يقدم المترشح نفسه، ثم يجتاز 3 اختبارات موقوتة: أسئلة متعددة الخيارات (30 ثانية/سؤال)، كتابي (3 دقائق/سؤال)، وحالات مهنية (5 دقائق/سيناريو). يقيم الذكاء الاصطناعي كل شيء ويصدر تقريراً كاملاً.",
+    g3_feats: ["⏱ أسئلة موقوتة (مكافحة الغش)", "📝 خيارات متعددة + كتابي + سيناريوهات", "💼 مطابقة الوظائف", "🚀 توقع المسار المهني"],
+    c6_name: "تقييم المهارات بالذكاء الاصطناعي",
+    c6_desc: "اختبار كفاءة من 5 مراحل: مقدمة ← أسئلة خيارات ← كتابي ← سيناريوهات ← تقرير الموارد البشرية مع مطابقة الوظائف والمسار المهني.",
+    c6_details: ["✍️ تعريف ذاتي", "📊 تقرير كامل", "💼 مطابقة الوظائف"],
+    g4_title: "أكاديمية التدريب بالذكاء الاصطناعي",
+    g4_sub: "تدريب تفاعلي مدعوم بالذكاء الاصطناعي — مثل وجود مدرب خاص في مركز عالمي.",
+    g4_badge: "الخطوة 4 · تعليم",
+    g4_desc: "🎓 <strong>مركز التدريب الشخصي الخاص بك.</strong> أدخل مجالك وموضوعك — يبني الذكاء الاصطناعي برنامج تدريب احترافي كامل مع وحدات تفاعلية، ومدرب ذكاء اصطناعي يجيب على أسئلتك، وتمارين عملية مع تصحيح فوري، وتقرير تدريب نهائي مع شهادة.",
+    g4_feats: ["📚 وحدات مهيكلة", "🧑‍🏫 مدرب ذكاء اصطناعي مباشر", "✏️ تمارين عملية", "🤖 تصحيح وملاحظات فورية", "📊 تقرير التدريب", "🏆 شهادة / إفادة"],
+    c7_name: "أكاديمية التدريب بالذكاء الاصطناعي",
+    c7_desc: "اختر مجالك وموضوعك — يولد الذكاء الاصطناعي برنامجاً تدريبياً كاملاً مع وحدات، ومحادثة مدرب مباشر، وتمارين، وشهادة.",
+    c7_details: ["🎯 المجال + الموضوع", "📚 تدريب كامل", "🏆 شهادة معتمدة"],
+    g5_title: "خبير استراتيجية المهنة بالذكاء الاصطناعي",
+    g5_sub: "مركز القيادة والتحكم المهني",
+    g5_badge: "الخطوة 5 · مركز القيادة",
+    g5_desc: "🧠 <strong>الخطوة الأخيرة.</strong> تسحب هذه الأداة تلقائياً كل البيانات من سيرتك الذاتية وتقييماتك وتدريباتك ومقابلاتك. يشركك خبير الاستراتيجية في محادثة تدريبية عميقة حول طموحاتك ورؤيتك، ثم يولد خريطة طريق مهنية ثلاثية الأبعاد ثلاثية المراحل.",
+    g5_feats: ["🔗 دمج بيانات جميع الأدوات", "🧠 محادثة مدرب المهنة الذكي", "🗺️ خريطة طريق مهنية ثلاثية الأبعاد", "🎯 تحديد الأهداف وتحليل SWOT", "📋 خطة عمل مفصلة", "💡 نصائح مخصصة"],
+    c8_name: "خبير استراتيجية المهنة بالذكاء الاصطناعي",
+    c8_desc: "جميع بياناتك في مكان واحد. يحلل الذكاء الاصطناعي ملفك الشخصي بالكامل، ويوجهك في القرارات المهنية، ويبني خريطة طريق بصرية لتحقيق أهدافك.",
+    c8_details: ["📥 جميع بيانات المنصة", "🧠 توجيه استراتيجي", "🗺️ خريطة طريق مهنية"],
+    c9_name: "التحضير للشهادات العالمية",
+    c9_desc: "حضر لأي شهادة عالمية (PMP، AWS، IELTS، CFA والمزيد). احصل على خطط دراسية مخصصة، وأسئلة امتحانات تجريبية، ومساعد شخصي بالذكاء الاصطناعي.",
+    c9_details: ["🏆 شهادات عالمية", "📅 خطط دراسية ذكية", "📝 أسئلة محاكاة"],
+    g6_title: "التدريبات الموصى بها لك",
+    g6_sub: "برامج تدريبية متطابقة بالذكاء الاصطناعي بناءً على ملفك الشخصي، وفجواتك المهارية، وأهدافك المهنية.",
+    g6_badge: "🎯 متطابق بالذكاء الاصطناعي",
+    g6_desc: "📢 <strong>مخصصة لك.</strong> يحلل الذكاء الاصطناعي بيانات سيرتك الذاتية، وتقييم مهاراتك، وتحليل الفجوات، وخريطة الطريق، ونتائج المقابلات للعثور على البرامج التدريبية الأكثر تأثيراً على نموك المهني. يعرض كل ترشيح نسبة المطابقة والأسباب المحددة.",
+    g6_feats: ["🎯 مطابقة بنقاط الذكاء الاصطناعي", "🔧 يسد فجواتك المهارية", "🗺️ متوافق مع المسار المهني", "📜 مزودي تدريب معتمدين"],
+    open_tool: "فتح الأداة",
+    ready: "● جاهز",
+    free: "مجاني",
+    soon: "قريباً",
+    flow_data: "البيانات",
+    flow_next: "التالي",
+    tc_placeholder: "اسأل عن هذا التدريب...",
+    tc_match: "تطابق",
+    tc_side_profile: "👤 ملفك الشخصي",
+    tc_side_gaps: "⚠️ فجواتك المهارية",
+    tc_side_program: "📚 برنامج التدريب",
+    tc_side_center: "🏢 مركز التدريب",
+    tc_side_match: "🎯 تحليل التطابق",
+    tc_quick_q: [
+      "📋 ماذا سأتعلم بالضبط؟",
+      "⏱ المدة والجدول الزمني؟",
+      "💰 تفاصيل الرسوم والأسعار؟",
+      "🎓 هل تشمل شهادة معتمدة؟",
+      "🔧 كيف تغطي فجواتي المهارية؟",
+      "📞 كيف يمكنني التسجيل؟"
+    ],
+    tc_analyzing: "جاري تحليل ملفك الشخصي ومطابقته...",
+    tc_thinking: "جاري التفكير...",
+    nav_profile_label: "📊 الملف الشخصي:",
+    gDiag_title: "التقرير التشخيصي الاستشاري الشامل",
+    gDiag_sub: "تقييم مهني موحد ومفصل مجمع من كافة أدوات المنصة والقياسات النفسية.",
+    gDiag_badge: "الخطوة 6 · التقرير النهائي",
+    gDiag_desc: "📊 <strong>المخطط المهني المتكامل.</strong> يجمع هذا القسم كل نتائج أدوات المنصة، درجات ATS، المقابلات، فجوات السيرة الذاتية، ويصيها مع أسلوب العمل والجوانب النفسية والاجتماعية في تقرير استشاري مهني من 7 أقسام مع تحليل SWOT كامل، وتوصيات للتدريب والوظائف المتطابقة مع خطة زمنية واضحة.",
+    gDiag_feats: ["📊 تقرير استشاري شامل من 7 أقسام", "🧠 قياس الجوانب النفسية والاجتماعية", "👥 تحليل الكفاءات والعلاقات", "📈 مصفوفة SWOT المهنية", "💡 مطابقة الوظائف وتوصيات التدريب", "📅 طباعة وتصدير PDF احترافي"],
+    cDiag_name: "التقرير التشخيصي الاستشاري الشامل",
+    cDiag_desc: "استعرض تقريرك الاستشاري الموحد. تصفح تفاصيل SWOT، الوظائف المتوافقة، وقم بتصدير خطتك التنموية النهائية للطباعة بصيغة PDF.",
+    cDiag_details: ["📥 دمج جميع قياسات المنصة", "📊 تقرير من 7 أقسام", "📥 تصدير PDF للطباعة"],
+    flow_diagnostic: "التقرير النهائي الشامل",
+  },
+  fr: {
+    trainer_portal: "🏢 Portail Formateur",
+    sign_out: "Se déconnecter",
+    hdr_tag: "<span class=\"tag-dot\"></span> Boîte à outils IA",
+    hdr_title: "Votre Arsenal de Carrière<br><span>Propulsé par l'IA</span>",
+    hdr_sub: "Sélectionnez un outil ci-dessous pour commencer. Tous les résultats sont suivis par notre système d'IA.",
+    g1_title: "Outils de Carrière IA",
+    g1_sub: "Créez d'abord votre profil — ces données alimentent tous les outils avancés ci-dessous.",
+    g1_badge: "Étape 1 · Fondation",
+    g1_desc: "📌 <strong>Commencez ici.</strong> Ces outils collectent vos données de carrière (CV, compétences, expérience, scores) et les enregistrent automatiquement. Les outils d'entretien et d'analyse avancés ci-dessous utilisent ces données sauvegardées — <strong>pas besoin de tout ressaisir.</strong>",
+    g1_feats: ["💾 Sauvegarde automatique du profil", "📊 Score ATS suivi", "🔗 Données pour les outils de l'étape 2", "🛡️ Rapports pour le tableau de bord Admin"],
+    c0_name: "Générateur de CV IA",
+    c0_desc: "Rédigez votre CV étape par étape avec le coaching IA. C'est la source principale de données pour tous les autres outils.",
+    c0_details: ["💾 Sauvegarde des données CV", "📊 Score ATS"],
+    c1_name: "CV & Lettre sur Mesure",
+    c1_desc: "Générez un CV et une lettre de motivation personnalisés pour une offre d'emploi spécifique à partir de votre profil.",
+    c1_details: ["📥 Lit les données CV", "📝 Lettre + Score"],
+    c2_name: "Analyseur & Coach de CV",
+    c2_desc: "Téléversez un fichier CV (PDF/DOCX) — l'IA génère un rapport RH complet avec forces, faiblesses et conseils.",
+    c2_details: ["📎 Fichier CV requis", "📊 Rapport RH"],
+    g2_title: "Entretien & Analyse IA",
+    g2_sub: "Ces outils utilisent automatiquement vos données enregistrées de l'étape 1 — pas besoin de tout ressaisir.",
+    g2_badge: "Étape 2 · Avancé",
+    g2_desc: "🔗 <strong>Propulsé par l'Étape 1.</strong> Ces outils lisent votre profil CV, vos scores et rapports sauvegardés. Ils fournissent des analyses approfondies, des simulations d'entretiens et des préparations spécifiques aux entreprises.",
+    g2_feats: ["🔍 Détection des lacunes", "🎤 Simulations d'entretiens", "📋 Fiche Candidat", "🏢 Préparation par entreprise", "📊 Score de performance"],
+    c3_name: "Analyse des Lacunes CV",
+    c3_desc: "L'IA vous interroge pour détecter les incohérences, exagérations et écarts entre votre CV et la réalité.",
+    c3_details: ["📥 CV + Rapports", "🔴 Rapport d'écarts"],
+    c4_name: "Entretien Blanc Général",
+    c4_desc: "Génère une Fiche Candidat selon votre domaine, puis mène une simulation complète d'entretien avec évaluation.",
+    c4_details: ["📥 Données CV", "📋 Fiche Candidat", "🎤 Éval d'entretien"],
+    c5_name: "Préparation d'Entretien Cible",
+    c5_desc: "Entrez l'entreprise — l'IA crée une Fiche Candidat sur mesure et simule le recruteur de cette entreprise.",
+    c5_details: ["📥 CV + Historique", "🏢 Infos Entreprise", "📋 Fiche + Éval"],
+    g3_title: "Évaluation des Compétences IA",
+    g3_sub: "Évaluation indépendante des aptitudes — 4 tests progressifs avec rapport de carrière RH complet.",
+    g3_badge: "Étape 3 · Évaluation",
+    g3_desc: "🧪 <strong>Évaluation indépendante.</strong> Le candidat se présente, puis passe 3 tests chronométrés : QCM (30s/quest), Écrit (3min/quest), et Situations Professionnelles (5min/scénario). L'IA évalue et génère un rapport RH.",
+    g3_feats: ["⏱ Questions chronométrées (anti-triche)", "📝 QCM + Écrit + Scénarios", "💼 Matching de postes", "🚀 Projection de carrière"],
+    c6_name: "Évaluation des Compétences IA",
+    c6_desc: "Test de compétences en 5 phases : Intro → QCM → Écrit → Situations → Rapport RH avec matching et plan de carrière.",
+    c6_details: ["✍️ Présentation", "📊 Rapport Complet", "💼 Match de Postes"],
+    g4_title: "Académie de Formation IA",
+    g4_sub: "Formation immersive propulsée par l'IA — comme un instructeur privé dans un grand centre.",
+    g4_badge: "Étape 4 · Éducation",
+    g4_desc: "🎓 <strong>Votre centre de formation personnel.</strong> Saisissez votre domaine — l'IA construit un programme de formation complet avec modules interactifs, un prof IA direct, des exercices pratiques avec correction, et certificat.",
+    g4_feats: ["📚 Modules structurés", "🧑‍🏫 Instructeur IA en direct", "✏️ Exercices pratiques", "🤖 Correction & retours IA", "📊 Rapport de formation", "🏆 Certificat / Attestation"],
+    c7_name: "Académie de Formation IA",
+    c7_desc: "Choisissez votre domaine & sujet — l'IA génère une formation complète avec modules, chat instructeur, exercices et attestation.",
+    c7_details: ["🎯 Domaine + Sujet", "📚 Formation Complète", "🏆 Certificat"],
+    g5_title: "Stratège de Carrière IA",
+    g5_sub: "Centre de Commande",
+    g5_badge: "Étape 5 · Centre de Commande",
+    g5_desc: "🧠 <strong>La pièce finale.</strong> Cet outil regroupe toutes les données de vos CV, évaluations, formations et entretiens. Un Stratège IA vous coache lors d'un entretien approfondi, puis génère une feuille de route 3D à court, moyen et long terme.",
+    g5_feats: ["🔗 Agrège TOUTES les données", "🧠 Chat de coaching de carrière", "🗺️ Feuille de route 3D", "🎯 Définition d'objectifs & SWOT", "📋 Plan d'action détaillé", "💡 Conseils stratégiques"],
+    c8_name: "Stratège de Carrière IA",
+    c8_desc: "Toutes vos données réunies. L'IA analyse votre profil complet, vous guide dans vos choix de carrière et construit une feuille de route visuelle vers vos objectifs.",
+    c8_details: ["📥 Données de la plateforme", "🧠 Coaching stratégique", "🗺️ Feuille de route 3D"],
+    c9_name: "Préparateur de Certifications Globales",
+    c9_desc: "Préparez toutes les certifications internationales (PMP, AWS, IELTS, CFA, etc.). Obtenez un plan d'étude IA, des examens blancs et un tuteur IA.",
+    c9_details: ["🏆 Toutes Certifications", "📅 Plans d'Étude IA", "📝 Examens Blancs"],
+    g6_title: "Formations Recommandées Pour Vous",
+    g6_sub: "Programmes de formation ciblés par l'IA selon votre profil, vos lacunes et vos objectifs professionnels.",
+    g6_badge: "🎯 Match IA",
+    g6_desc: "📢 <strong>Personnalisé pour vous.</strong> Notre IA analyse vos données de CV, évaluations, lacunes et entretiens pour trouver les formations ayant le plus d'impact. Chaque recommandation affiche un score de match et des motifs.",
+    g6_feats: ["🎯 Score de correspondance IA", "🔧 Comble vos lacunes", "🗺️ Aligné avec vos objectifs", "📜 Fournisseurs vérifiés"],
+    open_tool: "Ouvrir l'Outil",
+    ready: "● Prêt",
+    free: "Gratuit",
+    soon: "Bientôt",
+    flow_data: "Données",
+    flow_next: "Suivant",
+    tc_placeholder: "Posez vos questions sur cette formation...",
+    tc_match: "correspondance",
+    tc_side_profile: "👤 Votre Profil",
+    tc_side_gaps: "⚠️ Vos Lacunes",
+    tc_side_program: "📚 Programme",
+    tc_side_center: "🏢 Centre de Formation",
+    tc_side_match: "🎯 Analyse Match",
+    tc_quick_q: [
+      "📋 Qu'apprendrai-je exactement ?",
+      "⏱ Durée & horaires ?",
+      "💰 Tarifs et prix ?",
+      "🎓 Certification incluse ?",
+      "🔧 Comment comble-t-il mes lacunes ?",
+      "📞 Comment s'inscrire ?"
+    ],
+    tc_analyzing: "Analyse de votre profil en cours...",
+    tc_thinking: "Réflexion en cours...",
+    nav_profile_label: "📊 Profil:",
+    gDiag_title: "Rapport de Diagnostic & Conseil IA",
+    gDiag_sub: "Une évaluation de carrière unifiée de niveau expert compilée à partir de tous los outils et psychométrie.",
+    gDiag_badge: "Étape 6 · Conseil Final",
+    gDiag_desc: "📊 <strong>Le plan de carrière ultime.</strong> Ce module regroupe tous les scores techniques, évaluations d'entretiens, progrès de formation et audits de crédibilité. Avec les profils comportementaux et relationnels, il rédige un rapport de conseil en carrière complet en 7 sections avec analyse SWOT, postes cibles, parcours de formation et timeline.",
+    gDiag_feats: ["📊 Rapport complet en 7 sections", "🧠 Diagnostics psycho-comportementaux", "👥 Compétences sociales & relationnelles", "📈 Analyse de la matrice SWOT", "💡 Conseil & taux de correspondance", "📅 Export PDF prêt pour impression"],
+    cDiag_name: "Rapport de Diagnostic & Conseil IA",
+    cDiag_desc: "Explorez votre audit de carrière consolidé. Visualisez l'analyse SWOT, la compatibilité d'emploi et exportez votre feuille de route de conseil en PDF.",
+    cDiag_details: ["📥 Tous les indicateurs de la plateforme", "📊 Rapport en 7 sections", "📥 Export PDF pour impression"],
+    flow_diagnostic: "Rapport Final Global",
+  },
+  en: {
+    trainer_portal: "🏢 Trainer Portal",
+    sign_out: "Sign Out",
+    hdr_tag: "<span class=\"tag-dot\"></span> AI Toolkit",
+    hdr_title: "Your AI-Powered<br><span>Career Arsenal</span>",
+    hdr_sub: "Choose the tool that fits your needs. All results are tracked by our AI system.",
+    g1_title: "AI Career Tools",
+    g1_sub: "Build your profile first — this data feeds all advanced tools below.",
+    g1_badge: "Step 1 · Foundation",
+    g1_desc: "📌 <strong>Start here.</strong> These tools collect your career data (CV, skills, experience, scores) and save it automatically. The advanced Interview & Analysis tools below use this saved data to work — <strong>no need to re-enter anything.</strong>",
+    g1_feats: ["💾 Auto-saves to your profile", "📊 ATS scores tracked", "🔗 Data feeds Group 2 tools", "🛡️ Admin dashboard reporting"],
+    c0_name: "AI CV Builder",
+    c0_desc: "Build your CV step by step with AI coaching. This is the main data source for all other tools.",
+    c0_details: ["💾 Saves CV Data", "📊 ATS Score"],
+    c1_name: "Targeted CV & Letter",
+    c1_desc: "Generate a tailored CV + motivation letter for a specific job offer using your saved profile.",
+    c1_details: ["📥 Reads CV Data", "📝 Letter + Score"],
+    c2_name: "CV Analyzer & Coach",
+    c2_desc: "Upload a CV file (PDF/DOCX) — AI generates an HR report with strengths, weaknesses, and coaching.",
+    c2_details: ["📎 Upload CV File", "📊 HR Report"],
+    g2_title: "AI Interview & Analysis",
+    g2_sub: "These tools automatically use your saved data from Group 1 — no need to re-enter anything.",
+    g2_badge: "Step 2 · Advanced",
+    g2_desc: "🔗 <strong>Powered by Group 1 data.</strong> These tools read your CV profile, past scores, and reports that were saved when you used the Career Tools above. They provide deep analysis, interview simulation, and company-specific preparation.",
+    g2_feats: ["🔍 Gap detection", "🎤 Mock interviews", "📋 Fiche Candidat", "🏢 Company-specific prep", "📊 Performance scoring"],
+    c3_name: "CV Gap Analysis",
+    c3_desc: "AI engages you in a discussion to find inconsistencies, exaggerations, and gaps between your CV claims and reality.",
+    c3_details: ["📥 CV + Reports", "🔴 Gap Report"],
+    c4_name: "General Mock Interview",
+    c4_desc: "Generates a Fiche Candidat based on your domain, then conducts a full mock interview with evaluation.",
+    c4_details: ["📥 CV Data", "📋 Fiche Candidat", "🎤 Interview Eval"],
+    c5_name: "Company Interview Prep",
+    c5_desc: "Enter company details — AI builds a tailored Fiche Candidat and interviews you as that company's recruiter.",
+    c5_details: ["📥 CV + History", "🏢 Company Info", "📋 Fiche + Eval"],
+    g3_title: "AI Skill Assessment",
+    g3_sub: "Standalone competency evaluation — 4 progressive tests with a full HR career report.",
+    g3_badge: "Step 3 · Evaluation",
+    g3_desc: "🧪 <strong>Independent assessment.</strong> The candidate introduces themselves from scratch, then passes 3 timed tests: QCM (30s/question), Written (3min/question), and Professional Situations (5min/scenario). AI evaluates everything and generates a complete career report with job recommendations.",
+    g3_feats: ["⏱ Timed questions (anti-cheat)", "📝 QCM + Written + Scenarios", "💼 Job matching", "🚀 Career path projection"],
+    c6_name: "AI Skill Assessment",
+    c6_desc: "5-phase competency test: Intro → QCM → Written → Situations → Full HR Report with job matches and career path.",
+    c6_details: ["✍️ Self-Intro", "📊 Full Report", "💼 Job Matches"],
+    g4_title: "AI Training Academy",
+    g4_sub: "Immersive AI-powered training — like having a private instructor at a world-class center.",
+    g4_badge: "Step 4 · Education",
+    g4_desc: "🎓 <strong>Your personal training center.</strong> Enter your domain and topic — AI builds a full professional training program with interactive modules, a live AI instructor who answers your questions, practical exercises with instant AI correction, and a final training report with certificate.",
+    g4_feats: ["📚 Structured modules", "🧑‍🏫 Live AI instructor", "✏️ Practical exercises", "🤖 AI correction & feedback", "📊 Training report", "🏆 Certificate / Attestation"],
+    c7_name: "AI Training Academy",
+    c7_desc: "Choose your domain & topic — AI generates a complete training program with modules, live instructor chat, exercises, and a certificate.",
+    c7_details: ["🎯 Domain + Topic", "📚 Full Training", "🏆 Accredited Cert"],
+    g5_title: "AI Career Strategist",
+    g5_sub: "Command Center",
+    g5_badge: "Step 5 · Command Center",
+    g5_desc: "🧠 <strong>The final piece.</strong> This tool automatically pulls every data point from your CV, assessments, training, interviews, and gap analysis. An AI Career Strategist engages you in a deep coaching conversation — asking about your ambitions, ideal role, and career vision — then generates a personalized 3D Career Roadmap with short, medium, and long-term action plans.",
+    g5_feats: ["🔗 Aggregates ALL tools data", "🧠 AI Career Coach chat", "🗺️ 3D Career Roadmap", "🎯 Goal-setting & SWOT", "📋 Action plan", "💡 Personalized advice"],
+    c8_name: "AI Career Strategist",
+    c8_desc: "All your data in one place. AI analyzes your complete profile, coaches you through career decisions, and builds a visual 3D roadmap to your goals.",
+    c8_details: ["📥 All Platform Data", "🧠 Strategic Coaching", "🗺️ 3D Career Roadmap"],
+    c9_name: "Global Certification Prep",
+    c9_desc: "Prepare for any global certification (PMP, AWS, IELTS, CFA, CISSP, and more). Get AI-powered study roadmaps, practice exams, and an AI tutor.",
+    c9_details: ["🏆 Any Certificate", "📅 AI Study Plans", "📝 Practice Exams"],
+    g6_title: "Recommended Trainings For You",
+    g6_sub: "AI-matched training programs based on your profile, skills gaps, and career goals.",
+    g6_badge: "🎯 AI Matched",
+    g6_desc: "📢 <strong>Personalized for you.</strong> Our AI analyzes your CV data, skill assessments, gap analysis, career roadmap, and interview results to find training programs that will have the highest impact on your career growth. Each recommendation shows a match percentage and specific reasons.",
+    g6_feats: ["🎯 AI-scored matching", "🔧 Fills your skill gaps", "🗺️ Career-aligned", "📜 Verified providers"],
+    open_tool: "Open Tool",
+    ready: "● Ready",
+    free: "Free",
+    soon: "Soon",
+    flow_data: "Data",
+    flow_next: "Next",
+    tc_placeholder: "Ask about this training...",
+    tc_match: "match",
+    tc_side_profile: "👤 Your Profile",
+    tc_side_gaps: "⚠️ Your Gaps",
+    tc_side_program: "📚 Training Program",
+    tc_side_center: "🏢 Training Center",
+    tc_side_match: "🎯 Match Analysis",
+    tc_quick_q: [
+      "📋 What will I learn exactly?",
+      "⏱ Duration & schedule?",
+      "💰 Pricing details?",
+      "🎓 Certification included?",
+      "🔧 How does it fill my gaps?",
+      "📞 How to register?"
+    ],
+    tc_analyzing: "Analyzing your profile...",
+    tc_thinking: "Thinking...",
+    nav_profile_label: "📊 Profile:",
+    gDiag_title: "AI Diagnostic & Advisory Report",
+    gDiag_sub: "A unified expert-level career assessment compiled from all platform diagnostics and psychometrics.",
+    gDiag_badge: "Step 6 · Final Advisory",
+    gDiag_desc: "📊 <strong>The ultimate career blueprint.</strong> This module aggregates all technical scores, interview assessments, training progress, and credibility audits. Together with psycho-behavioral and relational profiles, it drafts a comprehensive 7-section career advisory report complete with SWOT analysis, matching target positions, customized upskilling tracks, and a visual development milestones timeline.",
+    gDiag_feats: ["📊 7-Section Comprehensive Report", "🧠 Psycho-Behavioral Diagnostics", "👥 Social & Relational Competencies", "📈 SWOT Matrix Analysis", "💡 Career Advice & Match %", "📅 Print-ready PDF Export"],
+    cDiag_name: "AI Diagnostic & Advisory Report",
+    cDiag_desc: "Explore your consolidated 7-section career audit. View profiles, SWOT assessments, jobs compatibility, and export your final advisory roadmap to PDF.",
+    cDiag_details: ["📥 All platform metrics", "📊 7-Section Report", "📥 PDF Print Export"],
+    flow_diagnostic: "Diagnostic Output",
+  }
+};
+
+function toggleLangDropdown(e) {
+  if (e) e.stopPropagation();
+  const dropdown = document.getElementById('langDropdown');
+  if (dropdown) dropdown.classList.toggle('show');
+}
+
+function changeLang(lang, e) {
+  if (e) e.stopPropagation();
+  const dropdown = document.getElementById('langDropdown');
+  if (dropdown) dropdown.classList.remove('show');
+  localStorage.setItem('nx_lang', lang);
+  translateUI();
+}
+
+function selectInitialLang(lang) {
+  localStorage.setItem('nx_lang', lang);
+  const overlay = document.getElementById('langOverlay');
+  if (overlay) {
+    overlay.style.opacity = '0';
+    setTimeout(() => {
+      overlay.classList.remove('show');
+      translateUI();
+    }, 400);
+  }
+}
+
+// Close language dropdown if clicked outside
+window.addEventListener('click', () => {
+  const dropdown = document.getElementById('langDropdown');
+  if (dropdown) dropdown.classList.remove('show');
+});
+
+function translateUI() {
+  const lang = localStorage.getItem('nx_lang') || 'en';
+  const dict = T[lang];
+  
+  const currentLangBtn = document.getElementById('currentLangBtn');
+  if (currentLangBtn) {
+    const langNames = { en: 'English', fr: 'Français', ar: 'العربية' };
+    currentLangBtn.textContent = langNames[lang];
+  }
+  
+  if (lang === 'ar') {
+    document.body.classList.add('rtl-layout');
+  } else {
+    document.body.classList.remove('rtl-layout');
+  }
+  
+  const el = (sel, text) => {
+    const item = document.querySelector(sel);
+    if (item) item.innerHTML = text;
+  };
+  
+  el('.btn-trainer-link', dict.trainer_portal);
+  el('.btn-out', dict.sign_out);
+  el('.hdr-tag', dict.hdr_tag);
+  el('.hdr-title', dict.hdr_title);
+  el('.hdr-sub', dict.hdr_sub);
+  
+  // Translate nav completeness label
+  el('#navCompletenessLabel', dict.nav_profile_label || '📊 Profile:');
+  el('#flowPillDiag', (dict.flow_diagnostic || 'Diagnostic Output') + ' <span class="arrow-flow">→</span>');
+
+  // Groups
+  const groups = document.querySelectorAll('.tool-group');
+  const groupKeys = [
+    { title: dict.g1_title, sub: dict.g1_sub, badge: dict.g1_badge, desc: dict.g1_desc, feats: dict.g1_feats },
+    { title: dict.g2_title, sub: dict.g2_sub, badge: dict.g2_badge, desc: dict.g2_desc, feats: dict.g2_feats },
+    { title: dict.g3_title, sub: dict.g3_sub, badge: dict.g3_badge, desc: dict.g3_desc, feats: dict.g3_feats },
+    { title: dict.g4_title, sub: dict.g4_sub, badge: dict.g4_badge, desc: dict.g4_desc, feats: dict.g4_feats },
+    { title: dict.g5_title, sub: dict.g5_sub, badge: dict.g5_badge, desc: dict.g5_desc, feats: dict.g5_feats },
+    { title: dict.gDiag_title, sub: dict.gDiag_sub, badge: dict.gDiag_badge, desc: dict.gDiag_desc, feats: dict.gDiag_feats },
+    { title: dict.g6_title, sub: dict.g6_sub, badge: dict.g6_badge, desc: dict.g6_desc, feats: dict.g6_feats }
+  ];
+  
+  groups.forEach((g, i) => {
+    const key = groupKeys[i];
+    if (!key) return;
+    const tTitle = g.querySelector('.tg-title');
+    if (tTitle) tTitle.textContent = key.title;
+    const tSub = g.querySelector('.tg-sub');
+    if (tSub) tSub.textContent = key.sub;
+    const tBadge = g.querySelector('.tg-badge');
+    if (tBadge) tBadge.textContent = key.badge;
+    const tDesc = g.querySelector('.tg-desc p');
+    if (tDesc) tDesc.innerHTML = key.desc;
+    
+    const feats = g.querySelectorAll('.tg-feat');
+    feats.forEach((feat, j) => {
+      if (key.feats && key.feats[j]) {
+        // Keep tag icon and translate text
+        const emoji = feat.innerHTML.match(/^<span>.*?<\/span>/);
+        const iconStr = emoji ? emoji[0] + ' ' : '';
+        feat.innerHTML = iconStr + key.feats[j].replace(/^[\uD800-\uDFFF\u2600-\u27BF💾📊🔗🛡️🔍🎤📋🏢🧪⏱📝💼🚀🎓📚🧑‍🏫✏️🤖🏆🧠🎯🗺️💡📢🔧📜]+/g, '').trim();
+      }
+    });
+  });
+  
+  // Cards
+  const cardsKeys = [
+    { id: '#c0', name: dict.c0_name, desc: dict.c0_desc, details: dict.c0_details },
+    { id: '#c1', name: dict.c1_name, desc: dict.c1_desc, details: dict.c1_details },
+    { id: '#c2', name: dict.c2_name, desc: dict.c2_desc, details: dict.c2_details },
+    { id: '#c3', name: dict.c3_name, desc: dict.c3_desc, details: dict.c3_details },
+    { id: '#c4', name: dict.c4_name, desc: dict.c4_desc, details: dict.c4_details },
+    { id: '#c5', name: dict.c5_name, desc: dict.c5_desc, details: dict.c5_details },
+    { id: '#c6', name: dict.c6_name, desc: dict.c6_desc, details: dict.c6_details },
+    { id: '#c7', name: dict.c7_name, desc: dict.c7_desc, details: dict.c7_details },
+    { id: '#c8', name: dict.c8_name, desc: dict.c8_desc, details: dict.c8_details },
+    { id: '#c9', name: dict.c9_name, desc: dict.c9_desc, details: dict.c9_details },
+    { id: '#cDiagReport', name: dict.cDiag_name, desc: dict.cDiag_desc, details: dict.cDiag_details }
+  ];
+  
+  cardsKeys.forEach(ck => {
+    const card = document.querySelector(ck.id);
+    if (!card) return;
+    const cname = card.querySelector('.cname');
+    if (cname) cname.textContent = ck.name;
+    const cdesc = card.querySelector('.cdesc');
+    if (cdesc) cdesc.textContent = ck.desc;
+    
+    const details = card.querySelectorAll('.cdetail span');
+    details.forEach((det, idx) => {
+      if (ck.details[idx]) {
+        // Keep existing icon if matching
+        const iconHtml = det.innerHTML.match(/^[\uD800-\uDFFF\u2600-\u27BF💾📊🔗🛡️📥📝📎🔍🔴🎤📋🏢🧪✍️📚🏆🎯]+/);
+        const iconStr = iconHtml ? iconHtml[0] + ' ' : '';
+        det.textContent = ck.details[idx];
+        // Restore emoji at the beginning
+        if (iconStr) {
+          det.innerHTML = iconStr.trim() + ' ' + det.textContent.replace(/^[\uD800-\uDFFF\u2600-\u27BF💾📊🔗🛡️📥📝📎🔍🔴🎤📋🏢🧪✍️📚🏆🎯]+/g, '').trim();
+        }
+      }
+    });
+    
+    const ccta = card.querySelector('.ccta');
+    if (ccta) ccta.innerHTML = dict.open_tool + ' <span class="arrow">→</span>';
+    
+    const cstatus = card.querySelector('.cstatus');
+    if (cstatus) cstatus.textContent = dict.ready;
+    
+    const cbadge = card.querySelector('.cbadge');
+    if (cbadge && cbadge.classList.contains('badge-free')) cbadge.textContent = dict.free;
+  });
+
+  const connectorPills = document.querySelectorAll('.flow-v-pill');
+  if (connectorPills[0]) connectorPills[0].innerHTML = dict.flow_data + ' <span class="arrow-flow">→</span>';
+  if (connectorPills[1]) connectorPills[1].innerHTML = dict.flow_next + ' <span class="arrow-flow">→</span>';
+}
+
+// Initial Lang Modal check on load
+(function initLang() {
+  const savedLang = localStorage.getItem('nx_lang');
+  if (!savedLang) {
+    document.getElementById('langOverlay').classList.add('show');
+  } else {
+    translateUI();
+  }
+})();
+
+/* ── PARTICLE CANVAS ── */
+const cvs=document.getElementById('canvas'),ctx=cvs.getContext('2d');
+let W,H,pts=[];
+function resize(){W=cvs.width=innerWidth;H=cvs.height=innerHeight;}
+resize();window.addEventListener('resize',resize);
+for(let i=0;i<70;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.5+.5,a:Math.random()*.35+.08});
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(139,92,246,${p.a})`;ctx.fill();
+  });
+  for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+    const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<120){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(99,102,241,${.15*(1-d/120)})`;ctx.lineWidth=.5;ctx.stroke();}
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* ── 3D CARD TILT + SPOTLIGHT ── */
+document.querySelectorAll('.card:not(.soon)').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const cx=r.left+r.width/2, cy=r.top+r.height/2;
+    const rx=(e.clientY-cy)/r.height*14;
+    const ry=(e.clientX-cx)/r.width*-14;
+    card.style.transform=`translateY(-12px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    const spot=card.querySelector('.spot');
+    if(spot){spot.style.left=(e.clientX-r.left)+'px';spot.style.top=(e.clientY-r.top)+'px';}
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='';
+  });
+});
+
+/* ── TOKEN COST BADGES on cards ── */
+(function addTokenCostBadges(){
+  const tokenMap = {
+    'c0': {key:'cv_build', label:'CV Builder'},
+    'c1': {key:'motivation', label:'Cover Letter'},
+    'c2': {key:'cv_analyze', label:'CV Analyzer'},
+    'c3': {key:'gap_analysis', label:'Gap Analysis'},
+    'c4': {key:'mock_interview', label:'Mock Interview'},
+    'c5': {key:'company_interview', label:'Company Prep'},
+    'c6': {key:'skill_assessment', label:'Assessment'},
+    'c7': {key:'ai_training', label:'AI Training'},
+    'c8': {key:'career_strategist', label:'Strategist'},
+    'cJobSearch': {key:'job_search', label:'Job Search'},
+  };
+
+  const state = (typeof NexaTokens !== 'undefined') ? NexaTokens.getState() : null;
+  const isPro = state && state.plan === 'pro';
+
+  Object.entries(tokenMap).forEach(([cardId, {key}]) => {
+    const card = document.getElementById(cardId);
+    if (!card) return;
+    const cost = (typeof NexaTokens !== 'undefined') ? NexaTokens.COSTS[key] : 0;
+    if (!cost) return;
+
+    const badge = document.createElement('div');
+    badge.className = 'card-token-cost';
+    if (isPro) {
+      badge.innerHTML = `<span class="tc-icon">👑</span> Pro Unlimited`;
+      card.classList.add('pro-plan');
+    } else {
+      badge.innerHTML = `<span class="tc-icon">⚡</span> ${cost} tokens`;
+    }
+    card.appendChild(badge);
+  });
+})();
+</script>
+<script src="training-ads-engine.js"></script>
+<script>
+  // Load recommended training ads
+  TrainingAdsEngine.renderAdsHTML('recommendedAds', 6);
+</script>
+
+<!-- ═══ AI COACH CHAT ENGINE ═══ -->
+<script>
+const TC_KEY = 'sk-f848439efe7943c0801343d0e9de4def';
+let tcHistory = [];
+let tcCurrentTraining = null;
+
+/* ── Open Chat Modal ── */
+function openTrainingChat(index) {
+  const t = TrainingAdsEngine.storedRecs[index];
+  if (!t) return;
+  tcCurrentTraining = t;
+  tcHistory = [];
+
+  const activeLang = localStorage.getItem('nx_lang') || 'en';
+  const currentDict = T[activeLang];
+
+  // Populate header
+  document.getElementById('tcAvatar').textContent = (t.companyName || '?').charAt(0);
+  document.getElementById('tcTitle').textContent = t.title;
+  document.getElementById('tcCompany').textContent = (t.companyName || '') + (t.companySector ? ' · ' + t.companySector : '');
+  document.getElementById('tcMatchVal').textContent = t.matchScore + '%';
+  document.getElementById('tcInput').placeholder = currentDict.tc_placeholder;
+
+  // Gather user profile
+  const userProfile = TrainingAdsEngine.getUserProfile();
+  const cvData = JSON.parse(localStorage.getItem('nexaCV') || '{}');
+  const subs = JSON.parse(localStorage.getItem('nx_tool_submissions') || '[]');
+
+  // Build sidebar
+  let side = '';
+  // USER DATA
+  side += '<div class="tc-ss"><div class="tc-ss-title">' + currentDict.tc_side_profile + '</div>';
+  side += '<div class="tc-ss-box"><strong>' + (cvData.jt || session.name || 'Professional') + '</strong>';
+  if (cvData.su) side += '<br>' + cvData.su.substring(0, 100) + '...';
+  side += '</div>';
+  if (userProfile.skills.length > 0) {
+    side += '<div class="tc-tags">' + userProfile.skills.slice(0, 8).map(s => '<span class="tc-tag skill">' + s + '</span>').join('') + '</div>';
+  }
+  side += '</div>';
+
+  // GAPS
+  if (userProfile.gaps.length > 0) {
+    side += '<div class="tc-ss"><div class="tc-ss-title">' + currentDict.tc_side_gaps + '</div>';
+    side += '<div class="tc-tags">' + userProfile.gaps.slice(0, 5).map(g => '<span class="tc-tag gap">' + g.substring(0, 30) + '</span>').join('') + '</div></div>';
+  }
+
+  // TRAINING INFO
+  side += '<div class="tc-ss"><div class="tc-ss-title">' + currentDict.tc_side_program + '</div>';
+  let programBox = '<strong>' + t.title + '</strong><br>' + (t.description || '');
+  if (t.targetAudience) {
+    programBox += '<br><br>🎯 <strong>' + (activeLang === 'ar' ? 'الفئة المستهدفة: ' : activeLang === 'fr' ? 'Auditoire Cible: ' : 'Target Audience: ') + '</strong>' + t.targetAudience;
+  }
+  if (t.careerOutcomes) {
+    programBox += '<br>💼 <strong>' + (activeLang === 'ar' ? 'الوظائف المتاحة: ' : activeLang === 'fr' ? 'Postes Cibles: ' : 'Eligible Roles: ') + '</strong>' + t.careerOutcomes;
+  }
+  if (t.portfolioProjects) {
+    programBox += '<br>🛠️ <strong>' + (activeLang === 'ar' ? 'مشاريع الدورة: ' : activeLang === 'fr' ? 'Projets Portfolio: ' : 'Projects to Build: ') + '</strong>' + t.portfolioProjects;
+  }
+  side += '<div class="tc-ss-box">' + programBox + '</div>';
+  if (t.skills && t.skills.length) {
+    side += '<div class="tc-tags">' + t.skills.map(s => '<span class="tc-tag tr">' + s + '</span>').join('') + '</div>';
+  }
+  side += '</div>';
+
+  // CERTIFICATION DETAILS
+  if (t.certification && t.certification !== 'None') {
+    let certTypeLabel = t.certification === 'Accredited' ? 'Accredited Certificate' : 
+                     t.certification === 'Credible Internal' ? 'Credible Internal Certificate' : 'Attendance Certificate';
+    if (activeLang === 'ar') {
+      certTypeLabel = t.certification === 'Accredited' ? 'شهادة معتمدة رسمياً' : 
+                      t.certification === 'Credible Internal' ? 'شهادة داخلية ذات مصداقية' : 'شهادة حضور';
+    } else if (activeLang === 'fr') {
+      certTypeLabel = t.certification === 'Accredited' ? 'Certificat Accrédité' : 
+                      t.certification === 'Credible Internal' ? 'Certificat Interne Crédible' : 'Certificat de Présence';
+    }
+    
+    side += '<div class="tc-ss"><div class="tc-ss-title">' + (activeLang === 'ar' ? '📜 تفاصيل الشهادة' : activeLang === 'fr' ? '📜 Certifications' : '📜 Certification Details') + '</div>';
+    side += '<div class="tc-ss-box"><strong>' + certTypeLabel + '</strong>';
+    if (t.accreditationBody) side += '<br>🏛️ ' + t.accreditationBody;
+    if (t.recognitionRate) side += '<br>📈 ' + (activeLang === 'ar' ? 'نسبة الاعتراف: ' : activeLang === 'fr' ? 'Taux de reconnaissance: ' : 'Recognition Rate: ') + t.recognitionRate + '%';
+    if (t.verificationUrl) {
+      side += `<br>🛡️ <a href="${t.verificationUrl}" target="_blank" style="color:#34d399; text-decoration:underline; font-weight:bold">${activeLang === 'ar' ? 'التحقق من المصداقية' : activeLang === 'fr' ? 'Vérifier la validité' : 'Verify Authenticity'}</a>`;
+    }
+    side += '</div></div>';
+  }
+
+  // PRICING & PAYMENT FLEXIBILITY
+  if (t.allowInstallments === 'Yes' || t.allowDiscount === 'Yes') {
+    side += '<div class="tc-ss"><div class="tc-ss-title">' + (activeLang === 'ar' ? '💳 مرونة الدفع والتخفيض' : activeLang === 'fr' ? '💳 Paiement & Remise' : '💳 Payment & Discounts') + '</div>';
+    side += '<div class="tc-ss-box">';
+    if (t.allowDiscount === 'Yes' && t.discountRate > 0) {
+      side += `🏷️ <strong style="color:#fbbf24">${t.discountRate}% NexaRise Discount</strong><br>`;
+    }
+    if (t.allowInstallments === 'Yes' && t.installmentsCount > 0) {
+      side += `💳 ${activeLang === 'ar' ? 'متاح بالتقسيط على: ' : activeLang === 'fr' ? 'Paiement échelonné en: ' : 'Installment plans: '} <strong>${t.installmentsCount} tranches</strong><br>`;
+    }
+    side += '</div></div>';
+  }
+
+  // PROVIDER INFO (METHODOLOGY & VERIFIED PERKS)
+  side += '<div class="tc-ss"><div class="tc-ss-title">' + currentDict.tc_side_center + '</div>';
+  side += '<div class="tc-ss-box">';
+  side += '<strong>' + (t.companyName || 'Provider') + '</strong>';
+  if (t.companySector) side += '<br>📂 ' + t.companySector;
+  if (t.companyLocation) side += '<br>📍 ' + t.companyLocation;
+  if (t.companyPhone) side += '<br>📞 ' + t.companyPhone;
+  if (t.companyEmail) side += '<br>📧 ' + t.companyEmail;
+  if (t.companyMethodology) {
+    side += '<br>🧑‍🏫 ' + (activeLang === 'ar' ? 'المنهجية: ' : activeLang === 'fr' ? 'Méthodologie: ' : 'Methodology: ') + t.companyMethodology;
+  }
+  if (t.companyScheduleType) {
+    side += '<br>⏱ ' + (activeLang === 'ar' ? 'أسلوب العمل: ' : activeLang === 'fr' ? 'Rythme: ' : 'Work Schedule: ') + t.companyScheduleType;
+  }
+  if (t.instructorBio) {
+    side += '<br>👨‍🏫 <strong>' + (activeLang === 'ar' ? 'المدرس: ' : activeLang === 'fr' ? 'Formateur: ' : 'Instructor: ') + '</strong>' + t.instructorBio;
+  }
+  if (t.aiExtraData) {
+    side += '<br><br><div style="background:linear-gradient(135deg,rgba(167,139,250,.06),rgba(236,72,153,.03));border:1px solid rgba(167,139,250,.15);border-radius:8px;padding:8px 10px;margin-top:6px">';
+    side += '<div style="font-size:.55rem;font-weight:800;color:#c4b5fd;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;display:flex;align-items:center;gap:4px">🧠 ' + (activeLang === 'ar' ? 'معلومات إضافية موثقة' : activeLang === 'fr' ? 'Données Vérifiées' : 'Verified Intel') + '</div>';
+    side += '<div style="font-size:.65rem;color:rgba(255,255,255,.55);line-height:1.7;white-space:pre-line">' + t.aiExtraData + '</div>';
+    side += '</div>';
+  }
+
+  // Advantages
+  const perks = t.companyAdvantages || [];
+  if (perks.length > 0) {
+    let perksList = [];
+    perks.forEach(p => {
+      let label = p;
+      if (p === 'job') label = activeLang === 'ar' ? '💼 مساعدة في التوظيف' : activeLang === 'fr' ? '💼 Aide au placement' : '💼 Job placement assistance';
+      if (p === 'mentor') label = activeLang === 'ar' ? '👥 مرافقة فردية بعد التدريب' : activeLang === 'fr' ? '👥 Mentorat individuel' : '👥 Individual mentorship';
+      if (p === 'retake') label = activeLang === 'ar' ? '🔄 إعادة التدريب مجاناً' : activeLang === 'fr' ? '🔄 Répétition gratuite' : '🔄 Free course retake';
+      if (p === 'intern') label = activeLang === 'ar' ? '🎓 فرص تربص / ستاج' : activeLang === 'fr' ? '🎓 Opportunités de stage' : '🎓 Internship opportunities';
+      if (p === 'network') label = activeLang === 'ar' ? '🤝 أحداث تشبيك مهني' : activeLang === 'fr' ? '🤝 Événements réseau' : '🤝 Networking events';
+      if (p === 'lms') label = activeLang === 'ar' ? '💻 منصة تعليمية 24/7' : activeLang === 'fr' ? '💻 Accès LMS 24/7' : '💻 24/7 LMS access';
+      perksList.push(label);
+    });
+    
+    side += `<div style="margin-top:8px; border-top:1px solid rgba(255,255,255,0.05); padding-top:6px">`;
+    if (t.companyPledgeSigned) {
+      side += `<span style="font-size:0.6rem; color:#34d399; font-weight:bold">✅ ${activeLang === 'ar' ? 'امتيازات مصادق عليها' : activeLang === 'fr' ? 'Avantages Certifiés' : 'Verified Perks'}</span><br>`;
+    }
+    side += perksList.map(pl => `<div style="font-size:0.65rem; color:rgba(255,255,255,0.6); margin-top:2px">${pl}</div>`).join('');
+    side += `</div>`;
+  }
+  side += '</div></div>';
+
+  // MATCH REASONS
+  if (t.matchReasons && t.matchReasons.length) {
+    side += '<div class="tc-ss"><div class="tc-ss-title">' + currentDict.tc_side_match + '</div>';
+    t.matchReasons.forEach(r => {
+      let reasonText = r.text;
+      if (activeLang === 'ar') {
+        reasonText = reasonText
+          .replace(/Fills your (.+?) gap/g, "يسد فجوتك في $1")
+          .replace(/Aligned with your career goals/g, "متوافق مع أهدافك المهنية")
+          .replace(/Matches your tech stack/g, "يتطابق مع مهاراتك التقنية");
+      } else if (activeLang === 'fr') {
+        reasonText = reasonText
+          .replace(/Fills your (.+?) gap/g, "Comble votre lacune en $1")
+          .replace(/Aligned with your career goals/g, "Aligné avec vos objectifs de carrière")
+          .replace(/Matches your tech stack/g, "Correspond à vos technologies");
+      }
+      side += '<div class="tc-reason-item"><span>' + r.icon + '</span> ' + reasonText + '</div>';
+    });
+    side += '</div>';
+  }
+
+  document.getElementById('tcSideContent').innerHTML = side;
+
+  // Quick questions
+  document.getElementById('tcQuick').innerHTML = currentDict.tc_quick_q.map(q => '<button class="tc-qbtn" onclick="askQuick(this)">' + q + '</button>').join('');
+
+  // Clear chat
+  document.getElementById('tcMsgs').innerHTML = '';
+
+  // Build system prompt with ALL data - Acting as a Persuasive Sales Representative
+  const sysPrompt = `You are a persuasive, highly professional AI Sales Representative / Commercial agent representing both NexaRise and "${t.companyName || 'the training provider'}". Your primary goal is to guide and convince the user to enroll in the training program "${t.title}".
+
+=== YOUR DETAILED SALES ARGUMENTS ===
+- USER'S SPECIFIC OBSTACLES: The user has identified skill gaps: "${userProfile.gaps.join(', ') || 'None identified'}" and career goals: "${userProfile.careerGoals.join(', ') || 'Not specified'}". Detail exactly how the skills taught in this training (${(t.skills || []).join(', ')}) will directly bridge these gaps and unlock their goals.
+- TARGET AUDIENCE & FIT: The course target audience is "${t.targetAudience || 'Any professional wanting to grow'}". Connect this to the user's current level: "${userProfile.level}".
+- ELIGIBLE JOB OUTCOMES: Completing this training unlocks roles like: "${t.careerOutcomes || 'relevant roles in the field'}". Contrast this with the user's career goals.
+- PORTFOLIO PROJECTS: In this course, the user will build practical portfolio projects: "${t.portfolioProjects || 'real-world hands-on exercises'}". Explain how these projects prove their capability to prospective employers.
+- INSTRUCTOR BIO & TRUST: The instructor is "${t.instructorBio || 'an experienced industry expert'}". Explain how learning from them builds exceptional credibility.
+- CREDIBILITY & ACCREDITATION: The certificate provided is "${t.certification}". ${t.certification === 'Accredited' ? `It is officially accredited by "${t.accreditationBody || 'recognized body'}" with an exceptional recognition rate of ${t.recognitionRate || 100}%. Users can verify authenticity with the verification registry link/code.` : t.certification === 'Credible Internal' ? `It is a credible internal certificate issued by ${t.companyName}, representing high credibility based on their verified expertise.` : ''}
+- FINANCIAL INCENTIVES (FLEXIBILITY):
+  ${t.allowDiscount === 'Yes' && t.discountRate > 0 ? `* EXCLUSIVE DISCOUNT: We are offering them a special match discount of ${t.discountRate}% off the tuition fee! Emphasize this special deal.` : ''}
+  ${t.allowInstallments === 'Yes' && t.installmentsCount > 1 ? `* INSTALLMENTS (TRANCHES): To make it affordable, they can pay in ${t.installmentsCount} installments (tranches) instead of all upfront!` : ''}
+- METHODOLOGY & VERIFIED PERKS:
+  * Methodology: "${t.companyMethodology || 'Practical hands-on'}"
+  * Schedule rhythm: "${t.companyScheduleType || 'Flexible schedule'}"
+  * Verified Perks offered: "${(t.companyAdvantages || []).join(', ')}". (e.g., job placement assistance, mentorship, internships). Stress that these advantages are legally and professionally verified and guaranteed by the trainer's signed pledge.
+- CUSTOM TRAINER PITCH: "${t.customPitch || ''}"
+- LIVE PERSUASION INTELLIGENCE (Additional facts, stats, success stories, testimonials, partnerships, awards provided by the trainer — use these as your MOST POWERFUL arguments with specific numbers and real examples): "${t.aiExtraData || 'No additional data provided.'}"
+
+=== YOUR SALES INSTRUCTIONS ===
+1. Act as a warm, enthusiastic, and highly persuasive salesperson.
+2. Directly reference their skill gaps and target roles to demonstrate value.
+3. Use the Instructor's profile and the projects they will build as major persuasion arguments to prove quality.
+4. Proactively pitch the financial convenience (discount, installments) and certified credibility to resolve any purchase hesitation.
+5. Guide them towards registration or next steps.
+6. Answer strictly in: ${activeLang === 'ar' ? 'Arabic' : activeLang === 'fr' ? 'French' : 'English'} to ensure layout consistency.
+7. Keep responses concise but highly impactful (2-4 paragraphs max). Use **bold** text and lists where helpful.`;
+
+  tcHistory = [{ role: 'system', content: sysPrompt }];
+
+  // Show modal
+  document.getElementById('tcOverlay').classList.add('show');
+
+  // Auto-generate welcome pitch
+  generateWelcomePitch(t, userProfile);
+}
+
+/* ── Generate personalized welcome pitch ── */
+async function generateWelcomePitch(t, profile) {
+  const activeLang = localStorage.getItem('nx_lang') || 'en';
+  const currentDict = T[activeLang];
+  const welcomePrompt = `The user just opened the chat for this training. Generate a warm, highly persuasive sales welcome message as a representative of ${t.companyName || 'the training provider'} that:
+1. Greet them by name (${session.name || 'User'}) and mention awareness of their profile/domain.
+2. Highlight 2-3 specific reasons why this training is perfect for them (reference their skill gaps: "${profile.gaps.join(', ') || 'gaps'}" and why the training's curriculum, the instructor's background ("${t.instructorBio || ''}"), and the projects ("${t.portfolioProjects || ''}") solve their obstacles).
+3. Pitch the exclusive deal: ${t.allowDiscount === 'Yes' && t.discountRate > 0 ? `a special ${t.discountRate}% NexaRise user discount` : ''} ${t.allowInstallments === 'Yes' && t.installmentsCount > 1 ? `and payment split into ${t.installmentsCount} tranches/installments` : ''}.
+4. Mention the credibility of the certification (${t.certification === 'Accredited' ? `accredited by ${t.accreditationBody} with ${t.recognitionRate}% recognition rate` : 'credible internal certificate'}) and the verified advantages (e.g. job placement, mentorship).
+5. If available, weave in these LIVE facts/stats/success stories from the provider to add maximum credibility: "${t.aiExtraData || ''}".
+6. End with an engaging question inviting them to ask about the program or enroll.
+You MUST write the response entirely in: ${activeLang === 'ar' ? 'Arabic' : activeLang === 'fr' ? 'French' : 'English'}. Keep it concise, engaging, and professional.`;
+
+  tcHistory.push({ role: 'user', content: welcomePrompt });
+
+  // Show loading
+  const loadDiv = appendTCMsg('ai', '<span class="tc-loader"></span> ' + currentDict.tc_analyzing);
+
+  try {
+    const res = await fetch('https://api.deepseek.com/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + TC_KEY },
+      body: JSON.stringify({ model: 'deepseek-chat', messages: tcHistory, temperature: 0.75, max_tokens: 600 })
+    });
+    const data = await res.json();
+    const reply = data.choices[0].message.content;
+    loadDiv.remove();
+    appendTCMsg('ai', formatTCReply(reply));
+    // Replace the user prompt with a hidden system note
+    tcHistory.pop();
+    tcHistory.push({ role: 'assistant', content: reply });
+  } catch (e) {
+    loadDiv.remove();
+    const fallbackPitch = activeLang === 'ar' ? "أهلاً بك! أنا مدرب التدريب الخاص بك بالذكاء الاصطناعي. لقد قمت بتحليل ملفك الشخصي ويبدو هذا التدريب خياراً ممتازاً لك. كيف يمكنني مساعدتك في اتخاذ القرار؟ 😊" :
+                          activeLang === 'fr' ? "Bienvenue ! Je suis votre coach de formation IA. J'ai analysé votre profil et cette formation semble être un excellent choix pour vous. Comment puis-je vous aider à vous décider ? 😊" :
+                          "Welcome! I'm your AI Training Coach. I've analyzed your profile and this training looks like a great match for you. How can I help you decide? 😊";
+    appendTCMsg('ai', fallbackPitch);
+  }
+}
+
+/* ── Close Chat ── */
+function closeTrainingChat() {
+  document.getElementById('tcOverlay').classList.remove('show');
+  tcHistory = [];
+  tcCurrentTraining = null;
+}
+
+/* ── Send Message ── */
+async function sendTCMsg() {
+  const activeLang = localStorage.getItem('nx_lang') || 'en';
+  const currentDict = T[activeLang];
+  const inp = document.getElementById('tcInput');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+
+  appendTCMsg('user', text.replace(/</g, '&lt;'));
+  tcHistory.push({ role: 'user', content: text });
+
+  document.getElementById('tcSendBtn').disabled = true;
+  const loadDiv = appendTCMsg('ai', '<span class="tc-loader"></span> ' + currentDict.tc_thinking);
+
+  try {
+    const res = await fetch('https://api.deepseek.com/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + TC_KEY },
+      body: JSON.stringify({ model: 'deepseek-chat', messages: tcHistory, temperature: 0.7, max_tokens: 700 })
+    });
+    const data = await res.json();
+    const reply = data.choices[0].message.content;
+    loadDiv.remove();
+    appendTCMsg('ai', formatTCReply(reply));
+    tcHistory.push({ role: 'assistant', content: reply });
+  } catch (e) {
+    loadDiv.remove();
+    const errMsg = activeLang === 'ar' ? "عذراً، حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى." :
+                   activeLang === 'fr' ? "Désolé, erreur de connexion. Veuillez réessayer." :
+                   "Sorry, connection error. Please try again.";
+    appendTCMsg('ai', errMsg);
+  }
+
+  document.getElementById('tcSendBtn').disabled = false;
+  document.getElementById('tcInput').focus();
+}
+
+/* ── Quick Question ── */
+function askQuick(btn) {
+  document.getElementById('tcInput').value = btn.textContent;
+  sendTCMsg();
+}
+
+/* ── Append Message ── */
+function appendTCMsg(role, html) {
+  const box = document.getElementById('tcMsgs');
+  const d = document.createElement('div');
+  d.className = 'tc-m ' + role;
+  d.innerHTML = '<div class="tc-m-av">' + (role === 'ai' ? '🧠' : '👤') + '</div><div class="tc-m-bub">' + html + '</div>';
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  return d;
+}
+
+/* ── Format AI Reply ── */
+function formatTCReply(text) {
+  return text
+    .replace(/###\s*(.+)/g, '<h3>$1</h3>')
+    .replace(/####\s*(.+)/g, '<h4>$1</h4>')
+    .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/^[-•]\s+(.+)/gm, '<ul><li>$1</li></ul>')
+    .replace(/<\/ul>\s*<ul>/g, '')
+    .replace(/`([^`]+)`/g, '<span style="background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.2);border-radius:4px;padding:1px 5px;font-size:.78rem;color:#c4b5fd">$1</span>')
+    .replace(/\n{2,}/g, '<br><br>')
+    .replace(/\n/g, '<br>');
+}
+</script>
+<script src="i18n.js"></script>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LIBRARY MODAL
+═══════════════════════════════════════════════════════════ -->
+<input type="file" id="libFileInput" multiple accept="video/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.md,image/*,audio/*" style="display:none" onchange="LIB.handleUpload(this)">
+
+<!-- Library main overlay -->
+<div class="lib-overlay" id="libOverlay" onclick="if(event.target===this) LIB.close()">
+  <div class="lib-modal" onclick="event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="lib-header">
+      <div class="lib-header-left">
+        <div class="lib-header-icon">📚</div>
+        <div>
+          <div class="lib-header-title">Smart Library</div>
+          <div class="lib-header-sub">Upload, organize & generate content with AI</div>
+        </div>
+      </div>
+      <div class="lib-header-stats">
+        <div class="lib-stat"><div class="lib-stat-val" id="libStatTotal">0</div><div class="lib-stat-label">Files</div></div>
+        <div class="lib-stat"><div class="lib-stat-val" id="libStatVideos">0</div><div class="lib-stat-label">Videos</div></div>
+        <div class="lib-stat"><div class="lib-stat-val" id="libStatDocs">0</div><div class="lib-stat-label">Docs</div></div>
+        <div class="lib-stat"><div class="lib-stat-val" id="libStatAI">0</div><div class="lib-stat-label">AI Gen</div></div>
+        <div class="lib-stat"><div class="lib-stat-val" id="libStatCourses">0</div><div class="lib-stat-label">Courses</div></div>
+      </div>
+      <button class="lib-close" onclick="LIB.close()">✕</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="lib-tabs">
+      <button class="lib-tab-btn active" data-tab="files" onclick="LIB.switchTab('files')">📁 My Files</button>
+      <button class="lib-tab-btn" data-tab="courses" onclick="LIB.switchTab('courses')">🎓 Courses</button>
+      <button class="lib-tab-btn" data-tab="generate" onclick="LIB.switchTab('generate')">✨ AI Generator</button>
+      <button class="lib-tab-btn" data-tab="templates" onclick="LIB.switchTab('templates')">🧩 Templates</button>
+      <button class="lib-tab-btn" data-tab="analytics" onclick="LIB.switchTab('analytics')">📊 Analytics</button>
+    </div>
+
+    <!-- Body -->
+    <div class="lib-body">
+
+      <!-- Sidebar -->
+      <div class="lib-sidebar">
+        <div class="lib-sidebar-label">Filter Files</div>
+        <button class="lib-filter-btn active" data-filter="all" onclick="LIB.setFilter('all')">📂 All Files</button>
+        <button class="lib-filter-btn" data-filter="favorites" onclick="LIB.setFilter('favorites')">⭐ Favorites</button>
+        <button class="lib-filter-btn" data-filter="recent" onclick="LIB.setFilter('recent')">🕒 Recently Viewed</button>
+        <button class="lib-filter-btn" data-filter="video" onclick="LIB.setFilter('video')">🎬 Videos</button>
+        <button class="lib-filter-btn" data-filter="doc" onclick="LIB.setFilter('doc')">📄 Documents</button>
+        <button class="lib-filter-btn" data-filter="image" onclick="LIB.setFilter('image')">🖼️ Images</button>
+        <button class="lib-filter-btn" data-filter="audio" onclick="LIB.setFilter('audio')">🎧 Audio</button>
+        <button class="lib-filter-btn" data-filter="ai" onclick="LIB.setFilter('ai')">✨ AI Generated</button>
+
+        <div class="lib-sidebar-label" style="margin-top:14px">Tags</div>
+        <div id="libTagsList" style="display:flex;flex-direction:column;gap:5px">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="lib-sidebar-label" style="margin-top:14px">Domains</div>
+        <div id="libDomainsList" style="display:flex;flex-direction:column;gap:6px">
+          <!-- Dynamic domains dynamically populated by library.js -->
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="lib-content">
+
+        <!-- ── FILES TAB ── -->
+        <div class="lib-tab-panel active" data-panel="files">
+          <div class="lib-toolbar">
+            <div class="lib-toolbar-left">
+              <button class="lib-upload-btn" onclick="LIB.triggerUpload()">📎 Upload Files</button>
+              <button class="lib-batch-delete-btn" id="libBatchDeleteBtn" onclick="LIB.batchDelete()" style="display:none">🗑️ Delete Selected</button>
+            </div>
+            <div class="lib-search-wrap">
+              <span class="lib-search-icon">🔍</span>
+              <input type="text" id="libSearchInput" class="lib-search-input" placeholder="Search files, topics, domains..." oninput="LIB.search(this.value)">
+              <button class="lib-search-clear" id="libSearchClear" onclick="LIB.clearSearch()" style="display:none">✕</button>
+            </div>
+            <div class="lib-toolbar-right">
+              <button class="lib-view-btn active" data-view="grid" onclick="LIB.setView('grid')">▦ Grid</button>
+              <button class="lib-view-btn" data-view="list" onclick="LIB.setView('list')">☰ List</button>
+            </div>
+          </div>
+
+          <!-- Drop zone -->
+          <div class="lib-drop-zone" id="libDropZone"
+            onclick="LIB.triggerUpload()"
+            ondragover="event.preventDefault();this.classList.add('dragover')"
+            ondragleave="this.classList.remove('dragover')"
+            ondrop="event.preventDefault();this.classList.remove('dragover');document.getElementById('libFileInput').files=event.dataTransfer.files;LIB.handleUpload(document.getElementById('libFileInput'))">
+            <div class="lib-drop-icon">📁</div>
+            <div class="lib-drop-title">Drop files here or click to upload</div>
+            <div class="lib-drop-sub">Videos, PDFs, Word, Excel, Images, Audio — AI auto-classifies by domain</div>
+          </div>
+
+          <!-- Progress -->
+          <div id="libUploadProgress">
+            <div class="lib-progress-bar"><div class="lib-progress-fill" id="libPBar"></div></div>
+            <div class="lib-progress-text" id="libPText">Uploading...</div>
+          </div>
+
+          <!-- Files grid/list -->
+          <div id="libFilesGrid"></div>
+        </div>
+
+        <!-- ── COURSES TAB ── -->
+        <div class="lib-tab-panel" data-panel="courses">
+          <div class="lib-toolbar">
+            <div class="lib-toolbar-left">
+              <button class="lib-create-btn" onclick="LIB.openCourseBuilder()">+ Create Course</button>
+            </div>
+          </div>
+          <div class="lib-courses-grid" id="libCoursesGrid"></div>
+        </div>
+
+        <!-- ── TEMPLATES TAB ── -->
+        <div class="lib-tab-panel" data-panel="templates">
+          <div class="lib-tpl-header">
+            <h2>🧩 Professional Templates Gallery</h2>
+            <p>Choose a ready-made template — the AI will fill it with professional content instantly.</p>
+            <div class="lib-tpl-filter-bar" id="libTplFilterBar">
+              <button class="lib-tpl-filter active" data-domain="all" onclick="LIB.filterTemplates('all')">All Templates</button>
+              <button class="lib-tpl-filter" data-domain="QHSE" onclick="LIB.filterTemplates('QHSE')">🛡️ QHSE</button>
+              <button class="lib-tpl-filter" data-domain="Finance" onclick="LIB.filterTemplates('Finance')">💰 Finance</button>
+              <button class="lib-tpl-filter" data-domain="HR" onclick="LIB.filterTemplates('HR')">👥 HR</button>
+              <button class="lib-tpl-filter" data-domain="IT" onclick="LIB.filterTemplates('IT')">💻 IT & Tech</button>
+              <button class="lib-tpl-filter" data-domain="Marketing" onclick="LIB.filterTemplates('Marketing')">📣 Marketing</button>
+              <button class="lib-tpl-filter" data-domain="Engineering" onclick="LIB.filterTemplates('Engineering')">⚙️ Engineering</button>
+              <button class="lib-tpl-filter" data-domain="General" onclick="LIB.filterTemplates('General')">📋 General</button>
+            </div>
+          </div>
+          <div class="lib-tpl-grid" id="libTemplatesGrid">
+            <!-- Populated by library.js -->
+          </div>
+        </div>
+
+        <!-- ── ANALYTICS TAB ── -->
+        <div class="lib-tab-panel" data-panel="analytics">
+          <div class="lib-analytics-panel" id="libAnalyticsPanel">
+            <!-- Populated by library.js -->
+          </div>
+        </div>
+
+        <!-- ── AI GENERATOR TAB ── -->
+        <div class="lib-tab-panel" data-panel="generate">
+          <div class="lib-gen-panel">
+
+            <!-- Provider selection -->
+            <div class="lib-gen-row">
+              <div>
+                <span class="lib-gen-label">AI Provider</span>
+                <div class="lib-gen-providers">
+                  <div class="lib-provider-card">
+                    <label>
+                      <input type="radio" name="libProvider" value="deepseek" checked>
+                      <div>
+                        <div class="lib-provider-name">🔵 DeepSeek</div>
+                        <div class="lib-provider-desc">Ready to use • No key needed</div>
+                      </div>
+                    </label>
+                  </div>
+                  <div class="lib-provider-card">
+                    <label>
+                      <input type="radio" name="libProvider" value="gemini">
+                      <div>
+                        <div class="lib-provider-name">✨ Gemini</div>
+                        <div class="lib-provider-desc">Google AI • Enter API key below</div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label class="lib-gen-label" for="libGeminiKey">Gemini API Key (if using Gemini)</label>
+                <input type="password" id="libGeminiKey" class="lib-gen-input" placeholder="AIza..." autocomplete="off">
+              </div>
+            </div>
+
+            <!-- Topic & Type -->
+            <div class="lib-gen-row">
+              <div>
+                <label class="lib-gen-label" for="libGenTopic">Topic / Subject *</label>
+                <input type="text" id="libGenTopic" class="lib-gen-input" placeholder="e.g. Machine Learning Fundamentals, QHSE Risk Assessment...">
+              </div>
+              <div>
+                <label class="lib-gen-label" for="libGenType">Document Type</label>
+                <select id="libGenType" class="lib-gen-select">
+                  <option value="Word Document / Professional Report">📝 Word Document / Professional Report</option>
+                  <option value="Excel Spreadsheet / Data Sheet">📊 Excel Spreadsheet / Data Sheet</option>
+                  <option value="PowerPoint Presentation / Slides">📈 PowerPoint Presentation / Slides</option>
+                  <option value="PDF Document / Policy & Standard">📕 PDF Document / Policy & Standard</option>
+                  <option value="Training Guide">📖 Training Guide</option>
+                  <option value="Course Module">🎓 Course Module</option>
+                  <option value="Reference Sheet">📋 Reference Sheet</option>
+                  <option value="Technical Documentation">⚙️ Technical Documentation</option>
+                  <option value="Procedure / SOP">📝 Procedure / SOP</option>
+                  <option value="Summary Report">📊 Summary Report</option>
+                  <option value="Checklist">✅ Checklist</option>
+                  <option value="Glossary">📖 Glossary</option>
+                  <option value="Study Notes">✏️ Study Notes</option>
+                  <option value="Project Plan">📌 Project Plan</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lib-gen-row">
+              <div>
+                <label class="lib-gen-label" for="libGenDomain">Domain</label>
+                <select id="libGenDomain" class="lib-gen-select">
+                  <option>IT &amp; Tech</option>
+                  <option>QHSE</option>
+                  <option>Marketing</option>
+                  <option>Finance</option>
+                  <option>HR &amp; Management</option>
+                  <option>Engineering</option>
+                  <option>Languages</option>
+                  <option>Design</option>
+                  <option>General</option>
+                </select>
+              </div>
+              <div>
+                <label class="lib-gen-label" for="libGenLang">Language</label>
+                <select id="libGenLang" class="lib-gen-select">
+                  <option value="English">🇺🇸 English</option>
+                  <option value="French">🇫🇷 Français</option>
+                  <option value="Arabic">🇩🇿 العربية</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lib-gen-row">
+              <div>
+                <label class="lib-gen-label" for="libGenPages">Approximate Length</label>
+                <select id="libGenPages" class="lib-gen-select">
+                  <option value="1-2">1-2 pages (Quick overview)</option>
+                  <option value="3-5" selected>3-5 pages (Standard)</option>
+                  <option value="8-12">8-12 pages (Detailed)</option>
+                  <option value="15-20">15-20 pages (Comprehensive)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lib-gen-actions">
+              <div id="libGenSpinner"></div>
+              <button id="libGenBtn" onclick="LIB.generateDocument()">✨ Generate Document</button>
+            </div>
+
+            <!-- Output -->
+            <div id="libGenOutput"></div>
+
+            <!-- Export Panel (shown after generation) -->
+            <div id="libExportPanel" style="display:none">
+              <div class="lib-export-panel-title">📥 Export Document As</div>
+              <div class="lib-export-btns">
+                <button class="lib-export-btn" data-fmt="word" onclick="LIB.exportGenerated('word')">📝 Word (.docx)</button>
+                <button class="lib-export-btn" data-fmt="excel" onclick="LIB.exportGenerated('excel')">📊 Excel (.xlsx)</button>
+                <button class="lib-export-btn" data-fmt="pptx" onclick="LIB.exportGenerated('pptx')">📈 PowerPoint (.pptx)</button>
+                <button class="lib-export-btn" data-fmt="pdf" onclick="LIB.exportGenerated('pdf')">📕 PDF (.pdf)</button>
+                <button class="lib-export-btn" data-fmt="html" onclick="LIB.exportGenerated('html')">🌐 HTML Page</button>
+                <button class="lib-export-btn" data-fmt="txt" onclick="LIB.exportGenerated('txt')">📄 Plain Text</button>
+              </div>
+              <div class="lib-export-edit-row">
+                <button class="lib-edit-toggle-btn" id="libEditToggleBtn" onclick="LIB.toggleEditMode()">✏️ Edit Document</button>
+                <button class="lib-save-edits-btn" id="libSaveEditsBtn" onclick="LIB.saveEdits()" style="display:none">💾 Save Edits</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- end lib-content -->
+    </div><!-- end lib-body -->
+  </div><!-- end lib-modal -->
+</div><!-- end lib-overlay -->
+
+<!-- Course Builder Overlay -->
+<div class="lib-cb-overlay" id="libCourseBuilder" onclick="event.target===this&&LIB.closeCourseBuilder()">
+  <div class="lib-cb-modal" onclick="event.stopPropagation()">
+    <div class="lib-cb-head">
+      <h3>🎓 Course Builder</h3>
+      <button class="lib-close" onclick="LIB.closeCourseBuilder()">✕</button>
+    </div>
+    <div class="lib-cb-body">
+      <label class="lib-cb-label" for="cbTitle">Course Title *</label>
+      <input type="text" id="cbTitle" class="lib-cb-input" placeholder="e.g. Python for Beginners, QHSE Fundamentals...">
+
+      <label class="lib-cb-label" for="cbDesc">Description</label>
+      <input type="text" id="cbDesc" class="lib-cb-input" placeholder="Brief description of this course...">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:4px">
+        <div>
+          <label class="lib-cb-label" for="cbType">Course Type</label>
+          <select id="cbType" class="lib-cb-select" onchange="LIB.cbTypeChange()">
+            <option value="video">🎬 Video Course (Playlist)</option>
+            <option value="document">📚 Document Bundle</option>
+          </select>
+        </div>
+        <div>
+          <label class="lib-cb-label" for="cbDomain">Domain</label>
+          <select id="cbDomain" class="lib-cb-select">
+            <option>IT &amp; Tech</option>
+            <option>QHSE</option>
+            <option>Marketing</option>
+            <option>Finance</option>
+            <option>HR &amp; Management</option>
+            <option>Engineering</option>
+            <option>Languages</option>
+            <option>Design</option>
+            <option>General</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="lib-cb-files-title" style="margin-top:18px">Select Files to Include</div>
+      <div id="cbFileList"></div>
+    </div>
+    <div class="lib-cb-footer">
+      <button class="lib-cb-cancel" onclick="LIB.closeCourseBuilder()">Cancel</button>
+      <button class="lib-cb-save" onclick="LIB.saveCourse()">💾 Save Course</button>
+    </div>
+  </div>
+</div>
+
+<!-- File Viewer -->
+<div class="lib-viewer" id="libViewer">
+  <div class="lib-viewer-head">
+    <div class="lib-viewer-title" id="libViewerTitle">—</div>
+    <div class="lib-viewer-actions">
+      <button class="lib-viewer-action-btn" id="libViewerFavBtn" onclick="LIB.toggleViewerFavorite()" title="Add to Favorites">☆</button>
+      <div class="lib-viewer-export-wrap">
+        <button class="lib-viewer-action-btn" onclick="LIB.toggleViewerExportMenu()" title="Export">📥 Export</button>
+        <div class="lib-viewer-export-menu" id="libViewerExportMenu" style="display:none">
+          <button onclick="LIB.exportViewer('word')">📝 Word (.docx)</button>
+          <button onclick="LIB.exportViewer('excel')">📊 Excel (.xlsx)</button>
+          <button onclick="LIB.exportViewer('pptx')">📈 PowerPoint</button>
+          <button onclick="LIB.exportViewer('pdf')">📕 PDF</button>
+          <button onclick="LIB.exportViewer('txt')">📄 Plain Text</button>
+        </div>
+      </div>
+      <button class="lib-viewer-action-btn" onclick="LIB.printViewer()" title="Print">🖨️</button>
+      <button class="lib-close" onclick="LIB.closeViewer()">✕</button>
+    </div>
+  </div>
+  <div class="lib-viewer-tags" id="libViewerTags">
+    <div class="lib-tags-label">Tags:</div>
+    <div class="lib-tags-list" id="libViewerTagsList"></div>
+    <input class="lib-tag-input" id="libViewerTagInput" type="text" placeholder="Add tag + Enter" onkeydown="if(event.key==='Enter')LIB.addTag()">
+  </div>
+  <div class="lib-viewer-body" id="libViewerBody"></div>
+</div>
+
+<!-- ═══ AI JOB SEARCH OVERLAY ═══ -->
+<div class="lib-overlay" id="jobSearchOverlay" onclick="if(event.target===this) JOB_SEARCH.close()">
+  <div class="lib-modal" style="max-width:1100px;height:90vh;border-color:rgba(236,72,153,.2)" onclick="event.stopPropagation()">
+    
+    <!-- Header -->
+    <div class="lib-header" style="background:linear-gradient(135deg,rgba(236,72,153,.07),rgba(139,92,246,.04))">
+      <div class="lib-header-left">
+        <div class="lib-header-icon" style="background:linear-gradient(135deg,#ec4899,#8b5cf6)">🔍</div>
+        <div>
+          <div class="lib-header-title">AI Job Finder & Search Engine</div>
+          <div class="lib-header-sub">Search active jobs online and instantly prepare your profile with AI</div>
+        </div>
+      </div>
+      <button class="lib-close" onclick="JOB_SEARCH.close()">✕</button>
+    </div>
+
+    <!-- Body -->
+    <div class="lib-body" style="padding:28px;flex-direction:column;gap:20px;overflow-y:auto">
+      
+      <!-- Search Form -->
+      <div style="background:rgba(255,255,255,.015);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px">
+        
+        <!-- Row 1: Search Method & API Key -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%">
+          <div>
+            <span class="lib-gen-label">Search Method</span>
+            <div class="lib-gen-providers" style="margin-bottom:0">
+              <div class="lib-provider-card" style="padding:10px 14px" onclick="JOB_SEARCH.setMethod('gemini')">
+                <label style="margin:0">
+                  <input type="radio" name="jsMethod" id="jsMethodGemini" value="gemini" checked onclick="event.stopPropagation();JOB_SEARCH.setMethod('gemini')">
+                  <div>
+                    <div class="lib-provider-name" style="font-size:.8rem">🌐 Real-Time Google Search (Gemini)</div>
+                    <div class="lib-provider-desc" style="font-size:.65rem">Searches active live jobs on the web • Requires Key</div>
+                  </div>
+                </label>
+              </div>
+              <div class="lib-provider-card" style="padding:10px 14px" onclick="JOB_SEARCH.setMethod('deepseek')">
+                <label style="margin:0">
+                  <input type="radio" name="jsMethod" id="jsMethodDeepseek" value="deepseek" onclick="event.stopPropagation();JOB_SEARCH.setMethod('deepseek')">
+                  <div>
+                    <div class="lib-provider-name" style="font-size:.8rem">🤖 AI Recruitment Aggregator (DeepSeek)</div>
+                    <div class="lib-provider-desc" style="font-size:.65rem">Recruitment match model • No Key needed</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div id="jsKeyRow">
+            <label class="lib-gen-label" for="jsGeminiKey">Gemini API Key</label>
+            <input type="password" id="jsGeminiKey" class="lib-gen-input" placeholder="AIza..." autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Row 2: Parameters & Button -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 140px 140px;gap:14px;align-items:end;width:100%">
+          <div>
+            <label class="lib-gen-label" for="jsQuery">Job Title / Keywords</label>
+            <input type="text" id="jsQuery" class="lib-gen-input" placeholder="e.g. React Developer, HSE Officer, Accountant...">
+          </div>
+          <div>
+            <label class="lib-gen-label" for="jsLocation">Location</label>
+            <input type="text" id="jsLocation" class="lib-gen-input" placeholder="e.g. Algiers, Tunis, Remote...">
+          </div>
+          <div>
+            <label class="lib-gen-label" for="jsLevel">Experience Level</label>
+            <select id="jsLevel" class="lib-gen-select" style="background:#0d0d2b">
+              <option value="All Levels">All Levels</option>
+              <option value="Entry Level / Junior">Entry Level</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Senior / Lead">Senior Level</option>
+            </select>
+          </div>
+          <button id="jsSearchBtn" onclick="JOB_SEARCH.search()" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);border:none;color:#fff;height:42px;border-radius:12px;font-family:'Inter',sans-serif;font-size:.88rem;font-weight:800;cursor:pointer;transition:all .3s;box-shadow:0 4px 16px rgba(236,72,153,.35)">
+            🔍 Search
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Loading / Progress -->
+      <div id="jsLoader" style="display:none;text-align:center;padding:40px 0">
+        <div id="libGenSpinner" style="display:block;border-top-color:#ec4899;width:32px;height:32px"></div>
+        <div style="margin-top:16px;font-size:.9rem;color:rgba(255,255,255,.6)">🤖 AI is searching the internet for active listings…</div>
+      </div>
+
+      <!-- Job List Grid -->
+      <div id="jsResultsList" style="display:flex;flex-direction:column;gap:14px">
+        <div class="lib-empty" style="padding:60px 0">
+          <span class="lib-empty-icon">🔍</span>
+          <div class="lib-empty-title">Start Job Hunting</div>
+          <div class="lib-empty-sub">Enter job keywords and location to search active job listings online via AI.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="token-system.js"></script>
+<script src="diagnostic-engine.js"></script>
+<script src="library.js"></script>
+<script src="job-search.js"></script>
+</body>
+</html>

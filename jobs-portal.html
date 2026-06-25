@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Search and apply for AI-matched job openings. Our smart job portal uses neural matching to find positions that fit your skills and career goals.">
+  <meta name="keywords" content="AI job search, smart job portal, job matching AI, career opportunities finder, job openings search, employment portal">
+  <meta name="robots" content="index, follow">
+<title>NexaRise | AI Recruiter & Job Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ───────── CSS RESET & DESIGN SYSTEM ───────── */
+*{margin:0;padding:0;box-sizing:border-box}
+:root {
+    --bg: #04040f;
+    --bg2: #0a0a1a;
+    --bg3: #111127;
+    --primary: #10b981;
+    --primary-grad: linear-gradient(135deg, #10b981, #059669);
+    --secondary: #8b5cf6;
+    --secondary-grad: linear-gradient(135deg, #8b5cf6, #ec4899);
+    --orange: #f59e0b;
+    --orange-grad: linear-gradient(135deg, #f59e0b, #d97706);
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --glass: rgba(255,255,255,0.035);
+    --glass-border: rgba(255,255,255,0.07);
+    --glass-strong: rgba(255,255,255,0.06);
+    --radius: 18px;
+    --radius-sm: 10px;
+    --shadow: 0 12px 40px rgba(0,0,0,0.5);
+    --transition: .3s cubic-bezier(.4,0,.2,1);
+}
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+canvas {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+}
+.orb {
+    position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; opacity: 0.15;
+}
+.orb1 { width: 500px; height: 500px; background: var(--primary); top: -100px; left: -100px; }
+.orb2 { width: 400px; height: 400px; background: var(--secondary); bottom: -100px; right: -100px; }
+.orb3 { width: 300px; height: 300px; background: var(--orange); top: 50%; left: 50%; transform: translate(-50%,-50%); opacity: 0.05; }
+
+/* ───────── NAVIGATION ───────── */
+nav {
+    position: relative; z-index: 100; display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 40px; background: rgba(4,4,15,0.8); border-bottom: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); flex-shrink: 0;
+}
+.nav-left { display: flex; align-items: center; gap: 10px; }
+.nav-logo { font-size: 1.15rem; font-weight: 900; background: linear-gradient(135deg, #fff 30%, #a78bfa); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.logo-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--primary-grad); display: flex; align-items: center; justify-content: center; font-size: .85rem; box-shadow: 0 4px 14px rgba(16,185,129,.4); }
+.nav-btn { background: transparent; border: 1px solid var(--glass-border); color: var(--text-dim); padding: 7px 18px; border-radius: 50px; font-size: .78rem; cursor: pointer; transition: var(--transition); font-family: inherit; font-weight: 500; }
+.nav-btn:hover { border-color: var(--primary); color: #fff; background: rgba(16,185,129,0.05); }
+
+/* ───────── TABS HEADER ───────── */
+.tab-bar {
+    display: flex; justify-content: center; gap: 10px; padding: 20px 40px 10px; position: relative; z-index: 10;
+}
+.tab-btn {
+    padding: 10px 24px; border-radius: 50px; border: 1px solid var(--glass-border); background: var(--glass);
+    color: var(--text-dim); font-size: .9rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+    display: flex; align-items: center; gap: 8px;
+}
+.tab-btn.active {
+    background: var(--primary-grad); border-color: var(--primary); color: #fff;
+    box-shadow: 0 4px 20px rgba(16,185,129,0.25);
+}
+.tab-btn:hover:not(.active) {
+    background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.15); color: #fff;
+}
+
+/* ───────── PORTAL SECTIONS ───────── */
+main {
+    flex: 1; position: relative; z-index: 10; padding: 20px 40px 60px; max-width: 1400px; margin: 0 auto; width: 100%;
+}
+.portal-panel { display: none; animation: fadeIn .4s ease; }
+.portal-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ───────── RECRUITER SPACE ───────── */
+.recruiter-grid {
+    display: grid; grid-template-columns: 320px 1fr; gap: 24px; margin-top: 15px;
+}
+.sidebar-panel {
+    background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: var(--radius);
+    padding: 24px; backdrop-filter: blur(16px); display: flex; flex-direction: column; gap: 20px;
+    height: fit-content;
+}
+.stats-box {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px;
+}
+.stat-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 14px; padding: 18px 14px; text-align: center;
+}
+.stat-val { font-size: 1.8rem; font-weight: 900; color: var(--primary); }
+.stat-lbl { font-size: .75rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+
+/* ── RECRUITER TOKEN SYSTEM ── */
+.token-bar {
+  background: linear-gradient(135deg, rgba(16,185,129,.08), rgba(20,184,166,.05));
+  border: 1px solid rgba(16,185,129,.2); border-radius: 14px; padding: 14px 16px;
+  margin-bottom: 18px; position: relative; overflow: hidden;
+}
+.token-bar::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(16,185,129,.05), transparent);
+  animation: tokenShimmer 3s ease-in-out infinite;
+}
+@keyframes tokenShimmer { 0%,100%{transform:translateX(-100%)} 50%{transform:translateX(100%)} }
+.token-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; position: relative; z-index: 1; }
+.token-label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: #34d399; }
+.token-count { font-size: 1.3rem; font-weight: 900; color: #fff; }
+.token-count span { color: #34d399; font-size: .8rem; font-weight: 600; }
+.token-progress { height: 6px; background: rgba(255,255,255,.06); border-radius: 10px; overflow: hidden; position: relative; z-index: 1; }
+.token-progress-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, #10b981, #14b8a6); transition: width .6s cubic-bezier(.2,1,.4,1); }
+.token-info { font-size: .65rem; color: rgba(255,255,255,.3); margin-top: 6px; position: relative; z-index: 1; text-align: center; }
+.token-depleted { color: #f87171; }
+.token-buy-btn {
+  display: inline-block; margin-top: 8px; padding: 6px 16px; font-size: .72rem; font-weight: 700;
+  background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; border-radius: 8px;
+  cursor: pointer; transition: all .3s; text-decoration: none;
+}
+.token-buy-btn:hover { box-shadow: 0 6px 20px rgba(16,185,129,.4); transform: translateY(-1px); }
+
+.btn-action {
+    width: 100%; padding: 12px; border-radius: 12px; border: none; font-size: .88rem; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition);
+    font-family: inherit;
+}
+.btn-primary { background: var(--primary-grad); color: #fff; box-shadow: 0 4px 18px rgba(16,185,129,0.3); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(16,185,129,0.45); }
+.btn-secondary { background: var(--secondary-grad); color: #fff; box-shadow: 0 4px 18px rgba(139,92,246,0.3); }
+.btn-secondary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(139,92,246,0.45); }
+.btn-outline { background: transparent; border: 1px solid var(--glass-border); color: #fff; }
+.btn-outline:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.15); }
+
+/* Job list recruiter */
+.job-item {
+    padding: 14px 18px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.01);
+    cursor: pointer; transition: var(--transition); display: flex; flex-direction: column; gap: 6px;
+}
+.job-item:hover, .job-item.active {
+    background: rgba(16,185,129,0.06); border-color: rgba(16,185,129,0.3);
+}
+.job-item-title { font-size: .92rem; font-weight: 700; color: #fff; }
+.job-item-company { font-size: .78rem; color: var(--text-dim); }
+.job-item-meta { display: flex; justify-content: space-between; font-size: .7rem; color: var(--primary); font-weight: 600; margin-top: 4px; }
+
+/* Dashboard main content */
+.recruiter-content {
+    display: flex; flex-direction: column; gap: 24px;
+}
+.dashboard-card {
+    background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: var(--radius);
+    padding: 28px; backdrop-filter: blur(16px);
+}
+.card-header-row {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+    border-bottom: 1px solid var(--glass-border); padding-bottom: 15px;
+}
+.card-title { font-size: 1.25rem; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+
+/* Candidates list table */
+.candidate-table {
+    width: 100%; border-collapse: collapse; text-align: left; margin-top: 10px;
+}
+.candidate-table th {
+    padding: 10px 16px; font-size: .75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim);
+    border-bottom: 1.5px solid var(--glass-border);
+}
+.candidate-table td {
+    padding: 14px 16px; font-size: .88rem; border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.candidate-table tr:hover td {
+    background: rgba(255,255,255,0.015);
+}
+.badge {
+    padding: 4px 10px; border-radius: 50px; font-size: .7rem; font-weight: 700; text-transform: uppercase;
+}
+.badge-score { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.25); }
+.badge-verdict-strong { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+.badge-verdict-hire { background: rgba(99,102,241,0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
+.badge-verdict-maybe { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+.badge-verdict-reject { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+
+/* ───────── FORM CREATION ───────── */
+.form-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;
+}
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full-width { grid-column: 1 / -1; }
+.form-group label { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 10px 14px; background: rgba(255,255,255,.03); border: 1px solid var(--glass-border);
+    border-radius: 10px; color: #fff; font-family: inherit; font-size: .88rem; outline: none; transition: var(--transition);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--primary); background: rgba(16,185,129,0.04);
+}
+.slider-group {
+    display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.01); border: 1px solid var(--glass-border);
+    border-radius: 10px; padding: 10px 14px;
+}
+.slider-group input { flex: 1; accent-color: var(--primary); }
+.slider-val { font-size: .95rem; font-weight: 800; color: var(--primary); min-width: 32px; text-align: right; }
+
+/* ───────── CHAT BOT COMPONENT ───────── */
+.chat-container {
+    border: 1px solid var(--glass-border); border-radius: var(--radius); background: rgba(0,0,0,0.25);
+    height: 380px; display: flex; flex-direction: column; overflow: hidden; margin-bottom: 16px;
+}
+.chat-messages {
+    flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+}
+.chat-msg { display: flex; gap: 10px; max-width: 85%; }
+.chat-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+.chat-avatar {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--secondary-grad);
+    display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+}
+.chat-msg.user .chat-avatar { background: var(--primary-grad); }
+.chat-bubble {
+    background: rgba(255,255,255,.04); border: 1px solid var(--glass-border); padding: 12px 16px;
+    border-radius: 14px; border-top-left-radius: 4px; font-size: .83rem; line-height: 1.6; color: rgba(255,255,255,.9);
+}
+.chat-msg.user .chat-bubble {
+    background: rgba(99,102,241,.08); border-color: rgba(99,102,241,.18); border-top-left-radius: 14px; border-top-right-radius: 4px;
+}
+.chat-bubble strong { color: var(--primary); }
+.chat-bubble ul { padding-left: 16px; margin-top: 4px; }
+.chat-input-row {
+    padding: 10px 16px; background: rgba(10,10,25,.8); border-top: 1px solid var(--glass-border);
+    display: flex; gap: 10px;
+}
+.chat-input-row textarea {
+    flex: 1; padding: 10px 14px; background: rgba(255,255,255,.05); border: 1px solid var(--glass-border);
+    border-radius: 10px; color: #fff; font-family: inherit; font-size: .83rem; outline: none; transition: var(--transition);
+    resize: none; height: 42px;
+}
+.chat-input-row textarea:focus { border-color: var(--primary); }
+.btn-send {
+    padding: 0 16px; border: none; border-radius: 10px; background: var(--primary-grad); color: #fff;
+    cursor: pointer; font-size: .9rem; transition: var(--transition); display: flex; align-items: center; justify-content: center;
+}
+.btn-send:hover { box-shadow: 0 4px 14px rgba(16,185,129,.4); }
+
+.loader { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,.15); border-top-color: var(--primary); border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ───────── CANDIDATE SPACE (JOB BOARD) ───────── */
+.job-board-grid {
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; margin-top: 15px; height: calc(100vh - 210px); min-height: 550px;
+}
+.job-list-panel {
+    border: 1px solid var(--glass-border); border-radius: var(--radius); background: var(--glass-strong);
+    padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; backdrop-filter: blur(16px);
+}
+.job-detail-panel {
+    border: 1px solid var(--glass-border); border-radius: var(--radius); background: var(--glass-strong);
+    padding: 28px; overflow-y: auto; backdrop-filter: blur(16px); display: flex; flex-direction: column; gap: 20px;
+}
+.job-card-meta-row {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.job-card-meta-pill {
+    padding: 4px 10px; border-radius: 6px; font-size: .75rem; font-weight: 600;
+    background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); color: var(--text-dim);
+}
+.job-card-meta-pill.highlight {
+    background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.2); color: var(--primary);
+}
+
+.job-skills-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.skill-tag {
+    font-size: .7rem; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+    background: rgba(139,92,246,.08); color: #c4b5fd; border: 1px solid rgba(139,92,246,.15);
+}
+
+/* ───────── WIZARD MODAL ───────── */
+.modal-overlay {
+    position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.88); backdrop-filter: blur(16px);
+    display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity .3s ease;
+}
+.modal-overlay.show { display: flex; opacity: 1; }
+.modal-box {
+    width: 96%; max-width: 900px; height: 90vh; background: var(--bg2); border: 1px solid var(--glass-border);
+    border-radius: 24px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.7);
+    transform: translateY(20px); transition: transform .3s ease;
+}
+.modal-overlay.show .modal-box { transform: translateY(0); }
+.modal-header {
+    padding: 18px 24px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(135deg, rgba(16,185,129,.05), rgba(139,92,246,.02));
+}
+.modal-title { font-size: 1.1rem; font-weight: 800; color: #fff; }
+.modal-close { background: rgba(255,255,255,.05); border: 1px solid var(--glass-border); color: #fff; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: .2s; }
+.modal-close:hover { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.3); color: #f87171; }
+
+.modal-body { flex: 1; display: grid; grid-template-columns: 1fr 1.2fr; overflow: hidden; }
+.modal-sidebar {
+    border-right: 1px solid var(--glass-border); padding: 22px; display: flex; flex-direction: column; gap: 16px; background: rgba(0,0,0,0.15);
+}
+.step-indicator { display: flex; align-items: center; gap: 12px; opacity: 0.4; transition: var(--transition); }
+.step-indicator.active { opacity: 1; }
+.step-num { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border); display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; }
+.step-indicator.active .step-num { background: var(--primary-grad); border-color: var(--primary); color: #fff; box-shadow: 0 0 10px rgba(16,185,129,0.3); }
+.step-text h4 { font-size: .82rem; font-weight: 700; color: #fff; }
+.step-text p { font-size: .7rem; color: var(--text-dim); }
+
+.modal-content-area {
+    display: flex; flex-direction: column; overflow: hidden; padding: 24px;
+}
+.wizard-step { display: none; flex-direction: column; height: 100%; }
+.wizard-step.active { display: flex; }
+
+/* ───────── CV PREVIEW SHEET ───────── */
+.cv-preview-sheet {
+    background: #ffffff; color: #1e293b; border-radius: 12px; padding: 30px;
+    height: 100%; overflow-y: auto; font-size: .8rem; box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+}
+.cv-preview-sheet h2 { font-size: 1.4rem; color: #0f172a; border-bottom: 2px solid #3b82f6; padding-bottom: 8px; margin-bottom: 12px; }
+.cv-preview-section { margin-bottom: 14px; }
+.cv-preview-section-title { font-size: .9rem; font-weight: 700; text-transform: uppercase; color: #2563eb; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; margin-bottom: 6px; }
+.cv-preview-text { font-size: .8rem; color: #475569; line-height: 1.5; }
+.cv-preview-tag { display: inline-block; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 6px; font-size: .72rem; margin-right: 4px; margin-bottom: 4px; color: #334155; }
+.cv-preview-exp-item { margin-bottom: 8px; }
+.cv-preview-exp-header { display: flex; justify-content: space-between; font-weight: 700; color: #1e293b; }
+
+/* Detailed Report View for Recruiter */
+.report-view {
+    display: flex; flex-direction: column; gap: 16px;
+}
+.report-stats-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+}
+.report-stat-card {
+    background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 10px;
+    padding: 10px; text-align: center;
+}
+.report-stat-val { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
+.report-stat-lbl { font-size: .62rem; color: var(--text-dim); text-transform: uppercase; }
+
+/* Empty state */
+.empty-state {
+    text-align: center; padding: 40px 20px; color: var(--text-dim); display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.empty-state-icon { font-size: 3rem; }
+.empty-state-title { font-weight: 700; color: #fff; }
+
+/* Notification Toast */
+.toast {
+    position: fixed; top: 20px; right: 20px; z-index: 10000; background: var(--primary-grad); border: 1px solid rgba(255,255,255,0.15);
+    padding: 14px 24px; border-radius: 12px; color: #fff; font-size: .88rem; font-weight: 700; box-shadow: var(--shadow);
+    display: none; animation: slideIn .3s cubic-bezier(.2,1,.2,1);
+}
+@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+</style>
+</head>
+<body>
+
+<canvas id="particleCanvas"></canvas>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-left">
+    <div class="logo-icon">💼</div>
+    <span class="nav-logo">NexaRise AI Recruiter</span>
+  </div>
+  <button class="nav-btn" onclick="window.location.href='tools.html'">← Back to Tools</button>
+</nav>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab-btn active" id="tabBtnCandidate" onclick="switchTab('candidate')">👤 Job Board & Candidate Space</button>
+  <button class="tab-btn" id="tabBtnRecruiter" onclick="switchTab('recruiter')">🏢 Recruiter & Company Portal</button>
+</div>
+
+<!-- MAIN AREA -->
+<main>
+  
+  <!-- ================= CANDIDATE SPACE ================= -->
+  <div class="portal-panel active" id="panelCandidate">
+    <div style="margin-bottom: 20px;">
+      <h2 style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px;">Find Your Next <span>Opportunities</span></h2>
+      <p style="color: var(--text-dim); font-size: .9rem;">Apply with AI optimization. The system will customize your resume and run a first-stage screening interview instantly.</p>
+    </div>
+    
+    <div class="job-board-grid">
+      <!-- Jobs List -->
+      <div class="job-list-panel" id="candidateJobList">
+        <!-- Rendered by JS -->
+      </div>
+      
+      <!-- Job Details View -->
+      <div class="job-detail-panel" id="candidateJobDetail">
+        <div class="empty-state" style="margin: auto;">
+          <div class="empty-state-icon">🔍</div>
+          <div class="empty-state-title">Select a Job Offer</div>
+          <p style="font-size: .8rem;">Click on any job card from the left panel to review requirements and apply.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ================= RECRUITER SPACE ================= -->
+  <div class="portal-panel" id="panelRecruiter">
+    <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+      <div>
+        <h2 style="font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px;">Recruiter <span>Command Center</span></h2>
+        <p style="color: var(--text-dim); font-size: .9rem;">Post job offers with AI, configure screening options, and review tailored candidate submissions.</p>
+      </div>
+      <button class="btn-action btn-primary" style="width: auto;" onclick="openCreateOffer()">➕ Create Job Offer</button>
+    </div>
+    
+    <div class="recruiter-grid">
+      <!-- Sidebar stats and offers list -->
+      <div class="sidebar-panel">
+        <div>
+          <h3 style="font-size: .9rem; font-weight: 800; margin-bottom: 12px; text-transform: uppercase; color: var(--primary);">System Overview</h3>
+          <!-- Token Balance Bar -->
+          <div class="token-bar" id="tokenBar">
+            <div class="token-header">
+              <div class="token-label">⚡ Recruiter Tokens</div>
+              <div class="token-count" id="tokenCount">200 <span>/ 200</span></div>
+            </div>
+            <div class="token-progress"><div class="token-progress-fill" id="tokenProgressFill" style="width:100%"></div></div>
+            <div class="token-info" id="tokenInfo">1st job offer is FREE • Next offers cost 100 tokens each</div>
+          </div>
+
+          <div class="stats-box">
+            <div class="stat-card">
+              <div class="stat-val" id="statActiveJobs">0</div>
+              <div class="stat-lbl">Active Offers</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" id="statTotalApplicants">0</div>
+              <div class="stat-lbl">Applicants</div>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <h3 style="font-size: .9rem; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; color: var(--primary);">Your Posted Offers</h3>
+          <div style="display: flex; flex-direction: column; gap: 8px; max-height: 350px; overflow-y: auto;" id="recruiterJobList">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+      
+      <!-- Candidates / Creation / Details Panel -->
+      <div class="recruiter-content" id="recruiterMainView">
+        <div class="dashboard-card">
+          <div class="empty-state" style="padding: 60px 20px;">
+            <div class="empty-state-icon">🏢</div>
+            <div class="empty-state-title">Select a Job Offer or Create One</div>
+            <p style="font-size: .8rem;">Click on one of your posted offers on the left to see candidate submissions, or click "Create Job Offer" to start a new search.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</main>
+
+<!-- ================= WIZARD APPLICATION MODAL ================= -->
+<div class="modal-overlay" id="appWizardOverlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="wizardTitle">Apply for Position</div>
+      <button class="modal-close" onclick="closeWizard()">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- Steps sidebar indicator -->
+      <div class="modal-sidebar">
+        <div class="step-indicator active" id="step1Indicator">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h4>CV Customization</h4>
+            <p>Interview with CV Tailor AI</p>
+          </div>
+        </div>
+        <div class="step-indicator" id="step2Indicator">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h4>CV Verification</h4>
+            <p>Review and finalize CV</p>
+          </div>
+        </div>
+        <div class="step-indicator" id="step3Indicator">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h4>Screening Interview</h4>
+            <p>Stage 1 selection check</p>
+          </div>
+        </div>
+        <div class="step-indicator" id="step4Indicator">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <h4>Application Submitted</h4>
+            <p>Score results</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Content Area -->
+      <div class="modal-content-area">
+        <!-- Step 1: CV Interview Chat -->
+        <div class="wizard-step active" id="wizStep1">
+          <div style="margin-bottom: 12px;">
+            <h3 style="font-size: .95rem; font-weight: 800; color: #fff;">Tailor your CV for the position</h3>
+            <p style="font-size: .75rem; color: var(--text-dim);">The AI Tailor Coach will ask you a few quick questions to align your skills with the company's requirements.</p>
+          </div>
+          <div class="chat-container">
+            <div class="chat-messages" id="cvTailorChatBox">
+              <!-- JS rendered -->
+            </div>
+            <div class="chat-input-row">
+              <textarea id="cvTailorChatInp" placeholder="Describe your experience here... (Arabic, French, English allowed)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendCvTailorMsg()}"></textarea>
+              <button class="btn-send" id="btnSendCvTailor" onclick="sendCvTailorMsg()">➤</button>
+            </div>
+          </div>
+          <button class="btn-action btn-secondary" id="btnWizProceedToCv" style="display: none;" onclick="generateAndShowCv()">📝 Generate & Preview CV</button>
+        </div>
+        
+        <!-- Step 2: CV Preview & Verify -->
+        <div class="wizard-step" id="wizStep2">
+          <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <h3 style="font-size: .95rem; font-weight: 800; color: #fff;">Verify Generated CV</h3>
+              <p style="font-size: .75rem; color: var(--text-dim);">This customized CV has been generated by AI specifically for this job description.</p>
+            </div>
+            <button class="btn-action btn-primary" style="width: auto; padding: 6px 14px; font-size: .78rem;" onclick="startScreeningInterview()">🎤 Start Screening Interview</button>
+          </div>
+          <div style="flex: 1; min-height: 0;">
+            <div class="cv-preview-sheet" id="cvPreviewSheet">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step 3: Screening Interview -->
+        <div class="wizard-step" id="wizStep3">
+          <div style="margin-bottom: 12px;">
+            <h3 style="font-size: .95rem; font-weight: 800; color: #fff;">Stage 1 Screening Interview</h3>
+            <p style="font-size: .75rem; color: var(--text-dim);">The AI interviewer represents the company's recruitment agent. Answer their screening queries.</p>
+          </div>
+          <div class="chat-container">
+            <div class="chat-messages" id="screenChatBox">
+              <!-- JS rendered -->
+            </div>
+            <div class="chat-input-row">
+              <textarea id="screenChatInp" placeholder="Type your answer... (expected salary, contract comfort, etc.)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendScreenMsg()}"></textarea>
+              <button class="btn-send" id="btnSendScreen" onclick="sendScreenMsg()">➤</button>
+            </div>
+          </div>
+          <button class="btn-action btn-secondary" id="btnWizFinishInterview" style="display: none;" onclick="evaluateAndFinishApplication()">🏁 Submit & Finish Application</button>
+        </div>
+        
+        <!-- Step 4: Submission success -->
+        <div class="wizard-step" id="wizStep4" style="justify-content: center; align-items: center; text-align: center; gap: 14px;">
+          <div style="font-size: 3.5rem;">🎉</div>
+          <h3 style="font-size: 1.3rem; font-weight: 800; color: #fff;">Application Submitted Successfully!</h3>
+          <p style="font-size: .85rem; color: var(--text-dim); max-width: 450px;" id="submissionSuccessMsg">Your resume was customized, and your screening interview evaluation has been delivered to the hiring recruiter.</p>
+          <div style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2); border-radius: 12px; padding: 16px 28px;" id="successScoreBox">
+            <div style="font-size: 1.8rem; font-weight: 900; color: var(--primary);" id="successMatchScore">88%</div>
+            <div style="font-size: .7rem; text-transform: uppercase; color: var(--text-dim); font-weight: 700; margin-top: 4px;">Matching Score</div>
+          </div>
+          <button class="btn-action btn-outline" style="width: auto; padding: 10px 24px;" onclick="closeWizard()">Close Window</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toastBox">Message</div>
+
+<!-- DATA & LOGIC SCRIPTS -->
+<script src="token-system.js"></script>
+<script>
+'use strict';
+
+// ─── PARTICLE SYSTEM ───
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+const PARTICLE_COUNT = 40;
+function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+class Particle {
+    constructor() { this.reset(); }
+    reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.3;
+        this.speedY = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.4 + 0.1;
+    }
+    update() {
+        this.x += this.speedX; this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+    }
+    draw() {
+        ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(16,185,129,${this.opacity})`; ctx.fill();
+    }
+}
+for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+function animateParticles() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ─── API KEY & DEEPSEEK SETTINGS ───
+const API_KEY = 'sk-f848439efe7943c0801343d0e9de4def';
+const API_URL = 'https://api.deepseek.com/chat/completions';
+
+async function callAI(messages, isJson = false) {
+    if (typeof NexaTokens !== 'undefined') {
+        if (!NexaTokens.check('chat_message')) {
+            throw new Error('TOKEN_LIMIT');
+        }
+    }
+    try {
+        const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_KEY },
+            body: JSON.stringify({
+                model: 'deepseek-chat',
+                messages,
+                temperature: 0.6,
+                max_tokens: isJson ? 1600 : 800,
+                response_format: isJson ? { type: "json_object" } : { type: "text" }
+            })
+        });
+        if (!res.ok) throw new Error('API request failed');
+        const data = await res.json();
+        if (typeof NexaTokens !== 'undefined') {
+            NexaTokens.consume('chat_message');
+        }
+        return data.choices[0].message.content;
+    } catch (e) {
+        console.error(e);
+        throw e;
+    }
+}
+
+// ─── SEED INITIAL DATA ───
+const defaultJobs = [
+    {
+        id: 'job-default-1',
+        title: 'Senior Full-Stack Engineer (React/Node)',
+        company: 'NexaTech Solutions',
+        sector: 'Technology & SaaS',
+        location: 'Tunis, Tunisia',
+        country: 'Tunisia',
+        contract: 'CDI',
+        salary: '1800 - 2800 EUR',
+        desc: `🏢 **About NexaTech Solutions**\nWe are a premium digital product studio building cutting-edge software solutions for global startups.\n\n💼 **Core Tasks & Responsibilities**\n- Design, develop, and maintain responsive React web apps.\n- Architect robust, RESTful Node.js / Express microservices.\n- Write highly optimized database queries (PostgreSQL, MongoDB).\n- Lead code reviews and mentor junior developer resources.\n\n⚙️ **Core Requirements & Skills**\n- 5+ years of experience in JavaScript/TypeScript.\n- High proficiency in React.js, Node.js, and database design.\n- Working knowledge of Docker and AWS cloud products.`,
+        skills: ['React.js', 'Node.js', 'PostgreSQL'],
+        tasks: ['Build React frontend interfaces', 'Develop Node microservices', 'Database query optimization'],
+        screening: {
+            languages: 'French, English',
+            commLevel: 7,
+            maxSalary: 3000,
+            contractType: 'CDI',
+            techFocus: 'React components and database transactions'
+        }
+    },
+    {
+        id: 'job-default-2',
+        title: 'AI Research Assistant',
+        company: 'DeepMind Labs Nord',
+        sector: 'Artificial Intelligence',
+        location: 'Remote (Tunisia allowable)',
+        country: 'Tunisia / Remote',
+        contract: 'CDD',
+        salary: '2000 - 3500 EUR',
+        desc: `🏢 **About DeepMind Labs Nord**\nWe are a research division focused on training and adapting large language models for specialized regional applications.\n\n💼 **Core Tasks & Responsibilities**\n- Implement custom model evaluation benchmarks and data processing tools.\n- Fine-tune small/medium language models on specialized Arabic dialects.\n- Document and analyze model latency, throughput, and alignment scores.\n\n⚙️ **Core Requirements & Skills**\n- Proficient in Python, PyTorch, and HuggingFace ecosystems.\n- Strong comprehension of transformers architecture and fine-tuning techniques.\n- Previous academic publication or advanced degree in CS or Math.`,
+        skills: ['Python', 'PyTorch', 'HuggingFace'],
+        tasks: ['Develop evaluation benchmarks', 'Model fine-tuning', 'Clean dialect data corpus'],
+        screening: {
+            languages: 'English',
+            commLevel: 8,
+            maxSalary: 4000,
+            contractType: 'CDD',
+            techFocus: 'Attention mechanism and fine-tuning datasets'
+        }
+    }
+];
+
+function initDatabase() {
+    if (!localStorage.getItem('nx_posted_jobs')) {
+        localStorage.setItem('nx_posted_jobs', JSON.stringify(defaultJobs));
+    }
+    if (!localStorage.getItem('nx_job_applications')) {
+        localStorage.setItem('nx_job_applications', JSON.stringify([]));
+    }
+}
+initDatabase();
+
+// ─── STATE MANAGEMENT ───
+let currentRole = 'candidate';
+let activeJobId = null;
+let currentOfferCoachChat = [];
+let currentWizardStep = 1;
+let activeApplicationJob = null;
+
+let cvTailorChatCtx = [];
+let cvTailorAnswers = [];
+let generatedTailoredCv = null;
+
+let screenChatCtx = [];
+let screenMsgCount = 0;
+
+// ─── UI NAVIGATION ───
+function switchTab(role) {
+    if (role === 'recruiter') {
+        const session = localStorage.getItem('nx_recruiter_session');
+        if (!session) {
+            window.location.href = 'recruiter-auth.html';
+            return;
+        }
+    }
+
+    currentRole = role;
+    document.getElementById('tabBtnCandidate').classList.toggle('active', role === 'candidate');
+    document.getElementById('tabBtnRecruiter').classList.toggle('active', role === 'recruiter');
+    
+    document.getElementById('panelCandidate').classList.toggle('active', role === 'candidate');
+    document.getElementById('panelRecruiter').classList.toggle('active', role === 'recruiter');
+    
+    activeJobId = null;
+    
+    if (role === 'candidate') {
+        renderCandidateJobs();
+        resetCandidateDetailView();
+    } else {
+        renderRecruiterJobs();
+        updateRecruiterDashboard();
+        
+        // Reset recruiter workspace main area back to default state
+        document.getElementById('recruiterMainView').innerHTML = `
+            <div class="dashboard-card">
+                <div class="empty-state" style="padding: 60px 20px;">
+                    <div class="empty-state-icon">🏢</div>
+                    <div class="empty-state-title">Select a Job Offer or Create One</div>
+                    <p style="font-size: .8rem;">Click on one of your posted offers on the left to see candidate submissions, or click "Create Job Offer" to start a new search.</p>
+                </div>
+            </div>
+        `;
+    }
+}
+
+function showToast(msg) {
+    const toast = document.getElementById('toastBox');
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    setTimeout(() => { toast.style.display = 'none'; }, 3500);
+}
+
+// ─── CANDIDATE TAB VIEW LOGIC ───
+function getJobs() {
+    return JSON.parse(localStorage.getItem('nx_posted_jobs') || '[]');
+}
+
+function renderCandidateJobs() {
+    const listEl = document.getElementById('candidateJobList');
+    const jobs = getJobs();
+    
+    if (!jobs.length) {
+        listEl.innerHTML = `<div class="empty-state">No job offers available.</div>`;
+        return;
+    }
+    
+    listEl.innerHTML = jobs.map(j => `
+        <div class="job-item ${j.id === activeJobId ? 'active' : ''}" onclick="selectCandidateJob('${j.id}')">
+            <div class="job-item-title">${escapeHtml(j.title)}</div>
+            <div class="job-item-company">${escapeHtml(j.company)} — 📍 ${escapeHtml(j.location)}</div>
+            <div class="job-item-meta">
+                <span>💰 ${escapeHtml(j.salary)}</span>
+                <span>📑 ${escapeHtml(j.contract)}</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+function resetCandidateDetailView() {
+    document.getElementById('candidateJobDetail').innerHTML = `
+        <div class="empty-state" style="margin: auto;">
+          <div class="empty-state-icon">🔍</div>
+          <div class="empty-state-title">Select a Job Offer</div>
+          <p style="font-size: .8rem;">Click on any job card from the left panel to review requirements and apply.</p>
+        </div>`;
+}
+
+function selectCandidateJob(id) {
+    activeJobId = id;
+    renderCandidateJobs();
+    
+    const jobs = getJobs();
+    const job = jobs.find(j => j.id === id);
+    if (!job) return;
+    
+    // Markdown parser basic helper
+    const parsedDesc = formatMarkdown(job.desc);
+    
+    document.getElementById('candidateJobDetail').innerHTML = `
+        <div class="job-card-meta-row">
+            <span class="job-card-meta-pill highlight">🏢 ${escapeHtml(job.company)}</span>
+            <span class="job-card-meta-pill">📍 ${escapeHtml(job.location)}</span>
+            <span class="job-card-meta-pill">💰 ${escapeHtml(job.salary)}</span>
+            <span class="job-card-meta-pill">📑 ${escapeHtml(job.contract)}</span>
+            <span class="job-card-meta-pill">🌐 ${escapeHtml(job.sector)}</span>
+        </div>
+        <h2 style="font-size: 1.4rem; font-weight: 800; color: #fff; line-height: 1.3;">${escapeHtml(job.title)}</h2>
+        
+        <div style="border-top: 1px solid var(--glass-border); padding-top: 18px; font-size: .88rem; color: rgba(255,255,255,0.8); display:flex; flex-direction:column; gap:12px;">
+            ${parsedDesc}
+        </div>
+        
+        <div style="margin-top: 15px;">
+            <h4 style="font-size: .85rem; font-weight: 700; color: #fff; margin-bottom: 6px;">Required Competencies</h4>
+            <div class="job-skills-list">
+                ${(job.skills || []).map(s => `<span class="skill-tag">${escapeHtml(s)}</span>`).join('')}
+            </div>
+        </div>
+        
+        <div style="margin-top: auto; padding-top: 20px; border-top: 1px solid var(--glass-border); display: flex; gap: 10px;">
+            <button class="btn-action btn-primary" onclick="launchApplicationFlow('${job.id}')">🚀 Apply Instantly with AI Coach</button>
+        </div>
+    `;
+}
+
+// ─── RECRUITER TAB VIEW LOGIC ───
+function getApplications() {
+    return JSON.parse(localStorage.getItem('nx_job_applications') || '[]');
+}
+
+function renderRecruiterJobs() {
+    const listEl = document.getElementById('recruiterJobList');
+    const jobs = getJobs();
+    
+    if (!jobs.length) {
+        listEl.innerHTML = `<div class="empty-state" style="padding: 20px 0;">No active offers.</div>`;
+        return;
+    }
+    
+    listEl.innerHTML = jobs.map(j => {
+        const apps = getApplications().filter(a => a.jobId === j.id);
+        return `
+            <div class="job-item ${j.id === activeJobId ? 'active' : ''}" onclick="selectRecruiterJob('${j.id}')">
+                <div class="job-item-title">${escapeHtml(j.title)}</div>
+                <div class="job-item-company">${escapeHtml(j.company)}</div>
+                <div class="job-item-meta">
+                    <span>👥 ${apps.length} applicants</span>
+                    <span>📑 ${escapeHtml(j.contract)}</span>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+// ─── RECRUITER TOKEN HELPERS ───
+function getRecruiterTokens() {
+    try {
+        const sess = JSON.parse(localStorage.getItem('nx_recruiter_session') || '{}');
+        return typeof sess.tokens === 'number' ? sess.tokens : 200;
+    } catch(e) { return 200; }
+}
+
+function getRecruiterMaxTokens() {
+    try {
+        const sess = JSON.parse(localStorage.getItem('nx_recruiter_session') || '{}');
+        return sess.maxTokens || 200;
+    } catch(e) { return 200; }
+}
+
+function getRecruiterPostedCount() {
+    try {
+        const sess = JSON.parse(localStorage.getItem('nx_recruiter_session') || '{}');
+        return sess.postedCount || 0;
+    } catch(e) { return 0; }
+}
+
+function updateRecruiterSession(updates) {
+    try {
+        const sess = JSON.parse(localStorage.getItem('nx_recruiter_session') || '{}');
+        Object.assign(sess, updates);
+        localStorage.setItem('nx_recruiter_session', JSON.stringify(sess));
+        // Also update in nx_recruiters array
+        const recruiters = JSON.parse(localStorage.getItem('nx_recruiters') || '[]');
+        const idx = recruiters.findIndex(r => r.id === sess.id);
+        if (idx !== -1) {
+            Object.assign(recruiters[idx], updates);
+            localStorage.setItem('nx_recruiters', JSON.stringify(recruiters));
+        }
+    } catch(e) {}
+}
+
+function consumeRecruiterTokens(amount) {
+    const current = getRecruiterTokens();
+    if (current < amount) return false;
+    updateRecruiterSession({ tokens: current - amount });
+    return true;
+}
+
+function updateRecruiterDashboard() {
+    const jobs = getJobs();
+    const apps = getApplications();
+    
+    document.getElementById('statActiveJobs').textContent = jobs.length;
+    document.getElementById('statTotalApplicants').textContent = apps.length;
+    
+    // ─── Token Display ───
+    const tokens = getRecruiterTokens();
+    const maxTokens = getRecruiterMaxTokens();
+    const postedCount = getRecruiterPostedCount();
+    const pct = Math.max(0, Math.min(100, (tokens / maxTokens) * 100));
+    
+    const countEl = document.getElementById('tokenCount');
+    const fillEl = document.getElementById('tokenProgressFill');
+    const infoEl = document.getElementById('tokenInfo');
+    
+    if (countEl) countEl.innerHTML = `${tokens} <span>/ ${maxTokens}</span>`;
+    if (fillEl) fillEl.style.width = pct + '%';
+    
+    if (infoEl) {
+        if (tokens <= 0) {
+            infoEl.innerHTML = '<span class="token-depleted">⚠️ No tokens remaining — <a href="#" class="token-buy-btn" onclick="if(typeof NexaTokens!==\'undefined\'){NexaTokens.showContactAdminModal()}else{alert(\'Premium token packs coming soon! Contact support.\')};return false;">Buy More Tokens</a></span>';
+            if (fillEl) fillEl.style.background = 'linear-gradient(90deg, #ef4444, #f87171)';
+        } else if (postedCount === 0) {
+            infoEl.textContent = '🎁 Your 1st job offer is FREE • Next offers cost 100 tokens each';
+        } else {
+            const remaining = Math.floor(tokens / 100);
+            infoEl.textContent = `💼 ${remaining} offer${remaining !== 1 ? 's' : ''} remaining (100 tokens/offer)`;
+        }
+    }
+}
+
+function selectRecruiterJob(id) {
+    activeJobId = id;
+    renderRecruiterJobs();
+    
+    const jobs = getJobs();
+    const job = jobs.find(j => j.id === id);
+    if (!job) return;
+    
+    const apps = getApplications().filter(a => a.jobId === id);
+    
+    let candidatesRows = '';
+    if (!apps.length) {
+        candidatesRows = `<tr><td colspan="5" style="text-align: center; color: var(--text-dim); padding: 30px;">No candidates have applied to this offer yet.</td></tr>`;
+    } else {
+        candidatesRows = apps.map((app, index) => `
+            <tr>
+                <td style="font-weight: 700; color: #fff;">${escapeHtml(app.candidateName)}</td>
+                <td><span class="badge badge-score">${app.matchingScore}%</span></td>
+                <td><span class="badge ${getVerdictBadgeClass(app.interviewReport?.verdict)}">${app.interviewReport?.verdict || 'N/A'}</span></td>
+                <td>${escapeHtml(app.appliedAt.split('T')[0])}</td>
+                <td>
+                    <button class="nav-btn" onclick="reviewCandidateDetails('${id}', ${index})" style="padding: 4px 12px; font-size: .72rem;">🔍 Review Candidate</button>
+                </td>
+            </tr>
+        `).join('');
+    }
+    
+    document.getElementById('recruiterMainView').innerHTML = `
+        <div class="dashboard-card">
+            <div class="card-header-row">
+                <div>
+                    <h3 class="card-title">🏢 ${escapeHtml(job.title)}</h3>
+                    <p style="font-size: .78rem; color: var(--text-dim); margin-top: 4px;">${escapeHtml(job.company)} — ${escapeHtml(job.location)} (${escapeHtml(job.contract)})</p>
+                </div>
+                <button class="nav-btn" onclick="deleteJobOffer('${job.id}')" style="border-color: #f87171; color: #f87171;">🗑️ Delete Offer</button>
+            </div>
+            
+            <h4 style="font-size: .95rem; font-weight: 800; color: #fff; margin-bottom: 12px;">Candidate Applications (${apps.length})</h4>
+            <table class="candidate-table">
+                <thead>
+                    <tr>
+                        <th>Candidate Name</th>
+                        <th>Match Score</th>
+                        <th>Screening Verdict</th>
+                        <th>Applied Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${candidatesRows}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
+function getVerdictBadgeClass(v) {
+    if (!v) return 'badge-verdict-maybe';
+    if (v.toLowerCase().includes('strong')) return 'badge-verdict-strong';
+    if (v.toLowerCase().includes('maybe')) return 'badge-verdict-maybe';
+    if (v.toLowerCase().includes('no') || v.toLowerCase().includes('reject')) return 'badge-verdict-reject';
+    return 'badge-verdict-hire';
+}
+
+function deleteJobOffer(id) {
+    if (!confirm("Are you sure you want to delete this job offer? All matching applications will be deleted.")) return;
+    
+    let jobs = getJobs();
+    jobs = jobs.filter(j => j.id !== id);
+    localStorage.setItem('nx_posted_jobs', JSON.stringify(jobs));
+    
+    let apps = getApplications();
+    apps = apps.filter(a => a.jobId !== id);
+    localStorage.setItem('nx_job_applications', JSON.stringify(apps));
+    
+    showToast("Job offer deleted successfully!");
+    switchTab('recruiter');
+}
+
+// ─── RECRUITER NEW OFFER CREATION & AI COACH ───
+function openCreateOffer() {
+    activeJobId = null;
+    renderRecruiterJobs();
+    
+    let companyName = "";
+    try {
+        const sess = JSON.parse(localStorage.getItem('nx_recruiter_session') || '{}');
+        companyName = sess.company || "";
+    } catch(e){}
+    
+    currentOfferCoachChat = [
+        { role: 'system', content: `You are an expert HR Recruiter Coach helping a company define a target job profile. Your goal is to guide them in developing a clear, comprehensive description. Ask only ONE short clarifying question at a time. Work in the language they write in (e.g. Tunisian, French, English, Arabic).` },
+        { role: 'assistant', content: `Hello! I am your AI Recruiter Coach. 🏢 Let's build a tailored job description together.\n\nDescribe the role you are hiring for. You can write in your own words (Arabic, Tunisian, French, or English).` }
+    ];
+    
+    document.getElementById('recruiterMainView').innerHTML = `
+        <div class="dashboard-card">
+            <div class="card-header-row">
+                <h3 class="card-title">➕ Create Job Offer</h3>
+                <button class="nav-btn" onclick="switchTab('recruiter')">✕ Cancel</button>
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group"><label>Job Title</label><input type="text" id="fcTitle" placeholder="e.g. Senior Frontend Developer"></div>
+                <div class="form-group"><label>Company Name</label><input type="text" id="fcCompany" value="${escapeHtml(companyName)}" placeholder="e.g. NexaRise Studio"></div>
+                <div class="form-group"><label>Industry / Sector</label><input type="text" id="fcSector" placeholder="e.g. Tech, Finance, Healthcare"></div>
+                <div class="form-group"><label>Location</label><input type="text" id="fcLocation" placeholder="e.g. Tunis, Remote"></div>
+                <div class="form-group"><label>Contract Type</label>
+                    <select id="fcContract">
+                        <option value="CDI">CDI (Permanent)</option>
+                        <option value="CDD">CDD (Temporary)</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Salary Range</label><input type="text" id="fcSalary" placeholder="e.g. 1500 - 2500 EUR"></div>
+            </div>
+            
+            <h4 style="font-size: .88rem; font-weight: 700; color: var(--secondary); margin-bottom: 8px; text-transform: uppercase;">💬 AI Recruiter Coach (Build Description)</h4>
+            <div class="chat-container">
+                <div class="chat-messages" id="coachChatBox">
+                    <div class="chat-msg ai">
+                        <div class="chat-avatar">🤖</div>
+                        <div class="chat-bubble">Hello! I am your **AI Recruiter Coach**. 🏢 Let's build a tailored job description together.<br><br>Describe the role you are hiring for. You can write in your own words (Arabic, Tunisian, French, or English).</div>
+                    </div>
+                </div>
+                <div class="chat-input-row">
+                    <textarea id="coachChatInp" placeholder="Enter details... e.g. I need a backend developer with Node.js experience..."></textarea>
+                    <button class="btn-send" id="btnSendCoach" onclick="sendCoachMessage()">➤</button>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 24px; padding: 15px; border: 1px solid var(--glass-border); border-radius: 12px; background: rgba(255,255,255,0.01);">
+                <button class="btn-action btn-secondary" onclick="generateDescriptionFromCoach()" style="width: auto; margin-bottom: 12px;" id="btnGenerateOfferDesc">✨ AI Generate Job Description & Requirements</button>
+                <div class="form-group" style="display: none;" id="aiGeneratedOutputArea">
+                    <label>AI Generated Description (Markdown)</label>
+                    <textarea id="fcDesc" rows="6" style="margin-top: 6px; font-family: monospace; font-size: .8rem;"></textarea>
+                </div>
+            </div>
+            
+            <h4 style="font-size: .88rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; text-transform: uppercase;">🎤 Stage 1 Screening Interview Criteria</h4>
+            <div class="form-grid">
+                <div class="form-group"><label>Required Languages (comma separated)</label><input type="text" id="fcScreenLangs" placeholder="e.g. French, English"></div>
+                <div class="form-group"><label>Expected Contract preference</label><input type="text" id="fcScreenContract" placeholder="e.g. CDI"></div>
+                <div class="form-group"><label>Maximum Salary Budget (EUR)</label><input type="number" id="fcScreenMaxSalary" placeholder="e.g. 3000"></div>
+                <div class="form-group"><label>Target Communication Rating (1-10)</label>
+                    <div class="slider-group">
+                        <input type="range" id="fcScreenComm" min="1" max="10" value="7" oninput="document.getElementById('fcScreenCommVal').textContent = this.value">
+                        <span class="slider-val" id="fcScreenCommVal">7</span>
+                    </div>
+                </div>
+                <div class="form-group full-width"><label>Technical Topic focus for screening interview</label><input type="text" id="fcScreenTechFocus" placeholder="e.g. Python microservices and Docker containers"></div>
+            </div>
+            
+            <button class="btn-action btn-primary" onclick="saveNewJobOffer()" style="margin-top: 10px;">💾 Save & Publish Job Offer</button>
+        </div>
+    `;
+}
+
+async function sendCoachMessage() {
+    const inp = document.getElementById('coachChatInp');
+    const text = inp.value.trim();
+    if (!text) return;
+    inp.value = '';
+    
+    // Add user message
+    addChatMessage('coachChatBox', text, true);
+    currentOfferCoachChat.push({ role: 'user', content: text });
+    
+    const sendBtn = document.getElementById('btnSendCoach');
+    sendBtn.disabled = true;
+    
+    const loaderMsg = addChatMessage('coachChatBox', '<span class="loader"></span> AI Recruiter is typing...', false);
+    
+    try {
+        const reply = await callAI(currentOfferCoachChat);
+        loaderMsg.remove();
+        if (reply) {
+            addChatMessage('coachChatBox', reply, false);
+            currentOfferCoachChat.push({ role: 'assistant', content: reply });
+        }
+    } catch(e) {
+        loaderMsg.remove();
+        addChatMessage('coachChatBox', "⚠️ Token limit reached or connection issue.", false);
+    } finally {
+        sendBtn.disabled = false;
+    }
+}
+
+async function generateDescriptionFromCoach() {
+    const btn = document.getElementById('btnGenerateOfferDesc');
+    btn.innerHTML = `<span class="loader"></span> Generating Job Description...`;
+    btn.disabled = true;
+    
+    const prompt = [
+        ...currentOfferCoachChat,
+        { role: 'system', content: `Based on the chat dialogue above and the job we are hiring for, generate a comprehensive, premium job description in Markdown. 
+Return ONLY valid JSON with this exact schema:
+{
+  "description": "A detailed professional job description containing sections: About the company, Core responsibilities, and Requirements.",
+  "skills": ["Array of exactly 3 core skills required"],
+  "tasks": ["Array of exactly 3 core tasks"]
+}` }
+    ];
+    
+    try {
+        const reply = await callAI(prompt, true);
+        btn.innerHTML = `✨ AI Generate Job Description & Requirements`;
+        btn.disabled = false;
+        
+        if (reply) {
+            const cleanText = reply.replace(/```json/g, '').replace(/```/g, '').trim();
+            const data = JSON.parse(cleanText);
+            
+            document.getElementById('fcDesc').value = data.description;
+            document.getElementById('aiGeneratedOutputArea').style.display = 'block';
+            
+            // Set temporary skills/tasks on window object so we can save them
+            window.tempOfferSkills = data.skills;
+            window.tempOfferTasks = data.tasks;
+            
+            showToast("AI successfully compiled job details!");
+        }
+    } catch(e) {
+        btn.innerHTML = `✨ AI Generate Job Description & Requirements`;
+        btn.disabled = false;
+        alert("Could not generate description. Please check your token limit or try again.");
+    }
+}
+
+function saveNewJobOffer() {
+    const title = document.getElementById('fcTitle').value.trim();
+    const company = document.getElementById('fcCompany').value.trim();
+    const sector = document.getElementById('fcSector').value.trim();
+    const location = document.getElementById('fcLocation').value.trim();
+    const contract = document.getElementById('fcContract').value;
+    const salary = document.getElementById('fcSalary').value.trim();
+    const desc = document.getElementById('fcDesc').value.trim();
+    
+    const scLangs = document.getElementById('fcScreenLangs').value.trim();
+    const scContract = document.getElementById('fcScreenContract').value.trim();
+    const scMaxSalary = parseFloat(document.getElementById('fcScreenMaxSalary').value.trim()) || 2000;
+    const scComm = parseInt(document.getElementById('fcScreenComm').value);
+    const scTech = document.getElementById('fcScreenTechFocus').value.trim();
+    
+    if (!title || !company || !desc) {
+        return alert("Please fill at least the Job Title, Company Name, and generate/write the Job Description.");
+    }
+    
+    // ─── TOKEN CHECK ───
+    const postedCount = getRecruiterPostedCount();
+    const isFirstOffer = postedCount === 0;
+    const tokenCost = isFirstOffer ? 0 : 100;
+    const currentTokens = getRecruiterTokens();
+    
+    if (!isFirstOffer && currentTokens < tokenCost) {
+        // Not enough tokens — show paywall
+        document.getElementById('recruiterMainView').innerHTML = `
+            <div class="dashboard-card" style="text-align: center; padding: 60px 30px;">
+                <div style="font-size: 3rem; margin-bottom: 16px;">🔒</div>
+                <h3 style="font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 10px;">Not Enough Tokens</h3>
+                <p style="color: var(--text-dim); font-size: .88rem; max-width: 400px; margin: 0 auto 20px;">You need <strong style="color: #10b981;">100 tokens</strong> to publish a new job offer. Your current balance is <strong style="color: #f87171;">${currentTokens} tokens</strong>.</p>
+                <div style="background: rgba(16,185,129,.06); border: 1px solid rgba(16,185,129,.15); border-radius: 16px; padding: 20px; max-width: 360px; margin: 0 auto 20px;">
+                    <div style="font-size: .75rem; font-weight: 700; color: #34d399; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">Token Packs</div>
+                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 12px 16px;">
+                            <div><div style="font-weight: 700; color: #fff; font-size: .85rem;">500 Tokens</div><div style="font-size: .7rem; color: var(--text-dim);">5 job offers</div></div>
+                            <button class="token-buy-btn" onclick="if(typeof NexaTokens!=='undefined'){NexaTokens.showContactAdminModal()}else{alert('Premium token packs coming soon! Contact support.')}">2,500 DA</button>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,.04); border: 1px solid rgba(16,185,129,.15); border-radius: 10px; padding: 12px 16px;">
+                            <div><div style="font-weight: 700; color: #fff; font-size: .85rem;">2,000 Tokens</div><div style="font-size: .7rem; color: #34d399;">20 job offers • Best value</div></div>
+                            <button class="token-buy-btn" style="background: linear-gradient(135deg, #f59e0b, #d97706);" onclick="if(typeof NexaTokens!=='undefined'){NexaTokens.showContactAdminModal()}else{alert('Premium token packs coming soon! Contact support.')}">8,000 DA</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-action" style="background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); padding: 10px 24px;" onclick="switchTab('recruiter')">← Back to Dashboard</button>
+            </div>
+        `;
+        return;
+    }
+    
+    const newJob = {
+        id: 'job-' + Date.now().toString(),
+        title, company, sector, location, contract, salary, desc,
+        skills: window.tempOfferSkills || ['Communication', 'Teamwork', 'Technical Expertise'],
+        tasks: window.tempOfferTasks || ['Review and code technical tasks', 'Collaborate with staff', 'Execute responsibilities'],
+        screening: {
+            languages: scLangs || 'English',
+            commLevel: scComm || 7,
+            maxSalary: scMaxSalary,
+            contractType: scContract || contract,
+            techFocus: scTech || 'general competencies'
+        }
+    };
+    
+    // ─── DEDUCT TOKENS ───
+    if (!isFirstOffer) {
+        consumeRecruiterTokens(tokenCost);
+    }
+    updateRecruiterSession({ postedCount: postedCount + 1 });
+    
+    const jobs = getJobs();
+    jobs.push(newJob);
+    localStorage.setItem('nx_posted_jobs', JSON.stringify(jobs));
+    
+    const tokensLeft = getRecruiterTokens();
+    showToast(isFirstOffer ? "🎁 First job offer published for FREE!" : `Job offer published! (-100 tokens • ${tokensLeft} remaining)`);
+    switchTab('recruiter');
+}
+
+// Helper to add message in chatbox UI
+function addChatMessage(boxId, text, isUser) {
+    const box = document.getElementById(boxId);
+    const msg = document.createElement('div');
+    msg.className = 'chat-msg ' + (isUser ? 'user' : 'ai');
+    msg.innerHTML = `
+        <div class="chat-avatar">${isUser ? '👤' : '🤖'}</div>
+        <div class="chat-bubble">${isUser ? escapeHtml(text).replace(/\n/g, '<br>') : formatMarkdown(text)}</div>
+    `;
+    box.appendChild(msg);
+    box.scrollTop = box.scrollHeight;
+    return msg;
+}
+
+// ─── CANDIDATE APPLY WIZARD LOGIC ───
+function launchApplicationFlow(jobId) {
+    // ─── AUTH GUARD: Candidate must be logged in ───
+    const userSession = localStorage.getItem('nx_session');
+    if (!userSession) {
+        window.location.href = 'auth.html?redirect=jobs-portal&apply=' + encodeURIComponent(jobId);
+        return;
+    }
+
+    const jobs = getJobs();
+    const job = jobs.find(j => j.id === jobId);
+    if (!job) return;
+    
+    activeApplicationJob = job;
+    document.getElementById('wizardTitle').textContent = `Apply for: ${job.title} @ ${job.company}`;
+    
+    // Reset wizard steps
+    currentWizardStep = 1;
+    updateWizardStepUI();
+    
+    // Initialize CV Tailoring chat
+    cvTailorAnswers = [];
+    cvTailorChatCtx = [
+        { role: 'system', content: `You are an AI Resume Builder/Tailor. Your goal is to customize the candidate's CV specifically for the job: ${job.title} at ${job.company}.
+Job Description:
+${job.desc}
+Core Skills wanted: ${job.skills.join(', ')}
+
+Ask the candidate exactly 3 targeted questions about their experience related to these skills. Ask ONE question at a time. Work in the language they write in (e.g. Tunisian, Arabic, French, English).` },
+        { role: 'assistant', content: `Hello! I will help you customize your CV specifically for the **${job.title}** position at **${job.company}**.\n\nFirst, could you tell me about your background and experience with **${job.skills[0] || 'software development'}**?` }
+    ];
+    
+    const chatBox = document.getElementById('cvTailorChatBox');
+    chatBox.innerHTML = `
+        <div class="chat-msg ai">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-bubble">Hello! I will help you customize your CV specifically for the **${job.title}** position at **${job.company}**.<br><br>First, could you tell me about your background and experience with **${job.skills[0] || 'software development'}**?</div>
+        </div>
+    `;
+    document.getElementById('btnWizProceedToCv').style.display = 'none';
+    document.getElementById('cvTailorChatInp').disabled = false;
+    document.getElementById('btnSendCvTailor').disabled = false;
+    
+    // Open Overlay
+    document.getElementById('appWizardOverlay').classList.add('show');
+}
+
+function closeWizard() {
+    document.getElementById('appWizardOverlay').classList.remove('show');
+    activeApplicationJob = null;
+    generatedTailoredCv = null;
+    cvTailorAnswers = [];
+    
+    if (currentRole === 'candidate') {
+        renderCandidateJobs();
+        if (activeJobId) selectCandidateJob(activeJobId);
+    } else {
+        renderRecruiterJobs();
+    }
+}
+
+function updateWizardStepUI() {
+    document.getElementById('step1Indicator').classList.toggle('active', currentWizardStep === 1);
+    document.getElementById('step2Indicator').classList.toggle('active', currentWizardStep === 2);
+    document.getElementById('step3Indicator').classList.toggle('active', currentWizardStep === 3);
+    document.getElementById('step4Indicator').classList.toggle('active', currentWizardStep === 4);
+    
+    document.getElementById('wizStep1').classList.toggle('active', currentWizardStep === 1);
+    document.getElementById('wizStep2').classList.toggle('active', currentWizardStep === 2);
+    document.getElementById('wizStep3').classList.toggle('active', currentWizardStep === 3);
+    document.getElementById('wizStep4').classList.toggle('active', currentWizardStep === 4);
+}
+
+async function sendCvTailorMsg() {
+    const inp = document.getElementById('cvTailorChatInp');
+    const text = inp.value.trim();
+    if (!text) return;
+    inp.value = '';
+    
+    addChatMessage('cvTailorChatBox', text, true);
+    cvTailorChatCtx.push({ role: 'user', content: text });
+    cvTailorAnswers.push(text);
+    
+    const sendBtn = document.getElementById('btnSendCvTailor');
+    sendBtn.disabled = true;
+    
+    const loaderMsg = addChatMessage('cvTailorChatBox', '<span class="loader"></span> Tailor is thinking...', false);
+    
+    try {
+        // We only want 3 questions
+        const userQCount = cvTailorAnswers.length;
+        
+        if (userQCount >= 3) {
+            loaderMsg.remove();
+            addChatMessage('cvTailorChatBox', `Thank you! I have gathered all the information needed. Click the button below to generate and preview your tailored CV! ✨`, false);
+            inp.disabled = true;
+            document.getElementById('btnWizProceedToCv').style.display = 'block';
+        } else {
+            const reply = await callAI(cvTailorChatCtx);
+            loaderMsg.remove();
+            if (reply) {
+                addChatMessage('cvTailorChatBox', reply, false);
+                cvTailorChatCtx.push({ role: 'assistant', content: reply });
+            }
+        }
+    } catch(e) {
+        loaderMsg.remove();
+        addChatMessage('cvTailorChatBox', `⚠️ Error calling AI. Please try again.`, false);
+    } finally {
+        sendBtn.disabled = false;
+    }
+}
+
+async function generateAndShowCv() {
+    currentWizardStep = 2;
+    updateWizardStepUI();
+    
+    const sheetEl = document.getElementById('cvPreviewSheet');
+    sheetEl.innerHTML = `<div style="text-align:center; padding: 50px;"><span class="loader" style="width:30px; height:30px;"></span><p style="margin-top: 10px; font-weight:700;">AI is writing your custom resume...</p></div>`;
+    
+    const prompt = [
+        ...cvTailorChatCtx,
+        { role: 'system', content: `Generate a structured candidate CV tailored specifically for this job description. Return ONLY valid JSON:
+{
+  "candidate_name": "Full Name",
+  "title": "Tailored Professional Title",
+  "summary": "2-3 sentence summary specifically matching the job profile",
+  "skills": ["Array of 5 matched skills"],
+  "experience": [
+    {
+      "role": "Role Title",
+      "company": "Company Name",
+      "duration": "Duration",
+      "bullets": ["2 achievements highlighting tasks required in the target offer"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Project Name",
+      "description": "1-sentence description showing relevant competencies"
+    }
+  ],
+  "education": "Degree, Institution, Year"
+}` }
+    ];
+    
+    try {
+        const reply = await callAI(prompt, true);
+        if (reply) {
+            const cleanText = reply.replace(/```json/g, '').replace(/```/g, '').trim();
+            generatedTailoredCv = JSON.parse(cleanText);
+            renderTailoredCvSheet(generatedTailoredCv);
+        }
+    } catch(e) {
+        sheetEl.innerHTML = `<div style="color: #ef4444; text-align:center; padding: 40px;">⚠️ CV Generation failed. Please restart the application process.</div>`;
+    }
+}
+
+function renderTailoredCvSheet(cv) {
+    const sheetEl = document.getElementById('cvPreviewSheet');
+    sheetEl.innerHTML = `
+        <h2>${escapeHtml(cv.candidate_name)}</h2>
+        <div style="font-size: 1rem; font-weight: 700; color: #475569; margin-bottom: 15px;">${escapeHtml(cv.title)}</div>
+        
+        <div class="cv-preview-section">
+            <div class="cv-preview-section-title">Professional Summary</div>
+            <div class="cv-preview-text">${escapeHtml(cv.summary)}</div>
+        </div>
+        
+        <div class="cv-preview-section">
+            <div class="cv-preview-section-title">Core Competencies</div>
+            <div>
+                ${(cv.skills || []).map(s => `<span class="cv-preview-tag">${escapeHtml(s)}</span>`).join('')}
+            </div>
+        </div>
+        
+        <div class="cv-preview-section">
+            <div class="cv-preview-section-title">Professional Experience</div>
+            ${(cv.experience || []).map(exp => `
+                <div class="cv-preview-exp-item">
+                    <div class="cv-preview-exp-header">
+                        <span>💼 ${escapeHtml(exp.role)} — ${escapeHtml(exp.company)}</span>
+                        <span>${escapeHtml(exp.duration)}</span>
+                    </div>
+                    <ul style="padding-left: 15px; margin-top: 4px;">
+                        ${(exp.bullets || []).map(b => `<li class="cv-preview-text">${escapeHtml(b)}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('')}
+        </div>
+        
+        <div class="cv-preview-section">
+            <div class="cv-preview-section-title">Key Projects</div>
+            ${(cv.projects || []).map(p => `
+                <div style="margin-bottom: 8px;">
+                    <strong style="color: #1e293b;">🚀 ${escapeHtml(p.name)}</strong>
+                    <div class="cv-preview-text" style="margin-top: 2px;">${escapeHtml(p.description)}</div>
+                </div>
+            `).join('')}
+        </div>
+        
+        <div class="cv-preview-section" style="margin-bottom: 0;">
+            <div class="cv-preview-section-title">Education & Certifications</div>
+            <div class="cv-preview-text">🎓 ${escapeHtml(cv.education)}</div>
+        </div>
+    `;
+}
+
+// ─── STAGE 2 SCREENING INTERVIEW SIMULATION ───
+function startScreeningInterview() {
+    currentWizardStep = 3;
+    updateWizardStepUI();
+    
+    screenMsgCount = 0;
+    const job = activeApplicationJob;
+    const scr = job.screening;
+    
+    screenChatCtx = [
+        { role: 'system', content: `You are the recruitment officer at ${job.company} conducting a first-stage screening interview for: ${job.title}.
+Your objective is to verify:
+1. Salary expectations (company budget is Max ${scr.maxSalary} EUR per month).
+2. Contract type preference (company offers ${scr.contractType}).
+3. English/French language fluency.
+4. Basic behavioral communication fit.
+
+Recruiters Guidelines:
+- Ask only ONE short screening question at a time.
+- Check salary, contract details, language, and custom technical area: "${scr.techFocus}".
+- Be professional, and adapt your language to the candidate (French/Arabic/English).` },
+        { role: 'assistant', content: `Hello, thank you for submitting your custom CV for the **${job.title}** position at **${job.company}**.\n\nLet's do a quick screening. What are your monthly salary expectations in EUR?` }
+    ];
+    
+    const chatBox = document.getElementById('screenChatBox');
+    chatBox.innerHTML = `
+        <div class="chat-msg ai">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-bubble">Hello, thank you for submitting your custom CV for the **${job.title}** position at **${job.company}**.<br><br>Let's do a quick screening. What are your monthly salary expectations in EUR?</div>
+        </div>
+    `;
+    
+    document.getElementById('btnWizFinishInterview').style.display = 'none';
+    document.getElementById('screenChatInp').disabled = false;
+    document.getElementById('btnSendScreen').disabled = false;
+}
+
+async function sendScreenMsg() {
+    const inp = document.getElementById('screenChatInp');
+    const text = inp.value.trim();
+    if (!text) return;
+    inp.value = '';
+    
+    addChatMessage('screenChatBox', text, true);
+    screenChatCtx.push({ role: 'user', content: text });
+    screenMsgCount++;
+    
+    const sendBtn = document.getElementById('btnSendScreen');
+    sendBtn.disabled = true;
+    
+    const loaderMsg = addChatMessage('screenChatBox', '<span class="loader"></span> Interviewer is responding...', false);
+    
+    try {
+        if (screenMsgCount >= 4) {
+            loaderMsg.remove();
+            addChatMessage('screenChatBox', `Thank you for completing this initial selection chat. All your details have been stored. Click below to submit your application to the recruiter! 🏁`, false);
+            inp.disabled = true;
+            document.getElementById('btnWizFinishInterview').style.display = 'block';
+        } else {
+            const reply = await callAI(screenChatCtx);
+            loaderMsg.remove();
+            if (reply) {
+                addChatMessage('screenChatBox', reply, false);
+                screenChatCtx.push({ role: 'assistant', content: reply });
+            }
+        }
+    } catch(e) {
+        loaderMsg.remove();
+        addChatMessage('screenChatBox', `⚠️ Connection issue. Let's try again.`, false);
+    } finally {
+        sendBtn.disabled = false;
+    }
+}
+
+async function evaluateAndFinishApplication() {
+    const btn = document.getElementById('btnWizFinishInterview');
+    btn.innerHTML = `<span class="loader"></span> Submitting Application...`;
+    btn.disabled = true;
+    
+    const job = activeApplicationJob;
+    const scr = job.screening;
+    
+    const prompt = [
+        ...screenChatCtx,
+        { role: 'system', content: `Analyze the screening interview chat transcript. Evaluate alignment against company parameters:
+- Expected Languages: ${scr.languages}
+- Company Contract: ${scr.contractType}
+- Maximum Budget: ${scr.maxSalary} EUR
+
+Calculate scoring and return strictly valid JSON:
+{
+  "salary_expectation": 1-100, // alignment score (100 if inside budget, lower if exceeds)
+  "contract_match": 1-100,
+  "communication_score": 1-100,
+  "language_match": 1-100,
+  "overall_score": 1-100, // average matching score
+  "verdict": "Strong Hire|Hire|Maybe|Reject",
+  "summary": "2-sentence summary of candidate fit, highlighting salary expectations and communication skills.",
+  "strengths": ["Array of 2 strengths"],
+  "improvements": ["Array of 2 areas to improve"]
+}` }
+    ];
+    
+    try {
+        const reply = await callAI(prompt, true);
+        if (reply) {
+            const cleanText = reply.replace(/```json/g, '').replace(/```/g, '').trim();
+            const evalReport = JSON.parse(cleanText);
+            
+            // Save to localStorage nx_job_applications
+            const newApp = {
+                id: 'app-' + Date.now().toString(),
+                jobId: job.id,
+                candidateName: generatedTailoredCv?.candidate_name || 'NexaRise Candidate',
+                matchingScore: evalReport.overall_score || 85,
+                appliedAt: new Date().toISOString(),
+                cv: generatedTailoredCv,
+                interviewReport: evalReport,
+                chatTranscript: screenChatCtx.filter(c => c.role !== 'system')
+            };
+            
+            const apps = getApplications();
+            apps.push(newApp);
+            localStorage.setItem('nx_job_applications', JSON.stringify(apps));
+            
+            // Show Success step
+            currentWizardStep = 4;
+            updateWizardStepUI();
+            
+            document.getElementById('successMatchScore').textContent = `${evalReport.overall_score}%`;
+            document.getElementById('submissionSuccessMsg').innerHTML = `Your customized CV was tailored successfully. **AI Screening Verdict: ${evalReport.verdict}**.<br>${evalReport.summary}`;
+            
+            showToast("Application submitted successfully!");
+        }
+    } catch(e) {
+        alert("Evaluation submission failed. Please try again.");
+    } finally {
+        btn.innerHTML = `🏁 Submit & Finish Application`;
+        btn.disabled = false;
+    }
+}
+
+// ─── CANDIDATE REVIEW VIEW FOR RECRUITERS ───
+function reviewCandidateDetails(jobId, appIndex) {
+    const apps = getApplications().filter(a => a.jobId === jobId);
+    const app = apps[appIndex];
+    if (!app) return;
+    
+    document.getElementById('recruiterMainView').innerHTML = `
+        <div class="dashboard-card">
+            <div class="card-header-row">
+                <div>
+                    <h3 class="card-title">👤 Candidate: ${escapeHtml(app.candidateName)}</h3>
+                    <p style="font-size: .78rem; color: var(--text-dim); margin-top: 4px;">Applied at ${escapeHtml(app.appliedAt.replace('T', ' ').split('.')[0])}</p>
+                </div>
+                <button class="nav-btn" onclick="selectRecruiterJob('${jobId}')">← Back to Applicants</button>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px;">
+                <!-- Left: Tailored CV View -->
+                <div style="border-right: 1px solid var(--glass-border); padding-right: 20px;">
+                    <h4 style="font-size: .9rem; font-weight: 800; color: var(--primary); margin-bottom: 12px; text-transform: uppercase;">Tailored CV Preview</h4>
+                    <div class="cv-preview-sheet" style="max-height: 550px;">
+                        <h2>${escapeHtml(app.cv?.candidate_name || app.candidateName)}</h2>
+                        <div style="font-size: .9rem; font-weight: 700; color: #475569; margin-bottom: 12px;">${escapeHtml(app.cv?.title || '')}</div>
+                        <div class="cv-preview-text" style="margin-bottom: 10px;">${escapeHtml(app.cv?.summary || '')}</div>
+                        
+                        <div class="cv-preview-section">
+                            <div class="cv-preview-section-title">Skills</div>
+                            <div>
+                                ${(app.cv?.skills || []).map(s => `<span class="cv-preview-tag">${escapeHtml(s)}</span>`).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="cv-preview-section">
+                            <div class="cv-preview-section-title">Experience</div>
+                            ${(app.cv?.experience || []).map(exp => `
+                                <div class="cv-preview-exp-item">
+                                    <div class="cv-preview-exp-header">
+                                        <span>💼 ${escapeHtml(exp.role)} — ${escapeHtml(exp.company)}</span>
+                                        <span>${escapeHtml(exp.duration)}</span>
+                                    </div>
+                                    <ul style="padding-left: 15px; margin-top: 2px;">
+                                        ${(exp.bullets || []).map(b => `<li class="cv-preview-text">${escapeHtml(b)}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right: Screening Interview & AI Report -->
+                <div class="report-view">
+                    <h4 style="font-size: .9rem; font-weight: 800; color: var(--secondary); text-transform: uppercase;">AI Screening Report</h4>
+                    
+                    <div class="report-stats-row">
+                        <div class="report-stat-card">
+                            <div class="report-stat-val">${app.matchingScore}%</div>
+                            <div class="report-stat-lbl">Overall</div>
+                        </div>
+                        <div class="report-stat-card">
+                            <div class="report-stat-val">${app.interviewReport?.communication_score || 0}%</div>
+                            <div class="report-stat-lbl">Comm</div>
+                        </div>
+                        <div class="report-stat-card">
+                            <div class="report-stat-val">${app.interviewReport?.salary_expectation || 0}%</div>
+                            <div class="report-stat-lbl">Salary</div>
+                        </div>
+                        <div class="report-stat-card">
+                            <div class="report-stat-val">${app.interviewReport?.language_match || 0}%</div>
+                            <div class="report-stat-lbl">Languages</div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 12px; padding: 16px; display:flex; flex-direction:column; gap: 6px; font-size: .83rem;">
+                        <div><strong style="color:var(--primary)">Verdict:</strong> <span class="badge ${getVerdictBadgeClass(app.interviewReport?.verdict)}">${app.interviewReport?.verdict}</span></div>
+                        <div style="color: rgba(255,255,255,0.85); line-height: 1.5; margin-top: 4px;">${app.interviewReport?.summary || ''}</div>
+                    </div>
+                    
+                    <div style="font-size: .82rem;">
+                        <strong style="color:#c4b5fd">Strengths:</strong>
+                        <ul style="padding-left: 16px; margin-top: 4px;">
+                            ${(app.interviewReport?.strengths || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div style="font-size: .82rem;">
+                        <strong style="color:#fb7185">Areas of Improvement:</strong>
+                        <ul style="padding-left: 16px; margin-top: 4px;">
+                            ${(app.interviewReport?.improvements || []).map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <button class="btn-action btn-outline" onclick="viewScreeningChatTranscript('${jobId}', ${appIndex})" style="font-size: .8rem;">💬 View Interview Transcript</button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function viewScreeningChatTranscript(jobId, appIndex) {
+    const apps = getApplications().filter(a => a.jobId === jobId);
+    const app = apps[appIndex];
+    if (!app) return;
+    
+    document.getElementById('recruiterMainView').innerHTML = `
+        <div class="dashboard-card">
+            <div class="card-header-row">
+                <h3 class="card-title">💬 Screening Chat Transcript: ${escapeHtml(app.candidateName)}</h3>
+                <button class="nav-btn" onclick="reviewCandidateDetails('${jobId}', ${appIndex})">← Back to Profile</button>
+            </div>
+            
+            <div class="chat-container" style="height: 450px;">
+                <div class="chat-messages" style="overflow-y: auto;">
+                    ${(app.chatTranscript || []).map(msg => `
+                        <div class="chat-msg ${msg.role === 'user' ? 'user' : 'ai'}">
+                            <div class="chat-avatar">${msg.role === 'user' ? '👤' : '🤖'}</div>
+                            <div class="chat-bubble">${escapeHtml(msg.content).replace(/\n/g, '<br>')}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// ─── MARKDOWN & STRING ESCAPER UTILITIES ───
+function escapeHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function formatMarkdown(t) {
+    let html = escapeHtml(t);
+    // Replace headers
+    html = html.replace(/^### (.*$)/gim, '<h4 style="font-size: .88rem; font-weight: 700; color: #fff; margin-top: 8px;">$1</h4>');
+    html = html.replace(/^## (.*$)/gim, '<h3 style="font-size: .95rem; font-weight: 800; color: #fff; margin-top: 10px;">$1</h3>');
+    html = html.replace(/^# (.*$)/gim, '<h2 style="font-size: 1.15rem; font-weight: 900; color: #fff; margin-top: 12px;">$1</h2>');
+    // Bold tags
+    html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    // Bullet points
+    html = html.replace(/^\-\s+(.*$)/gim, '<li style="padding: 2px 0 2px 14px; position: relative;"><span style="position: absolute; left: 0; color: var(--primary);">▸</span>$1</li>');
+    // Paragraph spaces
+    html = html.replace(/\n\n/g, '<br><br>');
+    return html;
+}
+
+// ─── INITIALIZATION ───
+window.onload = () => {
+    const params = new URLSearchParams(window.location.search);
+    const role = params.get('role') || params.get('tab');
+    const applyId = params.get('apply');
+    
+    if (role === 'recruiter') {
+        switchTab('recruiter');
+    } else {
+        switchTab('candidate');
+        if (applyId) {
+            activeJobId = applyId;
+            renderCandidateJobs();
+            selectCandidateJob(applyId);
+            launchApplicationFlow(applyId);
+        }
+    }
+};
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

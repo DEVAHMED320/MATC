@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your personalized AI career dashboard. Track progress across resume building, skill assessments, interview prep, and training recommendations.">
+  <meta name="keywords" content="career dashboard, student portal, AI career tracking, professional development dashboard, career progress tracker">
+  <meta name="robots" content="index, follow">
+    <title>NexaRise – Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ───── CSS Variables ───── */
+        :root {
+            --bg: #04040f;
+            --bg2: #0a0a1a;
+            --bg3: #111127;
+            --orange: #f59e0b;
+            --amber: #d97706;
+            --gold: #fbbf24;
+            --glass: rgba(255,255,255,0.04);
+            --glass2: rgba(255,255,255,0.07);
+            --glass-border: rgba(255,255,255,0.08);
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --text-dimmer: #64748b;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --info: #3b82f6;
+            --sidebar-w: 260px;
+            --header-h: 64px;
+        }
+
+        /* ───── Reset ───── */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        a { color: var(--orange); text-decoration: none; }
+        button { cursor: pointer; font-family: inherit; }
+        input, textarea, select { font-family: inherit; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+        /* ───── Animated BG ───── */
+        .bg-glow {
+            position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+        }
+        .bg-glow::before, .bg-glow::after {
+            content: ''; position: absolute; border-radius: 50%; filter: blur(120px); opacity: .15;
+        }
+        .bg-glow::before {
+            width: 600px; height: 600px; background: var(--orange);
+            top: -200px; right: -100px; animation: float1 20s ease-in-out infinite;
+        }
+        .bg-glow::after {
+            width: 500px; height: 500px; background: #7c3aed;
+            bottom: -200px; left: -100px; animation: float2 25s ease-in-out infinite;
+        }
+        @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-80px,80px)} }
+        @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,-60px)} }
+
+        /* ───── Login Screen ───── */
+        .login-screen {
+            position: fixed; inset: 0; z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg);
+            transition: opacity .5s, visibility .5s;
+        }
+        .login-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .login-card {
+            width: 440px; max-width: 92vw; padding: 48px 40px;
+            background: var(--glass2);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            backdrop-filter: blur(40px);
+            animation: loginIn .7s ease-out;
+            position: relative; overflow: hidden;
+        }
+        .login-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background: linear-gradient(90deg, var(--amber), var(--orange), var(--gold));
+        }
+        @keyframes loginIn { from{opacity:0;transform:translateY(30px) scale(.97)} to{opacity:1;transform:none} }
+
+        .login-logo {
+            text-align: center; margin-bottom: 8px;
+        }
+        .login-logo h1 {
+            font-size: 28px; font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .login-logo p { color: var(--text-dim); font-size: 13px; margin-top: 4px; }
+        .login-trainer-badge {
+            text-align: center; margin: 20px 0 28px;
+            padding: 10px 16px; border-radius: 12px;
+            background: rgba(245,158,11,.08);
+            border: 1px solid rgba(245,158,11,.15);
+            font-size: 13px; color: var(--gold);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block; font-size: 13px; font-weight: 500; color: var(--text-dim);
+            margin-bottom: 8px;
+        }
+        .form-group input {
+            width: 100%; padding: 14px 16px; font-size: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px; color: var(--text);
+            transition: border-color .3s, box-shadow .3s;
+            outline: none;
+        }
+        .form-group input:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(245,158,11,.12);
+        }
+        .form-group input::placeholder { color: var(--text-dimmer); }
+
+        .login-btn {
+            width: 100%; padding: 15px; font-size: 15px; font-weight: 600;
+            background: linear-gradient(135deg, var(--amber), var(--orange));
+            color: #000; border: none; border-radius: 12px;
+            transition: transform .2s, box-shadow .2s;
+            margin-top: 8px;
+        }
+        .login-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(245,158,11,.3); }
+        .login-btn:active { transform: translateY(0); }
+
+        .login-error {
+            margin-top: 16px; padding: 12px 16px; border-radius: 10px;
+            background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.2);
+            color: #fca5a5; font-size: 13px; text-align: center;
+            display: none;
+        }
+        .login-error.show { display: block; animation: shake .4s ease; }
+        @keyframes shake { 20%,60%{transform:translateX(-4px)} 40%,80%{transform:translateX(4px)} }
+
+        /* ───── Error Screen ───── */
+        .error-screen {
+            position: fixed; inset: 0; z-index: 99999;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg);
+        }
+        .error-screen.hidden { display: none; }
+        .error-box {
+            text-align: center; padding: 48px;
+            background: var(--glass2); border: 1px solid var(--glass-border);
+            border-radius: 24px; max-width: 480px;
+        }
+        .error-box .err-icon { font-size: 56px; margin-bottom: 16px; }
+        .error-box h2 { font-size: 22px; margin-bottom: 10px; color: var(--danger); }
+        .error-box p { color: var(--text-dim); font-size: 14px; line-height: 1.6; }
+
+        /* ───── App Layout ───── */
+        .app { display: none; min-height: 100vh; }
+        .app.active { display: flex; }
+
+        /* ───── Sidebar ───── */
+        .sidebar {
+            width: var(--sidebar-w); height: 100vh; position: fixed; left: 0; top: 0;
+            z-index: 100;
+            background: rgba(10,10,26,.92);
+            border-right: 1px solid var(--glass-border);
+            backdrop-filter: blur(30px);
+            display: flex; flex-direction: column;
+            transition: transform .3s ease;
+        }
+        .sidebar-header {
+            padding: 24px 20px 20px; border-bottom: 1px solid var(--glass-border);
+        }
+        .sidebar-brand {
+            font-size: 20px; font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .sidebar-trainer {
+            font-size: 11px; color: var(--text-dimmer); margin-top: 4px;
+            text-transform: uppercase; letter-spacing: .5px;
+        }
+        .sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+        .sidebar-nav .nav-label {
+            font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
+            color: var(--text-dimmer); padding: 12px 12px 6px; font-weight: 600;
+        }
+        .nav-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 16px; border-radius: 12px;
+            font-size: 14px; font-weight: 500; color: var(--text-dim);
+            transition: all .2s; margin-bottom: 2px;
+            border: 1px solid transparent;
+        }
+        .nav-item:hover {
+            background: var(--glass); color: var(--text);
+        }
+        .nav-item.active {
+            background: rgba(245,158,11,.1);
+            border-color: rgba(245,158,11,.15);
+            color: var(--orange);
+        }
+        .nav-item .nav-icon {
+            width: 20px; text-align: center; font-size: 16px; flex-shrink: 0;
+        }
+        .nav-item .nav-badge {
+            margin-left: auto; font-size: 11px; font-weight: 600;
+            background: var(--orange); color: #000;
+            padding: 2px 8px; border-radius: 10px; min-width: 20px; text-align: center;
+        }
+        .sidebar-footer {
+            padding: 16px 12px; border-top: 1px solid var(--glass-border);
+        }
+        .sidebar-user {
+            display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+            border-radius: 12px; background: var(--glass);
+            margin-bottom: 8px;
+        }
+        .sidebar-avatar {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--amber), var(--orange));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 14px; color: #000;
+        }
+        .sidebar-user-info { flex: 1; min-width: 0; }
+        .sidebar-user-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sidebar-user-email { font-size: 11px; color: var(--text-dimmer); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .logout-btn {
+            width: 100%; padding: 10px; font-size: 13px; font-weight: 500;
+            background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.15);
+            color: #fca5a5; border-radius: 10px; transition: all .2s;
+        }
+        .logout-btn:hover { background: rgba(239,68,68,.15); }
+
+        /* ───── Main Content ───── */
+        .main {
+            margin-left: var(--sidebar-w); flex: 1;
+            min-height: 100vh; position: relative; z-index: 1;
+        }
+        .main-header {
+            height: var(--header-h); padding: 0 32px;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(4,4,15,.8); backdrop-filter: blur(20px);
+            position: sticky; top: 0; z-index: 50;
+        }
+        .header-title { font-size: 18px; font-weight: 700; }
+        .header-right { display: flex; align-items: center; gap: 16px; }
+        .header-notif {
+            position: relative; width: 40px; height: 40px; border-radius: 12px;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px; color: var(--text-dim); transition: all .2s;
+        }
+        .header-notif:hover { background: var(--glass2); color: var(--text); }
+        .header-notif .notif-dot {
+            position: absolute; top: 8px; right: 8px; width: 8px; height: 8px;
+            background: var(--danger); border-radius: 50%;
+            display: none;
+        }
+        .header-notif .notif-dot.show { display: block; }
+        .mobile-menu-btn {
+            display: none; width: 40px; height: 40px; border-radius: 12px;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            align-items: center; justify-content: center;
+            font-size: 20px; color: var(--text-dim);
+        }
+
+        .content { padding: 32px; }
+
+        /* ───── Tab Panels ───── */
+        .tab-panel { display: none; animation: fadeTab .4s ease; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeTab { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+
+        /* ───── Reusable Card ───── */
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform .2s, border-color .2s;
+        }
+        .card:hover { border-color: rgba(255,255,255,.12); }
+        .card-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .card-header h3 { font-size: 16px; font-weight: 600; }
+
+        /* ───── Stats Grid ───── */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 16px; margin-bottom: 28px; }
+        .stat-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 16px; padding: 20px; position: relative; overflow: hidden;
+        }
+        .stat-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:2px;
+            border-radius: 2px 2px 0 0;
+        }
+        .stat-card:nth-child(1)::before { background: var(--orange); }
+        .stat-card:nth-child(2)::before { background: var(--info); }
+        .stat-card:nth-child(3)::before { background: var(--success); }
+        .stat-card:nth-child(4)::before { background: #a855f7; }
+        .stat-icon { font-size: 24px; margin-bottom: 12px; }
+        .stat-value { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+        .stat-label { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .5px; }
+
+        /* ───── Section Titles ───── */
+        .section-title {
+            font-size: 16px; font-weight: 700; margin-bottom: 16px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .section-title .title-icon { color: var(--orange); }
+
+        /* ───── Overview Grid ───── */
+        .overview-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+
+        /* ───── Notifications List ───── */
+        .notif-list { display: flex; flex-direction: column; gap: 10px; }
+        .notif-item {
+            display: flex; gap: 12px; padding: 14px; border-radius: 12px;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            transition: background .2s;
+        }
+        .notif-item:hover { background: var(--glass2); }
+        .notif-item.unread { border-left: 3px solid var(--orange); }
+        .notif-icon {
+            width: 36px; height: 36px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; flex-shrink: 0;
+        }
+        .notif-icon.info { background: rgba(59,130,246,.15); color: #60a5fa; }
+        .notif-icon.warning { background: rgba(245,158,11,.15); color: var(--gold); }
+        .notif-icon.success { background: rgba(34,197,94,.15); color: #4ade80; }
+        .notif-content { flex: 1; min-width: 0; }
+        .notif-title { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+        .notif-msg { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+        .notif-time { font-size: 11px; color: var(--text-dimmer); margin-top: 4px; }
+
+        /* ───── Course Cards ───── */
+        .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); gap: 20px; }
+        .course-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 16px; overflow: hidden; transition: transform .2s, border-color .2s;
+        }
+        .course-card:hover { transform: translateY(-4px); border-color: rgba(245,158,11,.2); }
+        .course-card-top {
+            height: 120px; position: relative;
+            background: linear-gradient(135deg, rgba(245,158,11,.15), rgba(124,58,237,.15));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 48px;
+        }
+        .course-card-level {
+            position: absolute; top: 12px; right: 12px;
+            padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600;
+            background: rgba(0,0,0,.5); color: var(--gold);
+        }
+        .course-card-body { padding: 20px; }
+        .course-card-body h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+        .course-card-body .course-domain {
+            font-size: 12px; color: var(--orange); font-weight: 500;
+            margin-bottom: 12px; text-transform: uppercase; letter-spacing: .3px;
+        }
+        .course-card-body .course-trainer {
+            font-size: 12px; color: var(--text-dim); display: flex; align-items: center; gap: 6px;
+        }
+        .course-progress { margin-top: 16px; }
+        .course-progress-bar {
+            height: 6px; background: rgba(255,255,255,.06); border-radius: 3px; overflow: hidden;
+        }
+        .course-progress-fill {
+            height: 100%; border-radius: 3px;
+            background: linear-gradient(90deg, var(--amber), var(--gold));
+            transition: width .5s ease;
+        }
+        .course-progress-label {
+            display: flex; justify-content: space-between; font-size: 11px;
+            color: var(--text-dimmer); margin-top: 6px;
+        }
+
+        /* ───── Video Grid ───── */
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px,1fr)); gap: 20px; }
+        .video-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 16px; overflow: hidden; transition: transform .2s;
+        }
+        .video-card:hover { transform: translateY(-3px); }
+        .video-thumbnail {
+            position: relative; padding-top: 56.25%; background: #0a0a1a;
+        }
+        .video-thumbnail iframe, .video-thumbnail video {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            border: none;
+        }
+        .video-play-overlay {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(0,0,0,.5); cursor: pointer; transition: background .2s;
+        }
+        .video-play-overlay:hover { background: rgba(0,0,0,.3); }
+        .video-play-btn {
+            width: 56px; height: 56px; border-radius: 50%;
+            background: rgba(245,158,11,.9); display: flex; align-items: center; justify-content: center;
+            font-size: 22px; color: #000; box-shadow: 0 4px 20px rgba(245,158,11,.3);
+        }
+        .video-card-body { padding: 16px 20px 20px; }
+        .video-card-body h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+        .video-card-body p { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+        .video-training-tag {
+            display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 6px;
+            background: rgba(245,158,11,.1); color: var(--gold); margin-top: 10px;
+        }
+
+        /* ───── Materials ───── */
+        .materials-section { margin-bottom: 32px; }
+        .materials-section-title {
+            font-size: 15px; font-weight: 700; margin-bottom: 14px; padding-bottom: 10px;
+            border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 8px;
+        }
+        .material-list { display: flex; flex-direction: column; gap: 10px; }
+        .material-item {
+            display: flex; align-items: center; gap: 16px;
+            padding: 16px 20px; border-radius: 14px;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            transition: all .2s;
+        }
+        .material-item:hover { background: var(--glass2); border-color: rgba(245,158,11,.15); }
+        .material-icon {
+            width: 44px; height: 44px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+        }
+        .material-icon.doc { background: rgba(59,130,246,.12); color: #60a5fa; }
+        .material-icon.support { background: rgba(168,85,247,.12); color: #c084fc; }
+        .material-info { flex: 1; min-width: 0; }
+        .material-info h5 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+        .material-info p { font-size: 12px; color: var(--text-dim); }
+        .material-dl-btn {
+            padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 500;
+            background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.2);
+            color: var(--gold); transition: all .2s; white-space: nowrap;
+        }
+        .material-dl-btn:hover { background: rgba(245,158,11,.2); }
+
+        /* ───── Schedules ───── */
+        .schedule-view { display: flex; flex-direction: column; gap: 24px; }
+        .schedule-group-title {
+            font-size: 14px; font-weight: 700; color: var(--orange);
+            display: flex; align-items: center; gap: 8px;
+            padding-bottom: 8px; border-bottom: 1px solid var(--glass-border);
+        }
+        .schedule-list { display: flex; flex-direction: column; gap: 10px; }
+        .schedule-item {
+            display: flex; gap: 16px; padding: 18px 20px; border-radius: 14px;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            transition: all .2s; align-items: flex-start;
+        }
+        .schedule-item:hover { background: var(--glass2); }
+        .schedule-date-badge {
+            min-width: 54px; text-align: center; flex-shrink: 0;
+            padding: 10px 8px; border-radius: 12px;
+            background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.12);
+        }
+        .schedule-date-badge .sdb-day { font-size: 20px; font-weight: 800; color: var(--orange); line-height: 1; }
+        .schedule-date-badge .sdb-month { font-size: 10px; color: var(--text-dimmer); text-transform: uppercase; margin-top: 2px; }
+        .schedule-info { flex: 1; }
+        .schedule-info h5 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .schedule-info p { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+        .schedule-meta { display: flex; gap: 12px; margin-top: 8px; flex-wrap: wrap; }
+        .schedule-meta span {
+            font-size: 11px; color: var(--text-dimmer); display: flex; align-items: center; gap: 4px;
+        }
+        .schedule-type-badge {
+            font-size: 11px; padding: 4px 10px; border-radius: 8px; font-weight: 600;
+            margin-left: auto; align-self: flex-start; flex-shrink: 0;
+        }
+        .schedule-type-badge.session { background: rgba(59,130,246,.12); color: #60a5fa; }
+        .schedule-type-badge.deadline { background: rgba(239,68,68,.12); color: #f87171; }
+        .schedule-type-badge.announcement { background: rgba(168,85,247,.12); color: #c084fc; }
+
+        /* ───── AI Coach ───── */
+        .chat-container {
+            display: flex; flex-direction: column; height: calc(100vh - var(--header-h) - 64px);
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 20px; overflow: hidden;
+        }
+        .chat-header {
+            padding: 20px 24px; border-bottom: 1px solid var(--glass-border);
+            display: flex; align-items: center; gap: 14px;
+        }
+        .chat-ai-avatar {
+            width: 42px; height: 42px; border-radius: 14px;
+            background: linear-gradient(135deg, var(--amber), var(--orange));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+        }
+        .chat-ai-info h4 { font-size: 15px; font-weight: 700; }
+        .chat-ai-info p { font-size: 12px; color: var(--text-dim); }
+        .chat-messages {
+            flex: 1; overflow-y: auto; padding: 24px;
+            display: flex; flex-direction: column; gap: 16px;
+        }
+        .chat-msg { display: flex; gap: 12px; max-width: 80%; animation: msgIn .3s ease; }
+        .chat-msg.user { margin-left: auto; flex-direction: row-reverse; }
+        @keyframes msgIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+        .chat-msg-avatar {
+            width: 32px; height: 32px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; flex-shrink: 0;
+        }
+        .chat-msg.ai .chat-msg-avatar {
+            background: linear-gradient(135deg, var(--amber), var(--orange)); color: #000;
+        }
+        .chat-msg.user .chat-msg-avatar {
+            background: rgba(59,130,246,.2); color: #60a5fa;
+        }
+        .chat-msg-bubble {
+            padding: 14px 18px; border-radius: 16px; font-size: 14px; line-height: 1.65;
+        }
+        .chat-msg.ai .chat-msg-bubble {
+            background: var(--glass2); border: 1px solid var(--glass-border);
+            border-top-left-radius: 4px;
+        }
+        .chat-msg.user .chat-msg-bubble {
+            background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.15);
+            border-top-right-radius: 4px; color: var(--text);
+        }
+        .chat-msg-bubble p { margin-bottom: 8px; }
+        .chat-msg-bubble p:last-child { margin-bottom: 0; }
+        .chat-msg-bubble code {
+            background: rgba(0,0,0,.3); padding: 2px 6px; border-radius: 4px; font-size: 13px;
+        }
+        .chat-msg-bubble pre {
+            background: rgba(0,0,0,.4); padding: 12px; border-radius: 8px;
+            overflow-x: auto; margin: 8px 0; font-size: 13px;
+        }
+        .typing-indicator {
+            display: none; gap: 12px; padding: 8px 0;
+        }
+        .typing-indicator.show { display: flex; }
+        .typing-indicator .chat-msg-avatar {
+            width: 32px; height: 32px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--amber), var(--orange)); color: #000;
+            display: flex; align-items: center; justify-content: center; font-size: 14px;
+        }
+        .typing-dots { display: flex; gap: 4px; align-items: center; padding: 14px 18px; background: var(--glass2); border-radius: 16px; border: 1px solid var(--glass-border); }
+        .typing-dots span {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--text-dim); animation: typeDot 1.4s ease-in-out infinite;
+        }
+        .typing-dots span:nth-child(2) { animation-delay: .15s; }
+        .typing-dots span:nth-child(3) { animation-delay: .3s; }
+        @keyframes typeDot { 0%,60%,100%{transform:translateY(0);opacity:.4} 30%{transform:translateY(-6px);opacity:1} }
+
+        .chat-input-area {
+            padding: 16px 20px; border-top: 1px solid var(--glass-border);
+            display: flex; gap: 12px; align-items: flex-end;
+        }
+        .chat-input {
+            flex: 1; padding: 14px 18px; font-size: 14px;
+            background: rgba(255,255,255,.04); border: 1px solid var(--glass-border);
+            border-radius: 14px; color: var(--text); outline: none;
+            resize: none; min-height: 48px; max-height: 120px;
+            transition: border-color .3s;
+        }
+        .chat-input:focus { border-color: var(--orange); }
+        .chat-send-btn {
+            width: 48px; height: 48px; border-radius: 14px;
+            background: linear-gradient(135deg, var(--amber), var(--orange));
+            border: none; color: #000; font-size: 18px;
+            display: flex; align-items: center; justify-content: center;
+            transition: transform .2s, box-shadow .2s; flex-shrink: 0;
+        }
+        .chat-send-btn:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(245,158,11,.3); }
+        .chat-send-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+        /* ───── Certificates ───── */
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px,1fr)); gap: 20px; }
+        .cert-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 16px; overflow: hidden; transition: transform .2s;
+        }
+        .cert-card:hover { transform: translateY(-3px); }
+        .cert-card-preview {
+            height: 180px; position: relative;
+            background: linear-gradient(135deg, rgba(245,158,11,.1), rgba(251,191,36,.05));
+            display: flex; align-items: center; justify-content: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .cert-card-preview-inner {
+            text-align: center; padding: 16px;
+        }
+        .cert-card-preview-inner .cert-badge { font-size: 40px; margin-bottom: 6px; }
+        .cert-card-preview-inner .cert-title { font-size: 14px; font-weight: 700; color: var(--gold); }
+        .cert-card-preview-inner .cert-student { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+        .cert-card-body { padding: 20px; }
+        .cert-card-body .cert-detail { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+        .cert-card-body .cert-detail .label { color: var(--text-dim); }
+        .cert-card-body .cert-detail .value { font-weight: 600; }
+        .cert-actions { display: flex; gap: 8px; margin-top: 16px; }
+        .cert-actions button {
+            flex: 1; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 600;
+            border: none; transition: all .2s;
+        }
+        .cert-dl-btn {
+            background: linear-gradient(135deg, var(--amber), var(--orange)); color: #000;
+        }
+        .cert-dl-btn:hover { box-shadow: 0 4px 20px rgba(245,158,11,.3); }
+        .cert-print-btn {
+            background: var(--glass2); color: var(--text); border: 1px solid var(--glass-border) !important;
+        }
+        .cert-print-btn:hover { background: rgba(255,255,255,.08); }
+
+        /* ───── Certificate Print Template ───── */
+        .cert-print-container {
+            display: none; position: fixed; inset: 0; z-index: 99999;
+            background: rgba(0,0,0,.8); align-items: center; justify-content: center;
+        }
+        .cert-print-container.show { display: flex; }
+        .cert-print-page {
+            width: 900px; max-width: 95vw; background: #fffbf0;
+            border-radius: 8px; overflow: hidden; position: relative;
+        }
+        .cert-print-inner {
+            padding: 60px 50px; text-align: center; color: #1a1a1a; position: relative;
+        }
+        .cert-print-inner::before {
+            content:''; position:absolute; inset:16px; border: 3px solid #d4a853; border-radius: 4px;
+            pointer-events:none;
+        }
+        .cert-print-inner::after {
+            content:''; position:absolute; inset:22px; border: 1px solid #e8ca87; border-radius: 4px;
+            pointer-events:none;
+        }
+        .cert-print-logo { font-size: 24px; font-weight: 800; color: #d97706; margin-bottom: 4px; }
+        .cert-print-subtitle { font-size: 11px; color: #888; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 32px; }
+        .cert-print-heading { font-size: 32px; font-weight: 300; color: #555; letter-spacing: 6px; text-transform: uppercase; margin-bottom: 24px; }
+        .cert-print-name { font-size: 36px; font-weight: 700; color: #1a1a1a; margin-bottom: 12px; font-style: italic; }
+        .cert-print-text { font-size: 14px; color: #666; line-height: 1.8; max-width: 600px; margin: 0 auto 24px; }
+        .cert-print-training { font-size: 20px; font-weight: 700; color: #d97706; margin-bottom: 32px; }
+        .cert-print-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 24px; padding: 0 40px; }
+        .cert-print-footer div { text-align: center; }
+        .cert-print-footer .cf-label { font-size: 10px; color: #aaa; text-transform: uppercase; letter-spacing: 1px; margin-top: 6px; }
+        .cert-print-footer .cf-value { font-size: 13px; color: #555; font-weight: 600; }
+        .cert-print-close {
+            position: absolute; top: 12px; right: 16px; width: 36px; height: 36px;
+            border-radius: 50%; background: rgba(0,0,0,.6); border: none;
+            color: #fff; font-size: 20px; cursor: pointer; z-index: 10;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cert-print-actions {
+            text-align: center; padding: 16px; background: rgba(0,0,0,.3);
+            display: flex; gap: 12px; justify-content: center;
+        }
+        .cert-print-actions button {
+            padding: 10px 28px; border-radius: 8px; font-size: 14px; font-weight: 600;
+            border: none; cursor: pointer;
+        }
+
+        /* ───── Empty States ───── */
+        .empty-state {
+            text-align: center; padding: 60px 20px;
+        }
+        .empty-state .empty-icon { font-size: 56px; margin-bottom: 16px; opacity: .5; }
+        .empty-state h4 { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--text-dim); }
+        .empty-state p { font-size: 14px; color: var(--text-dimmer); max-width: 400px; margin: 0 auto; }
+
+        /* ───── Mobile Bottom Nav ───── */
+        .mobile-bottom-nav {
+            display: none; position: fixed; bottom: 0; left: 0; right: 0;
+            height: 64px; background: rgba(10,10,26,.96);
+            border-top: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px); z-index: 200;
+            justify-content: space-around; align-items: center;
+            padding: 0 4px;
+        }
+        .mob-nav-item {
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
+            padding: 6px 8px; border-radius: 10px; font-size: 18px;
+            color: var(--text-dimmer); transition: color .2s; background: none; border: none;
+            flex: 1;
+        }
+        .mob-nav-item span { font-size: 9px; font-weight: 600; }
+        .mob-nav-item.active { color: var(--orange); }
+
+        /* ───── Overlay for mobile sidebar ───── */
+        .sidebar-overlay {
+            display: none; position: fixed; inset: 0; z-index: 99;
+            background: rgba(0,0,0,.5);
+        }
+        .sidebar-overlay.show { display: block; }
+
+        /* ───── Responsive ───── */
+        @media (max-width: 1024px) {
+            .overview-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); z-index: 200; }
+            .sidebar.open { transform: translateX(0); }
+            .main { margin-left: 0; padding-bottom: 72px; }
+            .mobile-menu-btn { display: flex; }
+            .mobile-bottom-nav { display: flex; }
+            .content { padding: 20px 16px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .video-grid { grid-template-columns: 1fr; }
+            .courses-grid { grid-template-columns: 1fr; }
+            .cert-grid { grid-template-columns: 1fr; }
+            .chat-container { height: calc(100vh - var(--header-h) - 130px); }
+            .chat-msg { max-width: 92%; }
+        }
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+            .login-card { padding: 36px 24px; }
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            .cert-print-page, .cert-print-page * { visibility: visible; }
+            .cert-print-page { position: fixed; left: 0; top: 0; width: 100%; max-width: 100%; border-radius: 0; }
+            .cert-print-close, .cert-print-actions { display: none !important; }
+        }
+
+        /* ───────── TRIAL BANNER ───────── */
+        .trial-banner {
+            position: fixed; top: 0; left: 0; right: 0; height: 44px;
+            background: linear-gradient(90deg, var(--amber), var(--orange));
+            color: #000; font-weight: 700; font-size: 0.82rem;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            z-index: 99999; text-align: center; padding: 0 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            font-family: 'Inter', sans-serif;
+        }
+        .trial-banner span { display: flex; align-items: center; gap: 4px; }
+        .trial-banner .btn-upgrade {
+            background: #000; color: var(--gold); border: 1px solid rgba(251,191,36,0.3);
+            padding: 4px 12px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;
+            text-decoration: none; cursor: pointer; transition: all 0.2s;
+        }
+        .trial-banner .btn-upgrade:hover {
+            transform: scale(1.05); background: #111; border-color: var(--gold);
+        }
+        body.has-trial-banner {
+            padding-top: 44px;
+        }
+        body.has-trial-banner .sidebar {
+            top: 44px; height: calc(100vh - 44px);
+        }
+        body.has-trial-banner .main-header {
+            top: 44px;
+        }
+        body.has-trial-banner .login-screen {
+            top: 44px; height: calc(100vh - 44px);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <!-- Error Screen -->
+    <div class="error-screen hidden" id="errorScreen">
+        <div class="error-box">
+            <div class="err-icon">⚠️</div>
+            <h2>Missing Trainer ID</h2>
+            <p>This portal requires a valid trainer ID parameter.<br>Please contact your trainer for the correct portal link.</p>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="login-screen hidden" id="loginScreen">
+        <div class="bg-glow"></div>
+        <div class="login-card">
+            <div class="login-logo">
+                <h1>NexaRise</h1>
+                <p>Student Learning Portal</p>
+            </div>
+            <div class="login-trainer-badge" id="loginTrainerBadge"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="your@email.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label>Access Code</label>
+                    <input type="text" id="loginCode" placeholder="Enter your access code" required autocomplete="off">
+                </div>
+                <button type="submit" class="login-btn">Sign In →</button>
+            </form>
+            <div class="login-error" id="loginError">Invalid email or access code. Please try again.</div>
+        </div>
+    </div>
+
+    <!-- App -->
+    <div class="app" id="app">
+        <!-- Sidebar Overlay (mobile) -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">NexaRise</div>
+                <div class="sidebar-trainer" id="sidebarTrainer"></div>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-label">Main</div>
+                <a class="nav-item active" data-tab="overview" href="#">
+                    <span class="nav-icon">📊</span> Overview
+                </a>
+                <a class="nav-item" data-tab="courses" href="#">
+                    <span class="nav-icon">📚</span> My Courses
+                </a>
+                <a class="nav-item" data-tab="lectures" href="#">
+                    <span class="nav-icon">🎬</span> Recorded Lectures
+                </a>
+                <a class="nav-item" data-tab="materials" href="#">
+                    <span class="nav-icon">📁</span> Course Materials
+                </a>
+                <div class="nav-label">Extras</div>
+                <a class="nav-item" data-tab="schedules" href="#">
+                    <span class="nav-icon">📅</span> Schedules
+                </a>
+                <a class="nav-item" data-tab="coach" href="#">
+                    <span class="nav-icon">🤖</span> AI Coach
+                </a>
+                <a class="nav-item" data-tab="certificates" href="#">
+                    <span class="nav-icon">🏆</span> Certificates
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-avatar" id="sidebarAvatar"></div>
+                    <div class="sidebar-user-info">
+                        <div class="sidebar-user-name" id="sidebarName"></div>
+                        <div class="sidebar-user-email" id="sidebarEmail"></div>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logoutBtn">⬅ Sign Out</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <header class="main-header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                <h2 class="header-title" id="headerTitle">Overview</h2>
+                <div class="header-right">
+                    <button class="header-notif" id="headerNotifBtn">
+                        🔔 <span class="notif-dot" id="notifDot"></span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- OVERVIEW TAB -->
+                <div class="tab-panel active" id="tab-overview">
+                    <div id="welcomeMsg" style="margin-bottom:28px;">
+                        <h2 style="font-size:24px;font-weight:800;margin-bottom:6px;">Welcome back!</h2>
+                        <p style="color:var(--text-dim);font-size:14px;">Here's what's happening with your courses today.</p>
+                    </div>
+
+                    <div class="stats-grid" id="statsGrid"></div>
+
+                    <div class="overview-grid">
+                        <div>
+                            <div class="section-title"><span class="title-icon">🔔</span> Recent Notifications</div>
+                            <div class="notif-list" id="overviewNotifs"></div>
+                        </div>
+                        <div>
+                            <div class="section-title"><span class="title-icon">📅</span> Upcoming</div>
+                            <div id="overviewSchedules"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COURSES TAB -->
+                <div class="tab-panel" id="tab-courses">
+                    <div class="section-title"><span class="title-icon">📚</span> My Enrolled Courses</div>
+                    <div class="courses-grid" id="coursesGrid"></div>
+
+                    <div class="section-title" style="margin-top: 40px;"><span class="title-icon">💼</span> AI-Matched Job Offers</div>
+                    <div class="courses-grid" id="studentMatchedJobsGrid"></div>
+                </div>
+
+                <!-- LECTURES TAB -->
+                <div class="tab-panel" id="tab-lectures">
+                    <div class="section-title"><span class="title-icon">🎬</span> Recorded Lectures</div>
+                    <div class="video-grid" id="videoGrid"></div>
+                </div>
+
+                <!-- MATERIALS TAB -->
+                <div class="tab-panel" id="tab-materials">
+                    <div class="section-title"><span class="title-icon">📁</span> Course Materials & Resources</div>
+                    <div id="materialsContainer"></div>
+                </div>
+
+                <!-- SCHEDULES TAB -->
+                <div class="tab-panel" id="tab-schedules">
+                    <div class="section-title"><span class="title-icon">📅</span> Schedules & Announcements</div>
+                    <div class="schedule-view" id="scheduleView"></div>
+                </div>
+
+                <!-- AI COACH TAB -->
+                <div class="tab-panel" id="tab-coach">
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <div class="chat-ai-avatar">🤖</div>
+                            <div class="chat-ai-info">
+                                <h4>NexaRise AI Coach</h4>
+                                <p>Your personal training assistant</p>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- Messages rendered here -->
+                        </div>
+                        <div class="typing-indicator" id="typingIndicator">
+                            <div class="chat-msg-avatar">🤖</div>
+                            <div class="typing-dots"><span></span><span></span><span></span></div>
+                        </div>
+                        <div class="chat-input-area">
+                            <textarea class="chat-input" id="chatInput" placeholder="Ask your AI coach anything..." rows="1"></textarea>
+                            <button class="chat-send-btn" id="chatSendBtn">➤</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CERTIFICATES TAB -->
+                <div class="tab-panel" id="tab-certificates">
+                    <div class="section-title"><span class="title-icon">🏆</span> My Certificates</div>
+                    <div class="cert-grid" id="certGrid"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Nav -->
+        <nav class="mobile-bottom-nav" id="mobileBottomNav">
+            <button class="mob-nav-item active" data-tab="overview">📊<span>Home</span></button>
+            <button class="mob-nav-item" data-tab="courses">📚<span>Courses</span></button>
+            <button class="mob-nav-item" data-tab="lectures">🎬<span>Lectures</span></button>
+            <button class="mob-nav-item" data-tab="materials">📁<span>Files</span></button>
+            <button class="mob-nav-item" data-tab="schedules">📅<span>Schedule</span></button>
+            <button class="mob-nav-item" data-tab="coach">🤖<span>AI</span></button>
+            <button class="mob-nav-item" data-tab="certificates">🏆<span>Certs</span></button>
+        </nav>
+    </div>
+
+    <!-- Certificate Print Modal -->
+    <div class="cert-print-container" id="certPrintModal">
+        <button class="cert-print-close" id="certPrintClose">✕</button>
+        <div>
+            <div class="cert-print-page" id="certPrintPage">
+                <div class="cert-print-inner" id="certPrintInner"></div>
+            </div>
+            <div class="cert-print-actions">
+                <button style="background:var(--orange);color:#000;" onclick="window.print()">🖨 Print / Save PDF</button>
+                <button style="background:rgba(255,255,255,.15);color:#fff;" id="certPrintDownloadImg">📥 Download Image</button>
+                <button style="background:rgba(255,255,255,.1);color:#aaa;" onclick="document.getElementById('certPrintModal').classList.remove('show')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function(){
+        'use strict';
+
+        /* ───── Helpers ───── */
+        const $ = s => document.querySelector(s);
+        const $$ = s => document.querySelectorAll(s);
+        const LS = {
+            get(k){ try{ return JSON.parse(localStorage.getItem(k)) }catch{return null} },
+            set(k,v){ localStorage.setItem(k, JSON.stringify(v)) }
+        };
+
+        function timeAgo(d){
+            const s = Math.floor((Date.now()-new Date(d).getTime())/1000);
+            if(s<60) return 'Just now';
+            if(s<3600) return Math.floor(s/60)+'m ago';
+            if(s<86400) return Math.floor(s/3600)+'h ago';
+            return Math.floor(s/86400)+'d ago';
+        }
+        function formatDate(d){
+            return new Date(d).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
+        }
+        function getInitials(name){
+            return name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+        }
+        const courseIcons = ['💻','🎨','📈','🔬','📐','🎯','⚡','🧠','🌐','📊'];
+        function getCourseIcon(id){
+            let h=0; for(let i=0;i<(id||'').length;i++) h=id.charCodeAt(i)+((h<<5)-h);
+            return courseIcons[Math.abs(h)%courseIcons.length];
+        }
+
+        /* ───── Get trainer ID from URL ───── */
+        const params = new URLSearchParams(window.location.search);
+        const trainerId = params.get('trainer');
+
+        if(!trainerId){
+            $('#errorScreen').classList.remove('hidden');
+            return;
+        }
+
+        /* ───── Get trainer info ───── */
+        const trainers = LS.get('nx_trainers') || [];
+        const trainer = trainers.find(t => t.id === trainerId);
+        const trainerName = trainer ? (trainer.companyName || trainer.company || trainer.name || 'Trainer') : 'Training Portal';
+        const trainerFullName = trainer ? (trainer.name || trainer.company || '') : '';
+
+        // ─── CHECK TRIAL EXPIRATION (1 HOUR LIMIT FOR FREE PLAN) ───
+        if (trainer) {
+            const isFree = trainer.plan === 'free';
+            const createdAt = trainer.createdAt ? new Date(trainer.createdAt).getTime() : Date.now();
+            const oneHourMs = 60 * 60 * 1000;
+            const expiryTime = createdAt + oneHourMs;
+            const isExpired = isFree && (Date.now() > expiryTime);
+
+            if (isExpired) {
+                renderExpiredPaywall();
+                return;
+            }
+
+            if (isFree) {
+                document.body.classList.add('has-trial-banner');
+                const banner = document.createElement('div');
+                banner.className = 'trial-banner';
+                banner.id = 'trialBanner';
+                banner.innerHTML = `
+                    <span>⚠️ <strong>Trial Mode (1 hour limit)</strong> — Expiring in <strong id="trialTimer" style="font-family:monospace; font-size:0.9rem; color:#fff">--:--</strong>.</span>
+                    <a href="trainer-auth.html" class="btn-upgrade">Upgrade to Pro 👑</a>
+                `;
+                document.body.insertBefore(banner, document.body.firstChild);
+
+                const timerEl = document.getElementById('trialTimer');
+                function updateTimer() {
+                    const now = Date.now();
+                    const diff = expiryTime - now;
+                    if (diff <= 0) {
+                        clearInterval(timerInterval);
+                        location.reload();
+                        return;
+                    }
+                    const m = Math.floor(diff / (60 * 1000));
+                    const s = Math.floor((diff % (60 * 1000)) / 1000);
+                    timerEl.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                }
+                updateTimer();
+                const timerInterval = setInterval(updateTimer, 1000);
+            }
+        }
+
+        function renderExpiredPaywall() {
+            document.body.innerHTML = `
+                <div style="background: #04040f; color: #fff; min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:'Inter',sans-serif; text-align:center; padding: 20px;">
+                    <div style="max-width: 550px; padding: 40px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); position:relative; overflow:hidden;">
+                        <div style="position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, #ef4444, #f59e0b);"></div>
+                        <div style="font-size: 3.5rem; margin-bottom: 20px;">⚠️</div>
+                        <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 15px; color:#f87171;">Student Portal Expired (Période d'essai expirée)</h2>
+                        <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px;">
+                            Ce portail étudiant de démonstration gratuit est désactivé car la période d'essai d'une heure pour le compte gratuit du formateur est terminée.
+                            <br><br>
+                            Veuillez contacter votre formateur pour qu'il passe à la version <strong>Pro</strong> sur NexaRise afin de réactiver votre accès.
+                        </p>
+                        <a href="trainer-auth.html" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-weight: 700; padding: 12px 30px; border-radius: 12px; text-decoration: none; display: inline-block; font-size:0.9rem;">
+                            Se connecter (Formateur)
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* ───── Check session ───── */
+        let session = LS.get('nx_student_session');
+        let currentStudent = null;
+
+        function validateSession(){
+            if(!session || session.trainerId !== trainerId) return false;
+            const students = LS.get('nx_students') || [];
+            const s = students.find(st => st.id === session.studentId && st.trainerId === trainerId);
+            if(!s) return false;
+            currentStudent = s;
+            return true;
+        }
+
+        function showLogin(){
+            $('#loginScreen').classList.remove('hidden');
+            $('#loginTrainerBadge').textContent = '🏢 ' + trainerName;
+        }
+
+        function showApp(){
+            $('#loginScreen').classList.add('hidden');
+            $('#app').classList.add('active');
+            initApp();
+        }
+
+        if(validateSession()){
+            showApp();
+        } else {
+            showLogin();
+        }
+
+        /* ───── Login ───── */
+        $('#loginForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const email = $('#loginEmail').value.trim().toLowerCase();
+            const code = $('#loginCode').value.trim();
+            const students = LS.get('nx_students') || [];
+            const student = students.find(s =>
+                s.email && s.email.toLowerCase() === email &&
+                s.accessCode === code &&
+                s.trainerId === trainerId
+            );
+            if(student){
+                currentStudent = student;
+                session = { studentId: student.id, trainerId: trainerId, loginAt: new Date().toISOString() };
+                LS.set('nx_student_session', session);
+                $('#loginError').classList.remove('show');
+                showApp();
+            } else {
+                $('#loginError').classList.add('show');
+            }
+        });
+
+        /* ───── Init App ───── */
+        function initApp(){
+            /* Sidebar user info */
+            $('#sidebarTrainer').textContent = trainerName;
+            $('#sidebarName').textContent = currentStudent.name;
+            $('#sidebarEmail').textContent = currentStudent.email;
+            $('#sidebarAvatar').textContent = getInitials(currentStudent.name);
+
+            /* Welcome */
+            const hour = new Date().getHours();
+            const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+            const firstName = currentStudent.name.split(' ')[0];
+            $('#welcomeMsg').innerHTML = `
+                <h2 style="font-size:24px;font-weight:800;margin-bottom:6px;">${greeting}, ${firstName} 👋</h2>
+                <p style="color:var(--text-dim);font-size:14px;">Here's what's happening with your courses today.</p>
+            `;
+
+            renderOverview();
+            renderCourses();
+            renderMatchedJobs();
+            renderLectures();
+            renderMaterials();
+            renderSchedules();
+            renderCertificates();
+            initChat();
+            updateNotifDot();
+        }
+
+        /* ───── Data fetchers ───── */
+        function getTrainings(){
+            const allTrainings = LS.get('nx_trainings') || [];
+            const enrolled = currentStudent.enrolledTrainings || [];
+            return allTrainings.filter(t => enrolled.includes(t.id) && t.trainerId === trainerId);
+        }
+        function getMaterials(){
+            const all = LS.get('nx_course_materials') || [];
+            const enrolled = currentStudent.enrolledTrainings || [];
+            return all.filter(m => m.trainerId === trainerId && enrolled.includes(m.trainingId));
+        }
+        function getSchedules(){
+            const all = LS.get('nx_schedules') || [];
+            const enrolled = currentStudent.enrolledTrainings || [];
+            return all.filter(s => s.trainerId === trainerId && enrolled.includes(s.trainingId));
+        }
+        function getNotifications(){
+            const all = LS.get('nx_notifications') || [];
+            return all.filter(n => n.trainerId === trainerId && (n.studentId === currentStudent.id || n.studentId === 'all' || !n.studentId));
+        }
+        function getCertificates(){
+            const all = LS.get('nx_certificates') || [];
+            return all.filter(c => c.studentId === currentStudent.id && c.trainerId === trainerId);
+        }
+
+        /* ───── Overview ───── */
+        function renderOverview(){
+            const trainings = getTrainings();
+            const materials = getMaterials();
+            const schedules = getSchedules();
+            const notifications = getNotifications();
+            const certs = getCertificates();
+
+            const upcomingSessions = schedules.filter(s => new Date(s.date) >= new Date() && s.type === 'session').length;
+            const videoCount = materials.filter(m => m.type === 'video').length;
+            const docCount = materials.filter(m => m.type !== 'video').length;
+
+            /* Stats */
+            $('#statsGrid').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-value">${trainings.length}</div>
+                    <div class="stat-label">Enrolled Courses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎬</div>
+                    <div class="stat-value">${videoCount}</div>
+                    <div class="stat-label">Video Lectures</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-value">${upcomingSessions}</div>
+                    <div class="stat-label">Upcoming Sessions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-value">${certs.length}</div>
+                    <div class="stat-label">Certificates</div>
+                </div>
+            `;
+
+            /* Notifications */
+            const recentNotifs = notifications.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,5);
+            if(recentNotifs.length === 0){
+                $('#overviewNotifs').innerHTML = '<div class="empty-state" style="padding:30px"><div class="empty-icon">🔕</div><h4>No notifications yet</h4></div>';
+            } else {
+                $('#overviewNotifs').innerHTML = recentNotifs.map(n => `
+                    <div class="notif-item ${n.read ? '' : 'unread'}">
+                        <div class="notif-icon ${n.type || 'info'}">${n.type==='warning'?'⚠️':n.type==='success'?'✅':'ℹ️'}</div>
+                        <div class="notif-content">
+                            <div class="notif-title">${esc(n.title)}</div>
+                            <div class="notif-msg">${esc(n.message)}</div>
+                            <div class="notif-time">${timeAgo(n.createdAt)}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            /* Upcoming schedules */
+            const upcoming = schedules.filter(s => new Date(s.date) >= new Date()).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,4);
+            if(upcoming.length === 0){
+                $('#overviewSchedules').innerHTML = '<div class="empty-state" style="padding:30px"><div class="empty-icon">📭</div><h4>No upcoming events</h4></div>';
+            } else {
+                $('#overviewSchedules').innerHTML = upcoming.map(s => {
+                    const d = new Date(s.date);
+                    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+                    return `
+                    <div class="schedule-item" style="margin-bottom:8px;">
+                        <div class="schedule-date-badge">
+                            <div class="sdb-day">${d.getDate()}</div>
+                            <div class="sdb-month">${months[d.getMonth()]}</div>
+                        </div>
+                        <div class="schedule-info">
+                            <h5>${esc(s.title)}</h5>
+                            <p>${esc(s.description||'')}</p>
+                            <div class="schedule-meta"><span>🕐 ${s.time||'TBD'}</span></div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+        }
+
+        /* ───── Courses ───── */
+        function renderCourses(){
+            const trainings = getTrainings();
+            if(trainings.length===0){
+                $('#coursesGrid').innerHTML = '<div class="empty-state"><div class="empty-icon">📚</div><h4>No Courses Yet</h4><p>You haven\'t been enrolled in any courses yet. Contact your trainer for enrollment.</p></div>';
+                return;
+            }
+            const materials = getMaterials();
+            $('#coursesGrid').innerHTML = trainings.map(t => {
+                const courseMats = materials.filter(m => m.trainingId === t.id);
+                const videoCount = courseMats.filter(m => m.type === 'video').length;
+                const docCount = courseMats.filter(m => m.type !== 'video').length;
+                return `
+                <div class="course-card">
+                    <div class="course-card-top">
+                        ${getCourseIcon(t.id)}
+                        <span class="course-card-level">${esc(t.level||'All Levels')}</span>
+                    </div>
+                    <div class="course-card-body">
+                        <h4>${esc(t.title||t.name||'Untitled Course')}</h4>
+                        <div class="course-domain">${esc(t.domain||t.category||'General')}</div>
+                        <div class="course-trainer">👤 ${esc(trainerFullName || trainerName)}</div>
+                        <div class="course-progress">
+                            <div style="display:flex;gap:16px;margin-top:8px;">
+                                <span style="font-size:12px;color:var(--text-dim);">🎬 ${videoCount} videos</span>
+                                <span style="font-size:12px;color:var(--text-dim);">📄 ${docCount} documents</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        /* ───── Matched Jobs ───── */
+        function renderMatchedJobs(){
+            let jobs = LS.get('nx_posted_jobs') || [];
+            if(jobs.length === 0){
+                jobs = [
+                  {
+                      id: 'job-default-1',
+                      title: 'Senior Full-Stack Engineer (React/Node)',
+                      company: 'NexaTech Solutions',
+                      sector: 'Technology & SaaS',
+                      location: 'Tunis, Tunisia',
+                      contract: 'CDI',
+                      salary: '1800 - 2800 EUR',
+                      skills: ['React.js', 'Node.js', 'PostgreSQL']
+                  },
+                  {
+                      id: 'job-default-2',
+                      title: 'AI Research Assistant',
+                      company: 'DeepMind Labs Nord',
+                      sector: 'Artificial Intelligence',
+                      location: 'Remote (Tunisia allowable)',
+                      contract: 'CDD',
+                      salary: '2000 - 3500 EUR',
+                      skills: ['Python', 'PyTorch', 'HuggingFace']
+                  }
+                ];
+                LS.set('nx_posted_jobs', jobs);
+            }
+            
+            const grid = $('#studentMatchedJobsGrid');
+            if(!grid) return;
+            
+            grid.innerHTML = jobs.map(j => {
+                const hash = j.company.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+                const hue = hash % 360;
+                const grad = `linear-gradient(135deg, hsl(${hue}, 60%, 50%), hsl(${(hue+40)%360}, 70%, 40%))`;
+                
+                return `
+                <div class="course-card" style="border-top: 3px solid var(--orange);">
+                    <div class="course-card-top" style="background: ${grad}; height: 80px; font-size: 24px;">
+                        💼
+                        <span class="course-card-level" style="background: rgba(0,0,0,0.6); color: var(--gold);">${esc(j.contract)}</span>
+                    </div>
+                    <div class="course-card-body" style="padding: 16px;">
+                        <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">${esc(j.title)}</h4>
+                        <div class="course-domain" style="font-size: 11px; margin-bottom: 8px;">${esc(j.company)} — 📍 ${esc(j.location)}</div>
+                        <div style="font-size: 12px; color: var(--text-dim); margin-bottom: 12px;">💰 Salary: ${esc(j.salary)}</div>
+                        <a href="jobs-portal.html?apply=${esc(j.id)}" target="_blank" class="material-dl-btn" style="display: block; text-align: center; font-size: 12px; padding: 8px; border-radius: 8px; background: rgba(245,158,11,0.15);">🚀 Apply with AI Tailoring</a>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        /* ───── Lectures ───── */
+        function renderLectures(){
+            const materials = getMaterials().filter(m => m.type === 'video');
+            const trainings = getTrainings();
+            if(materials.length===0){
+                $('#videoGrid').innerHTML = '<div class="empty-state"><div class="empty-icon">🎬</div><h4>No Lectures Available</h4><p>Your trainer hasn\'t uploaded any video lectures yet. Check back later!</p></div>';
+                return;
+            }
+            $('#videoGrid').innerHTML = materials.map(m => {
+                const training = trainings.find(t=>t.id===m.trainingId);
+                const trainingTitle = training ? (training.title||training.name||'') : '';
+                const embedHtml = getVideoEmbed(m.url);
+                return `
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        ${embedHtml}
+                    </div>
+                    <div class="video-card-body">
+                        <h4>${esc(m.title)}</h4>
+                        <p>${esc(m.description||'')}</p>
+                        ${trainingTitle ? `<div class="video-training-tag">📚 ${esc(trainingTitle)}</div>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function getVideoEmbed(url){
+            if(!url) return '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-dim);">No URL</div>';
+            /* YouTube */
+            let yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]+)/);
+            if(yt) return `<iframe src="https://www.youtube.com/embed/${yt[1]}" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+            /* Vimeo */
+            let vm = url.match(/vimeo\.com\/(\d+)/);
+            if(vm) return `<iframe src="https://player.vimeo.com/video/${vm[1]}" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+            /* Google Drive */
+            let gd = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+            if(gd) return `<iframe src="https://drive.google.com/file/d/${gd[1]}/preview" allow="autoplay" allowfullscreen loading="lazy"></iframe>`;
+            /* Direct video */
+            return `<video controls preload="metadata"><source src="${esc(url)}">Your browser does not support video.</video>`;
+        }
+
+        /* ───── Materials ───── */
+        function renderMaterials(){
+            const materials = getMaterials().filter(m => m.type === 'document' || m.type === 'support');
+            const trainings = getTrainings();
+            if(materials.length===0){
+                $('#materialsContainer').innerHTML = '<div class="empty-state"><div class="empty-icon">📁</div><h4>No Materials Available</h4><p>Course materials will appear here once your trainer uploads them.</p></div>';
+                return;
+            }
+            /* Group by training */
+            const grouped = {};
+            materials.forEach(m => {
+                const training = trainings.find(t=>t.id===m.trainingId);
+                const key = m.trainingId;
+                if(!grouped[key]) grouped[key] = { title: training?(training.title||training.name||'Course'):'Course', items:[] };
+                grouped[key].items.push(m);
+            });
+
+            let html = '';
+            Object.values(grouped).forEach(g => {
+                html += `<div class="materials-section">
+                    <div class="materials-section-title">📚 ${esc(g.title)}</div>
+                    <div class="material-list">
+                        ${g.items.map(m => `
+                        <div class="material-item">
+                            <div class="material-icon ${m.type==='document'?'doc':'support'}">${m.type==='document'?'📄':'🔧'}</div>
+                            <div class="material-info">
+                                <h5>${esc(m.title)}</h5>
+                                <p>${esc(m.description||'No description')}</p>
+                            </div>
+                            <a href="${esc(m.url||'#')}" target="_blank" class="material-dl-btn">↓ Open</a>
+                        </div>`).join('')}
+                    </div>
+                </div>`;
+            });
+            $('#materialsContainer').innerHTML = html;
+        }
+
+        /* ───── Schedules ───── */
+        function renderSchedules(){
+            const schedules = getSchedules().sort((a,b)=>new Date(a.date)-new Date(b.date));
+            const trainings = getTrainings();
+            if(schedules.length===0){
+                $('#scheduleView').innerHTML = '<div class="empty-state"><div class="empty-icon">📅</div><h4>No Schedules</h4><p>No sessions or announcements have been scheduled yet.</p></div>';
+                return;
+            }
+            const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            const now = new Date();
+
+            /* Separate upcoming vs past */
+            const upcoming = schedules.filter(s => new Date(s.date) >= new Date(now.toDateString()));
+            const past = schedules.filter(s => new Date(s.date) < new Date(now.toDateString()));
+
+            let html = '';
+            if(upcoming.length){
+                html += `<div><div class="schedule-group-title">📌 Upcoming</div><div class="schedule-list">`;
+                html += upcoming.map(s => renderScheduleItem(s, trainings, months)).join('');
+                html += `</div></div>`;
+            }
+            if(past.length){
+                html += `<div><div class="schedule-group-title" style="color:var(--text-dim);">📂 Past</div><div class="schedule-list">`;
+                html += past.slice(-10).reverse().map(s => renderScheduleItem(s, trainings, months)).join('');
+                html += `</div></div>`;
+            }
+            $('#scheduleView').innerHTML = html;
+        }
+
+        function renderScheduleItem(s, trainings, months){
+            const d = new Date(s.date);
+            const training = trainings.find(t=>t.id===s.trainingId);
+            const typeClass = s.type||'session';
+            const typeLabel = s.type==='deadline'?'Deadline':s.type==='announcement'?'Announcement':'Session';
+            return `
+            <div class="schedule-item">
+                <div class="schedule-date-badge">
+                    <div class="sdb-day">${d.getDate()}</div>
+                    <div class="sdb-month">${months[d.getMonth()]}</div>
+                </div>
+                <div class="schedule-info">
+                    <h5>${esc(s.title)}</h5>
+                    <p>${esc(s.description||'')}</p>
+                    <div class="schedule-meta">
+                        <span>🕐 ${s.time||'TBD'}</span>
+                        ${training ? `<span>📚 ${esc(training.title||training.name||'')}</span>` : ''}
+                    </div>
+                </div>
+                <span class="schedule-type-badge ${typeClass}">${typeLabel}</span>
+            </div>`;
+        }
+
+        /* ───── Certificates ───── */
+        function renderCertificates(){
+            const certs = getCertificates();
+            if(certs.length===0){
+                $('#certGrid').innerHTML = '<div class="empty-state"><div class="empty-icon">🏆</div><h4>No Certificates Yet</h4><p>Certificates will appear here once your trainer issues them for completed trainings.</p></div>';
+                return;
+            }
+            $('#certGrid').innerHTML = certs.map(c => `
+                <div class="cert-card">
+                    <div class="cert-card-preview">
+                        <div class="cert-card-preview-inner">
+                            <div class="cert-badge">🎓</div>
+                            <div class="cert-title">${esc(c.trainingTitle||'Training')}</div>
+                            <div class="cert-student">${esc(c.studentName||currentStudent.name)}</div>
+                        </div>
+                    </div>
+                    <div class="cert-card-body">
+                        <div class="cert-detail"><span class="label">Issue Date</span><span class="value">${formatDate(c.issueDate)}</span></div>
+                        <div class="cert-detail"><span class="label">Code</span><span class="value" style="font-family:monospace;color:var(--gold)">${esc(c.code)}</span></div>
+                        <div class="cert-detail"><span class="label">Provider</span><span class="value">${esc(trainerName)}</span></div>
+                        <div class="cert-actions">
+                            <button class="cert-dl-btn" onclick="viewCert('${esc(c.id)}')">🔍 View Certificate</button>
+                            <button class="cert-print-btn" onclick="viewCert('${esc(c.id)}')">🖨 Print</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.viewCert = function(certId){
+            const certs = getCertificates();
+            const c = certs.find(x=>x.id===certId);
+            if(!c) return;
+            const inner = $('#certPrintInner');
+            inner.innerHTML = `
+                <div class="cert-print-logo">NexaRise</div>
+                <div class="cert-print-subtitle">${esc(trainerName)}</div>
+                <div class="cert-print-heading">Certificate of Completion</div>
+                <p style="font-size:13px;color:#888;margin-bottom:8px;">This is to certify that</p>
+                <div class="cert-print-name">${esc(c.studentName||currentStudent.name)}</div>
+                <div class="cert-print-text">has successfully completed the training program</div>
+                <div class="cert-print-training">${esc(c.trainingTitle||'Training Program')}</div>
+                <div class="cert-print-footer">
+                    <div><div class="cf-value">${formatDate(c.issueDate)}</div><div class="cf-label">Date of Issue</div></div>
+                    <div><div class="cf-value" style="font-family:monospace;">${esc(c.code)}</div><div class="cf-label">Verification Code</div></div>
+                    <div><div class="cf-value">${esc(trainerFullName||trainerName)}</div><div class="cf-label">Instructor</div></div>
+                </div>
+            `;
+            $('#certPrintModal').classList.add('show');
+        };
+
+        $('#certPrintClose').addEventListener('click', ()=> $('#certPrintModal').classList.remove('show'));
+        $('#certPrintModal').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
+
+        /* Download certificate as image */
+        $('#certPrintDownloadImg').addEventListener('click', function(){
+            const page = $('#certPrintPage');
+            /* Fallback: open print dialog */
+            window.print();
+        });
+
+        /* ───── Notifications dot ───── */
+        function updateNotifDot(){
+            const notifs = getNotifications();
+            const unread = notifs.filter(n => !n.read);
+            if(unread.length > 0){
+                $('#notifDot').classList.add('show');
+            } else {
+                $('#notifDot').classList.remove('show');
+            }
+        }
+
+        /* Clicking notif bell goes to overview */
+        $('#headerNotifBtn').addEventListener('click', () => switchTab('overview'));
+
+        /* ───── AI Coach Chat ───── */
+        const DEEPSEEK_KEY = 'sk-f4e77bf5db514c4097b51f591e1b389e';
+        const DEEPSEEK_URL = 'https://api.deepseek.com/v1/chat/completions';
+        const DEEPSEEK_MODEL = 'deepseek-chat';
+        let chatHistory = [];
+
+        function initChat(){
+            chatHistory = [];
+            const trainings = getTrainings();
+            const courseList = trainings.map(t => `- ${t.title||t.name||'Course'} (${t.domain||t.category||'General'}, Level: ${t.level||'N/A'})`).join('\n');
+
+            const systemPrompt = `You are NexaRise AI Coach, a friendly and knowledgeable personal training assistant.
+
+You are helping ${currentStudent.name}, a student enrolled in the following trainings:
+${courseList || '(No courses enrolled yet)'}
+
+The training provider is "${trainerName}" (Instructor: ${trainerFullName || trainerName}).
+
+Your role:
+- Help the student understand course material and concepts
+- Answer questions related to their enrolled trainings
+- Provide study tips, explanations, and learning strategies
+- Be encouraging, supportive, and professional
+- If asked about topics outside the enrolled trainings, still try to help but mention it's outside their current curriculum
+- Use clear, concise language. Use bullet points and examples when helpful.
+- You can use markdown for formatting.
+
+Always be warm and encouraging. Address the student by their first name occasionally.`;
+
+            chatHistory.push({ role: 'system', content: systemPrompt });
+
+            /* Initial welcome message */
+            const firstName = currentStudent.name.split(' ')[0];
+            const welcomeMsg = `Hey ${firstName}! 👋 I'm your personal AI Coach here at NexaRise.\n\nI'm here to help you with anything related to your courses${trainings.length > 0 ? '. You\'re currently enrolled in **' + trainings.length + ' course' + (trainings.length > 1 ? 's' : '') + '**' : ''}. Feel free to ask me:\n\n• Questions about your course material\n• Study tips and learning strategies\n• Concept explanations\n• Help with assignments\n\nWhat can I help you with today? 🚀`;
+
+            addChatMessage('ai', welcomeMsg);
+            chatHistory.push({ role: 'assistant', content: welcomeMsg });
+        }
+
+        function addChatMessage(role, content){
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `chat-msg ${role}`;
+            const avatar = role === 'ai' ? '🤖' : getInitials(currentStudent.name);
+            const formatted = formatChatContent(content);
+            msgDiv.innerHTML = `
+                <div class="chat-msg-avatar">${avatar}</div>
+                <div class="chat-msg-bubble">${formatted}</div>
+            `;
+            $('#chatMessages').appendChild(msgDiv);
+            $('#chatMessages').scrollTop = $('#chatMessages').scrollHeight;
+        }
+
+        function formatChatContent(text){
+            /* Basic markdown formatting */
+            let html = esc(text);
+            /* Bold */
+            html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            /* Italic */
+            html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+            /* Inline code */
+            html = html.replace(/`(.+?)`/g, '<code>$1</code>');
+            /* Code blocks */
+            html = html.replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>');
+            /* Line breaks */
+            html = html.replace(/\n/g, '<br>');
+            /* Lists */
+            html = html.replace(/(^|<br>)• /g, '$1<br>• ');
+            return html;
+        }
+
+        let isSending = false;
+
+        async function sendChatMessage(){
+            const input = $('#chatInput');
+            const msg = input.value.trim();
+            if(!msg || isSending) return;
+
+            isSending = true;
+            input.value = '';
+            input.style.height = 'auto';
+            $('#chatSendBtn').disabled = true;
+
+            addChatMessage('user', msg);
+            chatHistory.push({ role: 'user', content: msg });
+
+            /* Show typing */
+            $('#typingIndicator').classList.add('show');
+            $('#chatMessages').scrollTop = $('#chatMessages').scrollHeight;
+
+            try {
+                const res = await fetch(DEEPSEEK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${DEEPSEEK_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: DEEPSEEK_MODEL,
+                        messages: chatHistory,
+                        temperature: 0.7,
+                        max_tokens: 2000
+                    })
+                });
+
+                if(!res.ok) throw new Error('API error: ' + res.status);
+
+                const data = await res.json();
+                const reply = data.choices[0].message.content;
+
+                chatHistory.push({ role: 'assistant', content: reply });
+                addChatMessage('ai', reply);
+            } catch(err) {
+                addChatMessage('ai', `Sorry, I encountered an error connecting to my brain. 😅 Please try again in a moment.\n\n*Error: ${err.message}*`);
+            } finally {
+                $('#typingIndicator').classList.remove('show');
+                isSending = false;
+                $('#chatSendBtn').disabled = false;
+            }
+        }
+
+        $('#chatSendBtn').addEventListener('click', sendChatMessage);
+        $('#chatInput').addEventListener('keydown', function(e){
+            if(e.key === 'Enter' && !e.shiftKey){
+                e.preventDefault();
+                sendChatMessage();
+            }
+        });
+        /* Auto-grow textarea */
+        $('#chatInput').addEventListener('input', function(){
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        /* ───── Tab Navigation ───── */
+        const tabTitles = {
+            overview: 'Overview',
+            courses: 'My Courses',
+            lectures: 'Recorded Lectures',
+            materials: 'Course Materials',
+            schedules: 'Schedules & Announcements',
+            coach: 'AI Coach',
+            certificates: 'Certificates'
+        };
+
+        function switchTab(tab){
+            $$('.tab-panel').forEach(p => p.classList.remove('active'));
+            $$('.nav-item').forEach(n => n.classList.remove('active'));
+            $$('.mob-nav-item').forEach(n => n.classList.remove('active'));
+
+            const panel = $(`#tab-${tab}`);
+            if(panel) panel.classList.add('active');
+
+            $$(`[data-tab="${tab}"]`).forEach(n => n.classList.add('active'));
+            $('#headerTitle').textContent = tabTitles[tab] || 'Overview';
+
+            /* Close mobile sidebar */
+            $('#sidebar').classList.remove('open');
+            $('#sidebarOverlay').classList.remove('show');
+        }
+
+        $$('.nav-item[data-tab]').forEach(item => {
+            item.addEventListener('click', function(e){
+                e.preventDefault();
+                switchTab(this.dataset.tab);
+            });
+        });
+        $$('.mob-nav-item[data-tab]').forEach(item => {
+            item.addEventListener('click', function(){
+                switchTab(this.dataset.tab);
+            });
+        });
+
+        /* ───── Mobile Sidebar ───── */
+        $('#mobileMenuBtn').addEventListener('click', ()=>{
+            $('#sidebar').classList.toggle('open');
+            $('#sidebarOverlay').classList.toggle('show');
+        });
+        $('#sidebarOverlay').addEventListener('click', ()=>{
+            $('#sidebar').classList.remove('open');
+            $('#sidebarOverlay').classList.remove('show');
+        });
+
+        /* ───── Logout ───── */
+        $('#logoutBtn').addEventListener('click', ()=>{
+            localStorage.removeItem('nx_student_session');
+            window.location.reload();
+        });
+
+        /* ───── Escape HTML ───── */
+        function esc(s){
+            if(!s) return '';
+            const d = document.createElement('div');
+            d.textContent = s;
+            return d.innerHTML;
+        }
+    })();
+    </script>
+<script src="i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your training programs, track student enrollments, and monitor performance analytics on the NexaRise Trainer Dashboard.">
+  <meta name="keywords" content="trainer dashboard, training management portal, course analytics, student enrollment tracking, training program management">
+  <meta name="robots" content="index, follow">
+<title>NexaRise — Trainer Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="trainer-dashboard.css">
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div></div>
+
+<nav>
+  <div class="nav-logo"><div class="nav-logo-icon">🏢</div> NexaRise <span style="font-size:.6rem;font-weight:500;color:rgba(255,255,255,.3);margin-left:4px">TRAINER</span></div>
+  <div class="nav-right">
+    <!-- Token Pill -->
+    <div class="company-pill" id="tokenPill" style="cursor:pointer; background:rgba(245,158,11,0.06); border-color:rgba(245,158,11,0.25);" onclick="openTokenModal()">
+      <span style="font-size:0.8rem">⚡</span>
+      <span id="tokenPillText" style="font-size:0.75rem; font-weight:700; color:#fbbf24">500 Tokens</span>
+    </div>
+
+    <div class="company-pill">
+      <div class="company-avatar" id="avatarInit">?</div>
+      <div class="company-name" id="companyName">…</div>
+    </div>
+    <button class="btn-out" onclick="logout()">Sign Out</button>
+  </div>
+</nav>
+
+<main>
+  <div class="hdr">
+    <div class="hdr-tag"><span class="tag-dot"></span> Trainer Portal</div>
+    <h1>Your <span>Training Dashboard</span></h1>
+    <p>Manage your company profile and training programs. Your trainings will be shown to matched users.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><div class="stat-icon">📚</div><div class="stat-val" id="statTrainings">0</div><div class="stat-label">Trainings</div></div>
+    <div class="stat"><div class="stat-icon">👁️</div><div class="stat-val" id="statViews">0</div><div class="stat-label">Total Views</div></div>
+    <div class="stat"><div class="stat-icon">👆</div><div class="stat-val" id="statClicks">0</div><div class="stat-label">Total Clicks</div></div>
+    <div class="stat"><div class="stat-icon">⭐</div><div class="stat-val" id="statAvgMatch">0%</div><div class="stat-label">Avg Match</div></div>
+  </div>
+
+  <!-- Dashboard Tabs Navigation -->
+  <div class="dash-tabs">
+    <button class="dash-tab active" data-tab="tab-profile" onclick="switchTab('tab-profile',this)">
+      <span class="tab-icon">🏢</span><span class="tab-label">Profile & Programs</span>
+    </button>
+    <button class="dash-tab" data-tab="tab-portal" onclick="switchTab('tab-portal',this)">
+      <span class="tab-icon">🌐</span><span class="tab-label">My Portal</span>
+    </button>
+    <button class="dash-tab" data-tab="tab-students" onclick="switchTab('tab-students',this)">
+      <span class="tab-icon">👥</span><span class="tab-label">Students</span>
+    </button>
+    <button class="dash-tab" data-tab="tab-materials" onclick="switchTab('tab-materials',this)">
+      <span class="tab-icon">📁</span><span class="tab-label">Materials</span>
+    </button>
+    <button class="dash-tab" data-tab="tab-schedules" onclick="switchTab('tab-schedules',this)">
+      <span class="tab-icon">📅</span><span class="tab-label">Schedules</span>
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TAB 1: Profile & Programs (existing)       -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="tab-panel active" id="tab-profile">
+
+  <!-- Company Info -->
+  <div class="section" id="companySection">
+    <div class="section-title"><div class="ico">🏢</div> Company Information</div>
+    <div class="form-grid">
+      <div class="fg"><label>Company Name</label><input id="ci-name" placeholder="Your company name"></div>
+      <div class="fg"><label>Sector</label>
+        <select id="ci-sector">
+          <option value="">Select...</option>
+          <option>Information Technology</option><option>Marketing & Sales</option>
+          <option>Finance & Accounting</option><option>Healthcare</option>
+          <option>Engineering</option><option>Education</option>
+          <option>Management & Leadership</option><option>Design & Creative</option>
+          <option>Languages</option><option>Other</option>
+        </select>
+      </div>
+      <div class="fg"><label>Location</label><input id="ci-location" placeholder="City, Country"></div>
+      <div class="fg"><label>Website</label><input id="ci-website" placeholder="https://..."></div>
+      <div class="fg"><label>Contact Phone</label><input id="ci-phone" placeholder="+213..."></div>
+      <div class="fg"><label>Contact Email</label><input id="ci-email" placeholder="contact@..."></div>
+      <div class="fg form-full"><label>Company Description</label><textarea id="ci-desc" placeholder="Describe your company, experience, certifications..."></textarea></div>
+      <div class="fg form-full"><label>Certifications & Accreditations</label><input id="ci-certs" placeholder="ISO 9001, RNCP, Qualiopi..."></div>
+      <div class="fg"><label>Training Methodology (طريقة التدريب)</label>
+        <select id="ci-methodology">
+          <option value="">Select...</option>
+          <option>Practical Bootcamp (تدريب عملي مكثف)</option>
+          <option>Projects-based (تعلم قائم على المشاريع)</option>
+          <option>Academic & Theoretical (أكاديمي ونظري)</option>
+          <option>Corporate Consulting Style (أسلوب استشاري للمؤسسات)</option>
+          <option>Interactive Workshops (ورشات تفاعلية)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Working Style / Schedule (جدولة الحصص)</label>
+        <select id="ci-schedule">
+          <option value="">Select...</option>
+          <option>Evening Classes (حصص مسائية)</option>
+          <option>Weekend Intensives (حصص مكثفة نهاية الأسبوع)</option>
+          <option>Self-Paced / Hybrid (تعلم ذاتي / هجين)</option>
+          <option>Scheduled Live Sessions (حصص مباشرة مجدولة)</option>
+        </select>
+      </div>
+      <div class="fg form-full">
+        <label>Offered Advantages & Perks (الامتيازات والخدمات الموفرة)</label>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:8px;background:rgba(255,255,255,0.02);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.05);margin-top:4px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:rgba(255,255,255,0.8);text-transform:none;letter-spacing:0;margin-bottom:0;cursor:pointer">
+            <input type="checkbox" id="perk-job" style="width:auto;cursor:pointer"> مساعدة في التوظيف (Job Placement Help)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:rgba(255,255,255,0.8);text-transform:none;letter-spacing:0;margin-bottom:0;cursor:pointer">
+            <input type="checkbox" id="perk-mentor" style="width:auto;cursor:pointer"> مرافقة فردية بعد التدريب (Post-Training Mentorship)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:rgba(255,255,255,0.8);text-transform:none;letter-spacing:0;margin-bottom:0;cursor:pointer">
+            <input type="checkbox" id="perk-retake" style="width:auto;cursor:pointer"> إعادة التدريب مجاناً (Free Course Retake)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:rgba(255,255,255,0.8);text-transform:none;letter-spacing:0;margin-bottom:0;cursor:pointer">
+            <input type="checkbox" id="perk-intern" style="width:auto;cursor:pointer"> توفير فرص تربص / ستاج (Internship Opportunities)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:rgba(255,255,255,0.8);text-transform:none;letter-spacing:0;margin-bottom:0;cursor:pointer">
+            <input type="checkbox" id="perk-network" style="width:auto;cursor:pointer"> أحداث تشبيك مهني (Networking Events)
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.75rem;color:rgba(255,255,255,0.8);text-transform:none;letter-spacing:0;margin-bottom:0;cursor:pointer">
+            <input type="checkbox" id="perk-lms" style="width:auto;cursor:pointer"> ولوج دائم للمنصة التعليمية (LMS Access)
+          </label>
+        </div>
+      </div>
+      <div class="fg form-full" style="margin-top:6px">
+        <label style="display:flex;align-items:center;gap:10px;background:rgba(245,158,11,0.06);border:1px solid rgba(245,158,11,0.20);padding:12px;border-radius:12px;cursor:pointer;text-transform:none;letter-spacing:0;font-size:0.75rem;color:#fbbf24">
+          <input type="checkbox" id="ci-pledge" style="width:auto;cursor:pointer;height:16px;width:16px">
+          <span>أصادق وأتعهد تحت مسؤوليتي المهنية الكاملة أن مؤسستنا توفر فعلياً كافة الامتيازات وطريقة العمل المحددة أعلاه لمستخدمي NexaRise. (I pledge that we actually provide all selected perks)</span>
+        </label>
+      </div>
+    </div>
+    <button class="btn-save" onclick="saveCompany()">💾 Save Company Info</button>
+  </div>
+
+  <!-- Trainings -->
+  <div class="section">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div class="section-title" style="margin-bottom:0"><div class="ico">📚</div> Your Training Programs</div>
+      <button class="btn-add" onclick="openAddModal()">+ Add Training</button>
+    </div>
+    <div class="training-list" id="trainingList">
+      <div class="empty-state" id="emptyState">
+        <div class="big-icon">📚</div>
+        <p>No trainings yet. Add your first training program!</p>
+        <button class="btn-add" onclick="openAddModal()">+ Add Your First Training</button>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /tab-profile -->
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TAB 2: My Portal                           -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-portal">
+    <div class="section">
+      <div class="section-title"><div class="ico">🌐</div> Your Public Landing Page</div>
+      <p style="font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:20px;line-height:1.6">
+        Share your professional landing page with potential clients. It showcases all your trainings, company info, and lets students access the portal.
+      </p>
+
+      <!-- Trial Expiration Info Box -->
+      <div id="dashboardTrialBox" style="display:none; background:rgba(245,158,11,.04); border:1px solid rgba(245,158,11,.15); border-radius:16px; padding:20px; margin-bottom:20px">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap">
+          <div>
+            <div id="dashboardTrialTitle" style="font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#fbbf24; margin-bottom:4px">⚠️ DEMO TRIAL MODE (1 HOUR LIMIT)</div>
+            <p id="dashboardTrialText" style="font-size:.8rem; color:rgba(255,255,255,.7); margin:0; line-height:1.4">
+              Your public landing page and student portal are active in demo mode. Remaining time: <strong id="dashboardTrialTimer" style="color:#fbbf24; font-family:monospace">--:--</strong>.
+            </p>
+          </div>
+          <button onclick="openPaywallModal()" class="btn-add" style="margin:0; background:linear-gradient(135deg,#f59e0b,#d97706); color:#000; font-weight:800; font-size:.72rem; padding:8px 16px; border:none; border-radius:8px">Upgrade to Pro 👑</button>
+        </div>
+      </div>
+
+      <div style="background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.15);border-radius:16px;padding:20px;margin-bottom:20px">
+        <div style="font-size:.7rem;font-weight:700;color:#fbbf24;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">🔗 Your Landing Page URL</div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <input id="portalUrl" readonly style="flex:1;padding:12px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:#fbbf24;font-family:monospace;font-size:.82rem;outline:none" value="">
+          <button onclick="copyPortalUrl()" class="btn-save" style="margin-top:0;padding:12px 20px;font-size:.78rem">📋 Copy</button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px">
+        <a id="portalPreviewLink" href="#" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(167,139,250,.05));border:1px solid rgba(99,102,241,.2);border-radius:16px;text-decoration:none;color:#a78bfa;font-size:.85rem;font-weight:700;transition:all .3s" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform=''">
+          🚀 Preview Landing Page
+        </a>
+        <a id="studentPortalLink" href="#" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(6,182,212,.05));border:1px solid rgba(16,185,129,.2);border-radius:16px;text-decoration:none;color:#34d399;font-size:.85rem;font-weight:700;transition:all .3s" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform=''">
+          🎓 Student Portal
+        </a>
+      </div>
+
+      <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px">
+        <div style="font-size:.7rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">📊 Portal Stats</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <div style="text-align:center;padding:14px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid rgba(255,255,255,.05)">
+            <div id="portalStatStudents" style="font-size:1.5rem;font-weight:900;color:#fbbf24">0</div>
+            <div style="font-size:.65rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.8px;margin-top:4px">Students</div>
+          </div>
+          <div style="text-align:center;padding:14px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid rgba(255,255,255,.05)">
+            <div id="portalStatMaterials" style="font-size:1.5rem;font-weight:900;color:#a78bfa">0</div>
+            <div style="font-size:.65rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.8px;margin-top:4px">Materials</div>
+          </div>
+          <div style="text-align:center;padding:14px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid rgba(255,255,255,.05)">
+            <div id="portalStatCerts" style="font-size:1.5rem;font-weight:900;color:#34d399">0</div>
+            <div style="font-size:.65rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.8px;margin-top:4px">Certificates</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /tab-portal -->
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TAB 3: Students                             -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-students">
+    <div class="section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <div class="section-title" style="margin-bottom:0"><div class="ico">👥</div> Student Management</div>
+        <button class="btn-add" onclick="openStudentModal()">+ Add Student</button>
+      </div>
+      <div id="studentList" class="training-list">
+        <div class="empty-state" id="emptyStudents">
+          <div class="big-icon">👥</div>
+          <p>No students yet. Add your first student!</p>
+          <button class="btn-add" onclick="openStudentModal()">+ Add First Student</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificates Management -->
+    <div class="section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <div class="section-title" style="margin-bottom:0"><div class="ico">🏆</div> Certificates</div>
+        <button class="btn-add" onclick="openCertModal()">+ Issue Certificate</button>
+      </div>
+      <div id="certList" class="training-list">
+        <div class="empty-state" id="emptyCerts">
+          <div class="big-icon">🏆</div>
+          <p>No certificates issued yet.</p>
+        </div>
+      </div>
+    </div>
+  </div><!-- /tab-students -->
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TAB 4: Course Materials                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-materials">
+    <div class="section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <div class="section-title" style="margin-bottom:0"><div class="ico">📁</div> Course Materials</div>
+        <button class="btn-add" onclick="openMaterialModal()">+ Add Material</button>
+      </div>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.35);margin-bottom:20px">Upload recorded lectures, support documents, and resources for your students to access from their portal.</p>
+      
+      <!-- Filter by training -->
+      <div style="margin-bottom:16px">
+        <select id="materialFilterTraining" onchange="renderMaterials()" style="padding:10px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;color:#fff;font-family:'Inter',sans-serif;font-size:.82rem;outline:none;cursor:pointer;min-width:250px">
+          <option value="all">All Trainings</option>
+        </select>
+      </div>
+
+      <div id="materialList" class="training-list">
+        <div class="empty-state" id="emptyMaterials">
+          <div class="big-icon">📁</div>
+          <p>No materials uploaded yet. Add videos, documents, and resources!</p>
+          <button class="btn-add" onclick="openMaterialModal()">+ Add First Material</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- /tab-materials -->
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TAB 5: Schedules & Notifications            -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="tab-panel" id="tab-schedules">
+    <div class="section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <div class="section-title" style="margin-bottom:0"><div class="ico">📅</div> Schedules & Events</div>
+        <button class="btn-add" onclick="openScheduleModal()">+ Add Event</button>
+      </div>
+      <div id="scheduleList" class="training-list">
+        <div class="empty-state" id="emptySchedules">
+          <div class="big-icon">📅</div>
+          <p>No events scheduled yet. Add sessions, deadlines, or announcements!</p>
+          <button class="btn-add" onclick="openScheduleModal()">+ Add First Event</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notifications to Students -->
+    <div class="section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <div class="section-title" style="margin-bottom:0"><div class="ico">🔔</div> Send Notification</div>
+      </div>
+      <div class="form-grid">
+        <div class="fg"><label>Target Student</label>
+          <select id="notif-student">
+            <option value="all">All Students</option>
+          </select>
+        </div>
+        <div class="fg"><label>Type</label>
+          <select id="notif-type">
+            <option value="info">ℹ️ Info</option>
+            <option value="success">✅ Success</option>
+            <option value="warning">⚠️ Warning</option>
+          </select>
+        </div>
+        <div class="fg form-full"><label>Title</label><input id="notif-title" placeholder="Notification title..."></div>
+        <div class="fg form-full"><label>Message</label><textarea id="notif-message" placeholder="Write your notification message..."></textarea></div>
+      </div>
+      <button class="btn-save" onclick="sendNotification()">📤 Send Notification</button>
+    </div>
+  </div><!-- /tab-schedules -->
+
+</main>
+
+<!-- Add/Edit Training Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-close" onclick="closeModal()">✕</div>
+    <h2>📚 <span id="modalTitle">Add New Training</span></h2>
+    <div class="form-grid">
+      <div class="fg form-full"><label>Training Title</label><input id="t-title" placeholder="e.g. Python for Data Science"></div>
+      <div class="fg"><label>Domain</label>
+        <select id="t-domain">
+          <option value="">Select...</option>
+          <option>Information Technology</option><option>Web Development</option>
+          <option>Data Science & AI</option><option>Cybersecurity</option>
+          <option>Cloud Computing</option><option>Mobile Development</option>
+          <option>Marketing & Sales</option><option>Digital Marketing</option>
+          <option>Finance & Accounting</option><option>Healthcare</option>
+          <option>Engineering</option><option>Education</option>
+          <option>Management & Leadership</option><option>Project Management</option>
+          <option>Design & Creative</option><option>UX/UI Design</option>
+          <option>Languages</option><option>Soft Skills</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fg"><label>Level</label>
+        <select id="t-level">
+          <option value="">Select...</option>
+          <option>Beginner</option><option>Intermediate</option>
+          <option>Advanced</option><option>Expert</option><option>All Levels</option>
+        </select>
+      </div>
+      <div class="fg"><label>Format</label>
+        <select id="t-format">
+          <option value="">Select...</option>
+          <option>Online</option><option>In-Person</option><option>Hybrid</option>
+        </select>
+      </div>
+      <div class="fg"><label>Duration</label><input id="t-duration" placeholder="e.g. 3 months, 40 hours"></div>
+      <div class="fg"><label>Price (DZD)</label><input id="t-price" type="number" placeholder="0 = Free"></div>
+      <div class="fg"><label>Language</label>
+        <select id="t-lang">
+          <option value="">Select...</option>
+          <option>Arabic</option><option>French</option><option>English</option>
+          <option>Arabic & French</option><option>All Languages</option>
+        </select>
+      </div>
+      <div class="fg form-full"><label>Description</label><textarea id="t-desc" placeholder="Detailed description of what students will learn..."></textarea></div>
+      <div class="fg form-full">
+        <label>Skills Taught (press Enter to add)</label>
+        <div class="skills-input" id="skillsContainer" onclick="document.getElementById('t-skills-input').focus()">
+          <input id="t-skills-input" placeholder="Type a skill and press Enter...">
+        </div>
+      </div>
+      <div class="fg form-full"><label>Prerequisites</label><input id="t-prereq" placeholder="e.g. Basic programming knowledge"></div>
+      <div class="fg"><label>Certification Type (نوع الشهادة)</label>
+        <select id="t-cert">
+          <option value="">Select...</option>
+          <option value="Accredited">Yes - Accredited Certificate (معتمدة رسمياً)</option>
+          <option value="Credible Internal">Yes - Credible Internal Certificate (داخلية ذات مصداقية)</option>
+          <option value="Attendance">Yes - Attendance Certificate (إفادة حضور)</option>
+          <option value="None">No Certificate (بدون شهادة)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Accreditation Body / State (جهة الاعتماد)</label><input id="t-cert-body" placeholder="e.g. Ministry of Labour, ISO, Qualiopi..."></div>
+      <div class="fg"><label>Recognition Rate / Percentage (نسبة الاعتراف بالشهادة %)</label><input id="t-cert-rate" type="number" min="0" max="100" placeholder="e.g. 90"></div>
+      <div class="fg"><label>Verification Code / Link (رابط التحقق)</label><input id="t-cert-verify" placeholder="e.g. Verification URL or register code"></div>
+
+      <div class="fg"><label>Allow Installments (الدفع على دفعات)</label>
+        <select id="t-installments-allow">
+          <option value="No">No (دفع كامل)</option>
+          <option value="Yes">Yes (دفع مقسّم)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Number of Installments (عدد الدفعات المتاحة)</label><input id="t-installments-count" type="number" min="2" max="12" placeholder="e.g. 3 tranches"></div>
+
+      <div class="fg"><label>Allow Special Match Discount</label>
+        <select id="t-discount-allow">
+          <option value="No">No Discount</option>
+          <option value="Yes">Yes (تخفيض مخصص للمطابقة)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Special Discount Percentage (نسبة التخفيض %)</label><input id="t-discount-rate" type="number" min="0" max="100" placeholder="e.g. 15"></div>
+
+      <div class="fg form-full"><label>Custom Persuasive Pitch (رسالة إقناعية مخصصة للمترشح)</label><textarea id="t-pitch" placeholder="Write a custom message explaining why a candidate whose gaps match this course should enroll (e.g. how it solves their career obstacles). This will feed the AI salesperson!"></textarea></div>
+
+      <div class="fg form-full" style="position:relative">
+        <label style="display:flex;align-items:center;gap:8px">
+          <span>🧠 Additional AI Persuasion Data (معلومات إضافية حية للذكاء الاصطناعي)</span>
+          <span style="font-size:.55rem;background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(236,72,153,.1));color:#c4b5fd;padding:2px 8px;border-radius:50px;font-weight:700;border:1px solid rgba(167,139,250,.2)">AI BOOST</span>
+        </label>
+        <textarea id="t-ai-extra" rows="6" placeholder="اكتب هنا أي معلومات إضافية تريد أن يستغلها الذكاء الاصطناعي لإقناع المترشحين. أمثلة:
+• نسبة التوظيف بعد التخرج (مثلاً: 87% من خريجينا حصلوا على عمل خلال 3 أشهر)
+• قصص نجاح حقيقية (مثلاً: أحمد كان مبتدئ والآن مطور في شركة X)
+• شراكات مع شركات توظيف أو مؤسسات
+• عدد الخريجين الإجمالي وسنوات الخبرة
+• جوائز أو تصنيفات حصلتم عليها
+• أي ميزة تنافسية أو عرض خاص حالي
+• شهادات وتوصيات من متدربين سابقين
+Write here ANY extra info for the AI salesperson: success rates, testimonials, partnerships, awards, competitive advantages, special offers, alumni stats, etc."></textarea>
+        <div style="font-size:.58rem;color:rgba(167,139,250,.5);margin-top:4px;font-style:italic">💡 كلما أعطيت معلومات أكثر وأدق، كلما كان الذكاء الاصطناعي أقدر على إقناع المترشحين المناسبين لتدريبك.</div>
+      </div>
+
+      <div class="fg"><label>Target Audience / Student Profile (الفئة المستهدفة بالتفصيل)</label><input id="t-audience" placeholder="e.g. Career switchers, Computer Science students, Beginners..."></div>
+      <div class="fg"><label>Eligible Job Roles / Outcomes (الوظائف المتاحة بعد التخرج)</label><input id="t-outcomes" placeholder="e.g. Front-End Developer, Junior Data Analyst..."></div>
+      <div class="fg form-full"><label>Key Portfolio Projects to build (المشاريع العملية المنجزة في الدورة)</label><textarea id="t-projects" placeholder="Describe the practical projects students will build (e.g. E-Commerce Web App, Custom Database, etc.) to showcase in their portfolio."></textarea></div>
+      <div class="fg form-full"><label>Instructor Biography & Experience (السيرة الذاتية والخبرة للمكون)</label><textarea id="t-instructor" placeholder="Describe the instructor's background, years of experience, companies they worked for, etc."></textarea></div>
+
+      <div class="fg"><label>Start Date</label><input id="t-start" type="date"></div>
+    </div>
+    <input type="hidden" id="t-edit-id">
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn-add" onclick="saveTraining()" id="btnSaveTraining">✅ Publish Training</button>
+      <button class="btn-delete" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Trainer Token Details Modal -->
+<div class="modal-overlay" id="tokenDetailsModal">
+  <div class="modal" style="max-width: 480px;">
+    <div class="modal-close" onclick="closeTokenModal()">✕</div>
+    <h2>⚡ <span id="tokenDetailsTitle">Token Balance</span></h2>
+    <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:20px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <span style="font-size:.75rem;font-weight:700;color:rgba(255,255,255,.5)">Remaining Tokens</span>
+        <span id="tdRemainingText" style="font-size:1.5rem;font-weight:900;color:#fbbf24">500</span>
+      </div>
+      <div style="height:8px;border-radius:8px;background:rgba(255,255,255,.06);overflow:hidden;margin-bottom:8px">
+        <div id="tdProgressBar" style="height:100%;border-radius:8px;width:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);transition:width .6s ease"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:.68rem;color:rgba(255,255,255,.3)">
+        <span>0</span><span>Status: <strong id="tdStatusText" style="color:#fbbf24">Healthy</strong></span><span>500</span>
+      </div>
+    </div>
+    
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:14px;text-align:center">
+        <div id="tdUsedText" style="font-size:1.3rem;font-weight:900;color:#fff">0</div>
+        <div style="font-size:.65rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.8px;margin-top:2px">Used</div>
+      </div>
+      <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:14px;text-align:center">
+        <div style="font-size:1.3rem;font-weight:900;color:#fff">500</div>
+        <div style="font-size:.65rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.8px;margin-top:2px">Free Quota</div>
+      </div>
+    </div>
+    
+    <!-- Token Cost Guide -->
+    <div style="background:rgba(245,158,11,0.04);border:1px solid rgba(245,158,11,0.15);border-radius:14px;padding:16px;margin-bottom:20px">
+      <div style="font-size:.72rem;font-weight:700;color:#fbbf24;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">💡 Token Cost Guide</div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:.75rem;color:rgba(255,255,255,0.7)">
+        <div style="display:flex;justify-content:space-between">
+          <span>📚 Free Training (0 DZD)</span>
+          <strong style="color:#fbbf24">100 Tokens</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.04);padding-top:6px">
+          <span>💰 Mid-tier Paid Training (&lt; 100 DZD)</span>
+          <strong style="color:#fbbf24">250 Tokens</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,0.04);padding-top:6px">
+          <span>💎 Premium Paid Training (&ge; 100 DZD)</span>
+          <strong style="color:#fbbf24">500 Tokens</strong>
+        </div>
+      </div>
+    </div>
+
+    <button onclick="openPaywallModal()" id="btnUpgradeFromDetails" style="width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:800;cursor:pointer;transition:all .4s;box-shadow:0 8px 28px rgba(245,158,11,.4);" onmouseenter="this.style.transform='translateY(-2px)';" onmouseleave="this.style.transform=''">
+      👑 Upgrade to Pro — Unlimited Access
+    </button>
+  </div>
+</div>
+
+<!-- Trainer Pro Paywall / Upgrade Modal -->
+<div class="modal-overlay" id="paywallModal">
+  <div class="modal" style="max-width: 520px; background:linear-gradient(160deg,#0a081f,#130d35); border:1px solid rgba(245,158,11,0.25)">
+    <div class="modal-close" onclick="closePaywallModal()">✕</div>
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="font-size:2.8rem;margin-bottom:10px">👑</div>
+      <h2 style="font-size:1.4rem;font-weight:900;color:#fff;margin-bottom:6px;justify-content:center">Upgrade to NexaRise Pro</h2>
+      <p style="font-size:.78rem;color:rgba(255,255,255,.5);line-height:1.5;max-width:380px;margin:0 auto">Unlock full publishing power and get your courses in front of thousands of matched professionals.</p>
+    </div>
+
+    <!-- Pro Benefits -->
+    <div style="margin-bottom:20px">
+      <div style="font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.3);margin-bottom:8px">📋 Pro Features & Advantages</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px">
+          <span style="font-size:1.1rem">♾️</span>
+          <span style="font-size:.7rem;font-weight:600;color:rgba(255,255,255,.7)">Unlimited Courses</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px">
+          <span style="font-size:1.1rem">🚀</span>
+          <span style="font-size:.7rem;font-weight:600;color:rgba(255,255,255,.7)">Priority Matching</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px">
+          <span style="font-size:1.1rem">🧠</span>
+          <span style="font-size:.7rem;font-weight:600;color:rgba(255,255,255,.7)">AI Sales Pitch Boost</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px">
+          <span style="font-size:1.1rem">📊</span>
+          <span style="font-size:.7rem;font-weight:600;color:rgba(255,255,255,.7)">Advanced Analytics</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment info -->
+    <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:16px;margin-bottom:20px">
+      <div style="font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.3);margin-bottom:8px">💰 Payment Options</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+        <span style="font-size:.65rem;font-weight:600;padding:5px 12px;border-radius:8px;background:rgba(245,158,11,.08);color:#fbbf24;border:1px solid rgba(245,158,11,.15)">Baridimob / CCP</span>
+        <span style="font-size:.65rem;font-weight:600;padding:5px 12px;border-radius:8px;background:rgba(16,185,129,.08);color:#34d399;border:1px solid rgba(16,185,129,.15)">Virement bancaire</span>
+        <span style="font-size:.65rem;font-weight:600;padding:5px 12px;border-radius:8px;background:rgba(99,102,241,.08);color:#a78bfa;border:1px solid rgba(99,102,241,.15)">Paysera / Wise</span>
+      </div>
+      
+      <!-- Contact Info -->
+      <div style="font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#fbbf24;margin-bottom:6px">📞 Contact Administrator to pay</div>
+      <p style="font-size:.72rem;color:rgba(255,255,255,.5);margin-bottom:10px;line-height:1.4">Contact us to activate your Pro account after payment confirmation:</p>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <a href="mailto:admin@nexarise.com" style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;text-decoration:none;transition:all .2s">
+          <span style="font-size:.68rem;color:rgba(255,255,255,.4)">📧 Email:</span>
+          <strong style="font-size:.78rem;color:#fcd34d;font-family:monospace">admin@nexarise.com</strong>
+        </a>
+        <a href="tel:+213555000000" style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px;text-decoration:none;transition:all .2s">
+          <span style="font-size:.68rem;color:rgba(255,255,255,.4)">📞 Phone:</span>
+          <strong style="font-size:.78rem;color:#34d399;font-family:monospace">+213 555 00 00 00</strong>
+        </a>
+      </div>
+    </div>
+
+    <!-- Demo Activator & Action Buttons -->
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <!-- Demo Bypass for Testing -->
+      <button onclick="activateProDemo()" style="width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:800;cursor:pointer;transition:all .4s;box-shadow:0 8px 24px rgba(16,185,129,.3);" onmouseenter="this.style.transform='translateY(-2px)';" onmouseleave="this.style.transform=''">
+        👑 Activate Pro (Demo Mode Bypass)
+      </button>
+      <button onclick="closePaywallModal()" style="width:100%;padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:transparent;color:rgba(255,255,255,.4);font-family:'Inter',sans-serif;font-size:.8rem;cursor:pointer;transition:all .3s" onmouseenter="this.style.color='#fff';this.style.borderColor='rgba(255,255,255,.2)'" onmouseleave="this.style.color='rgba(255,255,255,.4)';this.style.borderColor='rgba(255,255,255,.08)'">
+        Close
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Add Student Modal -->
+<div class="modal-overlay" id="studentModal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-close" onclick="closeStudentModal()">✕</div>
+    <h2>👤 <span>Add New Student</span></h2>
+    <div class="form-grid">
+      <div class="fg form-full"><label>Full Name</label><input id="s-name" placeholder="Student full name"></div>
+      <div class="fg form-full"><label>Email</label><input id="s-email" type="email" placeholder="student@email.com"></div>
+      <div class="fg form-full"><label>Enroll in Trainings</label>
+        <div id="s-trainings-check" style="display:grid;gap:6px;background:rgba(255,255,255,.02);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.05);max-height:180px;overflow-y:auto"></div>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding:12px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.15);border-radius:12px">
+      <div style="font-size:.7rem;font-weight:700;color:#34d399;margin-bottom:4px">🔑 Access Code (auto-generated)</div>
+      <div id="s-access-code" style="font-size:1.1rem;font-weight:900;color:#fbbf24;font-family:monospace;letter-spacing:3px">------</div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn-add" onclick="saveStudent()">✅ Create Student</button>
+      <button class="btn-delete" onclick="closeStudentModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Issue Certificate Modal -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-close" onclick="closeCertModal()">✕</div>
+    <h2>🏆 <span>Issue Certificate</span></h2>
+    <div class="form-grid">
+      <div class="fg form-full"><label>Student</label>
+        <select id="cert-student"><option value="">Select student...</option></select>
+      </div>
+      <div class="fg form-full"><label>Training</label>
+        <select id="cert-training"><option value="">Select training...</option></select>
+      </div>
+    </div>
+    <div style="margin-top:14px;padding:12px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);border-radius:12px">
+      <div style="font-size:.7rem;font-weight:700;color:#fbbf24;margin-bottom:4px">🔐 Verification Code (auto-generated)</div>
+      <div id="cert-code-preview" style="font-size:1.1rem;font-weight:900;color:#34d399;font-family:monospace;letter-spacing:3px">CERT-XXXXXX</div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn-add" onclick="issueCertificate()">🏆 Issue Certificate</button>
+      <button class="btn-delete" onclick="closeCertModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Material Modal -->
+<div class="modal-overlay" id="materialModal">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-close" onclick="closeMaterialModal()">✕</div>
+    <h2>📁 <span>Add Course Material</span></h2>
+    <div class="form-grid">
+      <div class="fg form-full"><label>Training</label>
+        <select id="m-training"><option value="">Select training...</option></select>
+      </div>
+      <div class="fg"><label>Material Type</label>
+        <select id="m-type">
+          <option value="video">🎬 Recorded Lecture (Video)</option>
+          <option value="document">📄 Document / PDF</option>
+          <option value="support">📦 Support Resource</option>
+        </select>
+      </div>
+      <div class="fg"><label>Title</label><input id="m-title" placeholder="e.g. Lesson 1 — Introduction"></div>
+      <div class="fg form-full"><label>URL / Link</label><input id="m-url" placeholder="https://youtube.com/... or direct file link"></div>
+      <div class="fg form-full"><label>Description</label><textarea id="m-desc" placeholder="Brief description of this material..."></textarea></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn-add" onclick="saveMaterial()">✅ Add Material</button>
+      <button class="btn-delete" onclick="closeMaterialModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Schedule Modal -->
+<div class="modal-overlay" id="scheduleModal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-close" onclick="closeScheduleModal()">✕</div>
+    <h2>📅 <span>Add Event</span></h2>
+    <div class="form-grid">
+      <div class="fg form-full"><label>Training</label>
+        <select id="ev-training"><option value="">Select training...</option></select>
+      </div>
+      <div class="fg"><label>Event Type</label>
+        <select id="ev-type">
+          <option value="session">📚 Live Session</option>
+          <option value="deadline">⏰ Deadline</option>
+          <option value="announcement">📢 Announcement</option>
+        </select>
+      </div>
+      <div class="fg"><label>Title</label><input id="ev-title" placeholder="e.g. Week 3 — Advanced Topics"></div>
+      <div class="fg"><label>Date</label><input id="ev-date" type="date"></div>
+      <div class="fg"><label>Time</label><input id="ev-time" type="time"></div>
+      <div class="fg form-full"><label>Description</label><textarea id="ev-desc" placeholder="Event details..."></textarea></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn-add" onclick="saveSchedule()">✅ Add Event</button>
+      <button class="btn-delete" onclick="closeScheduleModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span style="width:8px;height:8px;border-radius:50%;background:#34d399;animation:blk 1s infinite"></span> <span id="toastMsg">Saved!</span></div>
+
+<script src="training-ads-engine.js"></script>
+<script src="trainer-dashboard.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>

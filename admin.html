@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexaRise platform administration panel. Manage users, monitor analytics, and control platform settings.">
+  <meta name="keywords" content="admin dashboard, platform management, user administration, analytics panel">
+  <meta name="robots" content="index, follow">
+<title>NexaRise — Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#04040f;--indigo:#6366f1;--violet:#8b5cf6;--cyan:#06b6d4;--purple:#a78bfa;--green:#10b981}
+body{font-family:'Inter',sans-serif;background:var(--bg);min-height:100vh;color:#fff;overflow-x:hidden}
+
+#canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orbs{position:fixed;inset:0;z-index:1;pointer-events:none}
+.o1{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(100px);background:radial-gradient(circle,rgba(99,102,241,.15),transparent 70%);top:-150px;left:-150px}
+.o2{position:absolute;width:500px;height:500px;border-radius:50%;filter:blur(100px);background:radial-gradient(circle,rgba(6,182,212,.1),transparent 70%);bottom:-100px;right:-100px}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:16px 48px;background:rgba(4,4,15,.8);border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(32px)}
+.nl{display:flex;align-items:center;gap:12px}
+.n-logo{font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,#fff 30%,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-1px}
+.n-icon{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:.9rem;box-shadow:0 4px 16px rgba(245,158,11,.4)}
+.n-tag{font-size:.7rem;font-weight:700;background:rgba(245,158,11,.15);color:#fbbf24;padding:4px 10px;border-radius:50px;border:1px solid rgba(245,158,11,.3);text-transform:uppercase;letter-spacing:1px}
+
+/* ── LAYOUT ── */
+main{position:relative;z-index:10;padding:48px;max-width:1400px;margin:0 auto}
+
+.hdr{margin-bottom:48px;display:flex;align-items:flex-end;justify-content:space-between}
+.hdr-left .tag{display:inline-flex;align-items:center;gap:8px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);border-radius:50px;padding:6px 16px;font-size:.7rem;font-weight:700;color:#a78bfa;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.hdr-left h1{font-size:2.5rem;font-weight:900;letter-spacing:-1.5px}
+.hdr-left h1 span{background:linear-gradient(135deg,#fff,var(--purple));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:48px}
+.stat-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px;backdrop-filter:blur(10px);transition:all .3s}
+.stat-card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.06)}
+.stat-val{font-size:2.2rem;font-weight:900;margin-bottom:4px}
+.stat-val.indigo{background:linear-gradient(135deg,#fff,var(--indigo));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-val.green{background:linear-gradient(135deg,#fff,var(--green));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-val.cyan{background:linear-gradient(135deg,#fff,var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-val.amber{background:linear-gradient(135deg,#fff,#f59e0b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat-lbl{font-size:.8rem;color:rgba(255,255,255,.4);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+
+/* ── TABLE ── */
+.table-container{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:28px;overflow:hidden;backdrop-filter:blur(20px)}
+.table-hdr{display:flex;align-items:center;justify-content:space-between;padding:24px 28px;border-bottom:1px solid rgba(255,255,255,.05)}
+.table-hdr h3{font-size:1rem;font-weight:800;color:#fff}
+.filter-pills{display:flex;gap:8px}
+.fpill{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:50px;padding:6px 14px;font-size:.72rem;font-weight:600;color:rgba(255,255,255,.4);cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.fpill:hover,.fpill.active{background:rgba(99,102,241,.12);border-color:rgba(99,102,241,.3);color:#a78bfa}
+table{width:100%;border-collapse:collapse;text-align:left}
+th{padding:16px 24px;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,.05)}
+td{padding:18px 24px;font-size:.85rem;color:rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.03);vertical-align:middle}
+tr:hover td{background:rgba(255,255,255,.02)}
+
+.u-info{display:flex;align-items:center;gap:12px}
+.u-avatar{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--indigo),var(--violet));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
+.u-name{font-weight:700;display:block}
+.u-email{font-size:.72rem;color:rgba(255,255,255,.35)}
+
+.tool-badge{padding:5px 12px;border-radius:50px;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.tb-analyzer{background:rgba(16,185,129,.1);color:#34d399;border:1px solid rgba(16,185,129,.2)}
+.tb-builder{background:rgba(99,102,241,.1);color:#a78bfa;border:1px solid rgba(99,102,241,.2)}
+.tb-letter{background:rgba(6,182,212,.1);color:#67e8f9;border:1px solid rgba(6,182,212,.2)}
+.tb-gap{background:rgba(245,158,11,.1);color:#fbbf24;border:1px solid rgba(245,158,11,.2)}
+.tb-mock{background:rgba(239,68,68,.1);color:#fb7185;border:1px solid rgba(239,68,68,.2)}
+.tb-company{background:rgba(167,139,250,.1);color:#c4b5fd;border:1px solid rgba(167,139,250,.2)}
+.tb-skill{background:rgba(6,182,212,.1);color:#67e8f9;border:1px solid rgba(6,182,212,.2)}
+
+.score-mini{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.9rem}
+.score-dot{width:8px;height:8px;border-radius:50%}
+.score-high{color:#34d399}.score-high .score-dot{background:#34d399;box-shadow:0 0 8px #34d399}
+.score-mid{color:#f59e0b}.score-mid .score-dot{background:#f59e0b;box-shadow:0 0 8px #f59e0b}
+.score-low{color:#f87171}.score-low .score-dot{background:#f87171;box-shadow:0 0 8px #f87171}
+
+.actions{display:flex;gap:8px}
+.btn-v{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;padding:8px 16px;border-radius:10px;font-size:.73rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.btn-v:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+.btn-d{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.15);color:#f87171;padding:8px 16px;border-radius:10px;font-size:.73rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.btn-d:hover{background:rgba(239,68,68,.2);border-color:rgba(239,68,68,.4)}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);z-index:1000;display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.modal-overlay.show{display:flex;opacity:1}
+.modal{background:#0a0a1a;border:1px solid rgba(255,255,255,.1);border-radius:28px;width:92%;max-width:900px;max-height:90vh;overflow-y:auto;padding:44px;position:relative}
+.modal-overlay.show .modal{animation:modalIn .35s cubic-bezier(.2,1,.4,1)}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.m-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:.2s}
+.m-close:hover{background:rgba(255,255,255,.12)}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:4px}
+
+/* Modal Content */
+.m-header{display:flex;align-items:center;gap:20px;margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.06)}
+.m-avatar{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--indigo),var(--violet));display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;box-shadow:0 8px 24px rgba(99,102,241,.3)}
+.m-user h2{font-size:1.4rem;font-weight:900;margin-bottom:2px}
+.m-user p{font-size:.82rem;color:rgba(255,255,255,.4)}
+
+.m-score-card{display:flex;align-items:center;gap:24px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:24px;margin-bottom:28px}
+.m-score-ring{width:80px;height:80px;position:relative;flex-shrink:0}
+.m-score-ring svg{transform:rotate(-90deg)}
+.m-score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.m-score-num span{font-size:1.6rem;font-weight:900;line-height:1}
+.m-score-num small{font-size:.6rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px}
+.m-score-info h3{font-size:1.05rem;font-weight:800;margin-bottom:4px}
+.m-score-info p{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.6}
+
+.m-section{margin-bottom:24px}
+.m-sec-title{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.25);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.m-sec-title::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.06)}
+.m-list{list-style:none;padding:0}
+.m-list li{position:relative;padding:8px 0 8px 20px;font-size:.85rem;color:rgba(255,255,255,.75);line-height:1.6}
+.m-list li::before{content:'';position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%}
+.m-list.strengths li::before{background:#34d399;box-shadow:0 0 6px #34d399}
+.m-list.weaknesses li::before{background:#f87171;box-shadow:0 0 6px #f87171}
+.m-list.improvements li::before{background:#60a5fa;box-shadow:0 0 6px #60a5fa}
+
+.m-cv-text{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:20px;font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.7;max-height:200px;overflow-y:auto;white-space:pre-wrap}
+.m-cv-text::-webkit-scrollbar{width:4px}
+.m-cv-text::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:4px}
+
+.m-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.m-meta-item{font-size:.75rem;color:rgba(255,255,255,.3);display:flex;align-items:center;gap:6px}
+
+/* ── EMPTY STATE ── */
+.empty-data{text-align:center;padding:80px 48px;color:rgba(255,255,255,.2)}
+.empty-data i{font-size:3.5rem;margin-bottom:16px;display:block}
+.empty-data p{font-size:.9rem}
+/* Tab switcher button styles */
+.admin-tab-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+  padding: 10px 22px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-family: 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.admin-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.admin-tab-btn.active {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.3);
+  color: #a78bfa;
+}
+.progress-bar-container {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #06b6d4);
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+<div class="orbs"><div class="o1"></div><div class="o2"></div></div>
+
+<nav>
+  <div class="nl">
+    <div class="n-icon">🛡️</div>
+    <div class="n-logo">NexaRise</div>
+    <div class="n-tag">Admin</div>
+  </div>
+  <button class="btn-v" onclick="window.location.href='index.html'">View Site</button>
+</nav>
+
+<main>
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="tag">System Oversight</div>
+      <h1>Data <span>Insights</span></h1>
+    </div>
+    <button class="btn-d" onclick="clearAllData()">⚠ Wipe All Data</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-val indigo" id="totalUsers">0</div>
+      <div class="stat-lbl">Total Users</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val green" id="totalSubmissions">0</div>
+      <div class="stat-lbl">Tool Submissions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val cyan" id="avgScore">—</div>
+      <div class="stat-lbl">Avg ATS Score</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val amber" id="activeTools">7</div>
+      <div class="stat-lbl">Active AI Tools</div>
+    </div>
+  </div>
+
+  <!-- TABS SWITCHER -->
+  <div style="display:flex; gap:12px; margin-bottom:32px; position:relative; z-index:20;">
+    <button class="admin-tab-btn active" id="tabBtnSubmissions" onclick="switchAdminTab('submissions')">📋 Submissions Feed</button>
+    <button class="admin-tab-btn" id="tabBtnUsers" onclick="switchAdminTab('users')">👥 Users & Diagnostics</button>
+    <button class="admin-tab-btn" id="tabBtnRecruiters" onclick="switchAdminTab('recruiters')">🏢 Recruiters & Tokens</button>
+  </div>
+
+  <div id="submissionsView">
+    <div class="table-container">
+    <div class="table-hdr">
+      <h3>📋 All Submissions</h3>
+      <div class="filter-pills">
+        <button class="fpill active" onclick="filterTable('all',this)">All</button>
+        <button class="fpill" onclick="filterTable('cv-analyzer',this)">CV Analyzer</button>
+        <button class="fpill" onclick="filterTable('cv-builder',this)">CV Builder</button>
+        <button class="fpill" onclick="filterTable('motivation-letter',this)">Letter</button>
+        <button class="fpill" onclick="filterTable('gap-analysis',this)">Gap Analysis</button>
+        <button class="fpill" onclick="filterTable('mock-interview',this)">Mock Interview</button>
+        <button class="fpill" onclick="filterTable('company-interview',this)">Company</button>
+        <button class="fpill" onclick="filterTable('skill-assessment',this)">Skill Test</button>
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Tool Used</th>
+          <th>ATS Score</th>
+          <th>File</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <div id="emptyState" class="empty-data" style="display:none">
+      <i>📊</i>
+      <p>No submissions yet. Data will appear here when users use the AI tools.</p>
+    </div>
+  </div> <!-- end submissionsView -->
+
+  <div id="usersView" style="display:none">
+    <div class="table-container">
+      <div class="table-hdr">
+        <h3>👥 All Users & Diagnostic States</h3>
+        <div class="filter-pills">
+          <input type="text" id="userSearchInput" placeholder="Search users by name or email..." oninput="filterUsersTable()" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:8px 16px; border-radius:50px; font-size:.75rem; font-family:'Inter',sans-serif; outline:none; width:280px;">
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Plan Status</th>
+            <th>Tokens Spent</th>
+            <th>Profile Health</th>
+            <th>Diagnostic Report</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="usersTableBody"></tbody>
+      </table>
+      <div id="emptyUsersState" class="empty-data" style="display:none">
+        <i>👥</i>
+        <p>No registered users found in the system database.</p>
+      </div>
+    </div>
+  </div> <!-- end usersView -->
+
+  <div id="recruitersView" style="display:none">
+    <div class="table-container">
+      <div class="table-hdr">
+        <h3>🏢 All Recruiters & Company Tokens</h3>
+        <div class="filter-pills">
+          <input type="text" id="recruiterSearchInput" placeholder="Search companies or HR contact..." oninput="filterRecruitersTable()" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; padding:8px 16px; border-radius:50px; font-size:.75rem; font-family:'Inter',sans-serif; outline:none; width:280px;">
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Company & HR Contact</th>
+            <th>Industry / Headquarters</th>
+            <th>Active Offers</th>
+            <th>Token Balance</th>
+            <th>Total Posted</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="recruitersTableBody"></tbody>
+      </table>
+      <div id="emptyRecruitersState" class="empty-data" style="display:none">
+        <i>🏢</i>
+        <p>No registered recruiters/companies found in the system database.</p>
+      </div>
+    </div>
+  </div> <!-- end recruitersView -->
+</main>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal">
+    <button class="m-close" onclick="document.getElementById('modalOverlay').classList.remove('show')">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+/* ── LOAD DATA ── */
+let allSubmissions = [];
+
+function loadData() {
+  const users = JSON.parse(localStorage.getItem('nx_users') || '[]');
+  allSubmissions = JSON.parse(localStorage.getItem('nx_tool_submissions') || '[]');
+  const recruiters = JSON.parse(localStorage.getItem('nx_recruiters') || '[]');
+  const jobs = JSON.parse(localStorage.getItem('nx_posted_jobs') || '[]');
+  
+  // Also check old cv_submissions format
+  const oldCVs = JSON.parse(localStorage.getItem('nx_cv_submissions') || '[]');
+  
+  document.getElementById('totalUsers').textContent = users.length;
+  document.getElementById('totalSubmissions').textContent = allSubmissions.length + oldCVs.length;
+  
+  // Avg score
+  const scored = allSubmissions.filter(s => s.report && s.report.score);
+  if(scored.length) {
+    const avg = Math.round(scored.reduce((a, s) => a + s.report.score, 0) / scored.length);
+    document.getElementById('avgScore').textContent = avg + '/100';
+  }
+  
+  renderTable(allSubmissions);
+  renderUsersTable(users, allSubmissions);
+  renderRecruitersTable(recruiters, jobs);
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById('tableBody');
+  const empty = document.getElementById('emptyState');
+  tbody.innerHTML = '';
+  
+  if(!data.length) {
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  
+  // Sort by date desc
+  data.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  
+  data.forEach(s => {
+    const score = s.report ? s.report.score : null;
+    const scoreClass = score >= 80 ? 'score-high' : score >= 50 ? 'score-mid' : 'score-low';
+    const toolMap = {'cv-analyzer':['tb-analyzer','CV Analyzer'],'cv-builder':['tb-builder','CV Builder'],'motivation-letter':['tb-letter','Letter'],'gap-analysis':['tb-gap','Gap Analysis'],'mock-interview':['tb-mock','Mock Interview'],'company-interview':['tb-company','Company Interview'],'skill-assessment':['tb-skill','Skill Test'],'diagnostic-report':['tb-analyzer','Diagnostic']};
+    const [toolClass, toolLabel] = toolMap[s.tool] || ['tb-builder', s.tool];
+    
+    const row = document.createElement('tr');
+    row.setAttribute('data-tool', s.tool);
+    row.innerHTML = `
+      <td>
+        <div class="u-info">
+          <div class="u-avatar">${(s.userName || '?').charAt(0).toUpperCase()}</div>
+          <div>
+            <span class="u-name">${s.userName || 'Unknown'}</span>
+            <span class="u-email">${s.userEmail || ''}</span>
+          </div>
+        </div>
+      </td>
+      <td><span class="tool-badge ${toolClass}">${toolLabel}</span></td>
+      <td>${score !== null ? `<span class="score-mini ${scoreClass}"><span class="score-dot"></span>${score}/100</span>` : '—'}</td>
+      <td style="font-size:.78rem;color:rgba(255,255,255,.4)">${s.fileName || '—'}</td>
+      <td style="font-size:.78rem;color:rgba(255,255,255,.4)">${new Date(s.timestamp).toLocaleDateString()} ${new Date(s.timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</td>
+      <td>
+        <div class="actions">
+          <button class="btn-v" onclick="viewDetail('${s.id}')">View Report</button>
+          <button class="btn-d" onclick="deleteSubmission('${s.id}')">Delete</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
+function filterTable(tool, btn) {
+  document.querySelectorAll('.fpill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  
+  if(tool === 'all') {
+    renderTable(allSubmissions);
+  } else {
+    renderTable(allSubmissions.filter(s => s.tool === tool));
+  }
+}
+
+function viewDetail(id) {
+  const s = allSubmissions.find(x => x.id === id);
+  if(!s) return;
+  
+  const score = s.report ? s.report.score : 0;
+  const scoreColor = score >= 80 ? '#10b981' : score >= 50 ? '#f59e0b' : '#ef4444';
+  const scoreLabel = score >= 80 ? 'Excellent Profile' : score >= 50 ? 'Needs Refinement' : 'Critical Update Required';
+  const offset = 226.2 - (226.2 * score / 100);
+  
+  const content = document.getElementById('modalContent');
+  content.innerHTML = `
+    <div class="m-header">
+      <div class="m-avatar">${(s.userName || '?').charAt(0).toUpperCase()}</div>
+      <div class="m-user">
+        <h2>${s.userName || 'Unknown User'}</h2>
+        <p>${s.userEmail || ''} · ${s.tool === 'cv-analyzer' ? 'CV Analyzer & Coach' : s.tool === 'cv-builder' ? 'AI CV Builder' : 'Targeted CV & Letter'}</p>
+      </div>
+    </div>
+    
+    ${s.report ? `
+    <div class="m-score-card">
+      <div class="m-score-ring">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="5"/>
+          <circle cx="40" cy="40" r="36" fill="none" stroke="${scoreColor}" stroke-width="5"
+            stroke-dasharray="226.2" stroke-dashoffset="${offset}" stroke-linecap="round"/>
+        </svg>
+        <div class="m-score-num"><span style="color:${scoreColor}">${score}</span><small>ATS</small></div>
+      </div>
+      <div class="m-score-info">
+        <h3>${scoreLabel}</h3>
+        <p>AI-generated ATS readiness score based on modern HR recruitment standards.</p>
+      </div>
+    </div>
+    
+    <div class="m-section">
+      <div class="m-sec-title">💪 Strengths</div>
+      <ul class="m-list strengths">
+        ${(s.report.strengths || []).map(x => `<li>${x}</li>`).join('')}
+      </ul>
+    </div>
+    
+    <div class="m-section">
+      <div class="m-sec-title">⚠️ Weaknesses</div>
+      <ul class="m-list weaknesses">
+        ${(s.report.weaknesses || []).map(x => `<li>${x}</li>`).join('')}
+      </ul>
+    </div>
+    
+    <div class="m-section">
+      <div class="m-sec-title">🚀 Improvements</div>
+      <ul class="m-list improvements">
+        ${(s.report.improvements || []).map(x => `<li>${x}</li>`).join('')}
+      </ul>
+    </div>
+    ` : '<p style="color:rgba(255,255,255,.4)">No AI report available for this submission.</p>'}
+    
+    ${s.cvText ? `
+    <div class="m-section">
+      <div class="m-sec-title">📄 Extracted CV Text</div>
+      <div class="m-cv-text">${s.cvText}</div>
+    </div>
+    ` : ''}
+    
+    <div class="m-meta">
+      <div class="m-meta-item">📎 ${s.fileName || 'N/A'}</div>
+      <div class="m-meta-item">🕐 ${new Date(s.timestamp).toLocaleString()}</div>
+      <div class="m-meta-item">🔧 ${s.tool}</div>
+    </div>
+  `;
+  
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function deleteSubmission(id) {
+  if(!confirm('Delete this submission?')) return;
+  let subs = JSON.parse(localStorage.getItem('nx_tool_submissions') || '[]');
+  subs = subs.filter(s => s.id !== id);
+  localStorage.setItem('nx_tool_submissions', JSON.stringify(subs));
+  loadData();
+}
+
+function clearAllData() {
+  if(!confirm('CRITICAL: This will delete ALL users and submissions. Continue?')) return;
+  localStorage.removeItem('nx_users');
+  localStorage.removeItem('nx_cv_submissions');
+  localStorage.removeItem('nx_tool_submissions');
+  localStorage.removeItem('nx_session');
+  loadData();
+}
+
+/* ── ADMIN TABS ── */
+function switchAdminTab(tab) {
+  document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById('submissionsView').style.display = 'none';
+  document.getElementById('usersView').style.display = 'none';
+  document.getElementById('recruitersView').style.display = 'none';
+
+  if (tab === 'submissions') {
+    document.getElementById('tabBtnSubmissions').classList.add('active');
+    document.getElementById('submissionsView').style.display = 'block';
+  } else if (tab === 'users') {
+    document.getElementById('tabBtnUsers').classList.add('active');
+    document.getElementById('usersView').style.display = 'block';
+  } else if (tab === 'recruiters') {
+    document.getElementById('tabBtnRecruiters').classList.add('active');
+    document.getElementById('recruitersView').style.display = 'block';
+  }
+}
+
+/* ── RENDER USERS ── */
+let currentUsersList = [];
+function renderUsersTable(users, submissions) {
+  currentUsersList = users;
+  const tbody = document.getElementById('usersTableBody');
+  const empty = document.getElementById('emptyUsersState');
+  tbody.innerHTML = '';
+  
+  if(!users.length) {
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  
+  users.forEach(u => {
+    const userSubs = submissions.filter(s => s.userEmail === u.email);
+    
+    // Estimate completeness or fetch saved report
+    const savedReports = JSON.parse(localStorage.getItem('nx_diagnostic_reports') || '{}');
+    const userReport = savedReports[u.email];
+    let comp = 0;
+    if (userReport && userReport.completenessScore !== undefined) {
+      comp = userReport.completenessScore;
+    } else {
+      // Estimate
+      if (userSubs.some(s => s.tool === 'cv-builder')) comp += 20;
+      if (localStorage.getItem('nx_onboarding_data')) comp += 10;
+      if (userSubs.some(s => s.tool === 'cv-analyzer')) comp += 10;
+      if (userSubs.some(s => s.tool === 'gap-analysis')) comp += 10;
+      if (userSubs.some(s => s.tool === 'mock-interview')) comp += 15;
+      if (userSubs.some(s => s.tool === 'company-interview')) comp += 15;
+      if (userSubs.some(s => s.tool === 'skill-assessment')) comp += 10;
+      const supp = JSON.parse(localStorage.getItem('nx_supplementary_answers') || '{}')[u.email];
+      if (supp) comp += 10;
+      comp = Math.min(100, comp);
+    }
+    
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>
+        <div class="u-info">
+          <div class="u-avatar" style="background:linear-gradient(135deg, #10b981, #06b6d4)">${(u.name || '?').charAt(0).toUpperCase()}</div>
+          <div>
+            <span class="u-name">${u.name || 'Unknown'}</span>
+            <span class="u-email">${u.email}</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <span class="tool-badge ${u.plan === 'pro' ? 'tb-analyzer' : 'tb-builder'}" style="font-weight:700;">
+          ${(u.plan || 'free').toUpperCase()}
+        </span>
+      </td>
+      <td style="font-weight:600;">${u.tokensUsed || 0}</td>
+      <td style="width:200px;">
+        <div style="display:flex; justify-content:space-between; font-size:.75rem; font-weight:700; color:rgba(255,255,255,.6);">
+          <span>Completeness</span>
+          <span>${comp}%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" style="width: ${comp}%;"></div>
+        </div>
+      </td>
+      <td>
+        ${userReport ? `<span class="score-mini score-high" style="font-weight:700;"><span class="score-dot"></span>Generated</span>` : `<span class="score-mini score-low"><span class="score-dot"></span>No Report</span>`}
+      </td>
+      <td>
+        <div class="actions">
+          <button class="btn-v" onclick="viewUserDiagnostic('${u.email}')" ${!userReport ? 'disabled style="opacity:.4; cursor:not-allowed;"' : ''}>View Diagnostic</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
+function filterUsersTable() {
+  const query = document.getElementById('userSearchInput').value.toLowerCase();
+  const filtered = currentUsersList.filter(u => 
+    (u.name && u.name.toLowerCase().includes(query)) || 
+    (u.email && u.email.toLowerCase().includes(query))
+  );
+  
+  const tbody = document.getElementById('usersTableBody');
+  const empty = document.getElementById('emptyUsersState');
+  tbody.innerHTML = '';
+  
+  if(!filtered.length) {
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  
+  filtered.forEach(u => {
+    const userSubs = allSubmissions.filter(s => s.userEmail === u.email);
+    const savedReports = JSON.parse(localStorage.getItem('nx_diagnostic_reports') || '{}');
+    const userReport = savedReports[u.email];
+    let comp = userReport ? userReport.completenessScore : 0;
+    
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>
+        <div class="u-info">
+          <div class="u-avatar" style="background:linear-gradient(135deg, #10b981, #06b6d4)">${(u.name || '?').charAt(0).toUpperCase()}</div>
+          <div>
+            <span class="u-name">${u.name || 'Unknown'}</span>
+            <span class="u-email">${u.email}</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <span class="tool-badge ${u.plan === 'pro' ? 'tb-analyzer' : 'tb-builder'}">
+          ${(u.plan || 'free').toUpperCase()}
+        </span>
+      </td>
+      <td>${u.tokensUsed || 0}</td>
+      <td style="width:200px;">
+        <div style="display:flex; justify-content:space-between; font-size:.75rem; font-weight:700; color:rgba(255,255,255,.6);">
+          <span>Completeness</span>
+          <span>${comp}%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" style="width: ${comp}%;"></div>
+        </div>
+      </td>
+      <td>
+        ${userReport ? `<span class="score-mini score-high"><span class="score-dot"></span>Generated</span>` : `<span class="score-mini score-low"><span class="score-dot"></span>No Report</span>`}
+      </td>
+      <td>
+        <div class="actions">
+          <button class="btn-v" onclick="viewUserDiagnostic('${u.email}')" ${!userReport ? 'disabled style="opacity:.4; cursor:not-allowed;"' : ''}>View Diagnostic</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
+/* ── VIEW DIAGNOSTIC REPORT MODAL ── */
+function viewUserDiagnostic(email) {
+  const savedReports = JSON.parse(localStorage.getItem('nx_diagnostic_reports') || '{}');
+  const userReportObj = savedReports[email];
+  if(!userReportObj) {
+    alert("No diagnostic report generated for this user.");
+    return;
+  }
+
+  const report = userReportObj.report;
+  const content = document.getElementById('modalContent');
+  
+  content.innerHTML = `
+    <div class="m-header">
+      <div class="m-avatar" style="background:linear-gradient(135deg, #10b981, #06b6d4)">${(report.candidateProfile.name || '?').charAt(0).toUpperCase()}</div>
+      <div class="m-user">
+        <h2>${report.candidateProfile.name || 'Unknown User'}</h2>
+        <p>${email} · Diagnostic & Advisory Report · Completeness: ${report.completenessScore}%</p>
+      </div>
+    </div>
+    
+    <div style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.06); border-radius:20px; padding:24px; margin-bottom:28px;">
+      <h3 style="font-size:1.1rem; font-weight:900; color:#a78bfa; margin-bottom:12px;">Executive Advisory Summary</h3>
+      <p style="font-size:.85rem; line-height:1.6; color:rgba(255,255,255,.8); white-space:pre-wrap;">${report.executiveSummary}</p>
+    </div>
+
+    <div class="m-section">
+      <div class="m-sec-title">📊 Competency Scores</div>
+      <div class="scores-container" style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:10px;">
+        <div class="score-box" style="padding:12px;">
+          <div class="score-num" style="font-size:1.4rem; background:none; -webkit-text-fill-color:initial; color:#fff;">${report.professionalAssessment ? report.professionalAssessment.atsScore : 60}%</div>
+          <div class="score-lbl" style="font-size:.55rem;">ATS Score</div>
+        </div>
+        <div class="score-box" style="padding:12px;">
+          <div class="score-num" style="font-size:1.4rem; background:none; -webkit-text-fill-color:initial; color:#fff;">${report.professionalAssessment ? report.professionalAssessment.interviewScore : 60}%</div>
+          <div class="score-lbl" style="font-size:.55rem;">Interview Score</div>
+        </div>
+        <div class="score-box" style="padding:12px;">
+          <div class="score-num" style="font-size:1.4rem; background:none; -webkit-text-fill-color:initial; color:#fff;">${report.professionalAssessment ? report.professionalAssessment.skillAssessmentScore : 60}%</div>
+          <div class="score-lbl" style="font-size:.55rem;">Skill Score</div>
+        </div>
+        <div class="score-box" style="padding:12px;">
+          <div class="score-num" style="font-size:1.4rem; background:none; -webkit-text-fill-color:initial; color:#fff;">${report.professionalAssessment ? report.professionalAssessment.gapAnalysisScore : 60}%</div>
+          <div class="score-lbl" style="font-size:.55rem;">Credibility</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-section">
+      <div class="m-sec-title">🧠 Psycho-Behavioral & Social Metrics</div>
+      <div style="font-size:.82rem; color:rgba(255,255,255,.8); margin-bottom:12px; line-height: 1.6;">
+        <strong>Work Style:</strong> ${report.psychoBehavioral ? report.psychoBehavioral.workStyle : 'N/A'}<br>
+        <strong>Stress Tolerance:</strong> ${report.psychoBehavioral ? report.psychoBehavioral.stressManagement : 'N/A'}<br>
+        <strong>Decision Making:</strong> ${report.psychoBehavioral ? report.psychoBehavioral.decisionMaking : 'N/A'}
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div>
+          <div style="font-size:.7rem; font-weight:800; color:rgba(255,255,255,.4); margin-bottom:6px;">SOCIAL COMPETENCIES (1-10)</div>
+          <ul class="m-list improvements">
+            <li>Teamwork: ${report.socialCompetencies ? report.socialCompetencies.teamwork : 5}/10</li>
+            <li>Leadership: ${report.socialCompetencies ? report.socialCompetencies.leadership : 5}/10</li>
+            <li>Communication: ${report.socialCompetencies ? report.socialCompetencies.communication : 5}/10</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-size:.7rem; font-weight:800; color:rgba(255,255,255,.4); margin-bottom:6px;">PERSONAL DRIVERS</div>
+          <div class="tags-cloud" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+            ${(report.psychoBehavioral && report.psychoBehavioral.motivationDrivers || []).map(x => `<span style="background:rgba(167,139,250,.1); border:1px solid rgba(167,139,250,.25); color:#a78bfa; padding:3px 8px; border-radius:50px; font-size:.7rem;">${x}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-section">
+      <div class="m-sec-title">🎯 SWOT Analysis</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px;">
+        <div style="background:rgba(16,185,129,.03); border:1px solid rgba(16,185,129,.1); border-radius:10px; padding:12px;">
+          <strong style="color:#34d399; font-size:.75rem;">Strengths</strong>
+          <ul style="font-size:.75rem; padding-left:14px; margin-top:6px; color:rgba(255,255,255,.8); line-height: 1.4;">
+            ${(report.swotAnalysis && report.swotAnalysis.strengths || []).map(x => `<li>${x}</li>`).join('')}
+          </ul>
+        </div>
+        <div style="background:rgba(239,68,68,.03); border:1px solid rgba(239,68,68,.1); border-radius:10px; padding:12px;">
+          <strong style="color:#fb7185; font-size:.75rem;">Weaknesses</strong>
+          <ul style="font-size:.75rem; padding-left:14px; margin-top:6px; color:rgba(255,255,255,.8); line-height: 1.4;">
+            ${(report.swotAnalysis && report.swotAnalysis.weaknesses || []).map(x => `<li>${x}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-section">
+      <div class="m-sec-title">💡 Career Paths & Recommendations</div>
+      <div style="font-size:.8rem; color:rgba(255,255,255,.8); line-height: 1.5;">
+        <strong>Top Matching Roles:</strong> ${(report.recommendations && report.recommendations.matchingJobs || []).map(x => `${x.title} (${x.matchPct}%)`).join(', ')}<br>
+        <strong>Suggested Trainings:</strong> ${(report.recommendations && report.recommendations.recommendedTrainings || []).map(x => x.title).join(', ')}<br>
+        <strong>Suggested Certifications:</strong> ${(report.recommendations && report.recommendations.suggestedCertifications || []).join(', ')}
+      </div>
+    </div>
+
+    <div class="m-meta">
+      <div class="m-meta-item">🕐 Generated At: ${new Date(userReportObj.generatedAt).toLocaleString()}</div>
+      <div class="m-meta-item">👤 Candidate: ${report.candidateProfile.name}</div>
+    </div>
+  `;
+
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+let currentRecruitersList = [];
+function renderRecruitersTable(recruiters, jobs) {
+  currentRecruitersList = recruiters;
+  const tbody = document.getElementById('recruitersTableBody');
+  const empty = document.getElementById('emptyRecruitersState');
+  tbody.innerHTML = '';
+  
+  if(!recruiters.length) {
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  
+  recruiters.forEach(r => {
+    const activeCount = jobs.filter(j => j.company.toLowerCase() === r.company.toLowerCase()).length;
+    
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>
+        <div class="u-info">
+          <div class="u-avatar" style="background:linear-gradient(135deg, #8b5cf6, #ec4899)">🏢</div>
+          <div>
+            <span class="u-name">${escapeHtml(r.company || 'Unknown Company')}</span>
+            <span class="u-email">HR: ${escapeHtml(r.name || 'N/A')} (${escapeHtml(r.email)})</span>
+          </div>
+        </div>
+      </td>
+      <td>
+        <div>
+          <span style="font-weight:600; display:block;">${escapeHtml(r.sector || 'N/A')}</span>
+          <span style="font-size:.72rem; color:rgba(255,255,255,.35);">📍 ${escapeHtml(r.location || 'N/A')}</span>
+        </div>
+      </td>
+      <td style="font-weight:700;">${activeCount}</td>
+      <td>
+        <span class="tool-badge tb-analyzer" style="font-weight:800; background:rgba(16,185,129,.1); color:#34d399;">
+          ${typeof r.tokens === 'number' ? r.tokens : 200}⚡
+        </span>
+      </td>
+      <td style="font-weight:600;">${r.postedCount || 0}</td>
+      <td>
+        <div class="actions">
+          <button class="btn-v" onclick="addRecruiterTokens('${r.id}', 100)">+100 Tokens</button>
+          <button class="btn-v" onclick="addRecruiterTokens('${r.id}', 500)" style="background:rgba(167,139,250,.1); border-color:rgba(167,139,250,.2); color:#c4b5fd;">+500 Tokens</button>
+          <button class="btn-d" onclick="deleteRecruiter('${r.id}')">Delete</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
+function filterRecruitersTable() {
+  const query = document.getElementById('recruiterSearchInput').value.toLowerCase();
+  const recruiters = JSON.parse(localStorage.getItem('nx_recruiters') || '[]');
+  const jobs = JSON.parse(localStorage.getItem('nx_posted_jobs') || '[]');
+  
+  const filtered = recruiters.filter(r => 
+    (r.company && r.company.toLowerCase().includes(query)) || 
+    (r.name && r.name.toLowerCase().includes(query)) ||
+    (r.email && r.email.toLowerCase().includes(query))
+  );
+  
+  renderRecruitersTable(filtered, jobs);
+}
+
+function addRecruiterTokens(id, amount) {
+  const recruiters = JSON.parse(localStorage.getItem('nx_recruiters') || '[]');
+  const idx = recruiters.findIndex(r => r.id === id);
+  if (idx !== -1) {
+    const r = recruiters[idx];
+    r.tokens = (typeof r.tokens === 'number' ? r.tokens : 200) + amount;
+    r.maxTokens = Math.max(r.maxTokens || 200, r.tokens);
+    localStorage.setItem('nx_recruiters', JSON.stringify(recruiters));
+    
+    const sess = JSON.parse(localStorage.getItem('nx_recruiter_session') || '{}');
+    if (sess.id === id) {
+      Object.assign(sess, { tokens: r.tokens, maxTokens: r.maxTokens });
+      localStorage.setItem('nx_recruiter_session', JSON.stringify(sess));
+    }
+    
+    alert(`Added ${amount} tokens to ${r.company}. New balance: ${r.tokens} tokens.`);
+    loadData();
+  }
+}
+
+function deleteRecruiter(id) {
+  if(!confirm('Are you sure you want to delete this recruiter account?')) return;
+  let recruiters = JSON.parse(localStorage.getItem('nx_recruiters') || '[]');
+  const r = recruiters.find(rec => rec.id === id);
+  recruiters = recruiters.filter(rec => rec.id !== id);
+  localStorage.setItem('nx_recruiters', JSON.stringify(recruiters));
+  
+  const sess = JSON.parse(localStorage.getItem('nx_recruiter_session') || '{}');
+  if (sess.id === id) {
+    localStorage.removeItem('nx_recruiter_session');
+  }
+  
+  alert(`Recruiter account ${r ? r.company : ''} deleted.`);
+  loadData();
+}
+
+/* ── Particles ── */
+const cvs=document.getElementById('canvas'),ctx=cvs.getContext('2d');
+let W,H,pts=[];
+function resize(){W=cvs.width=innerWidth;H=cvs.height=innerHeight;}
+resize();window.addEventListener('resize',resize);
+for(let i=0;i<60;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.5+.5,a:Math.random()*.2+.05});
+(function draw(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(99,102,241,${p.a})`;ctx.fill();});
+  requestAnimationFrame(draw);
+})();
+
+loadData();
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

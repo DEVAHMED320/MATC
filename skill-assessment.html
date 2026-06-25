@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Take AI-generated skill assessment tests tailored to your industry. Get scored across technical competencies with detailed improvement suggestions.">
+  <meta name="keywords" content="skill assessment test, AI competency evaluation, technical skills test, professional skill quiz, career skills assessment">
+  <meta name="robots" content="index, follow">
+<title>NexaRise | AI Skill Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#04040f;--card:rgba(255,255,255,.035);--border:rgba(255,255,255,.07)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(99,102,241,.12),transparent 70%);top:-200px;left:-100px}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,rgba(6,182,212,.08),transparent 70%);bottom:-100px;right:-100px}
+nav{position:relative;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 36px;background:rgba(4,4,15,.8);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);flex-shrink:0}
+.nl{display:flex;align-items:center;gap:10px}
+.nlogo{font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#fff 30%,#67e8f9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nice{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#06b6d4,#6366f1);display:flex;align-items:center;justify-content:center;font-size:.75rem;box-shadow:0 4px 14px rgba(6,182,212,.5)}
+.ntool{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.35)}
+.nbtn{background:transparent;border:1px solid var(--border);color:rgba(255,255,255,.3);padding:6px 16px;border-radius:50px;font-size:.75rem;cursor:pointer;transition:.3s;font-family:'Inter',sans-serif}
+.nbtn:hover{border-color:rgba(6,182,212,.4);color:rgba(255,255,255,.7)}
+.layout{display:grid;grid-template-columns:1fr 380px;flex:1;overflow:hidden;position:relative;z-index:1}
+.main-area{overflow-y:auto;padding:32px 40px}
+.main-area::-webkit-scrollbar{width:4px}
+.main-area::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:4px}
+.sidebar{border-left:1px solid var(--border);background:rgba(0,0,0,.2);padding:24px;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+
+/* PROGRESS */
+.phase-bar{display:flex;gap:4px;margin-bottom:28px}
+.pb{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.pb.done{background:linear-gradient(90deg,#6366f1,#06b6d4)}
+.pb.active{background:rgba(99,102,241,.3)}
+.pb.active::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#6366f1,#06b6d4);animation:shimProg 1.5s infinite}
+@keyframes shimProg{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+.phase-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.25);margin-bottom:6px}
+.phase-title{font-size:1.4rem;font-weight:800;letter-spacing:-.5px;margin-bottom:16px}
+.phase-title span{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.p1 span{background:linear-gradient(135deg,#6366f1,#a78bfa)}
+.p2 span{background:linear-gradient(135deg,#06b6d4,#67e8f9)}
+.p3 span{background:linear-gradient(135deg,#f59e0b,#fbbf24)}
+.p4 span{background:linear-gradient(135deg,#ef4444,#fb7185)}
+.p5 span{background:linear-gradient(135deg,#10b981,#34d399)}
+
+/* PHASE SECTIONS */
+.phase{display:none;animation:fadeIn .4s}
+.phase.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* FORM */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.full{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.3)}
+.fw input,.fw textarea,.fw select{width:100%;padding:10px 14px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;color:#fff;font-family:'Inter',sans-serif;font-size:.84rem;outline:none;transition:.3s;resize:none}
+.fw input:focus,.fw textarea:focus,.fw select:focus{border-color:rgba(99,102,241,.45);background:rgba(99,102,241,.06)}
+.fw select option{background:#1a1a2e;color:#fff}
+.fw input::placeholder,.fw textarea::placeholder{color:rgba(255,255,255,.18)}
+.stags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.stag{display:inline-flex;align-items:center;gap:4px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);border-radius:50px;padding:3px 10px;font-size:.72rem;color:#a78bfa}
+.stag button{background:none;border:none;color:rgba(167,139,250,.4);cursor:pointer;font-size:.8rem}
+
+/* BUTTONS */
+.btn-main{width:100%;padding:14px;border:none;border-radius:12px;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:800;cursor:pointer;color:#fff;transition:.35s;margin-top:16px}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-main:disabled{opacity:.5;cursor:default;transform:none}
+.btn-p1{background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 6px 24px rgba(99,102,241,.35)}
+.btn-p2{background:linear-gradient(135deg,#06b6d4,#0ea5e9);box-shadow:0 6px 24px rgba(6,182,212,.35)}
+.btn-p3{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 6px 24px rgba(245,158,11,.35)}
+.btn-p4{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 6px 24px rgba(239,68,68,.35)}
+.btn-p5{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 6px 24px rgba(16,185,129,.35)}
+
+/* TIMER */
+.timer-bar{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:12px 16px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px}
+.timer-ring{width:44px;height:44px;position:relative;flex-shrink:0}
+.timer-ring svg{transform:rotate(-90deg)}
+.timer-val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900}
+.timer-info{flex:1}
+.timer-info .tq{font-size:.82rem;font-weight:700}
+.timer-info .tt{font-size:.68rem;color:rgba(255,255,255,.35)}
+.timer-warn{color:#f59e0b!important}
+.timer-danger{color:#ef4444!important;animation:pulse .5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* QCM */
+.qcm-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:16px}
+.qcm-q{font-size:1rem;font-weight:700;line-height:1.6;margin-bottom:18px;color:rgba(255,255,255,.9)}
+.qcm-q .q-num{font-size:.7rem;font-weight:800;color:#06b6d4;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:8px}
+.qcm-opts{display:flex;flex-direction:column;gap:8px}
+.qcm-opt{padding:14px 18px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;cursor:pointer;font-size:.85rem;transition:.3s;position:relative;padding-left:44px}
+.qcm-opt::before{content:attr(data-letter);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:rgba(255,255,255,.4)}
+.qcm-opt:hover{background:rgba(6,182,212,.06);border-color:rgba(6,182,212,.3)}
+.qcm-opt.selected{background:rgba(6,182,212,.1);border-color:rgba(6,182,212,.5);color:#fff}
+.qcm-opt.correct{background:rgba(16,185,129,.12)!important;border-color:#10b981!important;color:#34d399!important}
+.qcm-opt.wrong{background:rgba(239,68,68,.1)!important;border-color:#ef4444!important;color:#f87171!important}
+.qcm-opt.disabled{pointer-events:none;opacity:.6}
+.diff-badge{display:inline-block;font-size:.62rem;font-weight:800;padding:3px 10px;border-radius:50px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+.diff-easy{background:rgba(16,185,129,.1);color:#34d399;border:1px solid rgba(16,185,129,.2)}
+.diff-medium{background:rgba(245,158,11,.1);color:#fbbf24;border:1px solid rgba(245,158,11,.2)}
+.diff-hard{background:rgba(239,68,68,.1);color:#fb7185;border:1px solid rgba(239,68,68,.2)}
+.diff-expert{background:rgba(139,92,246,.1);color:#c4b5fd;border:1px solid rgba(139,92,246,.2)}
+
+/* WRITTEN */
+.written-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:16px}
+.written-q{font-size:.95rem;font-weight:700;line-height:1.6;margin-bottom:14px}
+.written-card textarea{width:100%;min-height:120px;padding:14px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;outline:none;resize:vertical;transition:.3s}
+.written-card textarea:focus{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.04)}
+.char-min{font-size:.65rem;color:rgba(255,255,255,.25);margin-top:4px}
+.char-min.ok{color:#34d399}
+
+/* SITUATION */
+.sit-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:16px}
+.sit-scenario{font-size:.88rem;color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:14px;padding:14px;background:rgba(239,68,68,.04);border:1px solid rgba(239,68,68,.12);border-radius:10px}
+.sit-card textarea{width:100%;min-height:140px;padding:14px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;outline:none;resize:vertical}
+
+/* SIDEBAR STATS */
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+.stat-box h5{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.3);margin-bottom:10px}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:.8rem}
+.stat-row .sl{color:rgba(255,255,255,.5)}
+.stat-row .sv{font-weight:800}
+.stat-row .sv.green{color:#34d399}
+.stat-row .sv.cyan{color:#67e8f9}
+.stat-row .sv.amber{color:#fbbf24}
+.stat-row .sv.red{color:#fb7185}
+
+/* REPORT */
+.rep-score-big{text-align:center;padding:28px;background:var(--card);border:1px solid var(--border);border-radius:20px;margin-bottom:20px}
+.rep-score-big .val{font-size:3.5rem;font-weight:900;line-height:1}
+.rep-score-big .lbl{font-size:.7rem;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:2px;margin-top:4px}
+.rep-score-big .level{font-size:1rem;font-weight:800;margin-top:8px;padding:6px 20px;border-radius:50px;display:inline-block}
+.rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.rep-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.rep-card h5{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+.rep-card .sc{font-size:1.8rem;font-weight:900;margin-bottom:2px}
+.rep-card .pct{font-size:.75rem;color:rgba(255,255,255,.4)}
+.job-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;transition:.3s}
+.job-card:hover{border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.04)}
+.job-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.job-title{font-size:.9rem;font-weight:700}
+.job-match{font-size:.75rem;font-weight:800;color:#34d399;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);padding:3px 10px;border-radius:50px}
+.job-desc{font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.5}
+.career-step{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.career-step:last-child{border:none}
+.cs-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.cs-info h6{font-size:.85rem;font-weight:700;margin-bottom:2px}
+.cs-info p{font-size:.75rem;color:rgba(255,255,255,.4);line-height:1.5}
+.loader{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.15);border-top-color:#06b6d4;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<canvas id="cvs"></canvas>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+<nav>
+  <div class="nl">
+    <div class="nice">🧪</div>
+    <span class="nlogo">NexaRise</span>
+    <span style="color:rgba(255,255,255,.12);margin:0 6px">|</span>
+    <span class="ntool">AI Skill Assessment</span>
+  </div>
+  <button class="nbtn" id="backBtn" onclick="NxCareer.backToDashboard()">&#8592; My Tools</button>
+</nav>
+<div class="layout">
+<div class="main-area" id="mainArea">
+  <div class="phase-bar"><div class="pb active" id="pb0"></div><div class="pb" id="pb1"></div><div class="pb" id="pb2"></div><div class="pb" id="pb3"></div><div class="pb" id="pb4"></div></div>
+
+  <!-- PHASE 1: INTRO -->
+  <div class="phase active" id="phase0">
+    <div class="phase-label">Phase 1 of 5</div>
+    <h2 class="phase-title p1"><span>Introduce</span> Yourself</h2>
+    <p style="font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:20px;line-height:1.6">Tell us about yourself. This data is used to generate personalized tests. Be honest — we'll compare your claims with your test results.</p>
+    <div class="fg">
+      <div class="f"><label>Full Name</label><div class="fw"><input id="i_name" placeholder="Ahmed Ben Ali"></div></div>
+      <div class="f"><label>Age</label><div class="fw"><input id="i_age" type="number" placeholder="28"></div></div>
+      <div class="f"><label>Current Role</label><div class="fw"><input id="i_role" placeholder="Software Engineer"></div></div>
+      <div class="f"><label>Target Domain</label><div class="fw"><select id="i_domain"><option value="">Select domain...</option><option>IT / Software Development</option><option>QHSE / Safety</option><option>Marketing / Digital</option><option>Finance / Accounting</option><option>Engineering / Industrial</option><option>Human Resources</option><option>Project Management</option><option>Data Science / AI</option><option>Design / UX</option><option>Sales / Business Dev</option><option>Healthcare</option><option>Education</option><option>Other</option></select></div></div>
+      <div class="f"><label>Experience Level</label><div class="fw"><select id="i_level"><option value="">Select...</option><option>Junior (0-2 years)</option><option>Mid (2-5 years)</option><option>Senior (5-10 years)</option><option>Expert (10+ years)</option></select></div></div>
+      <div class="f"><label>Years of Experience</label><div class="fw"><input id="i_years" type="number" placeholder="5"></div></div>
+      <div class="f full"><label>Key Skills (press Enter to add)</label><div class="fw"><input id="i_skill_inp" placeholder="e.g. JavaScript, Risk Assessment..."></div><div class="stags" id="skillTags"></div></div>
+      <div class="f"><label>Highest Education</label><div class="fw"><select id="i_edu"><option value="">Select...</option><option>Self-taught</option><option>Bac</option><option>License / Bachelor</option><option>Master</option><option>Doctorate / PhD</option></select></div></div>
+      <div class="f"><label>Languages</label><div class="fw"><input id="i_langs" placeholder="Arabic, English, French..."></div></div>
+      <div class="f full"><label>Certifications</label><div class="fw"><input id="i_certs" placeholder="AWS, PMP, ISO Lead Auditor..."></div></div>
+      <div class="f full"><label>Career Goal</label><div class="fw"><textarea id="i_goal" rows="3" placeholder="Where do you want to be in 3-5 years?"></textarea></div></div>
+    </div>
+    <button class="btn-main btn-p1" onclick="startTests()">🚀 Start Assessment</button>
+  </div>
+
+  <!-- PHASE 2: QCM -->
+  <div class="phase" id="phase1">
+    <div class="phase-label">Phase 2 of 5</div>
+    <h2 class="phase-title p2"><span>QCM</span> Test</h2>
+    <div class="timer-bar" id="qcmTimer"><div class="timer-ring"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="3"/><circle id="timerCircle1" cx="22" cy="22" r="18" fill="none" stroke="#06b6d4" stroke-width="3" stroke-dasharray="113" stroke-dashoffset="0" stroke-linecap="round" style="transition:.3s;transform:rotate(-90deg);transform-origin:center"/></svg><div class="timer-val" id="timerVal1">30</div></div><div class="timer-info"><div class="tq" id="timerQ1">Question 1/15</div><div class="tt">⏱ Time remaining per question</div></div></div>
+    <div id="qcmArea"></div>
+  </div>
+
+  <!-- PHASE 3: WRITTEN -->
+  <div class="phase" id="phase2">
+    <div class="phase-label">Phase 3 of 5</div>
+    <h2 class="phase-title p3"><span>Written</span> Test</h2>
+    <div class="timer-bar" id="writTimer"><div class="timer-ring"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="3"/><circle id="timerCircle2" cx="22" cy="22" r="18" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="113" stroke-dashoffset="0" stroke-linecap="round" style="transition:.3s;transform:rotate(-90deg);transform-origin:center"/></svg><div class="timer-val" id="timerVal2">180</div></div><div class="timer-info"><div class="tq" id="timerQ2">Question 1/5</div><div class="tt">⏱ 3 minutes per question</div></div></div>
+    <div id="writArea"></div>
+  </div>
+
+  <!-- PHASE 4: SITUATIONS -->
+  <div class="phase" id="phase3">
+    <div class="phase-label">Phase 4 of 5</div>
+    <h2 class="phase-title p4"><span>Professional</span> Situations</h2>
+    <div class="timer-bar" id="sitTimer"><div class="timer-ring"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="3"/><circle id="timerCircle3" cx="22" cy="22" r="18" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="113" stroke-dashoffset="0" stroke-linecap="round" style="transition:.3s;transform:rotate(-90deg);transform-origin:center"/></svg><div class="timer-val" id="timerVal3">300</div></div><div class="timer-info"><div class="tq" id="timerQ3">Scenario 1/3</div><div class="tt">⏱ 5 minutes per scenario</div></div></div>
+    <div id="sitArea"></div>
+  </div>
+
+  <!-- PHASE 5: REPORT -->
+  <div class="phase" id="phase4">
+    <div class="phase-label">Assessment Complete</div>
+    <h2 class="phase-title p5">Your <span>Results</span></h2>
+    <div id="reportArea"></div>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="stat-box"><h5>👤 Candidate</h5><div id="sbName" class="stat-row"><span class="sl">Name</span><span class="sv">—</span></div><div id="sbDomain" class="stat-row"><span class="sl">Domain</span><span class="sv">—</span></div><div id="sbLevel" class="stat-row"><span class="sl">Level</span><span class="sv">—</span></div></div>
+  <div class="stat-box"><h5>📊 Live Scores</h5><div class="stat-row"><span class="sl">QCM</span><span class="sv cyan" id="sbQcm">—</span></div><div class="stat-row"><span class="sl">Written</span><span class="sv amber" id="sbWrit">—</span></div><div class="stat-row"><span class="sl">Situations</span><span class="sv red" id="sbSit">—</span></div><div class="stat-row" style="border-top:1px solid rgba(255,255,255,.06);margin-top:6px;padding-top:10px"><span class="sl"><strong>Overall</strong></span><span class="sv green" id="sbTotal" style="font-size:1.1rem">—</span></div></div>
+  <div class="stat-box"><h5>⏱ Phase</h5><div class="stat-row"><span class="sl">Current</span><span class="sv" id="sbPhase">1 / 5</span></div><div class="stat-row"><span class="sl">Status</span><span class="sv green" id="sbStatus">Intro</span></div></div>
+</div>
+</div>
+<script>
+const NxCareer = {
+  saveModule(id, data) {
+    const career = JSON.parse(localStorage.getItem('nx_career_data') || '{}');
+    career['module' + id] = { ...data, savedAt: new Date().toISOString() };
+    if (!career.completedModules) career.completedModules = [];
+    if (!career.completedModules.includes(id)) career.completedModules.push(id);
+    localStorage.setItem('nx_career_data', JSON.stringify(career));
+  },
+  getAll() { return JSON.parse(localStorage.getItem('nx_career_data') || '{}'); },
+  isComplete(id) { return (this.getAll().completedModules || []).includes(id); },
+  getModule(id) { return this.getAll()['module' + id] || null; },
+  backToDashboard() {
+    const fromDash = localStorage.getItem('nx_from_dashboard') === 'true';
+    const s = JSON.parse(localStorage.getItem('nx_session') || 'null');
+    const isPro = s?.plan === 'pro' || s?.plan === 'enterprise';
+    if (fromDash || isPro) {
+      localStorage.removeItem('nx_from_dashboard');
+      window.location.href = 'pro-dashboard.html';
+    } else {
+      window.location.href = 'tools.html';
+    }
+  }
+};
+
+const GEMINI_API_KEY = 'AIzaSyC-iEceNhSZ-h1O_4KRDJvai-43dePmP7Y';
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+
+let profile={},skills=[],qcmData=[],qcmAnswers=[],qcmIdx=0,qcmScore=0;
+let writData=[],writAnswers=[],writIdx=0,writScores=[];
+let sitData=[],sitAnswers=[],sitIdx=0,sitScores=[];
+let timer=null,timeLeft=0;
+
+// SKILL TAGS
+document.getElementById('i_skill_inp').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){e.preventDefault();const v=e.target.value.trim();if(v&&!skills.includes(v)){skills.push(v);renderTags();}e.target.value='';}
+});
+function renderTags(){document.getElementById('skillTags').innerHTML=skills.map((s,i)=>`<span class="stag">${s}<button onclick="skills.splice(${i},1);renderTags()">×</button></span>`).join('');}
+
+window.onload = () => {
+  let baseCV = null, profileData = null, onboardingData = null;
+  try { baseCV = JSON.parse(localStorage.getItem('nexaCV') || 'null'); } catch(e){}
+  try { profileData = JSON.parse(localStorage.getItem('nx_profile_data') || 'null'); } catch(e){}
+  try { onboardingData = JSON.parse(localStorage.getItem('nx_onboarding_data') || 'null'); } catch(e){}
+
+  // Pre-fill values
+  if (baseCV) {
+    if (baseCV.fn && baseCV.ln) document.getElementById('i_name').value = baseCV.fn + ' ' + baseCV.ln;
+    if (baseCV.jt) document.getElementById('i_role').value = baseCV.jt;
+    if (baseCV.skills && baseCV.skills.length) {
+      skills = [...baseCV.skills];
+      renderTags();
+    }
+    if (baseCV.langs) document.getElementById('i_langs').value = baseCV.langs;
+    if (baseCV.certs) document.getElementById('i_certs').value = baseCV.certs;
+  }
+  if (profileData) {
+    if (profileData.fullName) document.getElementById('i_name').value = profileData.fullName;
+    if (profileData.jobTitle) document.getElementById('i_role').value = profileData.jobTitle;
+    if (profileData.experience) document.getElementById('i_years').value = profileData.experience;
+    if (profileData.education) {
+      const eduVal = profileData.education.toLowerCase();
+      if (eduVal.includes('phd') || eduVal.includes('doctor')) document.getElementById('i_edu').value = 'Doctorate / PhD';
+      else if (eduVal.includes('master')) document.getElementById('i_edu').value = 'Master';
+      else if (eduVal.includes('bach') || eduVal.includes('licence') || eduVal.includes('license')) document.getElementById('i_edu').value = 'License / Bachelor';
+      else if (eduVal.includes('bac')) document.getElementById('i_edu').value = 'Bac';
+      else if (eduVal.includes('self')) document.getElementById('i_edu').value = 'Self-taught';
+    }
+    if (profileData.skills) {
+      const list = profileData.skills.split(',').map(s=>s.trim()).filter(Boolean);
+      list.forEach(s => {
+        if (!skills.includes(s)) skills.push(s);
+      });
+      renderTags();
+    }
+  }
+  if (onboardingData) {
+    if (onboardingData.fullName) document.getElementById('i_name').value = onboardingData.fullName;
+    if (onboardingData.targetRole) document.getElementById('i_role').value = onboardingData.targetRole;
+    if (onboardingData.experienceLevel) {
+      const lvl = onboardingData.experienceLevel.toLowerCase();
+      if (lvl.includes('junior')) document.getElementById('i_level').value = 'Junior (0-2 years)';
+      else if (lvl.includes('mid') || lvl.includes('inter')) document.getElementById('i_level').value = 'Mid (2-5 years)';
+      else if (lvl.includes('senior')) document.getElementById('i_level').value = 'Senior (5-10 years)';
+      else if (lvl.includes('expert') || lvl.includes('lead')) document.getElementById('i_level').value = 'Expert (10+ years)';
+    }
+    if (onboardingData.industry) {
+      const ind = onboardingData.industry.toLowerCase();
+      if (ind.includes('software') || ind.includes('it') || ind.includes('tech') || ind.includes('web') || ind.includes('computer')) document.getElementById('i_domain').value = 'IT / Software Development';
+      else if (ind.includes('safety') || ind.includes('qhse') || ind.includes('environment')) document.getElementById('i_domain').value = 'QHSE / Safety';
+      else if (ind.includes('marketing') || ind.includes('digital') || ind.includes('pub')) document.getElementById('i_domain').value = 'Marketing / Digital';
+      else if (ind.includes('finance') || ind.includes('bank') || ind.includes('account')) document.getElementById('i_domain').value = 'Finance / Accounting';
+      else if (ind.includes('engineer') || ind.includes('industr') || ind.includes('manufactur')) document.getElementById('i_domain').value = 'Engineering / Industrial';
+      else if (ind.includes('hr') || ind.includes('human')) document.getElementById('i_domain').value = 'Human Resources';
+      else if (ind.includes('proj')) document.getElementById('i_domain').value = 'Project Management';
+      else if (ind.includes('data') || ind.includes('ai') || ind.includes('intell')) document.getElementById('i_domain').value = 'Data Science / AI';
+      else if (ind.includes('design') || ind.includes('ux') || ind.includes('ui') || ind.includes('creative')) document.getElementById('i_domain').value = 'Design / UX';
+      else if (ind.includes('sale') || ind.includes('biz') || ind.includes('business')) document.getElementById('i_domain').value = 'Sales / Business Dev';
+      else if (ind.includes('health') || ind.includes('medic') || ind.includes('care')) document.getElementById('i_domain').value = 'Healthcare';
+      else if (ind.includes('educ') || ind.includes('teach') || ind.includes('school')) document.getElementById('i_domain').value = 'Education';
+      else document.getElementById('i_domain').value = 'Other';
+    }
+  }
+
+  // Dynamic back button label
+  const backBtn = document.getElementById('backBtn');
+  const fromDash = localStorage.getItem('nx_from_dashboard') === 'true';
+  const s = JSON.parse(localStorage.getItem('nx_session') || 'null');
+  if (fromDash || s?.plan === 'pro' || s?.plan === 'enterprise') {
+    if (backBtn) backBtn.innerHTML = '&#8592; Dashboard';
+  }
+};
+
+async function fetchAI(msgs, jsonMode=false, operationType=null){
+  // ── TOKEN CHECK ──
+  if (operationType && typeof NexaTokens !== 'undefined') {
+    if (!NexaTokens.check(operationType)) {
+      throw new Error('TOKEN_LIMIT');
+    }
+  }
+
+  let prompt = "";
+  msgs.forEach(m => {
+    const role = m.role === 'system' ? 'SYSTEM' : m.role === 'user' ? 'USER' : 'AI';
+    prompt += `[${role}]: ${m.content}\n\n`;
+  });
+  if (jsonMode) {
+    prompt += "\nResponse must be valid JSON.";
+  }
+
+  try {
+    const payload = {
+      contents: [{ parts: [{ text: prompt }] }]
+    };
+    if (jsonMode) {
+      payload.generationConfig = { responseMimeType: "application/json" };
+    }
+    const res = await fetch(GEMINI_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.error) {
+      throw new Error(`API Error ${data.error.code}: ${data.error.message}`);
+    }
+    if (!data.candidates || !data.candidates[0]) {
+      throw new Error("No candidates returned from Gemini API.");
+    }
+    const text = data.candidates[0].content.parts[0].text;
+    // ── CONSUME TOKEN ON SUCCESS ──
+    if (operationType && typeof NexaTokens !== 'undefined') {
+      NexaTokens.consume(operationType);
+    }
+    return text;
+  } catch (geminiError) {
+    if (geminiError.message === 'TOKEN_LIMIT') throw geminiError;
+    console.warn("Gemini API call failed, falling back to DeepSeek: ", geminiError);
+
+    try {
+      const deepseekMsgs = msgs.map(m => {
+        let role = m.role;
+        if (role === 'model' || role === 'ai' || role === 'assistant') role = 'assistant';
+        if (role === 'system') role = 'system';
+        if (role === 'user') role = 'user';
+        return { role: role, content: m.content };
+      });
+      if (jsonMode && deepseekMsgs.length > 0 && deepseekMsgs[0].role === 'system') {
+        deepseekMsgs[0].content += "\nResponse must be valid JSON.";
+      }
+      const res = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json', 
+          'Authorization': 'Bearer sk-f848439efe7943c0801343d0e9de4def' 
+        },
+        body: JSON.stringify({ 
+          model: 'deepseek-chat', 
+          messages: deepseekMsgs, 
+          temperature: jsonMode ? 0.2 : 0.7, 
+          max_tokens: 1500 
+        })
+      });
+      if (!res.ok) {
+        throw new Error(`DeepSeek HTTP Error ${res.status}`);
+      }
+      const data = await res.json();
+      if (data.error) {
+        throw new Error(`DeepSeek API Error: ${data.error.message}`);
+      }
+      const text = data.choices[0].message.content;
+      if (operationType && typeof NexaTokens !== 'undefined') {
+        NexaTokens.consume(operationType);
+      }
+      return text;
+    } catch (deepseekError) {
+      console.error("DeepSeek API call also failed: ", deepseekError);
+      alert(`AI Error:\n- Gemini: ${geminiError.message}\n- DeepSeek: ${deepseekError.message}`);
+      return null;
+    }
+  }
+}
+
+function setPhase(n){
+  document.querySelectorAll('.phase').forEach((p,i)=>{p.classList.toggle('active',i===n);});
+  document.querySelectorAll('.pb').forEach((p,i)=>{p.className='pb'+(i<n?' done':i===n?' active':'');});
+  document.getElementById('sbPhase').textContent=(n+1)+' / 5';
+  const labels=['Intro','QCM Test','Written Test','Situations','Report'];
+  document.getElementById('sbStatus').textContent=labels[n];
+}
+
+function startTimer(seconds,circleId,valId,onEnd){
+  clearInterval(timer);timeLeft=seconds;const circ=document.getElementById(circleId);const val=document.getElementById(valId);const total=seconds;const circumference=113;
+  timer=setInterval(()=>{timeLeft--;val.textContent=timeLeft;const pct=(total-timeLeft)/total;circ.setAttribute('stroke-dashoffset',circumference*pct);
+    if(timeLeft<=10)val.classList.add('timer-danger');else if(timeLeft<=20)val.classList.add('timer-warn');else{val.classList.remove('timer-warn','timer-danger');}
+    if(timeLeft<=0){clearInterval(timer);onEnd();}
+  },1000);
+}
+
+// PHASE 1: START
+async function startTests(){
+  if (typeof NexaTokens !== 'undefined') {
+    if (!NexaTokens.check('skill_assessment')) {
+      return;
+    }
+    // Token will be consumed by the first fetchAI call in generateQCM
+  }
+
+  const name=document.getElementById('i_name').value.trim();const domain=document.getElementById('i_domain').value;const level=document.getElementById('i_level').value;
+  if(!name||!domain||!level)return alert('Please fill name, domain, and experience level.');
+  profile={name,age:document.getElementById('i_age').value,role:document.getElementById('i_role').value,domain,level,years:document.getElementById('i_years').value,skills:[...skills],edu:document.getElementById('i_edu').value,langs:document.getElementById('i_langs').value,certs:document.getElementById('i_certs').value,goal:document.getElementById('i_goal').value};
+  document.getElementById('sbName').innerHTML=`<span class="sl">Name</span><span class="sv">${name}</span>`;
+  document.getElementById('sbDomain').innerHTML=`<span class="sl">Domain</span><span class="sv">${domain}</span>`;
+  document.getElementById('sbLevel').innerHTML=`<span class="sl">Level</span><span class="sv">${level}</span>`;
+  setPhase(1);generateQCM();
+}
+
+// PHASE 2: QCM
+async function generateQCM(){
+  document.getElementById('qcmArea').innerHTML='<div style="text-align:center;padding:40px"><span class="loader"></span><p style="margin-top:12px;font-size:.82rem;color:rgba(255,255,255,.4)">Generating QCM based on your profile...</p></div>';
+  const prompt=[{role:'system',content:`Generate 15 QCM questions for skill assessment. Domain: ${profile.domain}. Level: ${profile.level}. Skills: ${profile.skills.join(', ')}.
+Return ONLY valid JSON (no markdown formatting blocks, just the pure JSON text): {"questions":[{"q":"question text","options":["A","B","C","D"],"correct":0,"difficulty":"easy|medium|hard|expert","points":1}]}
+- Questions 1-4: easy (1 pt each)
+- Questions 5-8: medium (2 pts each)
+- Questions 9-12: hard (3 pts each)  
+- Questions 13-15: expert (5 pts each)
+Make questions domain-specific and progressively harder. Total should be ~39 pts max.`}];
+  const r=await fetchAI(prompt,true,'skill_assessment');
+  if(!r){alert('Error generating test.');return;}
+  try{qcmData=JSON.parse(r.replace(/```json/g,'').replace(/```/g,'').trim()).questions;qcmIdx=0;qcmScore=0;showQCM();}catch(e){console.error(e);alert('Parse error. Retrying...');generateQCM();}
+}
+
+function showQCM(){
+  if(qcmIdx>=qcmData.length){finishQCM();return;}
+  const q=qcmData[qcmIdx];const letters=['A','B','C','D'];
+  const diffClass=q.difficulty==='easy'?'diff-easy':q.difficulty==='medium'?'diff-medium':q.difficulty==='hard'?'diff-hard':'diff-expert';
+  document.getElementById('timerQ1').textContent=`Question ${qcmIdx+1}/${qcmData.length}`;
+  document.getElementById('qcmArea').innerHTML=`<div class="qcm-card"><span class="diff-badge ${diffClass}">${q.difficulty} · ${q.points}pt${q.points>1?'s':''}</span><div class="qcm-q"><span class="q-num">Question ${qcmIdx+1}</span>${q.q}</div><div class="qcm-opts">${q.options.map((o,i)=>`<div class="qcm-opt" data-letter="${letters[i]}" onclick="answerQCM(${i})">${o}</div>`).join('')}</div></div>`;
+  startTimer(30,'timerCircle1','timerVal1',()=>answerQCM(-1));
+}
+
+function answerQCM(idx){
+  clearInterval(timer);const q=qcmData[qcmIdx];const opts=document.querySelectorAll('.qcm-opt');
+  opts.forEach((o,i)=>{o.classList.add('disabled');if(i===q.correct)o.classList.add('correct');if(i===idx&&i!==q.correct)o.classList.add('wrong');});
+  if(idx===q.correct)qcmScore+=q.points;
+  qcmAnswers.push({q:q.q,picked:idx,correct:q.correct,points:idx===q.correct?q.points:0});
+  document.getElementById('sbQcm').textContent=qcmScore+' pts';
+  qcmIdx++;setTimeout(showQCM,1200);
+}
+
+function finishQCM(){setPhase(2);generateWritten();}
+
+// PHASE 3: WRITTEN
+async function generateWritten(){
+  document.getElementById('writArea').innerHTML='<div style="text-align:center;padding:40px"><span class="loader"></span><p style="margin-top:12px;font-size:.82rem;color:rgba(255,255,255,.4)">Generating written questions...</p></div>';
+  const prompt=[{role:'system',content:`Generate 5 open-ended written test questions for: Domain: ${profile.domain}, Level: ${profile.level}, Skills: ${profile.skills.join(', ')}.
+Return ONLY valid JSON (no markdown formatting blocks, just the pure JSON text): {"questions":["question 1","question 2","question 3","question 4","question 5"]}
+Types: 1) Technical explanation, 2) Problem-solving, 3) Best practices, 4) Critical thinking comparison, 5) Innovation suggestion. Make them domain-specific.`}];
+  const r=await fetchAI(prompt,true,'chat_message');
+  if(!r)return;
+  try{writData=JSON.parse(r.replace(/```json/g,'').replace(/```/g,'').trim()).questions;writIdx=0;writAnswers=[];showWritten();}catch(e){generateWritten();}
+}
+
+function showWritten(){
+  if(writIdx>=writData.length){finishWritten();return;}
+  document.getElementById('timerQ2').textContent=`Question ${writIdx+1}/${writData.length}`;
+  document.getElementById('writArea').innerHTML=`<div class="written-card"><div class="written-q"><span class="q-num" style="color:#f59e0b">Question ${writIdx+1}/${writData.length}</span>${writData[writIdx]}</div><textarea id="writAns" placeholder="Write your answer here... (minimum 50 characters)" oninput="checkCharMin(this)"></textarea><div class="char-min" id="charMin">0 / 50 minimum characters</div></div><button class="btn-main btn-p3" onclick="submitWritten()">Submit Answer →</button>`;
+  startTimer(180,'timerCircle2','timerVal2',()=>submitWritten());
+}
+
+function checkCharMin(el){const c=el.value.length;const m=document.getElementById('charMin');m.textContent=c+' / 50 minimum characters';m.className='char-min'+(c>=50?' ok':'');}
+
+function submitWritten(){
+  clearInterval(timer);const ans=(document.getElementById('writAns')||{}).value||'(no answer - time expired)';
+  writAnswers.push({q:writData[writIdx],a:ans});writIdx++;showWritten();
+}
+
+async function finishWritten(){setPhase(3);generateSituations();}
+
+// PHASE 4: SITUATIONS
+async function generateSituations(){
+  document.getElementById('sitArea').innerHTML='<div style="text-align:center;padding:40px"><span class="loader"></span><p style="margin-top:12px;font-size:.82rem;color:rgba(255,255,255,.4)">Creating professional scenarios...</p></div>';
+  const prompt=[{role:'system',content:`Generate 3 professional situation scenarios for: Domain: ${profile.domain}, Level: ${profile.level}.
+Return ONLY valid JSON (no markdown formatting blocks, just the pure JSON text): {"scenarios":[{"title":"short title","scenario":"detailed realistic situation 3-4 sentences","question":"what would you do and why?"}]}
+Types: 1) Crisis/emergency scenario, 2) Team conflict or management challenge, 3) Resource constraint or ethical dilemma. Make them realistic and domain-specific.`}];
+  const r=await fetchAI(prompt,true,'chat_message');
+  if(!r)return;
+  try{sitData=JSON.parse(r.replace(/```json/g,'').replace(/```/g,'').trim()).scenarios;sitIdx=0;sitAnswers=[];showSituation();}catch(e){generateSituations();}
+}
+
+function showSituation(){
+  if(sitIdx>=sitData.length){finishSituations();return;}
+  const s=sitData[sitIdx];
+  document.getElementById('timerQ3').textContent=`Scenario ${sitIdx+1}/${sitData.length}`;
+  document.getElementById('sitArea').innerHTML=`<div class="sit-card"><span class="diff-badge diff-hard">Scenario ${sitIdx+1} · ${s.title}</span><div class="sit-scenario">📋 ${s.scenario}</div><div class="written-q" style="font-size:.88rem;margin-bottom:12px">❓ ${s.question}</div><textarea id="sitAns" placeholder="Describe your approach in detail... (minimum 80 characters)"></textarea></div><button class="btn-main btn-p4" onclick="submitSituation()">Submit Response →</button>`;
+  startTimer(300,'timerCircle3','timerVal3',()=>submitSituation());
+}
+
+function submitSituation(){
+  clearInterval(timer);const ans=(document.getElementById('sitAns')||{}).value||'(no answer - time expired)';
+  sitAnswers.push({s:sitData[sitIdx],a:ans});sitIdx++;showSituation();
+}
+
+async function finishSituations(){setPhase(4);generateReport();}
+
+// PHASE 5: REPORT
+async function generateReport(){
+  document.getElementById('reportArea').innerHTML='<div style="text-align:center;padding:60px"><span class="loader"></span><p style="margin-top:16px;font-size:.9rem;color:rgba(255,255,255,.5)">AI is evaluating all your answers...</p><p style="font-size:.75rem;color:rgba(255,255,255,.25);margin-top:6px">This may take a moment</p></div>';
+  const evalPrompt=[{role:'system',content:`You are an expert HR evaluator. Evaluate this candidate's complete skill assessment and return a detailed JSON report.
+
+CANDIDATE: ${JSON.stringify(profile)}
+QCM RESULTS: Score ${qcmScore} pts. Answers: ${JSON.stringify(qcmAnswers.map(a=>({q:a.q,correct:a.points>0})))}
+WRITTEN ANSWERS: ${JSON.stringify(writAnswers)}
+SITUATION RESPONSES: ${JSON.stringify(sitAnswers)}
+
+Return ONLY valid JSON (no markdown formatting blocks, just the pure JSON text):
+{
+  "written_scores":[{"score":0-20,"feedback":"str"}],
+  "situation_scores":[{"score":0-25,"feedback":"str"}],
+  "overall_score":0-100,
+  "level":"Beginner|Junior|Intermediate|Advanced|Senior|Expert",
+  "skill_gaps":{"overestimated":["skills claimed but not demonstrated"],"hidden_strengths":["strengths found"],"confirmed":["skills validated"]},
+  "job_matches":[{"title":"str","match_pct":0-100,"why":"str","salary_range":"str"}],
+  "career_path":[{"level":"str","title":"str","timeline":"str","skills_needed":["str"]}],
+  "summary":"2-3 sentence overall assessment"
+}`}];
+  const r=await fetchAI(evalPrompt,true,'chat_message');
+  if(!r){document.getElementById('reportArea').innerHTML='<p style="color:#f87171">Error generating report. Please try again.</p>';return;}
+  try{const data=JSON.parse(r.replace(/```json/g,'').replace(/```/g,'').trim());renderReport(data);}catch(e){console.error(e);document.getElementById('reportArea').innerHTML='<p style="color:#f87171">Parse error.</p>';}
+}
+
+function renderReport(d){
+  const ws=d.written_scores||[];const ss=d.situation_scores||[];
+  const writTotal=ws.reduce((a,b)=>a+b.score,0);const sitTotal=ss.reduce((a,b)=>a+b.score,0);
+  const maxQcm=qcmData.reduce((a,b)=>a+b.points,0)||39;
+  const qcmPct=Math.round(qcmScore/maxQcm*100);const writPct=Math.round(writTotal/100*100);const sitPct=Math.round(sitTotal/75*100);
+  const overall=d.overall_score||Math.round((qcmPct+writPct+sitPct)/3);
+  const levelColor=overall>=80?'#34d399':overall>=60?'#67e8f9':overall>=40?'#fbbf24':'#fb7185';
+  document.getElementById('sbQcm').textContent=qcmScore+'/'+maxQcm;
+  document.getElementById('sbWrit').textContent=writTotal+'/100';
+  document.getElementById('sbSit').textContent=sitTotal+'/75';
+  document.getElementById('sbTotal').textContent=overall+'/100';
+
+  let html=`<div class="rep-score-big"><div class="val" style="color:${levelColor}">${overall}</div><div class="lbl">Overall Score /100</div><div class="level" style="background:${levelColor}22;color:${levelColor};border:1px solid ${levelColor}44">${d.level||'—'}</div></div>`;
+  html+=`<div class="rep-grid"><div class="rep-card"><h5 style="color:#67e8f9">📝 QCM Test</h5><div class="sc" style="color:#67e8f9">${qcmScore}/${maxQcm}</div><div class="pct">${qcmPct}%</div></div><div class="rep-card"><h5 style="color:#fbbf24">✍️ Written</h5><div class="sc" style="color:#fbbf24">${writTotal}/100</div><div class="pct">${writPct}%</div></div><div class="rep-card"><h5 style="color:#fb7185">🏢 Situations</h5><div class="sc" style="color:#fb7185">${sitTotal}/75</div><div class="pct">${sitPct}%</div></div><div class="rep-card"><h5 style="color:#34d399">🎯 Overall</h5><div class="sc" style="color:${levelColor}">${overall}/100</div><div class="pct">${d.level}</div></div></div>`;
+  // Skill gaps
+  if(d.skill_gaps){const g=d.skill_gaps;html+=`<div style="margin-bottom:20px"><h3 style="font-size:1rem;font-weight:800;margin-bottom:12px">🔍 Skills Gap Analysis</h3>`;
+    if(g.confirmed?.length)html+=`<div class="stat-box" style="margin-bottom:8px"><h5 style="color:#34d399">✅ Confirmed Skills</h5>${g.confirmed.map(s=>`<div class="stat-row"><span class="sl">${s}</span><span class="sv green">✓</span></div>`).join('')}</div>`;
+    if(g.overestimated?.length)html+=`<div class="stat-box" style="margin-bottom:8px"><h5 style="color:#fb7185">⚠️ Overestimated</h5>${g.overestimated.map(s=>`<div class="stat-row"><span class="sl">${s}</span><span class="sv red">✗</span></div>`).join('')}</div>`;
+    if(g.hidden_strengths?.length)html+=`<div class="stat-box" style="margin-bottom:8px"><h5 style="color:#67e8f9">💎 Hidden Strengths</h5>${g.hidden_strengths.map(s=>`<div class="stat-row"><span class="sl">${s}</span><span class="sv cyan">★</span></div>`).join('')}</div>`;
+    html+=`</div>`;}
+  // Jobs
+  if(d.job_matches?.length){html+=`<h3 style="font-size:1rem;font-weight:800;margin-bottom:12px">💼 Matching Jobs</h3>`;
+    d.job_matches.forEach(j=>{html+=`<div class="job-card"><div class="job-top"><div class="job-title">${j.title}</div><div class="job-match">${j.match_pct}%</div></div><div class="job-desc">${j.why}${j.salary_range?' · 💰 '+j.salary_range:''}</div></div>`;});}
+  // Career path
+  if(d.career_path?.length){html+=`<h3 style="font-size:1rem;font-weight:800;margin:20px 0 12px">🚀 Career Path</h3>`;
+    const colors=['#6366f1','#06b6d4','#f59e0b','#10b981'];
+    d.career_path.forEach((c,i)=>{html+=`<div class="career-step"><div class="cs-dot" style="background:${colors[i%4]}"></div><div class="cs-info"><h6 style="color:${colors[i%4]}">${c.level} — ${c.title}</h6><p>⏱ ${c.timeline}${c.skills_needed?.length?' · Skills: '+c.skills_needed.join(', '):''}</p></div></div>`;});}
+  // Summary
+  if(d.summary)html+=`<div style="margin-top:24px;padding:18px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.15);border-radius:14px;font-size:.85rem;color:rgba(255,255,255,.7);line-height:1.7">📋 <strong>Summary:</strong> ${d.summary}</div>`;
+  document.getElementById('reportArea').innerHTML=html;
+
+  // Save Module 7 results to central career data
+  NxCareer.saveModule(7, {
+    score: overall || 0,
+    level: d.level || '',
+    confirmedSkills: d.skill_gaps?.confirmed || [],
+    overestimatedSkills: d.skill_gaps?.overestimated || [],
+    hiddenStrengths: d.skill_gaps?.hidden_strengths || [],
+    jobMatches: d.job_matches || [],
+    summary: d.summary || ''
+  });
+
+  saveToAdmin(d,overall,writTotal,sitTotal);
+}
+
+function saveToAdmin(d,overall,writTotal,sitTotal){
+  const subs=JSON.parse(localStorage.getItem('nx_tool_submissions')||'[]');
+  subs.push({id:Date.now().toString(),tool:'skill-assessment',userName:profile.name,userEmail:'assessment@nexarise',timestamp:new Date().toISOString(),cvText:JSON.stringify({profile,qcmScore,writTotal,sitTotal,overall}),fileName:'Skill Assessment: '+profile.domain,report:{score:overall,strengths:(d.skill_gaps?.confirmed||[]).concat(d.skill_gaps?.hidden_strengths||[]),weaknesses:d.skill_gaps?.overestimated||[],improvements:(d.career_path||[]).map(c=>c.skills_needed||[]).flat().slice(0,5)}});
+  localStorage.setItem('nx_tool_submissions',JSON.stringify(subs));
+}
+
+// PARTICLES
+const cvs=document.getElementById('cvs'),ctx=cvs.getContext('2d');let W,H,pts=[];
+function resize(){W=cvs.width=innerWidth;H=cvs.height=innerHeight;}resize();window.addEventListener('resize',resize);
+for(let i=0;i<40;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.5+.5,a:Math.random()*.25+.05});
+(function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(99,102,241,${p.a})`;ctx.fill();});requestAnimationFrame(draw);})();
+</script>
+<script src="token-system.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>
+

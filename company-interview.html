@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Conduct AI-powered candidate interviews. Configure custom question sets, score responses automatically, and compare candidates objectively.">
+  <meta name="keywords" content="AI candidate interview, automated interview scoring, recruitment interview tool, candidate assessment platform">
+  <meta name="robots" content="index, follow">
+<title>NexaRise | Company Interview Prep</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#04040f;--card:rgba(255,255,255,.035);--border:rgba(255,255,255,.07)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(167,139,250,.12),transparent 70%);top:-200px;left:-100px}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,rgba(99,102,241,.08),transparent 70%);bottom:-100px;right:-100px}
+nav{position:relative;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 36px;background:rgba(4,4,15,.8);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);flex-shrink:0}
+.nl{display:flex;align-items:center;gap:10px}
+.nlogo{font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#fff 30%,#c4b5fd);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nice{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#a78bfa,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:.75rem;box-shadow:0 4px 14px rgba(167,139,250,.5)}
+.ntool{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.35);margin-left:4px}
+.nbtn{background:transparent;border:1px solid var(--border);color:rgba(255,255,255,.3);padding:6px 16px;border-radius:50px;font-size:.75rem;cursor:pointer;transition:.3s;font-family:'Inter',sans-serif}
+.nbtn:hover{border-color:rgba(167,139,250,.4);color:rgba(255,255,255,.7)}
+.layout{display:grid;grid-template-columns:1fr 1fr;flex:1;overflow:hidden;position:relative;z-index:1}
+.left{padding:28px 36px;border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.left::-webkit-scrollbar{width:4px}
+.left::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:4px}
+.slabel{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.25);margin-bottom:4px}
+.stitle{font-size:1.3rem;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+.stitle span{background:linear-gradient(135deg,#a78bfa,#7c3aed);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sdesc{font-size:.8rem;color:rgba(255,255,255,.4);line-height:1.6;margin-bottom:6px}
+/* Form */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.3)}
+.fw input,.fw textarea{width:100%;padding:10px 12px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;color:#fff;font-family:'Inter',sans-serif;font-size:.83rem;outline:none;transition:.3s;resize:vertical}
+.fw input::placeholder,.fw textarea::placeholder{color:rgba(255,255,255,.15)}
+.fw input:focus,.fw textarea:focus{border-color:rgba(167,139,250,.5);background:rgba(167,139,250,.05)}
+.gen-btn{width:100%;padding:13px;border:none;border-radius:12px;font-family:'Inter',sans-serif;font-size:.88rem;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;box-shadow:0 6px 24px rgba(167,139,250,.35);transition:.35s}
+.gen-btn:hover{box-shadow:0 8px 32px rgba(167,139,250,.55);transform:translateY(-2px)}
+.gen-btn:disabled{opacity:.5;cursor:default;transform:none}
+/* Fiche */
+.fiche{background:linear-gradient(135deg,rgba(167,139,250,.06),rgba(124,58,237,.03));border:1px solid rgba(167,139,250,.2);border-radius:18px;padding:20px;display:none;animation:fadeIn .5s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fh{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.06)}
+.fav{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#a78bfa,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:900;box-shadow:0 6px 20px rgba(167,139,250,.3)}
+.fn{font-size:1.1rem;font-weight:900}.fr{font-size:.78rem;color:rgba(255,255,255,.5)}
+.fs2{margin-bottom:12px}
+.fs2 h5{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(167,139,250,.7);margin-bottom:6px}
+.fs2 p{font-size:.8rem;color:rgba(255,255,255,.65);line-height:1.5}
+.ftags{display:flex;flex-wrap:wrap;gap:4px}
+.ftag{background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);border-radius:50px;padding:3px 9px;font-size:.68rem;color:#c4b5fd}
+.fql{list-style:none;padding:0}
+.fql li{padding:4px 0 4px 14px;position:relative;font-size:.78rem;color:rgba(255,255,255,.65);line-height:1.4}
+.fql li::before{content:'❓';position:absolute;left:0;font-size:.6rem}
+.fsc{text-align:center;padding:14px;background:rgba(255,255,255,.03);border-radius:10px;margin-top:10px}
+.fscv{font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,#a78bfa,#7c3aed);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.fscl{font-size:.65rem;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:1px}
+/* Right */
+.right{display:flex;flex-direction:column;background:rgba(0,0,0,.2);overflow:hidden}
+.ptabs{display:flex;gap:6px;padding:14px 18px 0;flex-shrink:0}
+.ptab{flex:1;text-align:center;padding:8px;font-size:.72rem;font-weight:700;color:#fff;background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.2);border-bottom:none;border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:center;gap:5px}
+.pbody{flex:1;min-height:0;overflow:hidden;border-top:1px solid var(--border);display:flex;flex-direction:column;padding:18px}
+.chatbox{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-right:6px;margin-bottom:12px;scroll-behavior:smooth}
+.chatbox::-webkit-scrollbar{width:4px}
+.chatbox::-webkit-scrollbar-thumb{background:rgba(167,139,250,.25);border-radius:10px}
+.msg{display:flex;gap:10px;max-width:92%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.mav{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.msg.user .mav{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.mbub{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);padding:12px 16px;border-radius:14px;border-top-left-radius:4px;font-size:.83rem;line-height:1.65;color:rgba(255,255,255,.9)}
+.msg.user .mbub{border-top-left-radius:14px;border-top-right-radius:4px;background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.18)}
+.msg.ai .mbub{background:linear-gradient(135deg,rgba(167,139,250,.06),rgba(124,58,237,.02));border-color:rgba(167,139,250,.15)}
+.mbub strong{color:#c4b5fd}
+.mbub ul{list-style:none;padding:0;margin:4px 0}
+.mbub ul li{padding:2px 0 2px 14px;position:relative;color:rgba(255,255,255,.8)}
+.mbub ul li::before{content:'▸';position:absolute;left:0;color:#a78bfa}
+.loader{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.15);border-top-color:#c4b5fd;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chat-controls{flex-shrink:0;display:flex;flex-direction:column;gap:6px}
+.chat-inp{display:flex;gap:6px}
+.chat-inp textarea{flex:1;padding:10px 14px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;color:#fff;font-family:'Inter',sans-serif;font-size:.83rem;outline:none;transition:.3s;resize:none;min-height:44px;max-height:100px}
+.chat-inp textarea:focus{border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.05)}
+.chat-inp textarea::placeholder{color:rgba(255,255,255,.2)}
+.send-btn{padding:0 16px;border:none;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#7c3aed);color:#fff;cursor:pointer;font-size:.9rem;transition:.3s;display:flex;align-items:center;justify-content:center}
+.send-btn:hover{box-shadow:0 4px 14px rgba(167,139,250,.4)}
+.send-btn:disabled{opacity:.5;cursor:default}
+.end-btn{width:100%;padding:10px;border:none;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:800;cursor:pointer;transition:.3s;display:none}
+.end-btn:hover{box-shadow:0 6px 20px rgba(16,185,129,.4)}
+.end-btn:disabled{opacity:.5;cursor:default}
+</style>
+</head>
+<body>
+<canvas id="cvs"></canvas>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+<nav>
+  <div class="nl">
+    <div class="nice">🏢</div>
+    <span class="nlogo">NexaRise</span>
+    <span style="color:rgba(255,255,255,.12);margin:0 6px">|</span>
+    <span class="ntool">Company Interview Prep</span>
+  </div>
+  <button class="nbtn" onclick="window.location.href='tools.html'">&#8592; My Tools</button>
+</nav>
+<div class="layout">
+  <div class="left">
+    <div>
+      <div class="slabel">Company-Specific</div>
+      <h2 class="stitle">Targeted <span>Interview</span></h2>
+      <p class="sdesc">Enter company details. AI builds a tailored Fiche Candidat and conducts a company-specific mock interview using all your saved data.</p>
+    </div>
+    <div id="formSection">
+      <div class="fg">
+        <div class="f"><label>Company Name</label><div class="fw"><input id="compName" placeholder="e.g. Google, Sonatrach..."></div></div>
+        <div class="f"><label>Position</label><div class="fw"><input id="compPos" placeholder="e.g. Senior Engineer"></div></div>
+        <div class="f full"><label>Company Description / Culture</label><div class="fw"><textarea id="compDesc" rows="3" placeholder="What does the company do? What's their culture like?"></textarea></div></div>
+        <div class="f full"><label>Job Requirements</label><div class="fw"><textarea id="compReqs" rows="3" placeholder="Key requirements, skills needed, responsibilities..."></textarea></div></div>
+        <div class="f"><label>Industry</label><div class="fw"><input id="compInd" placeholder="e.g. Tech, Oil & Gas..."></div></div>
+        <div class="f"><label>Location</label><div class="fw"><input id="compLoc" placeholder="e.g. Algiers, Remote..."></div></div>
+      </div>
+    </div>
+    <div class="fiche" id="fiche"></div>
+    <button class="gen-btn" id="btnGen" onclick="generateFiche()">🏢 Analyze Company & Start Interview</button>
+  </div>
+  <div class="right">
+    <div class="ptabs"><div class="ptab">🏢 Company Interviewer</div></div>
+    <div class="pbody">
+      <div class="chatbox" id="chatBox">
+        <div class="msg ai"><div class="mav">🏢</div><div class="mbub">Hello! I am your <strong>Company-Specific AI Interviewer</strong>.<br><br>Enter the company details on the left, and I'll create a tailored candidate profile, then simulate a realistic interview as if you were interviewing at that specific company.<br><br>All your previous CV data will be used automatically!</div></div>
+      </div>
+      <div class="chat-controls">
+        <button class="end-btn" id="btnEnd" onclick="endInterview()">📊 End & Get Company-Specific Evaluation</button>
+        <div class="chat-inp">
+          <textarea id="chatInput" placeholder="Answer the company interviewer..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
+          <button class="send-btn" id="btnSend" onclick="sendMsg()" disabled>➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const KEY='sk-f848439efe7943c0801343d0e9de4def';
+let chatCtx=[],baseCV=null,ficheData=null,companyData={},msgCount=0;
+
+window.onload=()=>{
+  try{baseCV=JSON.parse(localStorage.getItem('nexaCV')||'null');}catch(e){}
+  if(!baseCV||!baseCV.jt){document.getElementById('btnGen').disabled=true;alert("Please build your CV first.");}
+};
+
+function getCVText(){
+  let t='Name: '+(baseCV.fn||'')+' '+(baseCV.ln||'')+'\nJob Title: '+(baseCV.jt||'')+'\nSummary: '+(baseCV.su||'')+'\nSkills: '+(baseCV.skills||[]).join(', ')+'\nLanguages: '+(baseCV.langs||'')+'\nCerts: '+(baseCV.certs||'');
+  // Include previous submissions
+  try{
+    const subs=JSON.parse(localStorage.getItem('nx_tool_submissions')||'[]');
+    const session=JSON.parse(localStorage.getItem('nx_session')||'null');
+    const mine=subs.filter(s=>session&&(s.userName===session.name||s.userEmail===session.email));
+    if(mine.length){t+='\n\nPrevious assessments:\n';mine.slice(-5).forEach(s=>{t+='- '+s.tool+': Score '+((s.report||{}).score||'N/A')+'\n';});}
+  }catch(e){}
+  return t;
+}
+
+async function fetchAI(messages, jsonMode = false, operationType = 'chat_message') {
+  if (operationType !== 'none' && typeof NexaTokens !== 'undefined') {
+    if (!NexaTokens.check(operationType)) {
+      throw new Error('TOKEN_LIMIT');
+    }
+  }
+  try {
+    const res = await fetch('https://api.deepseek.com/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + KEY },
+      body: JSON.stringify({ model: 'deepseek-chat', messages, temperature: 0.7, max_tokens: jsonMode ? 1500 : 800, response_format: jsonMode ? { type: "json_object" } : { type: "text" } })
+    });
+    if (!res.ok) throw new Error('API');
+    const d = await res.json();
+    const reply = d.choices[0].message.content;
+    if (operationType !== 'none' && typeof NexaTokens !== 'undefined') {
+      NexaTokens.consume(operationType);
+    }
+    return reply;
+  } catch(e) {
+    if (e.message === 'TOKEN_LIMIT') throw e;
+    return null;
+  }
+}
+function formatAI(t){return t.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/^[-•]\s+(.+)/gm,'<ul><li>$1</li></ul>').replace(/<\/ul>\s*<ul>/g,'').replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>');}
+function addMsg(text,isUser){const box=document.getElementById('chatBox'),d=document.createElement('div');d.className='msg '+(isUser?'user':'ai');d.innerHTML='<div class="mav">'+(isUser?'👤':'🏢')+'</div><div class="mbub">'+(isUser?text.replace(/</g,'&lt;'):formatAI(text))+'</div>';box.appendChild(d);box.scrollTop=box.scrollHeight;}
+
+async function generateFiche(){
+  const cn=document.getElementById('compName').value.trim(),cp=document.getElementById('compPos').value.trim(),cd=document.getElementById('compDesc').value.trim(),cr=document.getElementById('compReqs').value.trim(),ci=document.getElementById('compInd').value.trim(),cl=document.getElementById('compLoc').value.trim();
+  if(!cn||!cp)return alert("Please fill company name and position.");
+  companyData={name:cn,position:cp,desc:cd,reqs:cr,industry:ci,location:cl};
+
+  const btn=document.getElementById('btnGen');btn.innerHTML='<span class="loader"></span> Analyzing company...';btn.disabled=true;
+  const prompt=[{role:'system',content:`Generate a company-specific Fiche Candidat for a targeted job interview. Use the candidate's CV and the company info to create a tailored profile. Return ONLY valid JSON:
+{"candidate_name":"string","target_role":"string","company":"string","industry":"string","fit_analysis":"2-3 sentences on how candidate fits this company","key_matching_skills":["str"],"gaps_for_this_role":["str"],"company_specific_questions":["5 questions a recruiter at this specific company would ask"],"interview_readiness":0-100,"coaching_tips":["2-3 tips to succeed at this specific company"]}
+
+CANDIDATE CV:
+${getCVText()}
+
+COMPANY INFO:
+Company: ${cn}
+Position: ${cp}
+Description: ${cd}
+Requirements: ${cr}
+Industry: ${ci}
+Location: ${cl}`}];
+
+  try {
+    const reply=await fetchAI(prompt,true,'company_interview');
+    if(!reply){alert("Error.");btn.disabled=false;btn.innerHTML='🏢 Analyze Company & Start Interview';return;}
+    ficheData=JSON.parse(reply.replace(/```json/g,'').replace(/```/g,'').trim());
+    renderFiche(ficheData);
+    document.getElementById('formSection').style.display='none';
+    startInterview(ficheData);
+  } catch(e) {
+    if (e.message !== 'TOKEN_LIMIT') {
+      alert("Error preparing interview. Please try again.");
+    }
+    btn.disabled=false;
+    btn.innerHTML='🏢 Analyze Company & Start Interview';
+  }
+}
+
+function renderFiche(d){
+  const el=document.getElementById('fiche');el.style.display='block';
+  el.innerHTML=`
+    <div class="fh"><div class="fav">${(d.candidate_name||'?').charAt(0)}</div><div><div class="fn">${d.candidate_name||'Candidate'}</div><div class="fr">${d.target_role||''} @ ${d.company||''}</div></div></div>
+    <div class="fs2"><h5>🏢 Company Fit</h5><p>${d.fit_analysis||''}</p></div>
+    <div class="fs2"><h5>✅ Matching Skills</h5><div class="ftags">${(d.key_matching_skills||[]).map(s=>'<span class="ftag">'+s+'</span>').join('')}</div></div>
+    <div class="fs2"><h5>⚠️ Gaps</h5><div class="ftags">${(d.gaps_for_this_role||[]).map(s=>'<span class="ftag" style="border-color:rgba(239,68,68,.3);color:#fb7185;background:rgba(239,68,68,.1)">'+s+'</span>').join('')}</div></div>
+    <div class="fs2"><h5>❓ Expected Questions</h5><ul class="fql">${(d.company_specific_questions||[]).map(q=>'<li>'+q+'</li>').join('')}</ul></div>
+    <div class="fs2"><h5>💡 Coaching Tips</h5><ul class="fql">${(d.coaching_tips||[]).map(t=>'<li style="color:#34d399">'+t+'</li>').join('')}</ul></div>
+    <div class="fsc"><div class="fscv">${d.interview_readiness||0}%</div><div class="fscl">Interview Readiness for ${d.company||'Company'}</div></div>`;
+}
+
+async function startInterview(fiche){
+  document.getElementById('btnSend').disabled=false;document.getElementById('chatBox').innerHTML='';
+  chatCtx=[{role:'system',content:`You are a senior recruiter at ${companyData.name} (${companyData.industry||''}), conducting a real interview for the position of ${companyData.position}. 
+Company: ${companyData.desc||companyData.name}
+Requirements: ${companyData.reqs||'General'}
+
+Candidate profile:
+${JSON.stringify(fiche)}
+
+RULES:
+1. Act as if you work AT this company - reference company values, projects, culture
+2. Ask ONE question at a time from the prepared company-specific questions
+3. Mix company culture fit, technical, and behavioral questions
+4. Give brief feedback after each answer
+5. Be professional and company-specific in your language
+6. Respond in the same language the user writes in
+
+Start with a company-branded introduction and first question.`}];
+  try {
+    const reply=await fetchAI(chatCtx, false, 'none');
+    if(reply){chatCtx.push({role:'assistant',content:reply});addMsg(reply,false);}
+  } catch(e) {}
+}
+
+async function sendMsg(){
+  const inp=document.getElementById('chatInput'),text=inp.value.trim();if(!text)return;inp.value='';addMsg(text,true);chatCtx.push({role:'user',content:text});msgCount++;
+  if(msgCount>=3)document.getElementById('btnEnd').style.display='block';
+  const box=document.getElementById('chatBox'),ld=document.createElement('div');ld.className='msg ai';ld.innerHTML='<div class="mav">🏢</div><div class="mbub"><span class="loader"></span> Evaluating...</div>';box.appendChild(ld);box.scrollTop=box.scrollHeight;
+  document.getElementById('btnSend').disabled=true;
+  try {
+    const reply=await fetchAI(chatCtx, false, 'chat_message');
+    ld.remove();
+    document.getElementById('btnSend').disabled=false;
+    if(reply){addMsg(reply,false);chatCtx.push({role:'assistant',content:reply});}
+  } catch(err) {
+    ld.remove();
+    document.getElementById('btnSend').disabled=false;
+    if (err.message === 'TOKEN_LIMIT') {
+      addMsg("⚠️ Message blocked due to token limits. Contact admin@nexarise.com to upgrade to Pro and get unlimited access.", false);
+    } else {
+      addMsg("Connection Error. Please try again.", false);
+    }
+  }
+}
+
+async function endInterview(){
+  const btn=document.getElementById('btnEnd');btn.innerHTML='<span class="loader"></span> Evaluating...';btn.disabled=true;
+  const ep=[...chatCtx,{role:'system',content:`Generate final company-specific evaluation. Return ONLY JSON: {"overall_score":0-100,"company_fit":0-10,"technical":0-10,"communication":0-10,"motivation":0-10,"verdict":"Strong Hire|Hire|Maybe|No Hire","strengths":["str"],"improvements":["str"],"summary":"string"}`}];
+  try {
+    const reply=await fetchAI(ep,true,'none');
+    btn.innerHTML='📊 End & Get Company-Specific Evaluation';btn.disabled=false;
+    if(!reply){alert("Error.");return;}
+    const data=JSON.parse(reply.replace(/```json/g,'').replace(/```/g,'').trim());
+    addMsg(`**📊 ${companyData.name} Interview Evaluation**\n\n**Score: ${data.overall_score}/100 — ${data.verdict}**\n\n- Company Fit: ${data.company_fit}/10\n- Technical: ${data.technical}/10\n- Communication: ${data.communication}/10\n- Motivation: ${data.motivation}/10\n\n**Strengths:** ${(data.strengths||[]).join(', ')}\n**Improve:** ${(data.improvements||[]).join(', ')}\n\n${data.summary||''}`,false);
+    
+    // Save to central NxCareer
+    if (typeof NxCareer !== 'undefined') {
+      NxCareer.saveModule(5, {
+        score: data.overall_score || 0,
+        verdict: data.verdict || 'Completed',
+        strengths: data.strengths || [],
+        improvements: data.improvements || [],
+        summary: data.summary || ''
+      });
+    }
+
+    const session=JSON.parse(localStorage.getItem('nx_session')||'null');
+    const subs=JSON.parse(localStorage.getItem('nx_tool_submissions')||'[]');
+    subs.push({id:Date.now().toString(),tool:'company-interview',userName:session?session.name:(baseCV?.fn?baseCV.fn+' '+baseCV.ln:'Unknown'),userEmail:session?session.email:(baseCV?.em||'unknown'),timestamp:new Date().toISOString(),cvText:JSON.stringify(data,null,2),fileName:'Interview: '+companyData.name+' - '+companyData.position,report:{score:data.overall_score||0,strengths:data.strengths||[],weaknesses:data.improvements||[],improvements:['Practice company-specific scenarios']}});
+    localStorage.setItem('nx_tool_submissions',JSON.stringify(subs));
+  }catch(e){
+    alert("Parse error or API limit reached.");
+    btn.innerHTML='📊 End & Get Company-Specific Evaluation';btn.disabled=false;
+  }
+}
+
+const cvs=document.getElementById('cvs'),ctx=cvs.getContext('2d');let W,H,pts=[];
+function resize(){W=cvs.width=innerWidth;H=cvs.height=innerHeight;}resize();window.addEventListener('resize',resize);
+for(let i=0;i<40;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.5+.5,a:Math.random()*.25+.05});
+(function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(167,139,250,${p.a})`;ctx.fill();});requestAnimationFrame(draw);})();
+</script>
+<script src="token-system.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>
+

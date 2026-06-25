@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="AI work coach, workplace coaching tool, leadership development, professional coaching AI, soft skills training">
+  <meta name="robots" content="index, follow">
+<title>NexaRise | AI Work Coach & Case Studies</title>
+<meta name="description" content="Enter your job and sector — AI generates real case studies and coaches you to master your work and improve your professional methods.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#04040f;
+  --accent:#f59e0b;
+  --accent2:#d97706;
+  --purple:#a78bfa;
+  --cyan:#06b6d4;
+  --green:#10b981;
+  --border:rgba(255,255,255,.07);
+  --card:rgba(255,255,255,.035);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0}
+.orb1{width:700px;height:700px;background:radial-gradient(circle,rgba(245,158,11,.1),transparent 70%);top:-200px;left:-200px;animation:f1 14s ease-in-out infinite}
+.orb2{width:600px;height:600px;background:radial-gradient(circle,rgba(167,139,250,.1),transparent 70%);bottom:-150px;right:-150px;animation:f2 16s ease-in-out infinite}
+@keyframes f1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+@keyframes f2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-60px)}}
+
+/* NAV */
+nav{position:relative;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 36px;background:rgba(4,4,15,.85);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);flex-shrink:0}
+.nl{display:flex;align-items:center;gap:10px}
+.nlogo{font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#fff 30%,#fbbf24);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nice{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:.75rem;box-shadow:0 4px 14px rgba(245,158,11,.5)}
+.ntool{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.35);margin-left:4px}
+.nbtn{background:transparent;border:1px solid var(--border);color:rgba(255,255,255,.3);padding:6px 16px;border-radius:50px;font-size:.75rem;cursor:pointer;transition:.3s;font-family:'Inter',sans-serif}
+.nbtn:hover{border-color:rgba(245,158,11,.5);color:rgba(255,255,255,.8)}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:420px 1fr;flex:1;overflow:hidden;position:relative;z-index:1}
+
+/* LEFT PANEL */
+.panel-left{border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column;background:rgba(0,0,0,.15)}
+.panel-left::-webkit-scrollbar{width:4px}
+.panel-left::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:4px}
+
+/* SETUP SECTION */
+.setup{padding:28px 28px 0;animation:slideIn .5s cubic-bezier(.2,1,.4,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.setup-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:50px;padding:5px 14px;font-size:.68rem;font-weight:700;color:#fbbf24;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:#fbbf24;animation:blk 1.5s ease-in-out infinite}
+@keyframes blk{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.2;transform:scale(.5)}}
+.setup-title{font-size:1.4rem;font-weight:900;letter-spacing:-.5px;margin-bottom:6px;line-height:1.2}
+.setup-title span{background:linear-gradient(135deg,#f59e0b,#fbbf24 50%,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.setup-desc{font-size:.82rem;color:rgba(255,255,255,.4);line-height:1.65;margin-bottom:22px}
+
+.form-group{margin-bottom:14px}
+.form-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.38);display:block;margin-bottom:6px}
+.form-input,.form-select{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:11px 14px;color:#fff;font-family:'Inter',sans-serif;font-size:.87rem;outline:none;transition:.25s}
+.form-input:focus,.form-select:focus{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.04);box-shadow:0 0 0 3px rgba(245,158,11,.08)}
+.form-input::placeholder{color:rgba(255,255,255,.2)}
+.form-select option{background:#0d0d2b;color:#fff}
+
+.generate-btn{width:100%;padding:13px;border-radius:12px;font-family:'Inter',sans-serif;font-size:.93rem;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none;box-shadow:0 6px 24px rgba(245,158,11,.4);transition:.35s;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+.generate-btn:hover:not(:disabled){box-shadow:0 8px 36px rgba(245,158,11,.6);transform:translateY(-2px)}
+.generate-btn:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
+
+/* CASE STUDIES LIST */
+.cases-section{padding:20px 28px;flex:1}
+.cases-title{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.22);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.cases-title::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.05)}
+.case-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px 16px;margin-bottom:8px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+.case-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,158,11,.08),transparent);opacity:0;transition:.3s}
+.case-card:hover::before,.case-card.active::before{opacity:1}
+.case-card:hover,.case-card.active{border-color:rgba(245,158,11,.35);transform:translateX(3px)}
+.case-card.active{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.06)}
+.case-num{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:rgba(245,158,11,.6);margin-bottom:4px}
+.case-title{font-size:.85rem;font-weight:700;color:#fff;margin-bottom:4px;line-height:1.3}
+.case-meta{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.case-tag{font-size:.62rem;font-weight:600;padding:2px 8px;border-radius:5px;background:rgba(245,158,11,.08);color:rgba(245,158,11,.7);border:1px solid rgba(245,158,11,.15)}
+.case-diff{font-size:.62rem;font-weight:700;padding:2px 8px;border-radius:5px}
+.diff-easy{background:rgba(16,185,129,.08);color:#34d399;border:1px solid rgba(16,185,129,.2)}
+.diff-medium{background:rgba(245,158,11,.08);color:#fbbf24;border:1px solid rgba(245,158,11,.2)}
+.diff-hard{background:rgba(239,68,68,.08);color:#f87171;border:1px solid rgba(239,68,68,.2)}
+.case-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.2);font-size:.8rem;transition:.3s}
+.case-card:hover .case-arrow,.case-card.active .case-arrow{color:#fbbf24;transform:translateY(-50%) translateX(3px)}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:40px 20px;opacity:0;animation:fadeIn .4s ease .1s forwards}
+@keyframes fadeIn{to{opacity:1}}
+.empty-icon{font-size:3rem;margin-bottom:12px;animation:floatIcon 3s ease-in-out infinite}
+@keyframes floatIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.empty-title{font-size:.95rem;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:6px}
+.empty-sub{font-size:.78rem;color:rgba(255,255,255,.3);line-height:1.6}
+
+/* GENERATING STATE */
+.gen-state{text-align:center;padding:40px 20px}
+.gen-ring{width:60px;height:60px;border:3px solid rgba(245,158,11,.15);border-top-color:#f59e0b;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gen-text{font-size:.85rem;font-weight:600;color:#fbbf24;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.gen-sub{font-size:.75rem;color:rgba(255,255,255,.3);margin-top:6px}
+
+/* RIGHT PANEL — COACH */
+.panel-right{display:flex;flex-direction:column;background:rgba(0,0,0,.18);overflow:hidden}
+.coach-header{padding:18px 24px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(245,158,11,.06),rgba(167,139,250,.04));flex-shrink:0;display:flex;align-items:center;gap:14px}
+.coach-av{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:800;color:#fff;box-shadow:0 4px 20px rgba(245,158,11,.35);flex-shrink:0}
+.coach-info h3{font-size:.98rem;font-weight:800;color:#fff;margin-bottom:2px}
+.coach-info p{font-size:.72rem;color:rgba(255,255,255,.35)}
+.coach-status{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:.7rem;color:rgba(245,158,11,.7);font-weight:600}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#f59e0b;animation:blk 1.5s ease-in-out infinite}
+
+/* CASE DETAIL PANEL */
+.case-detail{flex-shrink:0;padding:16px 24px;border-bottom:1px solid var(--border);display:none;background:rgba(245,158,11,.03)}
+.case-detail.show{display:block;animation:slideIn .35s cubic-bezier(.2,1,.4,1)}
+.cd-label{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(245,158,11,.5);margin-bottom:6px}
+.cd-title{font-size:1rem;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-.2px}
+.cd-desc{font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.7;border-left:2px solid rgba(245,158,11,.3);padding-left:12px}
+.cd-meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.cd-tag{font-size:.65rem;font-weight:600;padding:3px 10px;border-radius:6px;background:rgba(245,158,11,.08);color:rgba(245,158,11,.7);border:1px solid rgba(245,158,11,.15)}
+
+/* CHAT AREA */
+.chatbox{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.chatbox::-webkit-scrollbar{width:5px}
+.chatbox::-webkit-scrollbar-thumb{background:rgba(245,158,11,.2);border-radius:10px}
+
+.msg{display:flex;gap:10px;max-width:90%;animation:msgIn .3s ease}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.mav{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.msg.ai .mav{background:linear-gradient(135deg,#f59e0b,#a78bfa);box-shadow:0 3px 10px rgba(245,158,11,.3)}
+.msg.user .mav{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+
+.mbub{padding:13px 17px;border-radius:16px;font-size:.84rem;line-height:1.75;color:rgba(255,255,255,.88)}
+.msg.ai .mbub{background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(167,139,250,.04));border:1px solid rgba(245,158,11,.15);border-top-left-radius:4px}
+.msg.user .mbub{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-top-right-radius:4px}
+.mbub strong{color:#fbbf24}
+.msg.user .mbub strong{color:#a78bfa}
+.mbub em{color:#94a3b8;font-style:normal}
+.mbub h3{font-size:.9rem;font-weight:800;color:#fff;margin:10px 0 5px}
+.mbub h3:first-child{margin-top:0}
+.mbub h4{font-size:.82rem;font-weight:700;color:#fbbf24;margin:8px 0 4px}
+.mbub ul{list-style:none;padding:0;margin:4px 0}
+.mbub ul li{padding:2px 0 2px 14px;position:relative;font-size:.8rem;color:rgba(255,255,255,.8)}
+.mbub ul li::before{content:'▸';position:absolute;left:0;color:#f59e0b}
+.mbub hr{border:none;border-top:1px solid rgba(255,255,255,.07);margin:10px 0}
+.mbub .case-highlight{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.18);border-radius:10px;padding:10px 14px;margin:8px 0}
+.mbub .tip-box{background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.18);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.79rem;color:rgba(16,185,129,.9)}
+.mbub .warn-box{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.18);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.79rem;color:rgba(251,191,36,.9)}
+.mbub .info-box{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.18);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.79rem;color:rgba(167,139,250,.9)}
+
+.loader{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.12);border-top-color:#f59e0b;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle}
+
+/* VISUAL CONTENT STYLES */
+.visual-block{margin:12px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(245,158,11,.15);background:rgba(10,10,25,.6)}
+.visual-block-header{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(245,158,11,.07);border-bottom:1px solid rgba(245,158,11,.1);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:rgba(245,158,11,.8)}
+.visual-block-body{padding:16px}
+
+/* CHART */
+.chart-wrap{position:relative;width:100%;height:220px;display:flex;align-items:center;justify-content:center}
+
+/* MERMAID / DIAGRAM */
+.mermaid-wrap{padding:8px 0;overflow-x:auto}
+.mermaid-wrap svg{max-width:100%;border-radius:8px}
+
+/* TABLE */
+.ai-table{width:100%;border-collapse:collapse;font-size:.78rem;border-radius:10px;overflow:hidden}
+.ai-table th{background:rgba(245,158,11,.15);color:#fbbf24;font-weight:700;padding:8px 12px;text-align:left;font-size:.7rem;text-transform:uppercase;letter-spacing:.5px}
+.ai-table td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.8)}
+.ai-table tr:last-child td{border-bottom:none}
+.ai-table tr:hover td{background:rgba(245,158,11,.04)}
+
+/* INFOGRAPHIC CARDS */
+.infographic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:6px 0}
+.info-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px 10px;text-align:center;transition:.3s}
+.info-card:hover{border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.05)}
+.info-card-icon{font-size:1.6rem;margin-bottom:6px}
+.info-card-val{font-size:1.1rem;font-weight:900;color:#fbbf24;margin-bottom:3px}
+.info-card-label{font-size:.65rem;color:rgba(255,255,255,.45);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+
+/* STEPS VISUAL */
+.steps-visual{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.step-visual-item{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:10px;transition:.3s}
+.step-visual-item:hover{border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.04)}
+.step-visual-num{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#f59e0b,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:900;color:#fff;flex-shrink:0}
+.step-visual-content{flex:1}
+.step-visual-title{font-size:.82rem;font-weight:700;color:#fff;margin-bottom:2px}
+.step-visual-desc{font-size:.75rem;color:rgba(255,255,255,.5);line-height:1.5}
+
+/* COMPARISON */
+.compare-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.compare-col{border-radius:10px;padding:12px;border:1px solid rgba(255,255,255,.08)}
+.compare-col.good{border-color:rgba(16,185,129,.2);background:rgba(16,185,129,.04)}
+.compare-col.bad{border-color:rgba(239,68,68,.2);background:rgba(239,68,68,.04)}
+.compare-col-title{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.compare-col.good .compare-col-title{color:#34d399}
+.compare-col.bad .compare-col-title{color:#f87171}
+.compare-item{font-size:.75rem;padding:3px 0;color:rgba(255,255,255,.7);display:flex;gap:6px;align-items:flex-start}
+
+/* VISUAL TOOLBAR */
+.visual-toolbar{display:flex;gap:6px;flex-wrap:wrap;padding:8px 24px 4px}
+.vtool-btn{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:5px 10px;font-size:.68rem;font-weight:600;color:rgba(255,255,255,.35);cursor:pointer;transition:.3s;font-family:'Inter',sans-serif;white-space:nowrap}
+.vtool-btn:hover{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.25);color:#fbbf24}
+
+/* QUICK ACTION CHIPS */
+.quick-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 24px 6px}
+.chip{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:50px;padding:6px 13px;font-size:.7rem;font-weight:600;color:rgba(255,255,255,.38);cursor:pointer;transition:.3s;font-family:'Inter',sans-serif;white-space:nowrap}
+.chip:hover{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.25);color:#fbbf24}
+
+/* INPUT */
+.chat-input-area{padding:10px 24px 14px;background:rgba(10,10,25,.8);border-top:1px solid var(--border);flex-shrink:0;backdrop-filter:blur(10px)}
+.chat-inp-wrap{display:flex;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:5px 5px 5px 16px;transition:.3s}
+.chat-inp-wrap:focus-within{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.04);box-shadow:0 0 0 3px rgba(245,158,11,.07)}
+.chat-inp-wrap input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-family:'Inter',sans-serif;font-size:.87rem;padding:8px 0}
+.chat-inp-wrap input::placeholder{color:rgba(255,255,255,.2)}
+.send-btn{background:linear-gradient(135deg,#f59e0b,#a78bfa);color:#fff;border:none;border-radius:10px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;transition:.3s;flex-shrink:0}
+.send-btn:hover{transform:scale(1.06);box-shadow:0 4px 16px rgba(245,158,11,.4)}
+.send-btn:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+
+/* WELCOME SCREEN */
+.welcome-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center}
+.welcome-icon{font-size:4rem;margin-bottom:20px;animation:floatIcon 3s ease-in-out infinite}
+.welcome-title{font-size:1.4rem;font-weight:900;color:#fff;letter-spacing:-.5px;margin-bottom:8px}
+.welcome-title span{background:linear-gradient(135deg,#f59e0b,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.welcome-sub{font-size:.85rem;color:rgba(255,255,255,.38);line-height:1.7;max-width:360px}
+.welcome-steps{display:flex;flex-direction:column;gap:10px;margin-top:24px;max-width:340px;width:100%}
+.w-step{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 16px;text-align:left}
+.w-step-num{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(167,139,250,.15));border:1px solid rgba(245,158,11,.25);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#fbbf24;flex-shrink:0}
+.w-step-text{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.4}
+.w-step-text strong{color:rgba(255,255,255,.85)}
+
+/* SCORE BAR */
+.score-bar-wrap{padding:0 28px 16px}
+.score-bar-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.3);margin-bottom:6px;display:flex;justify-content:space-between}
+.score-bar{height:5px;background:rgba(255,255,255,.07);border-radius:5px;overflow:hidden}
+.score-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#a78bfa);border-radius:5px;transition:width 1s cubic-bezier(.2,1,.4,1)}
+
+/* PROFILE TAG */
+.profile-tag{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 14px;margin:0 28px 16px;font-size:.78rem;color:rgba(255,255,255,.5)}
+.profile-tag .ptag-icon{font-size:1rem}
+.profile-tag strong{color:#fbbf24}
+
+/* PROGRESS TRACKER */
+.progress-section{padding:12px 28px 4px}
+.progress-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.progress-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.25)}
+.progress-val{font-size:.75rem;font-weight:800;color:#fbbf24}
+
+/* RESPONSIVE tweak */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .panel-left{border-right:none;border-bottom:1px solid var(--border);max-height:50vh}
+}
+</style>
+</head>
+<body>
+
+<canvas id="cvs"></canvas>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nl">
+    <div class="nice">N</div>
+    <span class="nlogo">NexaRise</span>
+    <span style="color:rgba(255,255,255,.12);margin:0 6px">|</span>
+    <span class="ntool">🧠 AI Work Coach</span>
+  </div>
+  <button class="nbtn" onclick="goBack()">← My Tools</button>
+</nav>
+
+<div class="layout">
+
+  <!-- ═══ LEFT: SETUP + CASE LIST ═══ -->
+  <div class="panel-left">
+
+    <!-- Setup Form -->
+    <div class="setup">
+      <div class="setup-badge"><span class="badge-dot"></span> AI Coach</div>
+      <h1 class="setup-title">Work <span>Case Studies</span> &amp; Coaching</h1>
+      <p class="setup-desc">Enter your job and sector — AI generates real-world case studies from your field and acts as your personal coach to improve your work methods.</p>
+
+      <div class="form-group">
+        <label class="form-label" for="jobInput">Your Job / Position</label>
+        <input class="form-input" id="jobInput" type="text" placeholder="e.g. Project Manager, Sales Rep, Developer…" maxlength="80">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="sectorInput">Your Sector / Industry</label>
+        <input class="form-input" id="sectorInput" type="text" placeholder="e.g. IT, Banking, Healthcare, Retail…" maxlength="80">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="levelSelect">Experience Level</label>
+        <select class="form-select" id="levelSelect">
+          <option value="junior">Junior (0–2 years)</option>
+          <option value="mid" selected>Mid-Level (3–5 years)</option>
+          <option value="senior">Senior (5+ years)</option>
+          <option value="manager">Manager / Leader</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="langSelect">Coaching Language</label>
+        <select class="form-select" id="langSelect">
+          <option value="English" selected>🇺🇸 English</option>
+          <option value="French">🇫🇷 Français</option>
+          <option value="Arabic">🇩🇿 العربية</option>
+        </select>
+      </div>
+
+      <button class="generate-btn" id="generateBtn" onclick="generateCases()">
+        <span id="genBtnIcon">✨</span>
+        <span id="genBtnText">Generate My Case Studies</span>
+      </button>
+    </div>
+
+    <!-- Progress / Profile Tag (hidden until generated) -->
+    <div id="profileTag" class="profile-tag" style="display:none;margin-top:16px">
+      <span class="ptag-icon">👤</span>
+      <div><strong id="profileJobLabel">—</strong> · <span id="profileSectorLabel">—</span></div>
+    </div>
+
+    <!-- Progress tracker -->
+    <div id="progressSection" class="progress-section" style="display:none">
+      <div class="progress-row">
+        <div class="progress-label">Cases Studied</div>
+        <div class="progress-val"><span id="casesDone">0</span> / <span id="casesTotal">0</span></div>
+      </div>
+      <div class="score-bar"><div class="score-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+
+    <!-- Case Studies List -->
+    <div class="cases-section">
+      <div class="cases-title">Case Studies</div>
+
+      <!-- Empty state (default) -->
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">📋</div>
+        <div class="empty-title">No cases yet</div>
+        <div class="empty-sub">Fill in your job &amp; sector above, then click "Generate" to get personalized case studies.</div>
+      </div>
+
+      <!-- Generating state -->
+      <div id="genState" class="gen-state" style="display:none">
+        <div class="gen-ring"></div>
+        <div class="gen-text">AI is crafting your cases...</div>
+        <div class="gen-sub">Analyzing your field &amp; generating real scenarios</div>
+      </div>
+
+      <!-- Cases list -->
+      <div id="casesList" style="display:none"></div>
+    </div>
+
+  </div>
+
+  <!-- ═══ RIGHT: COACH CHAT ═══ -->
+  <div class="panel-right">
+
+    <!-- Coach Header -->
+    <div class="coach-header">
+      <div class="coach-av">🧠</div>
+      <div class="coach-info">
+        <h3>NexaCoach — AI Work Coach</h3>
+        <p>Powered by Gemini 2.5 Flash · Professional Coaching</p>
+      </div>
+      <div class="coach-status"><div class="status-dot"></div> Online</div>
+    </div>
+
+    <!-- Case Detail Banner (shows when a case is selected) -->
+    <div class="case-detail" id="caseDetail">
+      <div class="cd-label">Active Case Study</div>
+      <div class="cd-title" id="cdTitle">—</div>
+      <div class="cd-desc" id="cdDesc">—</div>
+      <div class="cd-meta" id="cdMeta"></div>
+    </div>
+
+    <!-- Welcome / Chat area (toggle) -->
+    <div id="welcomeScreen" class="welcome-screen">
+      <div class="welcome-icon">🎯</div>
+      <div class="welcome-title">Your <span>AI Coach</span> is Ready</div>
+      <div class="welcome-sub">Generate case studies on the left, select one, and I'll walk you through it step by step — teaching you professional best practices.</div>
+      <div class="welcome-steps">
+        <div class="w-step">
+          <div class="w-step-num">1</div>
+          <div class="w-step-text"><strong>Enter your job &amp; sector</strong> in the left panel</div>
+        </div>
+        <div class="w-step">
+          <div class="w-step-num">2</div>
+          <div class="w-step-text"><strong>Generate cases</strong> — AI builds 5 real scenarios</div>
+        </div>
+        <div class="w-step">
+          <div class="w-step-num">3</div>
+          <div class="w-step-text"><strong>Select a case</strong> to start coaching with AI</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="coachChat" style="display:none;flex:1;overflow:hidden;display:none;flex-direction:column">
+      <!-- Chat messages -->
+      <div class="chatbox" id="chatBox"></div>
+
+      <!-- Quick chips -->
+      <div class="quick-chips" id="quickChips"></div>
+
+      <!-- Visual Toolbar -->
+      <div class="visual-toolbar" id="visualToolbar" style="display:none">
+        <button class="vtool-btn" onclick="requestVisual('chart')">📊 Chart</button>
+        <button class="vtool-btn" onclick="requestVisual('diagram')">🗺️ Diagram</button>
+        <button class="vtool-btn" onclick="requestVisual('table')">📋 Table</button>
+        <button class="vtool-btn" onclick="requestVisual('steps')">🪜 Steps</button>
+        <button class="vtool-btn" onclick="requestVisual('compare')">⚖️ Compare</button>
+        <button class="vtool-btn" onclick="requestVisual('infographic')">🎯 KPIs</button>
+      </div>
+
+      <!-- Input -->
+      <div class="chat-input-area">
+        <div class="chat-inp-wrap">
+          <input type="text" id="chatInput" placeholder="Ask your coach, answer the case, or request advice…" onkeydown="handleKey(event)">
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">&#10148;</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ─── CONFIG ───────────────────────────────────────────────────────────────────
+const GEMINI_API_KEY = 'AIzaSyC-iEceNhSZ-h1O_4KRDJvai-43dePmP7Y';
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+
+// Init Mermaid
+mermaid.initialize({ startOnLoad: false, theme: 'dark', themeVariables: { primaryColor: '#f59e0b', primaryTextColor: '#fff', primaryBorderColor: '#f59e0b', lineColor: '#a78bfa', secondaryColor: '#1a1a2e', tertiaryColor: '#0d0d24' } });
+
+// Chart registry
+const chartRegistry = {};
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let cases = [];
+let activeCase = null;
+let chatHistory = [];
+let casesDone = new Set();
+
+// ─── NAV ──────────────────────────────────────────────────────────────────────
+function goBack() {
+  const s = JSON.parse(localStorage.getItem('nx_session') || 'null');
+  const fromDash = localStorage.getItem('nx_from_dashboard') === 'true';
+  if (fromDash || s?.plan === 'pro' || s?.plan === 'enterprise') {
+    localStorage.removeItem('nx_from_dashboard');
+    window.location.href = 'pro-dashboard.html';
+  } else {
+    window.location.href = 'tools.html';
+  }
+}
+
+// ─── PARTICLE CANVAS ──────────────────────────────────────────────────────────
+const cvs = document.getElementById('cvs');
+const ctx = cvs.getContext('2d');
+let W, H, pts = [];
+function resize() { W = cvs.width = innerWidth; H = cvs.height = innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+for (let i = 0; i < 45; i++) pts.push({
+  x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+  vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
+  r: Math.random() * 1.5 + .5, a: Math.random() * .25 + .05
+});
+(function draw() {
+  ctx.clearRect(0, 0, W, H);
+  pts.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(245,158,11,${p.a})`; ctx.fill();
+  });
+  requestAnimationFrame(draw);
+})();
+
+async function callGemini(prompt, expectJson = false) {
+  try {
+    const payload = { contents: [{ parts: [{ text: prompt }] }] };
+    if (expectJson) payload.generationConfig = { responseMimeType: 'application/json' };
+    const res = await fetch(GEMINI_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.error) {
+      throw new Error(`API Error ${data.error.code}: ${data.error.message}`);
+    }
+    if (!data.candidates || !data.candidates[0]) {
+      throw new Error("No candidates returned from Gemini API.");
+    }
+    return data.candidates[0].content.parts[0].text;
+  } catch (geminiError) {
+    console.warn("Gemini API call failed, falling back to DeepSeek: ", geminiError);
+
+    try {
+      const deepseekMsgs = [{ role: 'user', content: prompt }];
+      if (expectJson && deepseekMsgs[0]) {
+        deepseekMsgs[0].content += "\nResponse must be valid JSON.";
+      }
+      const res = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json', 
+          'Authorization': 'Bearer sk-f848439efe7943c0801343d0e9de4def' 
+        },
+        body: JSON.stringify({ 
+          model: 'deepseek-chat', 
+          messages: deepseekMsgs, 
+          temperature: expectJson ? 0.2 : 0.7, 
+          max_tokens: 2000 
+        })
+      });
+      if (!res.ok) {
+        throw new Error(`DeepSeek HTTP Error ${res.status}`);
+      }
+      const data = await res.json();
+      if (data.error) {
+        throw new Error(`DeepSeek API Error: ${data.error.message}`);
+      }
+      return data.choices[0].message.content;
+    } catch (deepseekError) {
+      console.error("DeepSeek API call also failed: ", deepseekError);
+      throw new Error(`Both AI services failed:\n- Gemini: ${geminiError.message}\n- DeepSeek: ${deepseekError.message}`);
+    }
+  }
+}
+
+// ─── GENERATE CASES ───────────────────────────────────────────────────────────
+async function generateCases() {
+  const job = document.getElementById('jobInput').value.trim();
+  const sector = document.getElementById('sectorInput').value.trim();
+  const level = document.getElementById('levelSelect').value;
+  const lang = document.getElementById('langSelect').value;
+
+  if (!job || !sector) {
+    shake(document.getElementById('jobInput'));
+    if (!sector) shake(document.getElementById('sectorInput'));
+    return;
+  }
+
+  // UI: loading
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  document.getElementById('genBtnIcon').textContent = '⏳';
+  document.getElementById('genBtnText').textContent = 'Generating...';
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('genState').style.display = 'block';
+  document.getElementById('casesList').style.display = 'none';
+  cases = [];
+  activeCase = null;
+  chatHistory = [];
+  casesDone = new Set();
+  hideCoach();
+
+  const levelMap = { junior: 'Junior (0-2 years)', mid: 'Mid-Level (3-5 years)', senior: 'Senior (5+ years)', manager: 'Manager/Leader' };
+
+  const prompt = `You are an expert professional trainer and coach. Generate exactly 5 real-world, practical case studies for a ${levelMap[level]} "${job}" working in the "${sector}" sector.
+
+Each case study must:
+- Be a realistic professional scenario/challenge that this person would actually face at work
+- Focus on improving their work methods, organization, communication, decision-making, or professional practices
+- Have a clear situation description and key challenges
+- Be actionable and educational
+
+Return ONLY a valid JSON array with exactly 5 objects. Each object must have:
+{
+  "id": number (1-5),
+  "title": "short case title (max 8 words)",
+  "difficulty": "Easy" | "Medium" | "Hard",
+  "category": "one category tag (e.g. Communication, Planning, Leadership, Problem-Solving, Client Management)",
+  "duration": "estimated coaching time e.g. 10 min",
+  "situation": "2-3 sentences describing the real professional situation/challenge",
+  "keySkills": ["skill1", "skill2", "skill3"],
+  "objective": "what the professional will learn/improve"
+}
+
+All text must be in ${lang}.`;
+
+  try {
+    const raw = await callGemini(prompt, true);
+    let jsonStr = raw.replace(/```json/g, '').replace(/```/g, '').trim();
+    cases = JSON.parse(jsonStr);
+    renderCases(job, sector);
+  } catch (e) {
+    console.error(e);
+    document.getElementById('genState').style.display = 'none';
+    document.getElementById('emptyState').style.display = 'block';
+    document.getElementById('emptyState').querySelector('.empty-title').textContent = 'Generation failed';
+    document.getElementById('emptyState').querySelector('.empty-sub').textContent = 'Please check your connection and try again.';
+  }
+
+  btn.disabled = false;
+  document.getElementById('genBtnIcon').textContent = '✨';
+  document.getElementById('genBtnText').textContent = 'Regenerate Cases';
+}
+
+function shake(el) {
+  el.style.borderColor = 'rgba(239,68,68,.6)';
+  el.animate([
+    { transform: 'translateX(0)' }, { transform: 'translateX(-6px)' },
+    { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }
+  ], { duration: 300, iterations: 2 });
+  setTimeout(() => el.style.borderColor = '', 1500);
+}
+
+// ─── RENDER CASES ─────────────────────────────────────────────────────────────
+function renderCases(job, sector) {
+  document.getElementById('genState').style.display = 'none';
+  document.getElementById('casesList').style.display = 'block';
+
+  // Profile tag
+  document.getElementById('profileJobLabel').textContent = job;
+  document.getElementById('profileSectorLabel').textContent = sector;
+  document.getElementById('profileTag').style.display = 'flex';
+
+  // Progress section
+  document.getElementById('casesTotal').textContent = cases.length;
+  document.getElementById('casesDone').textContent = 0;
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('progressSection').style.display = 'block';
+
+  const diffClass = { Easy: 'diff-easy', Medium: 'diff-medium', Hard: 'diff-hard' };
+
+  document.getElementById('casesList').innerHTML = cases.map((c, i) => `
+    <div class="case-card" id="caseCard${c.id}" onclick="selectCase(${i})" style="animation-delay:${i * .08}s">
+      <div class="case-num">Case ${c.id} · ${c.duration}</div>
+      <div class="case-title">${escHtml(c.title)}</div>
+      <div class="case-meta">
+        <span class="case-tag">${escHtml(c.category)}</span>
+        <span class="case-diff ${diffClass[c.difficulty] || 'diff-medium'}">${c.difficulty}</span>
+      </div>
+      <div class="case-arrow">›</div>
+    </div>
+  `).join('');
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ─── SELECT CASE ──────────────────────────────────────────────────────────────
+async function selectCase(index) {
+  activeCase = cases[index];
+  chatHistory = [];
+
+  // Highlight card
+  document.querySelectorAll('.case-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('caseCard' + activeCase.id)?.classList.add('active');
+
+  // Case detail banner
+  const detail = document.getElementById('caseDetail');
+  document.getElementById('cdTitle').textContent = activeCase.title;
+  document.getElementById('cdDesc').textContent = activeCase.situation;
+  document.getElementById('cdMeta').innerHTML = (activeCase.keySkills || [])
+    .map(s => `<span class="cd-tag">🎯 ${escHtml(s)}</span>`).join('')
+    + `<span class="cd-tag">🕐 ${escHtml(activeCase.duration)}</span>`;
+  detail.classList.add('show');
+
+  // Show chat + visual toolbar
+  showCoach();
+  document.getElementById('visualToolbar').style.display = 'flex';
+  document.getElementById('chatBox').innerHTML = '';
+
+  // Set quick chips
+  const lang = document.getElementById('langSelect').value;
+  const chips = {
+    English: ['What should I do first?', 'Give me tips', 'Show me best practices', 'Evaluate my approach'],
+    French: ['Que faire en premier?', 'Donnez-moi des conseils', 'Meilleures pratiques', 'Évaluez mon approche'],
+    Arabic: ['ماذا أفعل أولاً؟', 'أعطني نصائح', 'أفضل الممارسات', 'قيّم طريقتي']
+  };
+  document.getElementById('quickChips').innerHTML = (chips[lang] || chips.English)
+    .map(t => `<div class="chip" onclick="sendQuick('${t.replace(/'/g, "\\'")}')">${t}</div>`).join('');
+
+  // Loading bubble
+  addMsg(false, '<span class="loader"></span> Preparing your coaching session…');
+  const loadBub = document.getElementById('chatBox').lastChild;
+
+  const lang2 = document.getElementById('langSelect').value;
+  const level = document.getElementById('levelSelect').value;
+  const job = document.getElementById('jobInput').value.trim();
+  const sector = document.getElementById('sectorInput').value.trim();
+  const levelMap = { junior: 'Junior', mid: 'Mid-Level', senior: 'Senior', manager: 'Manager' };
+
+  const systemPrompt = `You are NexaCoach, an expert professional coach and trainer for NexaRise platform.
+Your role is to coach a ${levelMap[level]} "${job}" in the "${sector}" sector through practical case studies.
+
+CURRENT CASE STUDY:
+Title: ${activeCase.title}
+Difficulty: ${activeCase.difficulty}
+Category: ${activeCase.category}
+Situation: ${activeCase.situation}
+Key Skills to develop: ${(activeCase.keySkills || []).join(', ')}
+Objective: ${activeCase.objective}
+
+YOUR COACHING APPROACH:
+1. Present the case clearly and engagingly
+2. Ask the user what they would do first (get them thinking)
+3. Guide them through the best professional approach step by step
+4. Teach work methods, organization techniques, and best practices
+5. Give concrete, actionable advice tailored to their specific job and sector
+6. Be encouraging, professional, and pedagogical
+7. Use real professional examples and frameworks
+
+VISUAL CONTENT — You can embed rich visual blocks to enhance understanding. Use these special tags:
+
+[CHART:bar|line|pie|radar|doughnut]{"labels":["A","B"],"datasets":[{"label":"Name","data":[70,90],"backgroundColor":["#f59e0b","#a78bfa"]}],"title":"Chart Title"}[/CHART]
+
+[DIAGRAM]graph TD\n  A[Start] --> B[Step 1]\n  B --> C[Step 2]\n  C --> D[End][/DIAGRAM]
+
+[TABLE]{"headers":["Col1","Col2"],"rows":[["val1","val2"],["val3","val4"]],"title":"Table Title"}[/TABLE]
+
+[STEPS]{"title":"Process Title","items":[{"title":"Step 1","desc":"Description","icon":"📋"},{"title":"Step 2","desc":"Description","icon":"✅"}]}[/STEPS]
+
+[COMPARE]{"left":{"title":"✅ Good Practice","items":["Item A","Item B"]},"right":{"title":"❌ Bad Practice","items":["Item X","Item Y"]}}[/COMPARE]
+
+[KPI]{"title":"Key Metrics","cards":[{"icon":"📈","val":"95%","label":"Efficiency"},{"icon":"⏱️","val":"2h","label":"Saved/day"}]}[/KPI]
+
+USE VISUALS PROACTIVELY whenever they help explain a concept better than text alone. Include at least 1 visual per major coaching response.
+
+FORMAT YOUR RESPONSES:
+- Use **bold** for key concepts
+- Use bullet lists for steps/tips
+- Keep responses concise but impactful
+- End with a question to continue the dialogue
+
+LANGUAGE: Respond ONLY in ${lang2}. All coaching must be in ${lang2}.`;
+
+  const openingPrompt = `${systemPrompt}
+
+Now start the coaching session. Introduce this case study in an engaging way, briefly describe the situation, and ask the user what their first reaction/action would be. Make them think about the challenge before you guide them.`;
+
+  chatHistory.push({ role: 'user', content: openingPrompt });
+
+  try {
+    const reply = await callGemini(openingPrompt);
+    loadBub.remove();
+    addMsg(false, formatAI(reply));
+    chatHistory.push({ role: 'assistant', content: reply });
+
+    // Mark as started
+    casesDone.add(activeCase.id);
+    updateProgress();
+
+    // Store system context for follow-ups
+    chatHistory[0] = { role: 'system', content: systemPrompt };
+  } catch (e) {
+    loadBub.remove();
+    addMsg(false, '❌ Failed to load coaching session. Please try again.');
+  }
+}
+
+// ─── SEND MESSAGE ─────────────────────────────────────────────────────────────
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text || !activeCase) return;
+
+  input.value = '';
+  addMsg(true, escHtml(text));
+  chatHistory.push({ role: 'user', content: text });
+
+  // Hide chips after first user message
+  document.getElementById('quickChips').innerHTML = '';
+
+  const loadBub = document.getElementById('chatBox').lastChild;
+  const ld = document.createElement('div');
+  ld.className = 'msg ai';
+  ld.innerHTML = '<div class="mav">🧠</div><div class="mbub"><span class="loader"></span> Coaching…</div>';
+  document.getElementById('chatBox').appendChild(ld);
+  document.getElementById('chatBox').scrollTop = document.getElementById('chatBox').scrollHeight;
+
+  document.getElementById('sendBtn').disabled = true;
+
+  // Build context prompt
+  const lang2 = document.getElementById('langSelect').value;
+  const level = document.getElementById('levelSelect').value;
+  const job = document.getElementById('jobInput').value.trim();
+  const sector = document.getElementById('sectorInput').value.trim();
+  const levelMap = { junior: 'Junior', mid: 'Mid-Level', senior: 'Senior', manager: 'Manager' };
+
+  const contextPrompt = `You are NexaCoach, expert professional coach for NexaRise.
+Coaching a ${levelMap[level]} "${job}" in the "${sector}" sector.
+Active case: "${activeCase.title}" (${activeCase.category} · ${activeCase.difficulty})
+Case situation: ${activeCase.situation}
+Skills to develop: ${(activeCase.keySkills || []).join(', ')}
+
+IMPORTANT: Respond ONLY in ${lang2}. Be concise, practical, and pedagogical.
+Use **bold** for key concepts, bullet lists for steps. End with a follow-up question.
+
+You can embed VISUAL BLOCKS to make coaching richer:
+[CHART:type]{json}[/CHART] | [DIAGRAM]mermaid code[/DIAGRAM] | [TABLE]{json}[/TABLE] | [STEPS]{json}[/STEPS] | [COMPARE]{json}[/COMPARE] | [KPI]{json}[/KPI]
+Use a visual whenever it would help explain better than text. Charts use Chart.js data format.
+
+Previous conversation:
+${chatHistory.slice(-6).filter(m => m.role !== 'system').map(m => `[${m.role === 'user' ? 'USER' : 'COACH'}]: ${m.content}`).join('\n\n')}
+
+[USER]: ${text}
+
+[COACH]:`;
+
+  try {
+    const reply = await callGemini(contextPrompt);
+    ld.remove();
+    addMsg(false, formatAI(reply));
+    chatHistory.push({ role: 'assistant', content: reply });
+  } catch (e) {
+    ld.remove();
+    addMsg(false, '❌ Connection error. Please try again.');
+  }
+
+  document.getElementById('sendBtn').disabled = false;
+}
+
+function sendQuick(text) {
+  document.getElementById('chatInput').value = text;
+  sendMessage();
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter') { e.preventDefault(); sendMessage(); }
+}
+
+// ─── UI HELPERS ───────────────────────────────────────────────────────────────
+function addMsg(isUser, html) {
+  const box = document.getElementById('chatBox');
+  const d = document.createElement('div');
+  d.className = 'msg ' + (isUser ? 'user' : 'ai');
+  d.innerHTML = `<div class="mav">${isUser ? '👤' : '🧠'}</div><div class="mbub">${html}</div>`;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  return d;
+}
+
+function formatAI(rawText) {
+  let text = rawText;
+  const visualBlocks = [];
+
+  // Extract and replace CHART blocks
+  text = text.replace(/\[CHART:(bar|line|pie|radar|doughnut)\]([\s\S]*?)\[\/CHART\]/g, (_, type, jsonStr) => {
+    const id = 'chart_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
+    try {
+      const cfg = JSON.parse(jsonStr.trim());
+      visualBlocks.push({ id, type: 'chart', chartType: type, cfg });
+      return `<div class="visual-block"><div class="visual-block-header">📊 ${cfg.title || 'Chart'}</div><div class="visual-block-body"><div class="chart-wrap"><canvas id="${id}"></canvas></div></div></div>`;
+    } catch(e) { return ''; }
+  });
+
+  // Extract DIAGRAM (Mermaid) blocks
+  text = text.replace(/\[DIAGRAM\]([\s\S]*?)\[\/DIAGRAM\]/g, (_, code) => {
+    const id = 'mmd_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
+    visualBlocks.push({ id, type: 'mermaid', code: code.trim() });
+    return `<div class="visual-block"><div class="visual-block-header">🗺️ Process Diagram</div><div class="visual-block-body"><div class="mermaid-wrap" id="${id}"></div></div></div>`;
+  });
+
+  // Extract TABLE blocks
+  text = text.replace(/\[TABLE\]([\s\S]*?)\[\/TABLE\]/g, (_, jsonStr) => {
+    try {
+      const d = JSON.parse(jsonStr.trim());
+      const ths = (d.headers||[]).map(h => `<th>${h}</th>`).join('');
+      const trs = (d.rows||[]).map(r => `<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+      return `<div class="visual-block"><div class="visual-block-header">📋 ${d.title||'Table'}</div><div class="visual-block-body"><table class="ai-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div></div>`;
+    } catch(e) { return ''; }
+  });
+
+  // Extract STEPS blocks
+  text = text.replace(/\[STEPS\]([\s\S]*?)\[\/STEPS\]/g, (_, jsonStr) => {
+    try {
+      const d = JSON.parse(jsonStr.trim());
+      const items = (d.items||[]).map((s,i) =>
+        `<div class="step-visual-item"><div class="step-visual-num">${s.icon||i+1}</div><div class="step-visual-content"><div class="step-visual-title">${s.title}</div><div class="step-visual-desc">${s.desc||''}</div></div></div>`
+      ).join('');
+      return `<div class="visual-block"><div class="visual-block-header">🪜 ${d.title||'Steps'}</div><div class="visual-block-body"><div class="steps-visual">${items}</div></div></div>`;
+    } catch(e) { return ''; }
+  });
+
+  // Extract COMPARE blocks
+  text = text.replace(/\[COMPARE\]([\s\S]*?)\[\/COMPARE\]/g, (_, jsonStr) => {
+    try {
+      const d = JSON.parse(jsonStr.trim());
+      const lItems = (d.left.items||[]).map(i=>`<div class="compare-item"><span>✅</span>${i}</div>`).join('');
+      const rItems = (d.right.items||[]).map(i=>`<div class="compare-item"><span>❌</span>${i}</div>`).join('');
+      return `<div class="visual-block"><div class="visual-block-header">⚖️ Comparison</div><div class="visual-block-body"><div class="compare-wrap"><div class="compare-col good"><div class="compare-col-title">${d.left.title}</div>${lItems}</div><div class="compare-col bad"><div class="compare-col-title">${d.right.title}</div>${rItems}</div></div></div></div>`;
+    } catch(e) { return ''; }
+  });
+
+  // Extract KPI blocks
+  text = text.replace(/\[KPI\]([\s\S]*?)\[\/KPI\]/g, (_, jsonStr) => {
+    try {
+      const d = JSON.parse(jsonStr.trim());
+      const cards = (d.cards||[]).map(c =>
+        `<div class="info-card"><div class="info-card-icon">${c.icon}</div><div class="info-card-val">${c.val}</div><div class="info-card-label">${c.label}</div></div>`
+      ).join('');
+      return `<div class="visual-block"><div class="visual-block-header">🎯 ${d.title||'Key Metrics'}</div><div class="visual-block-body"><div class="infographic-grid">${cards}</div></div></div>`;
+    } catch(e) { return ''; }
+  });
+
+  // Standard markdown formatting
+  text = text
+    .replace(/###\s*(.+)/g, '<h3>$1</h3>')
+    .replace(/####\s*(.+)/g, '<h4>$1</h4>')
+    .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/^---+$/gm, '<hr>')
+    .replace(/^[-•]\s+(.+)/gm, '<ul><li>$1</li></ul>')
+    .replace(/<\/ul>\s*<ul>/g, '')
+    .replace(/`([^`]+)`/g, '<span style="background:rgba(245,158,11,0.1);padding:2px 6px;border-radius:4px;color:#fbbf24;font-family:monospace;font-size:0.82rem">$1</span>')
+    .replace(/💡([^\n]+)/g, '<div class="tip-box">💡$1</div>')
+    .replace(/⚠️([^\n]+)/g, '<div class="warn-box">⚠️$1</div>')
+    .replace(/ℹ️([^\n]+)/g, '<div class="info-box">ℹ️$1</div>')
+    .replace(/\n{2,}/g, '<br><br>')
+    .replace(/\n/g, '<br>');
+
+  // Schedule rendering of visual blocks after DOM insertion
+  if (visualBlocks.length > 0) {
+    setTimeout(() => renderVisualBlocks(visualBlocks), 80);
+  }
+
+  return text;
+}
+
+function renderVisualBlocks(blocks) {
+  blocks.forEach(b => {
+    if (b.type === 'chart') {
+      const canvas = document.getElementById(b.id);
+      if (!canvas) return;
+      // Destroy existing chart if any
+      if (chartRegistry[b.id]) chartRegistry[b.id].destroy();
+      const colors = ['#f59e0b','#a78bfa','#06b6d4','#10b981','#f87171','#fbbf24','#34d399'];
+      // Auto-assign colors if not provided
+      (b.cfg.datasets||[]).forEach((ds, i) => {
+        if (!ds.backgroundColor) ds.backgroundColor = b.chartType === 'line' ? colors[i % colors.length] : colors.slice(0, (ds.data||[]).length);
+        if (!ds.borderColor) ds.borderColor = colors[i % colors.length];
+        if (b.chartType === 'line') { ds.fill = false; ds.tension = 0.4; ds.borderWidth = 2; }
+      });
+      chartRegistry[b.id] = new Chart(canvas, {
+        type: b.chartType,
+        data: { labels: b.cfg.labels || [], datasets: b.cfg.datasets || [] },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: 'rgba(255,255,255,.6)', font: { size: 11 } } } },
+          scales: ['bar','line'].includes(b.chartType) ? {
+            x: { ticks: { color: 'rgba(255,255,255,.5)', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,.04)' } },
+            y: { ticks: { color: 'rgba(255,255,255,.5)', font: { size: 10 } }, grid: { color: 'rgba(255,255,255,.04)' } }
+          } : {}
+        }
+      });
+    } else if (b.type === 'mermaid') {
+      const el = document.getElementById(b.id);
+      if (!el) return;
+      mermaid.render('svg_' + b.id, b.code).then(({svg}) => { el.innerHTML = svg; }).catch(e => { el.innerHTML = '<em style="color:rgba(255,255,255,.3);font-size:.75rem">Diagram rendering failed</em>'; });
+    }
+  });
+}
+
+function requestVisual(type) {
+  const prompts = {
+    chart: 'Please create a chart to visually explain the key metrics or progress related to this case.',
+    diagram: 'Please draw a process diagram (flowchart) showing the best workflow or decision process for this case.',
+    table: 'Please create a comparison table with the key information for this case study.',
+    steps: 'Please show me the step-by-step action plan visually.',
+    compare: 'Please create a comparison showing the good practice vs bad practice for this case.',
+    infographic: 'Please show me the key performance indicators (KPIs) and metrics for this case as a visual infographic.'
+  };
+  const input = document.getElementById('chatInput');
+  input.value = prompts[type] || '';
+  sendMessage();
+}
+
+function showCoach() {
+  document.getElementById('welcomeScreen').style.display = 'none';
+  const cc = document.getElementById('coachChat');
+  cc.style.display = 'flex';
+  cc.style.flexDirection = 'column';
+  cc.style.flex = '1';
+  cc.style.overflow = 'hidden';
+}
+
+function hideCoach() {
+  document.getElementById('welcomeScreen').style.display = 'flex';
+  document.getElementById('coachChat').style.display = 'none';
+  document.getElementById('caseDetail').classList.remove('show');
+  document.getElementById('quickChips').innerHTML = '';
+}
+
+function updateProgress() {
+  const done = casesDone.size;
+  const total = cases.length;
+  document.getElementById('casesDone').textContent = done;
+  document.getElementById('progressFill').style.width = total ? (done / total * 100) + '%' : '0%';
+}
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

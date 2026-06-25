@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Comprehensive AI career diagnostic report. View your complete professional profile analysis including skills, gaps, and personalized recommendations.">
+  <meta name="keywords" content="career diagnostic report, AI profile analysis, professional assessment report, career evaluation">
+  <meta name="robots" content="index, follow">
+  <title>NexaRise — Diagnostic & Advisory Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="diagnostic-styles.css">
+</head>
+<body>
+
+  <!-- Canvas Particles -->
+  <canvas id="canvas"></canvas>
+  <div class="orbs">
+    <div class="o1"></div>
+    <div class="o2"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nl">
+      <div class="n-icon">📊</div>
+      <div class="n-logo">NexaRise</div>
+      <div class="n-tag" data-i18n="Diagnostic">Diagnostic</div>
+    </div>
+    <div style="display:flex; gap:12px;">
+      <button class="nbtn" onclick="goBackToTools()" data-i18n="Back to Tools">← Back to Tools</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Header -->
+    <div class="hdr">
+      <div class="hdr-left">
+        <div class="tag" data-i18n="Strategic Report">Platform Diagnostics</div>
+        <h1 data-i18n="hdr_title_diag">Career Diagnostic & <span>Advisory Report</span></h1>
+      </div>
+      <div class="hdr-actions" id="headerActions" style="display:none;">
+        <button class="nbtn" onclick="showQuestionnaire()" id="btnEditAnswers" data-i18n="Edit Answers">✏️ Edit Questionnaire</button>
+        <button class="nbtn primary" onclick="startGeneration(true)" id="btnRegenerate" data-i18n="Update Report">🔄 Update Report</button>
+        <button class="nbtn success" onclick="exportPDF()" data-i18n="Export PDF">📥 Print PDF</button>
+      </div>
+    </div>
+
+    <!-- 1. Completeness Card -->
+    <div class="completeness-card" id="completenessCard">
+      <div class="progress-container">
+        <svg class="progress-svg" width="130" height="130">
+          <circle class="progress-bg" cx="65" cy="65" r="56" fill="none" stroke-width="8"/>
+          <circle class="progress-bar-fill" id="completenessFill" cx="65" cy="65" r="56" fill="none" stroke-width="8"
+            stroke-dasharray="351.8" stroke-dashoffset="351.8"/>
+        </svg>
+        <div class="progress-text">
+          <span class="progress-pct" id="completenessText">0%</span>
+          <span class="progress-lbl" data-i18n="Complete">Complete</span>
+        </div>
+      </div>
+      <div class="completeness-info">
+        <h3 id="completenessTitle" data-i18n="diag_profile_comp">Profile Completeness & Health Metrics</h3>
+        <p id="completenessDesc" data-i18n="diag_profile_desc">Use more tools on the NexaRise platform to fill out your diagnostic profile. Completing the profile unlocks a highly accurate, expert-grade advisory analysis.</p>
+        <div class="checklist-grid" id="checklistGrid">
+          <!-- Checkbox items populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Interactive Questionnaire (Only if not generated, or clicked edit) -->
+    <div class="questions-card" id="questionnaireCard" style="display:none;">
+      <div class="q-header">
+        <div class="q-title">
+          <h2 data-i18n="supp_q_title">Supplementary Diagnostics</h2>
+          <p data-i18n="supp_q_sub">Answer these psychometric and behavioral questions to construct your cognitive and relational profile.</p>
+        </div>
+        <div class="step-tracker-bar" id="stepTracker">
+          <div class="tracker-dot active" data-step="1"></div>
+          <div class="tracker-dot" data-step="2"></div>
+          <div class="tracker-dot" data-step="3"></div>
+        </div>
+      </div>
+
+      <div class="q-content">
+        <!-- STEP 1: Personality & Work Style -->
+        <div class="q-step active" id="step1">
+          <h3 style="color:var(--indigo); margin-bottom:24px;" data-i18n="step1_title">Part 1: Work Style & Motivators</h3>
+          
+          <div class="q-group">
+            <span class="q-label" data-i18n="q1">Q1: How would you describe your primary work style?</span>
+            <div class="options-grid" data-key="q1">
+              <div class="opt-box" data-value="Structured & Analytical"><div class="opt-indicator"></div><span data-i18n="q1_opt1">Structured & Analytical (Detail-focused, data-driven)</span></div>
+              <div class="opt-box" data-value="Creative & Flexible"><div class="opt-indicator"></div><span data-i18n="q1_opt2">Creative & Flexible (Adaptable, idea generator)</span></div>
+              <div class="opt-box" data-value="Collaborative & People-centric"><div class="opt-indicator"></div><span data-i18n="q1_opt3">Collaborative & People-centric (Team-driven, consensus)</span></div>
+              <div class="opt-box" data-value="Goal & Result-oriented"><div class="opt-indicator"></div><span data-i18n="q1_opt4">Result-oriented (Fast-paced, action-taker)</span></div>
+            </div>
+          </div>
+
+          <div class="q-group">
+            <span class="q-label" data-i18n="q2">Q2: How do you handle high pressure and strict deadlines?</span>
+            <textarea class="q-input-text" id="q2" placeholder="e.g. I break tasks down, prioritize, and communicate early if issues arise..." data-i18n-holder="q2_holder"></textarea>
+          </div>
+
+          <div class="q-group">
+            <span class="q-label" data-i18n="q3">Q3: What motivates you most in your professional career?</span>
+            <div class="options-grid" data-key="q3">
+              <div class="opt-box" data-value="Technical Excellence & Mastery"><div class="opt-indicator"></div><span data-i18n="q3_opt1">Technical Excellence & Skill Mastery</span></div>
+              <div class="opt-box" data-value="Financial Rewards & Stability"><div class="opt-indicator"></div><span data-i18n="q3_opt2">Financial Rewards & Stability</span></div>
+              <div class="opt-box" data-value="Autonomy & Creative Freedom"><div class="opt-indicator"></div><span data-i18n="q3_opt3">Autonomy & Creative Freedom</span></div>
+              <div class="opt-box" data-value="Social Impact & Helping Others"><div class="opt-indicator"></div><span data-i18n="q3_opt4">Social Impact & Helping Others</span></div>
+            </div>
+          </div>
+
+          <div class="q-group">
+            <span class="q-label" data-i18n="q4">Q4: Do you prefer working independently or in a team?</span>
+            <div class="options-grid" data-key="q4">
+              <div class="opt-box" data-value="Fully Independent"><div class="opt-indicator"></div><span data-i18n="q4_opt1">Fully Independent</span></div>
+              <div class="opt-box" data-value="Small focused team"><div class="opt-indicator"></div><span data-i18n="q4_opt2">Small focused team (2-4 people)</span></div>
+              <div class="opt-box" data-value="Large cross-functional team"><div class="opt-indicator"></div><span data-i18n="q4_opt3">Large cross-functional team</span></div>
+              <div class="opt-box" data-value="Hybrid (depends on the task)"><div class="opt-indicator"></div><span data-i18n="q4_opt4">Hybrid (flexible)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Teamwork & Leadership -->
+        <div class="q-step" id="step2">
+          <h3 style="color:var(--indigo); margin-bottom:24px;" data-i18n="step2_title">Part 2: Relational & Social Dynamics</h3>
+          
+          <div class="q-group">
+            <span class="q-label" data-i18n="q5">Q5: How do you resolve conflict with a difficult coworker?</span>
+            <textarea class="q-input-text" id="q5" placeholder="e.g. I schedule a private talk, focus on objective facts, and try to find a win-win compromise..." data-i18n-holder="q5_holder"></textarea>
+          </div>
+
+          <div class="q-group">
+            <span class="q-label" data-i18n="q6">Q6: Have you ever led a team or managed a project milestone?</span>
+            <div class="options-grid" data-key="q6">
+              <div class="opt-box" data-value="No leadership experience"><div class="opt-indicator"></div><span data-i18n="q6_opt1">No, I prefer individual contributor roles</span></div>
+              <div class="opt-box" data-value="Led small projects"><div class="opt-indicator"></div><span data-i18n="q6_opt2">Yes, led small teams (2-5 people)</span></div>
+              <div class="opt-box" data-value="Managed large projects/departments"><div class="opt-indicator"></div><span data-i18n="q6_opt3">Yes, managed large cross-functional teams</span></div>
+            </div>
+          </div>
+
+          <div class="q-group">
+            <span class="q-label" data-i18n="q7">Q7: How do you react to constructive criticism/feedback?</span>
+            <div class="options-grid" data-key="q7">
+              <div class="opt-box" data-value="Welcome immediately"><div class="opt-indicator"></div><span data-i18n="q7_opt1">I embrace it as the best way to improve</span></div>
+              <div class="opt-box" data-value="Reflective analysis"><div class="opt-indicator"></div><span data-i18n="q7_opt2">I analyze it first to check if it's objective</span></div>
+              <div class="opt-box" data-value="Sensitive reaction"><div class="opt-indicator"></div><span data-i18n="q7_opt3">I take it personally initially, then adjust</span></div>
+            </div>
+          </div>
+
+          <div class="q-group">
+            <span class="q-label" data-i18n="q8">Q8: Rate your comfort level presenting ideas to a group (1-10):</span>
+            <div class="q-range-container">
+              <input type="range" class="q-range" id="q8" min="1" max="10" value="5" oninput="document.getElementById('q8Val').textContent=this.value">
+              <div class="q-range-val" id="q8Val">5</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Career Goals -->
+        <div class="q-step" id="step3">
+          <h3 style="color:var(--indigo); margin-bottom:24px;" data-i18n="step3_title">Part 3: Aspirations & Development</h3>
+          
+          <div class="q-group">
+            <span class="q-label" data-i18n="q9">Q9: Where do you realistically see yourself in 1 year?</span>
+            <textarea class="q-input-text" id="q9" placeholder="e.g. Mastered React, leading frontend sprints at a solid scale-up..." data-i18n-holder="q9_holder"></textarea>
+          </div>
+
+          <div class="q-group">
+            <span class="q-label" data-i18n="q10">Q10: What is the biggest obstacle stopping you from reaching your goals right now?</span>
+            <textarea class="q-input-text" id="q10" placeholder="e.g. Lacking official certification, or struggling with corporate mock interviews..." data-i18n-holder="q10_holder"></textarea>
+          </div>
+
+          <div class="q-group">
+            <span class="q-label" data-i18n="q11">Q11: What is your target annual salary range?</span>
+            <div class="options-grid" data-key="q11">
+              <div class="opt-box" data-value="Entry Range"><div class="opt-indicator"></div><span data-i18n="q11_opt1">Entry Scale / Local standard</span></div>
+              <div class="opt-box" data-value="Mid Range"><div class="opt-indicator"></div><span data-i18n="q11_opt2">Mid-career Level</span></div>
+              <div class="opt-box" data-value="Senior/Executive Range"><div class="opt-indicator"></div><span data-i18n="q11_opt3">Senior / Lead Engineer / Manager</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-footer">
+        <button class="nbtn" id="btnPrev" onclick="navigateStep(-1)" disabled data-i18n="Previous">Previous</button>
+        <button class="nbtn primary" id="btnNext" onclick="navigateStep(1)" data-i18n="Next Step">Next Step →</button>
+      </div>
+    </div>
+
+    <!-- 3. Loading Animation Card -->
+    <div class="loading-card" id="loadingCard">
+      <div class="ai-brain-container">
+        <div class="brain-glow"></div>
+        <div class="brain-svg">🧠</div>
+      </div>
+      <h2 data-i18n="generating_report_h">Consulting AI Career Board...</h2>
+      <p data-i18n="generating_report_p">We are compiling your CV, interview audits, competencies, and psychometrics to draft a premium career advisory report. This costs 300 tokens and takes up to 15 seconds.</p>
+      
+      <div class="loader-steps">
+        <div class="loader-step active" id="lStep1">
+          <div class="step-icon">⚙️</div>
+          <span data-i18n="lstep1_text">Aggregating platform diagnostics...</span>
+        </div>
+        <div class="loader-step" id="lStep2">
+          <div class="step-icon">🧠</div>
+          <span data-i18n="lstep2_text">Analyzing cognitive & social competencies...</span>
+        </div>
+        <div class="loader-step" id="lStep3">
+          <div class="step-icon">🤖</div>
+          <span data-i18n="lstep3_text">Consulting Gemini AI Career Expert...</span>
+        </div>
+        <div class="loader-step" id="lStep4">
+          <div class="step-icon">🗺️</div>
+          <span data-i18n="lstep4_text">Structuring SWOT and Career Pathway...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Report View -->
+    <div class="report-container" id="reportView">
+      <div class="report-tabs">
+        <button class="report-tab active" onclick="switchReportTab('tab-summary', this)" data-i18n="Executive Summary">Executive Summary</button>
+        <button class="report-tab" onclick="switchReportTab('tab-scores', this)" data-i18n="Professional Scores">Professional Scores</button>
+        <button class="report-tab" onclick="switchReportTab('tab-psych', this)" data-i18n="Psycho-Behavioral">Psycho-Behavioral</button>
+        <button class="report-tab" onclick="switchReportTab('tab-social', this)" data-i18n="Social Competencies">Social Competencies</button>
+        <button class="report-tab" onclick="switchReportTab('tab-swot', this)" data-i18n="SWOT Matrix">SWOT Matrix</button>
+        <button class="report-tab" onclick="switchReportTab('tab-recs', this)" data-i18n="Career advisory">Career Advisory</button>
+        <button class="report-tab" onclick="switchReportTab('tab-timeline', this)" data-i18n="Milestones Timeline">Milestones Timeline</button>
+      </div>
+
+      <!-- Tab 1: Executive Summary -->
+      <div class="report-section active" id="tab-summary">
+        <div class="r-card">
+          <h2><i>👤</i> <span data-i18n="Executive Summary">Executive Summary</span></h2>
+          <div class="summary-quote" id="repSummaryText">Generating...</div>
+          <div style="display:grid; grid-template-columns:1fr 1.5fr; gap:24px; margin-top:24px; flex-wrap:wrap;">
+            <div class="trait-box" style="border-color:rgba(99,102,241,0.2)">
+              <div class="trait-header" data-i18n="Candidate Profile">Candidate Profile</div>
+              <div class="bullets-list" style="margin-top:12px;" id="repProfileList">
+                <!-- Profile details -->
+              </div>
+            </div>
+            <div class="trait-box" style="border-color:rgba(16,185,129,0.2)">
+              <div class="trait-header" data-i18n="Overall Career Health">Overall Career Health</div>
+              <p style="font-size:0.88rem; line-height:1.6; color:var(--text-muted);" id="repCareerHealthDesc"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Professional Scores -->
+      <div class="report-section" id="tab-scores">
+        <div class="r-card">
+          <h2><i>📊</i> <span data-i18n="Professional Scores">Professional Scores</span></h2>
+          <div class="scores-container">
+            <div class="score-box">
+              <div class="score-num" id="sAts">0%</div>
+              <div class="score-lbl" data-i18n="ATS Score">ATS Score</div>
+            </div>
+            <div class="score-box">
+              <div class="score-num" id="sInterview">0%</div>
+              <div class="score-lbl" data-i18n="Interview Score">Interview Score</div>
+            </div>
+            <div class="score-box">
+              <div class="score-num" id="sSkills">0%</div>
+              <div class="score-lbl" data-i18n="Skill Score">Skill Score</div>
+            </div>
+            <div class="score-box">
+              <div class="score-num" id="sGaps">0%</div>
+              <div class="score-lbl" data-i18n="Credibility Score">Credibility</div>
+            </div>
+          </div>
+          <div class="trait-header" style="margin-top:28px; margin-bottom:12px;" data-i18n="Key Findings">Key Diagnostics & Findings</div>
+          <ul class="bullets-list" id="repFindingsList"></ul>
+        </div>
+      </div>
+
+      <!-- Tab 3: Psycho-Behavioral -->
+      <div class="report-section" id="tab-psych">
+        <div class="r-card">
+          <h2><i>🧠</i> <span data-i18n="Psycho-Behavioral">Psycho-Behavioral</span></h2>
+          <p class="insight-text" id="repPsychInsights">Personality profile analysis based on your questionnaire...</p>
+          <div class="traits-grid">
+            <div class="trait-box">
+              <div class="trait-header" data-i18n="Primary Work Style">Primary Work Style</div>
+              <div class="trait-body" id="repWorkStyle">-</div>
+            </div>
+            <div class="trait-box">
+              <div class="trait-header" data-i18n="Stress Management">Stress Management</div>
+              <div class="trait-body" id="repStressManagement">-</div>
+            </div>
+            <div class="trait-box">
+              <div class="trait-header" data-i18n="Decision Making Style">Decision Making Style</div>
+              <div class="trait-body" id="repDecisionMaking">-</div>
+            </div>
+            <div class="trait-box">
+              <div class="trait-header" data-i18n="Motivation Drivers">Motivation Drivers</div>
+              <div class="tags-cloud" id="repMotivators"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Social Competencies -->
+      <div class="report-section" id="tab-social">
+        <div class="r-card">
+          <h2><i>👥</i> <span data-i18n="Social Competencies">Social Competencies</span></h2>
+          <div class="metrics-grid">
+            <div>
+              <div class="metric-row">
+                <div class="metric-info"><span data-i18n="Teamwork">Teamwork</span><span id="mTeamwork">0/10</span></div>
+                <div class="metric-bar"><div class="metric-fill" id="fTeamwork"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-info"><span data-i18n="Leadership">Leadership</span><span id="mLeadership">0/10</span></div>
+                <div class="metric-bar"><div class="metric-fill" id="fLeadership"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-info"><span data-i18n="Communication">Communication</span><span id="mCommunication">0/10</span></div>
+                <div class="metric-bar"><div class="metric-fill" id="fCommunication"></div></div>
+              </div>
+            </div>
+            <div>
+              <div class="metric-row">
+                <div class="metric-info"><span data-i18n="Conflict Resolution">Conflict Resolution</span><span id="mConflict">0/10</span></div>
+                <div class="metric-bar"><div class="metric-fill" id="fConflict"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-info"><span data-i18n="Adaptability">Adaptability</span><span id="mAdaptability">0/10</span></div>
+                <div class="metric-bar"><div class="metric-fill" id="fAdaptability"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-info"><span data-i18n="Presentation Skills">Presentation Skills</span><span id="mPresentation">0/10</span></div>
+                <div class="metric-bar"><div class="metric-fill" id="fPresentation"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: SWOT Matrix -->
+      <div class="report-section" id="tab-swot">
+        <div class="r-card">
+          <h2><i>🎯</i> <span data-i18n="SWOT Matrix">SWOT Matrix</span></h2>
+          <div class="swot-grid">
+            <div class="swot-box s">
+              <h3 data-i18n="Strengths">Strengths</h3>
+              <ul class="swot-list" id="swotStrengths"></ul>
+            </div>
+            <div class="swot-box w">
+              <h3 data-i18n="Weaknesses">Weaknesses</h3>
+              <ul class="swot-list" id="swotWeaknesses"></ul>
+            </div>
+            <div class="swot-box o">
+              <h3 data-i18n="Opportunities">Opportunities</h3>
+              <ul class="swot-list" id="swotOpportunities"></ul>
+            </div>
+            <div class="swot-box t">
+              <h3 data-i18n="Threats">Threats</h3>
+              <ul class="swot-list" id="swotThreats"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 6: Recommendations & Pathways -->
+      <div class="report-section" id="tab-recs">
+        <div class="r-card">
+          <h2><i>💡</i> <span data-i18n="Career advisory">Career Advisory Recommendations</span></h2>
+          
+          <div class="rec-grid">
+            <div>
+              <div class="trait-header" style="margin-bottom:16px;" data-i18n="Matching Roles">Top Career Roles Match</div>
+              <div id="repMatchingJobs"></div>
+            </div>
+            <div>
+              <div class="trait-header" style="margin-bottom:16px;" data-i18n="Recommended Trainings">Recommended Upskilling Courses</div>
+              <div id="repMatchingTrainings"></div>
+              
+              <div class="trait-header" style="margin-top:28px; margin-bottom:16px;" data-i18n="Suggested Certifications">Suggested Global Certifications</div>
+              <div class="tags-cloud" id="repCertifications"></div>
+            </div>
+          </div>
+
+          <div class="trait-header" style="margin-top:40px; margin-bottom:20px;" data-i18n="Alternative Paths">Custom Career Pathways Map</div>
+          <div class="paths-grid" id="repCareerPaths"></div>
+        </div>
+      </div>
+
+      <!-- Tab 7: Milestones Timeline -->
+      <div class="report-section" id="tab-timeline">
+        <div class="r-card">
+          <h2><i>📅</i> <span data-i18n="Development Plan">Development Plan Timeline</span></h2>
+          <div class="timeline-card">
+            <div class="timeline-node active">
+              <div class="timeline-dot"></div>
+              <div class="timeline-header" data-i18n="Short Term">Short-term Goal (1-3 Months)</div>
+              <div class="timeline-title" data-i18n="Focus Skills">Immediate Skill & Portfolio Patching</div>
+              <div class="timeline-content">
+                <ul id="timelineShort"></ul>
+              </div>
+            </div>
+            <div class="timeline-node">
+              <div class="timeline-dot"></div>
+              <div class="timeline-header" data-i18n="Medium Term">Medium-term Goal (3-12 Months)</div>
+              <div class="timeline-title" data-i18n="Audits Certs">Credentialing & Interview Readiness</div>
+              <div class="timeline-content">
+                <ul id="timelineMedium"></ul>
+              </div>
+            </div>
+            <div class="timeline-node">
+              <div class="timeline-dot"></div>
+              <div class="timeline-header" data-i18n="Long Term">Long-term Goal (1-3 Years)</div>
+              <div class="timeline-title" data-i18n="Leadership Mastery">Career Trajectory & Growth</div>
+              <div class="timeline-content">
+                <ul id="timelineLong"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="token-system.js"></script>
+  <script src="diagnostic-engine.js"></script>
+  <script src="i18n.js"></script>
+  
+  <script>
+    let currentStep = 1;
+    let questionnaireAnswers = {};
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initPage();
+    });
+
+    function initPage() {
+      const session = JSON.parse(localStorage.getItem('nx_session') || 'null');
+      if (!session) {
+        window.location.href = 'auth.html';
+        return;
+      }
+      
+      // Compute and show profile health
+      updateCompletenessUI();
+
+      // Check if report exists
+      const reportData = DiagnosticEngine.getSavedReport(session.email);
+      if (reportData) {
+        showReport(reportData.report);
+      } else {
+        // Show questionnaire onboarding
+        showQuestionnaire();
+      }
+
+      // Add options selection triggers
+      document.querySelectorAll(".opt-box").forEach(box => {
+        box.addEventListener("click", () => {
+          const parent = box.closest(".options-grid");
+          parent.querySelectorAll(".opt-box").forEach(b => b.classList.remove("selected"));
+          box.classList.add("selected");
+        });
+      });
+    }
+
+    function goBackToTools() {
+      window.location.href = 'tools.html';
+    }
+
+    function updateCompletenessUI() {
+      const completeness = DiagnosticEngine.calculateCompleteness();
+      const circle = document.getElementById("completenessFill");
+      
+      // circumference = 2 * PI * r = 2 * 3.14159 * 56 = 351.85
+      const offset = 351.85 - (351.85 * completeness.score / 100);
+      circle.style.strokeDashoffset = offset;
+      
+      document.getElementById("completenessText").textContent = completeness.score + "%";
+      
+      // Checklist items
+      const grid = document.getElementById("checklistGrid");
+      grid.innerHTML = "";
+      
+      const checkItems = [
+        { key: 'cv', label: 'CV Profile Builder', tag: 'Module 1' },
+        { key: 'onboarding', label: 'Onboarding & Goals', tag: 'Onboarding' },
+        { key: 'cv_analyzer', label: 'CV Quality Analysis', tag: 'Module 2' },
+        { key: 'gap_analysis', label: 'CV Credibility Audit', tag: 'Module 4' },
+        { key: 'mock_interview', label: 'Mock Interview Simulator', tag: 'Module 6' },
+        { key: 'company_interview', label: 'Company Interview Prep', tag: 'Module 5' },
+        { key: 'skill_assessment', label: 'Skill Competency Test', tag: 'Module 7' },
+        { key: 'supplementary', label: 'Supplementary Questions', tag: 'Psycho-Social' }
+      ];
+
+      checkItems.forEach(item => {
+        const checked = completeness.details[item.key];
+        const div = document.createElement("div");
+        div.className = `check-item ${checked ? 'done' : ''}`;
+        div.innerHTML = `
+          <div class="check-dot">${checked ? '✓' : ''}</div>
+          <span>${item.label} <small style="color:var(--text-muted); font-size:0.65rem;">(${item.tag})</small></span>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    function showQuestionnaire() {
+      // Hide other sections
+      document.getElementById("reportView").classList.remove("active");
+      document.getElementById("loadingCard").classList.remove("active");
+      document.getElementById("headerActions").style.display = "none";
+      
+      // Load saved answers if any
+      const session = JSON.parse(localStorage.getItem('nx_session'));
+      const savedAnswers = DiagnosticEngine.getSupplementaryAnswers(session.email);
+      if (savedAnswers) {
+        prefillAnswers(savedAnswers);
+      }
+
+      // Show questionnaire
+      document.getElementById("questionnaireCard").style.display = "block";
+      currentStep = 1;
+      showStep(currentStep);
+    }
+
+    function prefillAnswers(answers) {
+      // Prefill textareas
+      if (answers.q2) document.getElementById("q2").value = answers.q2;
+      if (answers.q5) document.getElementById("q5").value = answers.q5;
+      if (answers.q9) document.getElementById("q9").value = answers.q9;
+      if (answers.q10) document.getElementById("q10").value = answers.q10;
+      if (answers.q8) {
+        document.getElementById("q8").value = answers.q8;
+        document.getElementById("q8Val").textContent = answers.q8;
+      }
+
+      // Prefill option boxes
+      const keys = ['q1', 'q3', 'q4', 'q6', 'q7', 'q11'];
+      keys.forEach(k => {
+        if (answers[k]) {
+          const grid = document.querySelector(`.options-grid[data-key="${k}"]`);
+          if (grid) {
+            const box = grid.querySelector(`.opt-box[data-value="${answers[k]}"]`);
+            if (box) box.classList.add("selected");
+          }
+        }
+      });
+    }
+
+    function showStep(step) {
+      document.querySelectorAll(".q-step").forEach(el => el.classList.remove("active"));
+      document.getElementById(`step${step}`).classList.add("active");
+      
+      // Tracker dots
+      document.querySelectorAll(".tracker-dot").forEach((dot, i) => {
+        dot.className = "tracker-dot";
+        if (i + 1 === step) dot.classList.add("active");
+        else if (i + 1 < step) dot.classList.add("completed");
+      });
+
+      // Nav buttons
+      document.getElementById("btnPrev").disabled = step === 1;
+      const nextBtn = document.getElementById("btnNext");
+      if (step === 3) {
+        nextBtn.textContent = localStorage.getItem('nx_lang') === 'ar' ? "توليد التقرير الاستشاري ⚡" : "Generate Strategic Report ⚡";
+        nextBtn.className = "nbtn success";
+      } else {
+        nextBtn.textContent = localStorage.getItem('nx_lang') === 'ar' ? "الخطوة التالية ←" : "Next Step →";
+        nextBtn.className = "nbtn primary";
+      }
+    }
+
+    function navigateStep(dir) {
+      if (dir === 1) {
+        // Collect current step answers
+        if (validateStep(currentStep)) {
+          collectStepAnswers(currentStep);
+          if (currentStep === 3) {
+            // Finished! Trigger generation
+            startGeneration(false);
+          } else {
+            currentStep++;
+            showStep(currentStep);
+          }
+        }
+      } else {
+        currentStep--;
+        showStep(currentStep);
+      }
+    }
+
+    function validateStep(step) {
+      // Verify inputs in step before proceeding
+      if (step === 1) {
+        const q1 = document.querySelector(`.options-grid[data-key="q1"] .opt-box.selected`);
+        const q2 = document.getElementById("q2").value.trim();
+        const q3 = document.querySelector(`.options-grid[data-key="q3"] .opt-box.selected`);
+        
+        if (!q1 || !q3 || q2.length < 5) {
+          alert(localStorage.getItem('nx_lang') === 'ar' ? "يرجى ملء كافة الخيارات وكتابة إجابة مناسبة في السؤال المفتوح." : "Please answer all questions and write a brief text in the text area.");
+          return false;
+        }
+      } else if (step === 2) {
+        const q5 = document.getElementById("q5").value.trim();
+        const q6 = document.querySelector(`.options-grid[data-key="q6"] .opt-box.selected`);
+        
+        if (!q6 || q5.length < 5) {
+          alert(localStorage.getItem('nx_lang') === 'ar' ? "يرجى كتابة طريقة معالجة النزاع واختيار مستوى القيادة للتقدم." : "Please fill out the conflict scenario and select leadership status.");
+          return false;
+        }
+      } else if (step === 3) {
+        const q9 = document.getElementById("q9").value.trim();
+        const q10 = document.getElementById("q10").value.trim();
+        const q11 = document.querySelector(`.options-grid[data-key="q11"] .opt-box.selected`);
+        
+        if (!q11 || q9.length < 5 || q10.length < 5) {
+          alert(localStorage.getItem('nx_lang') === 'ar' ? "يرجى إكمال الطموحات والعوائق وتحديد الراتب المستهدف لتوليد التقرير." : "Please fill out goals, obstacles, and select target salary range.");
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function collectStepAnswers(step) {
+      if (step === 1) {
+        const q1 = document.querySelector(`.options-grid[data-key="q1"] .opt-box.selected`).getAttribute("data-value");
+        const q2 = document.getElementById("q2").value.trim();
+        const q3 = document.querySelector(`.options-grid[data-key="q3"] .opt-box.selected`).getAttribute("data-value");
+        const q4 = document.querySelector(`.options-grid[data-key="q4"] .opt-box.selected`).getAttribute("data-value");
+        
+        questionnaireAnswers.q1 = q1;
+        questionnaireAnswers.q2 = q2;
+        questionnaireAnswers.q3 = q3;
+        questionnaireAnswers.q4 = q4;
+      } else if (step === 2) {
+        const q5 = document.getElementById("q5").value.trim();
+        const q6 = document.querySelector(`.options-grid[data-key="q6"] .opt-box.selected`).getAttribute("data-value");
+        const q7 = document.querySelector(`.options-grid[data-key="q7"] .opt-box.selected`).getAttribute("data-value");
+        const q8 = document.getElementById("q8").value;
+        
+        questionnaireAnswers.q5 = q5;
+        questionnaireAnswers.q6 = q6;
+        questionnaireAnswers.q7 = q7;
+        questionnaireAnswers.q8 = q8;
+      } else if (step === 3) {
+        const q9 = document.getElementById("q9").value.trim();
+        const q10 = document.getElementById("q10").value.trim();
+        const q11 = document.querySelector(`.options-grid[data-key="q11"] .opt-box.selected`).getAttribute("data-value");
+        
+        questionnaireAnswers.q9 = q9;
+        questionnaireAnswers.q10 = q10;
+        questionnaireAnswers.q11 = q11;
+      }
+    }
+
+    async function startGeneration(fromUpdate = false) {
+      const session = JSON.parse(localStorage.getItem('nx_session'));
+      
+      // If updating, load current questionnaire answers
+      if (fromUpdate) {
+        const saved = DiagnosticEngine.getSupplementaryAnswers(session.email);
+        if (saved) questionnaireAnswers = saved;
+        else {
+          showQuestionnaire();
+          return;
+        }
+      }
+
+      // Hide panels & show loading
+      document.getElementById("questionnaireCard").style.display = "none";
+      document.getElementById("reportView").classList.remove("active");
+      document.getElementById("loadingCard").classList.add("active");
+      document.getElementById("headerActions").style.display = "none";
+
+      const steps = ['lStep1', 'lStep2', 'lStep3', 'lStep4'];
+      let stepIdx = 0;
+
+      const interval = setInterval(() => {
+        if (stepIdx < steps.length - 1) {
+          document.getElementById(steps[stepIdx]).classList.remove("active");
+          document.getElementById(steps[stepIdx]).classList.add("completed");
+          stepIdx++;
+          document.getElementById(steps[stepIdx]).classList.add("active");
+        }
+      }, 3000);
+
+      try {
+        const report = await DiagnosticEngine.generateReport(questionnaireAnswers);
+        
+        clearInterval(interval);
+        steps.forEach(s => {
+          document.getElementById(s).classList.remove("active");
+          document.getElementById(s).classList.add("completed");
+        });
+
+        setTimeout(() => {
+          document.getElementById("loadingCard").classList.remove("active");
+          showReport(report);
+          updateCompletenessUI();
+        }, 800);
+
+      } catch (err) {
+        clearInterval(interval);
+        document.getElementById("loadingCard").classList.remove("active");
+        
+        if (err.message === 'TOKEN_LIMIT') {
+          // Handled by token-system.js modal
+        } else {
+          alert("Error generating report: " + err.message);
+          showQuestionnaire();
+        }
+      }
+    }
+
+    function showReport(report) {
+      document.getElementById("questionnaireCard").style.display = "none";
+      document.getElementById("loadingCard").classList.remove("active");
+      document.getElementById("reportView").classList.add("active");
+      document.getElementById("headerActions").style.display = "flex";
+
+      // Tab 1: Executive Summary
+      document.getElementById("repSummaryText").innerHTML = report.executiveSummary.replace(/\n/g, '<br>');
+      
+      const prof = report.candidateProfile;
+      document.getElementById("repProfileList").innerHTML = `
+        <li><strong>Name:</strong> ${prof.name || 'N/A'}</li>
+        <li><strong>Title:</strong> ${prof.title || 'N/A'}</li>
+        <li><strong>Experience:</strong> ${prof.experience || 'N/A'}</li>
+        <li><strong>Education:</strong> ${prof.education || 'N/A'}</li>
+        <li><strong>Location:</strong> ${prof.location || 'N/A'}</li>
+        <li><strong>Languages:</strong> ${(prof.languages || []).join(', ')}</li>
+      `;
+
+      const completedCount = report.modulesCompleted ? report.modulesCompleted.length : 0;
+      document.getElementById("repCareerHealthDesc").textContent = 
+        `Diagnostic Profile analyzed. User has completed ${completedCount} platform tool modules. ` +
+        `The cognitive traits, relational metrics, and technical capacity demonstrate a professional alignment of ` +
+        `${report.professionalAssessment ? report.professionalAssessment.overallProfessionalScore : 60}% with key industry benchmarks.`;
+
+      // Tab 2: Professional Scores
+      if (report.professionalAssessment) {
+        const pa = report.professionalAssessment;
+        document.getElementById("sAts").textContent = (pa.atsScore || 0) + "%";
+        document.getElementById("sInterview").textContent = (pa.interviewScore || 0) + "%";
+        document.getElementById("sSkills").textContent = (pa.skillAssessmentScore || 0) + "%";
+        document.getElementById("sGaps").textContent = (pa.gapAnalysisScore || 0) + "%";
+
+        const findings = document.getElementById("repFindingsList");
+        findings.innerHTML = "";
+        (pa.keyFindings || []).forEach(f => {
+          const li = document.createElement("li");
+          li.textContent = f;
+          findings.appendChild(li);
+        });
+      }
+
+      // Tab 3: Psycho-Behavioral
+      if (report.psychoBehavioral) {
+        const pb = report.psychoBehavioral;
+        document.getElementById("repPsychInsights").textContent = pb.personalityInsights || "";
+        document.getElementById("repWorkStyle").textContent = pb.workStyle || "";
+        document.getElementById("repStressManagement").textContent = pb.stressManagement || "";
+        document.getElementById("repDecisionMaking").textContent = pb.decisionMaking || "";
+
+        const motivators = document.getElementById("repMotivators");
+        motivators.innerHTML = "";
+        (pb.motivationDrivers || []).forEach(m => {
+          const item = document.createElement("span");
+          item.className = "tag-item";
+          item.textContent = m;
+          motivators.appendChild(item);
+        });
+      }
+
+      // Tab 4: Social Competencies
+      if (report.socialCompetencies) {
+        const sc = report.socialCompetencies;
+        const metrics = [
+          { id: 'Teamwork', val: sc.teamwork || 5 },
+          { id: 'Leadership', val: sc.leadership || 5 },
+          { id: 'Communication', val: sc.communication || 5 },
+          { id: 'Conflict', val: sc.conflictResolution || 5 },
+          { id: 'Adaptability', val: sc.adaptability || 5 },
+          { id: 'Presentation', val: sc.presentationSkills || 5 }
+        ];
+
+        metrics.forEach(m => {
+          document.getElementById(`m${m.id}`).textContent = m.val + "/10";
+          document.getElementById(`f${m.id}`).style.width = (m.val * 10) + "%";
+        });
+      }
+
+      // Tab 5: SWOT
+      if (report.swotAnalysis) {
+        const sw = report.swotAnalysis;
+        const map = { Strengths: sw.strengths, Weaknesses: sw.weaknesses, Opportunities: sw.opportunities, Threats: sw.threats };
+        for (let key in map) {
+          const ul = document.getElementById(`swot${key}`);
+          ul.innerHTML = "";
+          (map[key] || []).forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            ul.appendChild(li);
+          });
+        }
+      }
+
+      // Tab 6: Recommendations
+      if (report.recommendations) {
+        const rec = report.recommendations;
+        
+        // Jobs
+        const jobsDiv = document.getElementById("repMatchingJobs");
+        jobsDiv.innerHTML = "";
+        (rec.matchingJobs || []).forEach(j => {
+          const box = document.createElement("div");
+          box.className = "job-rec-box";
+          box.innerHTML = `
+            <div class="job-rec-header">
+              <span class="job-rec-title">${j.title}</span>
+              <span class="job-rec-match">${j.matchPct}% match</span>
+            </div>
+            <div class="job-rec-reason">${j.reason}</div>
+          `;
+          jobsDiv.appendChild(box);
+        });
+
+        // Trainings
+        const trainDiv = document.getElementById("repMatchingTrainings");
+        trainDiv.innerHTML = "";
+        (rec.recommendedTrainings || []).forEach(t => {
+          const box = document.createElement("div");
+          box.className = "job-rec-box";
+          box.style.borderLeft = `3px solid ${t.priority === 'high' ? 'var(--rose)' : 'var(--amber)'}`;
+          box.innerHTML = `
+            <div class="job-rec-header">
+              <span class="job-rec-title">${t.title}</span>
+              <span class="job-rec-match" style="background:rgba(245,158,11,0.1); border-color:rgba(245,158,11,0.3); color:var(--amber); text-transform:uppercase;">${t.priority} Priority</span>
+            </div>
+            <div class="job-rec-reason">${t.reason}</div>
+          `;
+          trainDiv.appendChild(box);
+        });
+
+        // Certs
+        const certsDiv = document.getElementById("repCertifications");
+        certsDiv.innerHTML = "";
+        (rec.suggestedCertifications || []).forEach(c => {
+          const item = document.createElement("span");
+          item.className = "tag-item";
+          item.textContent = c;
+          certsDiv.appendChild(item);
+        });
+      }
+
+      // Alternative Career Paths Map
+      if (report.careerPathMap) {
+        const pathsDiv = document.getElementById("repCareerPaths");
+        pathsDiv.innerHTML = "";
+        (report.careerPathMap.suggestedPaths || []).forEach(path => {
+          const pbox = document.createElement("div");
+          pbox.className = "path-box";
+          pbox.innerHTML = `
+            <div class="path-title">🗺️ ${path.pathName}</div>
+            <div class="path-steps-flow">
+              ${(path.steps || []).map((st, i) => `
+                <div class="path-flow-step">
+                  <div class="path-step-badge">Step ${i+1}</div>
+                  <div class="path-step-details">
+                    <div class="path-step-name">${st.title} (${st.timeline})</div>
+                    <div class="path-step-meta">Requires: ${(st.skillsNeeded || []).join(', ')}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          pathsDiv.appendChild(pbox);
+        });
+      }
+
+      // Tab 7: Timeline Development Plan
+      if (report.recommendations && report.recommendations.developmentPlan) {
+        const dp = report.recommendations.developmentPlan;
+        const timelineMaps = { Short: dp.shortTerm, Medium: dp.mediumTerm, Long: dp.longTerm };
+        for (let key in timelineMaps) {
+          const ul = document.getElementById(`timeline${key}`);
+          ul.innerHTML = "";
+          (timelineMaps[key] || []).forEach(item => {
+            const li = document.createElement("li");
+            li.innerHTML = `<strong>${item.timeline}:</strong> ${item.action}`;
+            ul.appendChild(li);
+          });
+        }
+      }
+    }
+
+    function switchReportTab(tabId, btn) {
+      document.querySelectorAll(".report-tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      
+      document.querySelectorAll(".report-section").forEach(s => s.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+    }
+
+    function exportPDF() {
+      window.print();
+    }
+
+    /* Particle animation on canvas */
+    const cvs = document.getElementById('canvas');
+    const ctx = cvs.getContext('2d');
+    let W, H, pts = [];
+    function resize() {
+      W = cvs.width = window.innerWidth;
+      H = cvs.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    for (let i = 0; i < 40; i++) {
+      pts.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: (Math.random() - 0.5) * 0.2,
+        r: Math.random() * 1.5 + 0.5,
+        a: Math.random() * 0.25 + 0.05
+      });
+    }
+    (function draw() {
+      ctx.clearRect(0, 0, W, H);
+      pts.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = W;
+        if (p.x > W) p.x = 0;
+        if (p.y < 0) p.y = H;
+        if (p.y > H) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(167, 139, 250, ${p.a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>

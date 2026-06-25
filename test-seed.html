@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaRise — Test Data Seeder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#04040f;color:#fff;font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas{position:fixed;top:0;left:0;z-index:0;pointer-events:none}
+.container{position:relative;z-index:1;max-width:700px;width:92%;text-align:center}
+.logo{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin:0 auto 24px;box-shadow:0 12px 40px rgba(99,102,241,.4);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+h1{font-size:2rem;font-weight:900;letter-spacing:-.5px;margin-bottom:8px;background:linear-gradient(135deg,#fff,rgba(255,255,255,.7));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:.85rem;color:rgba(255,255,255,.35);margin-bottom:36px;line-height:1.6}
+.status-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px;text-align:left;margin-bottom:24px;max-height:400px;overflow-y:auto}
+.status-box::-webkit-scrollbar{width:4px}
+.status-box::-webkit-scrollbar-thumb{background:rgba(99,102,241,.3);border-radius:4px}
+.log-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:.78rem;color:rgba(255,255,255,.5);animation:logIn .3s ease}
+.log-item:last-child{border-bottom:none}
+@keyframes logIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.log-icon{font-size:1.1rem;flex-shrink:0}
+.log-item.success{color:#34d399}
+.log-item.info{color:#67e8f9}
+.log-item.data{color:#fbbf24}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:14px 28px;border-radius:14px;font-family:'Inter',sans-serif;font-size:.82rem;font-weight:700;cursor:pointer;transition:all .3s;border:none;display:inline-flex;align-items:center;gap:8px}
+.btn-seed{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;box-shadow:0 6px 24px rgba(99,102,241,.4)}
+.btn-seed:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(99,102,241,.5)}
+.btn-go{background:rgba(16,185,129,.12);color:#34d399;border:1px solid rgba(16,185,129,.25)}
+.btn-go:hover{background:rgba(16,185,129,.2);transform:translateY(-2px)}
+.btn-trainer{background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.25)}
+.btn-trainer:hover{background:rgba(245,158,11,.2);transform:translateY(-2px)}
+.btn-clear{background:rgba(239,68,68,.1);color:#f87171;border:1px solid rgba(239,68,68,.2)}
+.btn-clear:hover{background:rgba(239,68,68,.2);transform:translateY(-2px)}
+.done-msg{margin-top:20px;font-size:.75rem;color:rgba(255,255,255,.25)}
+</style>
+</head>
+<body>
+<canvas id="cvs"></canvas>
+<div class="container">
+  <div class="logo">🧪</div>
+  <h1>Test Data Seeder</h1>
+  <p class="sub">هذه الأداة تضيف بيانات تجريبية واقعية لاختبار نظام التدريبات بالكامل:<br>مدربين، تدريبات، ملف مستخدم، تقارير CV، تحليل الفجوات</p>
+  
+  <div class="status-box" id="logBox">
+    <div class="log-item info"><span class="log-icon">⏳</span> اضغط على الزر لبدء ملء البيانات التجريبية...</div>
+  </div>
+
+  <div class="btns">
+    <button class="btn btn-seed" onclick="seedAll()" id="seedBtn">🚀 Seed All Test Data</button>
+    <button class="btn btn-clear" onclick="clearData()">🗑 Clear All Data</button>
+  </div>
+  <div class="btns" style="margin-top:12px;display:none" id="navBtns">
+    <button class="btn btn-go" onclick="location.href='tools.html'">🧰 Open User Dashboard</button>
+    <button class="btn btn-trainer" onclick="location.href='trainer-dashboard.html'">🏢 Open Trainer Dashboard</button>
+  </div>
+  <div class="done-msg" id="doneMsg"></div>
+</div>
+
+<script>
+const logBox = document.getElementById('logBox');
+
+function log(icon, text, cls = '') {
+  const d = document.createElement('div');
+  d.className = 'log-item ' + cls;
+  d.innerHTML = `<span class="log-icon">${icon}</span> ${text}`;
+  logBox.appendChild(d);
+  logBox.scrollTop = logBox.scrollHeight;
+}
+
+function clearData() {
+  const keys = ['nx_trainers','nx_trainer_session','nx_session','nx_cv_data','nexaCV','nx_cv_reports','nx_skill_results','nx_career_strategist','nx_gap_analysis','nx_training_progress','nx_interview_results','nx_tool_submissions'];
+  keys.forEach(k => localStorage.removeItem(k));
+  logBox.innerHTML = '';
+  log('🗑', 'All test data cleared from localStorage!', 'success');
+  document.getElementById('navBtns').style.display = 'none';
+}
+
+function seedAll() {
+  document.getElementById('seedBtn').disabled = true;
+  logBox.innerHTML = '';
+  
+  log('🔄', 'Starting data seed process...', 'info');
+
+  // ════════════════════════════════════════
+  // 1) TRAINER 1 — TechPro Academy (IT Training Center)
+  // ════════════════════════════════════════
+  const trainer1 = {
+    id: 'trainer_tp_001',
+    email: 'contact@techpro-academy.dz',
+    company: 'TechPro Academy',
+    sector: 'Information Technology',
+    location: 'Algiers, Algeria',
+    website: 'https://techpro-academy.dz',
+    phone: '+213 555 12 34 56',
+    companyDesc: 'TechPro Academy est le leader en formation IT en Algérie. Fondée en 2018, nous avons formé plus de 3000 professionnels dans le développement web, la data science, et la cybersécurité.',
+    certifications: 'ISO 9001:2015, Agréé par le Ministère de la Formation Professionnelle',
+    methodology: 'Practical Bootcamp (تدريب عملي مكثف)',
+    scheduleType: 'Evening Classes (حصص مسائية)',
+    advantages: ['job', 'mentor', 'intern', 'network', 'lms'],
+    pledgeSigned: true,
+    verified: true,
+    trainings: [
+      {
+        id: 'tr_tp_web_fullstack',
+        title: 'Full-Stack Web Development Bootcamp',
+        domain: 'Web Development',
+        level: 'Beginner',
+        format: 'Hybrid',
+        duration: '4 months (320 hours)',
+        price: 85000,
+        language: 'French',
+        description: 'Formation intensive en développement web Full-Stack. De zéro à développeur opérationnel: HTML, CSS, JavaScript, React, Node.js, MongoDB, et déploiement cloud. Projet final réel avec un client.',
+        skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'MongoDB', 'Git', 'REST API', 'TypeScript', 'Docker'],
+        prerequisites: 'Aucun prérequis technique, motivation et disponibilité requises',
+        certification: 'Accredited',
+        accreditationBody: 'Ministère de la Formation Professionnelle - Algérie',
+        recognitionRate: 92,
+        verificationUrl: 'https://mfp.gov.dz/verify/techpro',
+        allowInstallments: 'Yes',
+        installmentsCount: 4,
+        allowDiscount: 'Yes',
+        discountRate: 20,
+        customPitch: 'Ce bootcamp est votre passerelle vers une carrière tech. En seulement 4 mois, vous passerez de débutant à développeur Full-Stack prêt pour le marché. Notre taux de réussite parle de lui-même.',
+        aiExtraData: `📊 STATISTIQUES VÉRIFIÉES:
+• 87% de nos diplômés trouvent un emploi dans les 3 mois suivant la fin de la formation
+• Salaire moyen de départ: 80,000 - 120,000 DZD/mois
+• +3,200 diplômés depuis 2018
+• Note de satisfaction: 4.8/5 (basée sur 1,847 évaluations)
+
+🏆 TÉMOIGNAGES RÉELS:
+• "J'étais comptable, aujourd'hui je suis développeur chez Djezzy" - Karim B., Promotion 2024
+• "La meilleure décision de ma vie professionnelle" - Sara M., maintenant chez Yassir
+• "En 4 mois j'ai appris ce que l'université ne m'a pas enseigné en 5 ans" - Ahmed R.
+
+🤝 PARTENARIATS ENTREPRISES:
+• Partenariats de recrutement avec: Djezzy, Ooredoo, Yassir, Beev Technologies, InstaDeep
+• Convention avec l'ANEM pour faciliter l'insertion professionnelle
+• Membre du réseau French Tech Alger
+
+🎯 OFFRE SPÉCIALE EN COURS:
+• Réduction de 20% pour les utilisateurs NexaRise
+• Possibilité de paiement en 4 tranches sans frais
+• Garantie satisfaction: remboursement intégral si insatisfait après la 1ère semaine`,
+        targetAudience: 'Reconversion professionnelle, étudiants en informatique, autodidactes motivés, demandeurs d\'emploi',
+        careerOutcomes: 'Full-Stack Developer, Front-End Developer, Back-End Developer, Junior DevOps',
+        portfolioProjects: '1) Site e-commerce complet avec paiement (React + Node.js)\n2) Application de gestion de tâches collaborative (Socket.io)\n3) API RESTful avec authentification JWT\n4) Portfolio personnel déployé sur le cloud',
+        instructorBio: 'Mohamed Bencherif - 12 ans d\'expérience, ex-ingénieur chez Google (2014-2019), certifié AWS Solutions Architect, formateur depuis 2019 avec +50 promotions encadrées',
+        startDate: '2026-07-15',
+        views: 342,
+        clicks: 89,
+        createdAt: '2026-01-10T10:00:00Z'
+      },
+      {
+        id: 'tr_tp_cyber',
+        title: 'Cybersecurity Professional Training',
+        domain: 'Cybersecurity',
+        level: 'Intermediate',
+        format: 'Online',
+        duration: '3 months (200 hours)',
+        price: 120000,
+        language: 'Arabic & French',
+        description: 'تدريب احترافي شامل في الأمن السيبراني. من تحليل الثغرات إلى اختبار الاختراق والدفاع عن الشبكات. شهادة معتمدة ومعترف بها دولياً.',
+        skills: ['Penetration Testing', 'Network Security', 'SIEM', 'Kali Linux', 'Wireshark', 'Ethical Hacking', 'Incident Response', 'SOC Operations'],
+        prerequisites: 'معرفة أساسية بالشبكات وأنظمة التشغيل Linux',
+        certification: 'Accredited',
+        accreditationBody: 'CompTIA Partner + Ministère de la Formation',
+        recognitionRate: 88,
+        verificationUrl: 'https://verify.comptia.org/techpro',
+        allowInstallments: 'Yes',
+        installmentsCount: 3,
+        allowDiscount: 'Yes',
+        discountRate: 15,
+        customPitch: 'الأمن السيبراني هو المجال الأكثر طلباً في 2026. الشركات الجزائرية والدولية تبحث بشكل محموم عن متخصصين. هذا التدريب يجعلك جاهزاً للسوق فوراً.',
+        aiExtraData: `🛡️ معلومات حية للإقناع:
+• سوق الأمن السيبراني في الجزائر ينمو بنسبة 35% سنوياً
+• نقص حاد: أكثر من 5,000 وظيفة شاغرة في الأمن السيبراني بالجزائر
+• متوسط الراتب: 150,000 - 250,000 دج/شهر للمبتدئين
+• 94% من خريجينا في هذا التخصص يعملون الآن في شركات كبرى
+
+🎓 خريجونا يعملون في:
+• Sonatrach (قسم أمن المعلومات)
+• البنك الوطني الجزائري
+• Djezzy - فريق SOC
+• شركات دولية عن بعد (freelance)
+
+⚡ عرض حصري: أول 10 مسجلين يحصلون على وصول مجاني لمنصة TryHackMe Premium لمدة سنة كاملة`,
+        targetAudience: 'مهندسو شبكات، مسؤولو IT، طلاب هندسة حاسوب، محترفون يريدون التحول للأمن السيبراني',
+        careerOutcomes: 'SOC Analyst, Penetration Tester, Security Engineer, Cybersecurity Consultant',
+        portfolioProjects: '1) تقرير اختبار اختراق كامل لشبكة مؤسسة\n2) إعداد مختبر SOC شخصي\n3) تحليل برمجيات خبيثة وكتابة تقرير تقني\n4) مشروع CTF (Capture The Flag) تنافسي',
+        instructorBio: 'Yacine Khelifi - خبير أمن سيبراني 8 سنوات, شهادات CEH + OSCP + CompTIA Security+, عمل سابقاً مع Kaspersky Lab, مدرب معتمد من SANS Institute',
+        startDate: '2026-08-01',
+        views: 215,
+        clicks: 67,
+        createdAt: '2026-02-15T08:00:00Z'
+      }
+    ]
+  };
+
+  log('✅', `<strong>Trainer 1:</strong> TechPro Academy — 2 trainings (Full-Stack + Cybersecurity)`, 'success');
+
+  // ════════════════════════════════════════
+  // 2) TRAINER 2 — DataMinds Institute (Data Science)
+  // ════════════════════════════════════════
+  const trainer2 = {
+    id: 'trainer_dm_002',
+    email: 'hello@dataminds.dz',
+    company: 'DataMinds Institute',
+    sector: 'Data Science & AI',
+    location: 'Oran, Algeria',
+    website: 'https://dataminds.dz',
+    phone: '+213 555 98 76 54',
+    companyDesc: 'DataMinds Institute est spécialisé dans la formation en Data Science, Intelligence Artificielle et Machine Learning. Nous formons les data leaders de demain.',
+    certifications: 'Google Cloud Partner, IBM Data Science Certification Center',
+    methodology: 'Projects-based (تعلم قائم على المشاريع)',
+    scheduleType: 'Weekend Intensives (حصص مكثفة نهاية الأسبوع)',
+    advantages: ['job', 'mentor', 'retake', 'lms'],
+    pledgeSigned: true,
+    verified: true,
+    trainings: [
+      {
+        id: 'tr_dm_datascience',
+        title: 'Data Science & Machine Learning Mastery',
+        domain: 'Data Science & AI',
+        level: 'Intermediate',
+        format: 'Hybrid',
+        duration: '5 months (400 hours)',
+        price: 150000,
+        language: 'French',
+        description: 'Programme intensif couvrant Python, statistiques avancées, Machine Learning, Deep Learning, et MLOps. Travaillez sur de vrais datasets d\'entreprises algériennes.',
+        skills: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'TensorFlow', 'SQL', 'Power BI', 'Statistics', 'Deep Learning', 'NLP', 'Computer Vision'],
+        prerequisites: 'Bases en programmation (Python recommandé) et mathématiques',
+        certification: 'Accredited',
+        accreditationBody: 'IBM + Google Cloud Certified Partner',
+        recognitionRate: 95,
+        verificationUrl: 'https://credentials.google.com/dataminds',
+        allowInstallments: 'Yes',
+        installmentsCount: 5,
+        allowDiscount: 'Yes',
+        discountRate: 25,
+        customPitch: 'La Data Science est le métier le plus sexy du 21ème siècle selon Harvard Business Review. Ce programme vous donne les compétences les plus demandées sur le marché mondial.',
+        aiExtraData: `📈 DONNÉES CLÉS DU MARCHÉ:
+• La demande de Data Scientists a augmenté de 650% depuis 2020
+• Salaire moyen d'un Data Scientist junior en Algérie: 130,000 DZD/mois
+• À l'international (remote): 2,000-5,000 USD/mois en freelance
+• McKinsey estime un déficit mondial de 250,000 Data Scientists d'ici 2027
+
+🏅 NOS RÉSULTATS:
+• 91% de taux d'emploi post-formation
+• 23 startups créées par nos anciens étudiants
+• Meilleure note sur Google Reviews: 4.9/5 (324 avis)
+• Prix "Meilleur Centre de Formation Data" - Algeria Tech Awards 2025
+
+💼 SUCCESS STORIES:
+• Amina K.: de biologiste à Data Scientist chez Sonatrach, salaire x3
+• Raouf M.: a créé sa startup d'IA en agriculture, levée de fonds de 50M DZD
+• Lina B.: travaille maintenant en remote pour une boîte canadienne à 4,500 USD/mois
+
+🎁 BONUS EXCLUSIFS:
+• Accès gratuit à Google Colab Pro pendant 6 mois
+• Datasets réels fournis par nos entreprises partenaires
+• Séances de coaching carrière individuelles incluses`,
+        targetAudience: 'Ingénieurs, mathématiciens, analystes financiers, développeurs voulant se spécialiser en IA',
+        careerOutcomes: 'Data Scientist, Machine Learning Engineer, Data Analyst, AI Researcher, MLOps Engineer',
+        portfolioProjects: '1) Système de prédiction de prix immobiliers en Algérie (ML)\n2) Chatbot intelligent avec NLP\n3) Système de détection de fraude bancaire (Deep Learning)\n4) Dashboard analytique interactif avec Power BI\n5) Projet de Computer Vision: reconnaissance d\'objets',
+        instructorBio: 'Dr. Leila Hamidi - PhD en Intelligence Artificielle (Université de Paris-Saclay), 10 ans d\'expérience, ex-chercheuse chez DeepMind, publications dans NeurIPS et ICML, Google Developer Expert en ML',
+        startDate: '2026-07-01',
+        views: 489,
+        clicks: 156,
+        createdAt: '2025-12-01T09:00:00Z'
+      }
+    ]
+  };
+
+  log('✅', `<strong>Trainer 2:</strong> DataMinds Institute — 1 training (Data Science & ML)`, 'success');
+
+  // ════════════════════════════════════════
+  // 3) TRAINER 3 — LeadersForge (Management)
+  // ════════════════════════════════════════
+  const trainer3 = {
+    id: 'trainer_lf_003',
+    email: 'info@leadersforge.dz',
+    company: 'LeadersForge',
+    sector: 'Management & Leadership',
+    location: 'Constantine, Algeria',
+    website: 'https://leadersforge.dz',
+    phone: '+213 555 44 55 66',
+    companyDesc: 'LeadersForge transforme les professionnels en leaders. Spécialisés en management, leadership, et gestion de projets avec des méthodes agiles modernes.',
+    certifications: 'PMI Authorized Training Partner, Scrum Alliance',
+    methodology: 'Interactive Workshops (ورشات تفاعلية)',
+    scheduleType: 'Scheduled Live Sessions (حصص مباشرة مجدولة)',
+    advantages: ['job', 'network', 'mentor'],
+    pledgeSigned: true,
+    verified: true,
+    trainings: [
+      {
+        id: 'tr_lf_pmp',
+        title: 'PMP® Certification Preparation + Agile/Scrum',
+        domain: 'Project Management',
+        level: 'Advanced',
+        format: 'In-Person',
+        duration: '2 months (120 hours)',
+        price: 95000,
+        language: 'Arabic & French',
+        description: 'تحضير شامل لشهادة PMP مع تغطية كاملة لمنهجيات Agile/Scrum. تدريب عملي مكثف مع محاكاة اختبارات حقيقية.',
+        skills: ['Project Management', 'Agile', 'Scrum', 'Risk Management', 'Stakeholder Management', 'PMBOK', 'Kanban', 'MS Project'],
+        prerequisites: 'خبرة 3+ سنوات في إدارة المشاريع أو العمل ضمن فرق',
+        certification: 'Accredited',
+        accreditationBody: 'PMI - Project Management Institute (USA)',
+        recognitionRate: 98,
+        verificationUrl: 'https://www.pmi.org/certifications/verify',
+        allowInstallments: 'Yes',
+        installmentsCount: 2,
+        allowDiscount: 'No',
+        discountRate: 0,
+        customPitch: 'شهادة PMP هي الأكثر طلباً في العالم لمديري المشاريع. حاملوها يكسبون 25% أكثر من غير الحاصلين عليها حسب دراسة PMI الرسمية.',
+        aiExtraData: `🏆 إحصائيات مؤكدة:
+• نسبة نجاح طلابنا في اختبار PMP: 96% من المحاولة الأولى
+• المعدل العالمي للنجاح: 60% فقط — نحن نتفوق بفارق كبير
+• +500 محترف حصلوا على PMP من خلالنا منذ 2020
+• حاملو PMP يكسبون في المتوسط 25% أكثر (مصدر: PMI Salary Survey 2025)
+
+📣 شهادات متدربين:
+• "نجحت من المحاولة الأولى بفضل التحضير المكثف" - خالد م.، مدير مشاريع في Sonatrach
+• "التدريب العملي والمحاكاة كانا مفتاح النجاح" - فاطمة ز.، PM في Cevital
+
+🌐 الشهادة معترف بها في 210 دولة حول العالم`,
+        targetAudience: 'مديرو مشاريع، قادة فرق، مهندسون أقدمون، مستشارون',
+        careerOutcomes: 'Senior Project Manager, Program Manager, Agile Coach, PMO Director',
+        portfolioProjects: '1) إعداد خطة مشروع كاملة بمنهجية PMBOK\n2) محاكاة مشروع Agile/Scrum مع Sprint Planning\n3) تحليل مخاطر مشروع حقيقي\n4) اجتياز 6 اختبارات محاكاة PMP كاملة',
+        instructorBio: 'Nabil Boudiaf - PMP + PMI-ACP + Scrum Master, 15 سنة خبرة في إدارة مشاريع كبرى في قطاع النفط والغاز، عمل مع Total Energies و Schlumberger',
+        startDate: '2026-09-01',
+        views: 178,
+        clicks: 52,
+        createdAt: '2026-03-01T12:00:00Z'
+      }
+    ]
+  };
+
+  log('✅', `<strong>Trainer 3:</strong> LeadersForge — 1 training (PMP + Agile)`, 'success');
+
+  // ════════════════════════════════════════
+  // SAVE ALL TRAINERS
+  // ════════════════════════════════════════
+  const allTrainers = [trainer1, trainer2, trainer3];
+  localStorage.setItem('nx_trainers', JSON.stringify(allTrainers));
+  log('💾', `Saved <strong>3 trainers</strong> with <strong>4 training programs</strong> to nx_trainers`, 'data');
+
+  // Set trainer session (for trainer dashboard testing)
+  localStorage.setItem('nx_trainer_session', JSON.stringify({
+    id: trainer1.id,
+    email: trainer1.email,
+    company: trainer1.company
+  }));
+  log('🔑', `Trainer session set to: <strong>TechPro Academy</strong>`, 'info');
+
+  // ════════════════════════════════════════
+  // 4) USER PROFILE DATA
+  // ════════════════════════════════════════
+  const userSession = {
+    name: 'Ahmed Benali',
+    email: 'ahmed.benali@gmail.com',
+    plan: 'premium',
+    loginTime: new Date().toISOString()
+  };
+  localStorage.setItem('nx_session', JSON.stringify(userSession));
+  log('👤', `User session: <strong>${userSession.name}</strong> (${userSession.email})`, 'info');
+
+  // CV Data
+  const cvData = {
+    jt: 'Junior Software Developer',
+    su: 'Motivated junior developer with 1 year experience in web development seeking to advance to full-stack and explore data science and cybersecurity.',
+    skills: 'HTML, CSS, JavaScript, Basic Python, SQL',
+    technicalSkills: ['HTML', 'CSS', 'JavaScript', 'Python basics', 'SQL'],
+    experience: [
+      { title: 'Junior Web Developer', company: 'Local Startup', duration: '1 year' }
+    ],
+    education: [
+      { degree: 'Licence en Informatique', institution: 'Université Alger 1', year: 2025 }
+    ],
+    languages: ['Arabic', 'French', 'English (intermediate)'],
+    location: 'Algiers',
+    domain: 'Information Technology'
+  };
+  localStorage.setItem('nx_cv_data', JSON.stringify(cvData));
+  localStorage.setItem('nexaCV', JSON.stringify(cvData));
+  log('📄', `CV Data seeded: <strong>${cvData.jt}</strong> — ${cvData.skills}`, 'data');
+
+  // CV Reports (weaknesses/gaps)
+  const cvReports = [{
+    date: new Date().toISOString(),
+    overallScore: 62,
+    strengths: ['HTML', 'CSS', 'JavaScript fundamentals', 'Motivation'],
+    weaknesses: [
+      'No backend framework experience (Node.js, Django)',
+      'Missing React or Angular knowledge',
+      'No database management experience beyond basic SQL',
+      'No experience with version control best practices',
+      'No cybersecurity awareness'
+    ],
+    missingSkills: ['React', 'Node.js', 'MongoDB', 'Docker', 'TypeScript', 'Git workflows', 'REST API design'],
+    improvements: [
+      'Learn a modern frontend framework (React recommended)',
+      'Master backend development with Node.js',
+      'Study cybersecurity fundamentals',
+      'Build portfolio projects',
+      'Get a recognized certification'
+    ]
+  }];
+  localStorage.setItem('nx_cv_reports', JSON.stringify(cvReports));
+  log('📊', `CV Report: score <strong>${cvReports[0].overallScore}/100</strong>, ${cvReports[0].missingSkills.length} missing skills`, 'data');
+
+  // Skill Assessment Results
+  const skillResults = [{
+    domain: 'Web Development',
+    date: new Date().toISOString(),
+    overallScore: 45,
+    categories: {
+      'HTML/CSS': 75,
+      'JavaScript': 55,
+      'React': 15,
+      'Node.js': 10,
+      'Database': 30,
+      'DevOps': 5
+    },
+    weakAreas: ['React', 'Node.js', 'DevOps', 'Database management', 'API design', 'Cybersecurity basics']
+  }];
+  localStorage.setItem('nx_skill_results', JSON.stringify(skillResults));
+  log('🎯', `Skill Assessment: <strong>${skillResults[0].overallScore}%</strong> overall, weak in React/Node.js/DevOps`, 'data');
+
+  // Gap Analysis
+  const gapData = [{
+    date: new Date().toISOString(),
+    targetRole: 'Full-Stack Developer',
+    currentLevel: 'Junior',
+    gaps: [
+      'Backend development framework mastery',
+      'Frontend framework (React/Vue) experience',
+      'Database design and management',
+      'Cloud deployment skills',
+      'Professional certification',
+      'Project management basics'
+    ],
+    recommendations: [
+      'Enroll in a full-stack bootcamp for structured learning',
+      'Build at least 3 portfolio projects',
+      'Get certified in relevant technologies',
+      'Learn cybersecurity fundamentals to stand out'
+    ]
+  }];
+  localStorage.setItem('nx_gap_analysis', JSON.stringify(gapData));
+  log('🔍', `Gap Analysis: target role <strong>${gapData[0].targetRole}</strong>, ${gapData[0].gaps.length} gaps identified`, 'data');
+
+  // Career Strategist Data
+  const careerData = {
+    domain: 'Web Development',
+    targetRole: 'Full-Stack Developer',
+    goals: ['become a full-stack developer', 'work at a tech company', 'earn a recognized certification'],
+    shortTermGoal: 'complete a web development bootcamp and build portfolio',
+    timeline: '6 months'
+  };
+  localStorage.setItem('nx_career_strategist', JSON.stringify(careerData));
+  log('🗺️', `Career Strategy: <strong>${careerData.targetRole}</strong> in ${careerData.timeline}`, 'data');
+
+  // Tool Submissions
+  const submissions = [
+    { tool: 'cv-analyzer', date: new Date().toISOString(), status: 'completed' },
+    { tool: 'skill-assessment', date: new Date().toISOString(), status: 'completed' },
+    { tool: 'gap-analysis', date: new Date().toISOString(), status: 'completed' }
+  ];
+  localStorage.setItem('nx_tool_submissions', JSON.stringify(submissions));
+  log('📋', `Tool submissions: ${submissions.length} tools completed`, 'info');
+
+  // ════════════════════════════════════════
+  // DONE
+  // ════════════════════════════════════════
+  log('', '─'.repeat(50), '');
+  log('🎉', '<strong style="color:#34d399;font-size:.9rem">All test data seeded successfully!</strong>', 'success');
+  log('', '', '');
+  log('📌', 'User: <strong>Ahmed Benali</strong> — Junior Developer seeking Full-Stack growth', 'info');
+  log('📌', 'His profile should match strongly with <strong>Full-Stack Bootcamp</strong> (TechPro Academy)', 'info');
+  log('📌', 'Moderate match with <strong>Data Science</strong> (DataMinds) and <strong>Cybersecurity</strong> (TechPro)', 'info');
+  log('📌', 'Low match with <strong>PMP</strong> (LeadersForge) — advanced management course', 'info');
+
+  document.getElementById('navBtns').style.display = 'flex';
+  document.getElementById('doneMsg').textContent = '✅ Data seeded at ' + new Date().toLocaleTimeString();
+  document.getElementById('seedBtn').disabled = false;
+}
+
+// Particle canvas
+const c = document.getElementById('cvs'), x = c.getContext('2d');
+let W,H,p=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}
+rs();addEventListener('resize',rs);
+for(let i=0;i<40;i++)p.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.5+.5,a:Math.random()*.2+.05});
+(function d(){
+  x.clearRect(0,0,W,H);
+  p.forEach(pt=>{pt.x+=pt.vx;pt.y+=pt.vy;if(pt.x<0)pt.x=W;if(pt.x>W)pt.x=0;if(pt.y<0)pt.y=H;if(pt.y>H)pt.y=0;x.beginPath();x.arc(pt.x,pt.y,pt.r,0,Math.PI*2);x.fillStyle=`rgba(99,102,241,${pt.a})`;x.fill()});
+  for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const dx=p[i].x-p[j].x,dy=p[i].y-p[j].y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<100){x.beginPath();x.moveTo(p[i].x,p[i].y);x.lineTo(p[j].x,p[j].y);x.strokeStyle=`rgba(99,102,241,${.1*(1-dist/100)})`;x.lineWidth=.5;x.stroke()}}
+  requestAnimationFrame(d);
+})();
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

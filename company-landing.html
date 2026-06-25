@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexaRise for enterprises — AI-powered talent acquisition and workforce development. Streamline recruitment with smart candidate matching.">
+  <meta name="keywords" content="enterprise talent acquisition, AI recruitment solution, corporate hiring platform, workforce development AI">
+  <meta name="robots" content="index, follow">
+    <title>NexaRise — Centre de Formation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ───────── CSS RESET & VARIABLES ───────── */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        :root {
+            --bg: #04040f;
+            --bg2: #0a0a1a;
+            --bg3: #111127;
+            --orange: #f59e0b;
+            --amber: #d97706;
+            --gold: #fbbf24;
+            --gold-soft: #fbbf2422;
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --glass: rgba(255,255,255,0.04);
+            --glass-border: rgba(255,255,255,0.08);
+            --glass-strong: rgba(255,255,255,0.07);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 8px 32px rgba(0,0,0,0.4);
+            --transition: .35s cubic-bezier(.4,0,.2,1);
+        }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ───────── PARTICLE CANVAS ───────── */
+        #particleCanvas {
+            position: fixed; top:0; left:0; width:100%; height:100%;
+            z-index: 0; pointer-events: none;
+        }
+
+        /* ───────── GLOBAL GLOW ORBS ───────── */
+        .glow-orb {
+            position: fixed; border-radius: 50%; filter: blur(120px);
+            pointer-events: none; z-index: 0; opacity: .18;
+        }
+        .glow-orb.orb1 { width:500px; height:500px; background:var(--amber); top:-100px; left:-100px; }
+        .glow-orb.orb2 { width:400px; height:400px; background:var(--gold); bottom:-80px; right:-80px; }
+        .glow-orb.orb3 { width:350px; height:350px; background:var(--orange); top:50%; left:50%; transform:translate(-50%,-50%); opacity:.08; }
+
+        /* ───────── NAVIGATION ───────── */
+        .navbar {
+            position: fixed; top:0; left:0; width:100%; z-index:1000;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            background: rgba(4,4,15,0.7);
+            border-bottom: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+        .navbar.scrolled { background: rgba(4,4,15,0.92); box-shadow: 0 4px 30px rgba(0,0,0,.5); }
+        .nav-inner {
+            max-width: 1280px; margin: auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 2rem; height: 70px;
+        }
+        .nav-brand { display:flex; align-items:center; gap:.75rem; text-decoration:none; }
+        .nav-brand-icon {
+            width:38px; height:38px; border-radius:10px;
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            display:flex; align-items:center; justify-content:center;
+            font-weight:800; font-size:1.1rem; color:var(--bg);
+        }
+        .nav-brand-text { font-weight:700; font-size:1.1rem; color:var(--text); }
+        .nav-brand-text span { color:var(--gold); }
+        .nav-links { display:flex; gap:2rem; list-style:none; }
+        .nav-links a {
+            color: var(--text-dim); text-decoration:none; font-size:.875rem;
+            font-weight:500; position:relative; transition: var(--transition);
+            padding: .25rem 0;
+        }
+        .nav-links a::after {
+            content:''; position:absolute; bottom:-2px; left:0; width:0; height:2px;
+            background: linear-gradient(90deg, var(--orange), var(--gold));
+            transition: var(--transition); border-radius:2px;
+        }
+        .nav-links a:hover { color:var(--gold); }
+        .nav-links a:hover::after { width:100%; }
+
+        .nav-hamburger {
+            display:none; flex-direction:column; gap:5px; cursor:pointer;
+            background:none; border:none; padding:.5rem;
+        }
+        .nav-hamburger span {
+            width:24px; height:2px; background:var(--text); border-radius:2px;
+            transition: var(--transition);
+        }
+
+        /* ───────── MOBILE NAV ───────── */
+        @media(max-width:768px) {
+            .nav-hamburger { display:flex; }
+            .nav-links {
+                position:fixed; top:70px; left:0; width:100%;
+                flex-direction:column; gap:0;
+                background:rgba(4,4,15,0.97); backdrop-filter:blur(20px);
+                border-bottom:1px solid var(--glass-border);
+                transform:translateY(-120%); transition:var(--transition);
+                padding:1rem 0;
+            }
+            .nav-links.open { transform:translateY(0); }
+            .nav-links a { padding:1rem 2rem; display:block; }
+        }
+
+        /* ───────── SECTION COMMON ───────── */
+        section { position:relative; z-index:1; }
+        .container { max-width:1200px; margin:auto; padding:0 1.5rem; }
+        .section-title {
+            text-align:center; margin-bottom:3.5rem;
+        }
+        .section-title h2 {
+            font-size:2.25rem; font-weight:800; margin-bottom:.75rem;
+            background: linear-gradient(135deg, var(--gold), var(--orange), var(--text));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+            background-clip:text;
+        }
+        .section-title p { color:var(--text-dim); font-size:1.05rem; max-width:600px; margin:auto; }
+        .section-divider {
+            width:60px; height:3px; margin:1rem auto 0;
+            background: linear-gradient(90deg, var(--orange), var(--gold));
+            border-radius:3px;
+        }
+
+        /* ───────── HERO ───────── */
+        .hero {
+            min-height:100vh; display:flex; align-items:center; justify-content:center;
+            text-align:center; padding:6rem 1.5rem 4rem; position:relative;
+        }
+        .hero-content { position:relative; z-index:2; max-width:800px; }
+        .hero-badge {
+            display:inline-flex; align-items:center; gap:.5rem;
+            padding:.45rem 1.1rem; border-radius:50px;
+            background:var(--gold-soft); border:1px solid rgba(251,191,36,.2);
+            font-size:.8rem; font-weight:600; color:var(--gold); margin-bottom:1.5rem;
+            backdrop-filter:blur(10px);
+        }
+        .hero-badge .dot { width:6px; height:6px; border-radius:50%; background:var(--gold); animation:pulse 2s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.3)} }
+
+        .hero-avatar {
+            width:110px; height:110px; border-radius:24px; margin:0 auto 2rem;
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            display:flex; align-items:center; justify-content:center;
+            font-size:3rem; font-weight:900; color:var(--bg);
+            box-shadow: 0 0 60px rgba(245,158,11,.25), 0 0 120px rgba(245,158,11,.1);
+            animation: float 6s ease-in-out infinite;
+            position:relative;
+        }
+        .hero-avatar::after {
+            content:''; position:absolute; inset:-4px; border-radius:28px;
+            background: linear-gradient(135deg, var(--gold), transparent, var(--orange));
+            z-index:-1; opacity:.5;
+        }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+        .hero h1 {
+            font-size:clamp(2.2rem,5vw,3.5rem); font-weight:900;
+            line-height:1.15; margin-bottom:1.25rem;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--gold), var(--orange));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .hero-desc {
+            font-size:1.15rem; color:var(--text-dim); margin-bottom:2rem;
+            line-height:1.7; max-width:640px; margin-left:auto; margin-right:auto;
+        }
+        .hero-meta {
+            display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; margin-bottom:2.5rem;
+        }
+        .hero-meta-item {
+            display:flex; align-items:center; gap:.4rem;
+            padding:.4rem 1rem; border-radius:50px;
+            background:var(--glass); border:1px solid var(--glass-border);
+            font-size:.85rem; color:var(--text-dim);
+            backdrop-filter:blur(8px);
+        }
+        .hero-meta-item svg { width:16px; height:16px; color:var(--gold); flex-shrink:0; }
+        .hero-cta { display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; }
+        .btn {
+            display:inline-flex; align-items:center; gap:.5rem;
+            padding:.85rem 2rem; border-radius:12px;
+            font-weight:600; font-size:.95rem; cursor:pointer;
+            text-decoration:none; transition:var(--transition); border:none;
+            font-family:inherit;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange), var(--amber));
+            color:var(--bg); box-shadow: 0 4px 25px rgba(245,158,11,.3);
+        }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow: 0 8px 35px rgba(245,158,11,.45); }
+        .btn-outline {
+            background:transparent; color:var(--gold);
+            border:1.5px solid rgba(251,191,36,.3);
+        }
+        .btn-outline:hover { background:var(--gold-soft); border-color:var(--gold); transform:translateY(-2px); }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+            display:flex; flex-direction:column; align-items:center; gap:.5rem;
+            animation: bobble 2s ease-in-out infinite;
+        }
+        .scroll-indicator span { font-size:.75rem; color:var(--text-dim); letter-spacing:1px; text-transform:uppercase; }
+        .scroll-mouse {
+            width:22px; height:34px; border:2px solid var(--text-dim); border-radius:11px;
+            position:relative;
+        }
+        .scroll-mouse::after {
+            content:''; width:3px; height:8px; background:var(--gold);
+            border-radius:3px; position:absolute; top:6px; left:50%; transform:translateX(-50%);
+            animation: scrollWheel 2s ease-in-out infinite;
+        }
+        @keyframes scrollWheel { 0%{opacity:1;transform:translateX(-50%) translateY(0)} 100%{opacity:0;transform:translateX(-50%) translateY(12px)} }
+        @keyframes bobble { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+        /* ───────── ABOUT SECTION ───────── */
+        .about { padding:6rem 0; }
+        .about-grid {
+            display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr));
+            gap:1.5rem;
+        }
+        .glass-card {
+            background:var(--glass-strong);
+            border:1px solid var(--glass-border);
+            border-radius:var(--radius);
+            padding:2rem;
+            backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+            transition:var(--transition);
+            position:relative; overflow:hidden;
+        }
+        .glass-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:2px;
+            background:linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity:0; transition:var(--transition);
+        }
+        .glass-card:hover {
+            transform:translateY(-4px);
+            border-color:rgba(251,191,36,.15);
+            box-shadow: 0 12px 40px rgba(0,0,0,.3);
+        }
+        .glass-card:hover::before { opacity:1; }
+        .card-icon {
+            width:48px; height:48px; border-radius:12px;
+            background:var(--gold-soft);
+            display:flex; align-items:center; justify-content:center;
+            margin-bottom:1.25rem;
+        }
+        .card-icon svg { width:24px; height:24px; color:var(--gold); }
+        .glass-card h3 { font-size:1.15rem; font-weight:700; margin-bottom:.75rem; color:var(--text); }
+        .glass-card p { font-size:.92rem; color:var(--text-dim); line-height:1.7; }
+
+        .about-full-card {
+            grid-column:1/-1;
+        }
+        .advantages-grid {
+            display:grid; grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+            gap:.75rem; margin-top:1rem;
+        }
+        .advantage-item {
+            display:flex; align-items:center; gap:.6rem;
+            padding:.7rem 1rem; border-radius:var(--radius-sm);
+            background:rgba(251,191,36,.04);
+            border:1px solid rgba(251,191,36,.08);
+            font-size:.88rem; color:var(--text-dim);
+        }
+        .advantage-item .adv-check {
+            width:20px; height:20px; border-radius:6px;
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            display:flex; align-items:center; justify-content:center;
+            flex-shrink:0;
+        }
+        .advantage-item .adv-check svg { width:12px; height:12px; color:var(--bg); }
+
+        /* ───────── TRAININGS ───────── */
+        .trainings { padding:6rem 0; }
+        .trainings-grid {
+            display:grid; grid-template-columns:repeat(auto-fill, minmax(360px,1fr));
+            gap:1.5rem;
+        }
+        @media(max-width:500px) { .trainings-grid { grid-template-columns:1fr; } }
+        .training-card {
+            background:var(--glass-strong);
+            border:1px solid var(--glass-border);
+            border-radius:var(--radius);
+            overflow:hidden; transition:var(--transition);
+            display:flex; flex-direction:column;
+        }
+        .training-card:hover {
+            transform:translateY(-5px);
+            border-color:rgba(251,191,36,.18);
+            box-shadow: 0 16px 50px rgba(0,0,0,.35);
+        }
+        .training-header {
+            padding:1.5rem 1.5rem 1rem;
+            border-bottom:1px solid var(--glass-border);
+            position:relative;
+        }
+        .training-header-top {
+            display:flex; justify-content:space-between; align-items:flex-start;
+            margin-bottom:.75rem;
+        }
+        .training-domain-badge {
+            padding:.3rem .75rem; border-radius:50px;
+            background:var(--gold-soft); border:1px solid rgba(251,191,36,.15);
+            font-size:.72rem; font-weight:600; color:var(--gold);
+            text-transform:uppercase; letter-spacing:.5px;
+        }
+        .training-days-badge {
+            padding:.25rem .65rem; border-radius:50px;
+            font-size:.72rem; font-weight:600;
+        }
+        .days-active { background:rgba(34,197,94,.12); color:#22c55e; border:1px solid rgba(34,197,94,.2); }
+        .days-expiring { background:rgba(239,68,68,.12); color:#ef4444; border:1px solid rgba(239,68,68,.2); }
+        .training-title { font-size:1.2rem; font-weight:700; line-height:1.4; }
+        .training-body { padding:1rem 1.5rem 1.5rem; flex:1; display:flex; flex-direction:column; }
+        .training-desc {
+            font-size:.88rem; color:var(--text-dim); line-height:1.65;
+            margin-bottom:1rem; flex:1;
+            display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+        }
+        .training-meta-grid {
+            display:grid; grid-template-columns:1fr 1fr; gap:.5rem;
+            margin-bottom:1rem;
+        }
+        .training-meta-item {
+            display:flex; align-items:center; gap:.4rem;
+            font-size:.8rem; color:var(--text-dim);
+        }
+        .training-meta-item svg { width:14px; height:14px; color:var(--gold); flex-shrink:0; }
+        .training-skills {
+            display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1rem;
+        }
+        .skill-tag {
+            padding:.2rem .6rem; border-radius:6px;
+            background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08);
+            font-size:.72rem; color:var(--text-dim);
+        }
+        .training-footer {
+            display:flex; justify-content:space-between; align-items:center;
+            padding-top:1rem; border-top:1px solid var(--glass-border);
+        }
+        .training-price {
+            font-size:1.35rem; font-weight:800;
+            background:linear-gradient(135deg,var(--gold),var(--orange));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .training-price span { font-size:.75rem; font-weight:500; -webkit-text-fill-color:var(--text-dim); }
+        .training-cert-badge {
+            display:flex; align-items:center; gap:.35rem;
+            padding:.3rem .65rem; border-radius:8px;
+            background:rgba(34,197,94,.08); border:1px solid rgba(34,197,94,.15);
+            font-size:.72rem; font-weight:600; color:#22c55e;
+        }
+        .training-cert-badge svg { width:12px; height:12px; }
+
+        .no-trainings {
+            grid-column:1/-1; text-align:center; padding:4rem 2rem;
+            color:var(--text-dim);
+        }
+        .no-trainings svg { width:64px; height:64px; color:var(--glass-border); margin-bottom:1rem; }
+
+        /* ───────── CERTIFICATE VERIFICATION ───────── */
+        .verify { padding:6rem 0; }
+        .verify-box {
+            max-width:640px; margin:auto;
+            background:var(--glass-strong);
+            border:1px solid var(--glass-border);
+            border-radius:var(--radius);
+            padding:2.5rem;
+            backdrop-filter:blur(16px);
+            text-align:center;
+            position:relative; overflow:hidden;
+        }
+        .verify-box::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:3px;
+            background:linear-gradient(90deg, var(--orange), var(--gold), var(--orange));
+        }
+        .verify-box h3 { font-size:1.3rem; font-weight:700; margin-bottom:.5rem; }
+        .verify-box > p { color:var(--text-dim); font-size:.9rem; margin-bottom:1.5rem; }
+        .verify-input-group {
+            display:flex; gap:.75rem; margin-bottom:1rem;
+        }
+        .verify-input-group input {
+            flex:1; padding:.85rem 1.2rem; border-radius:12px;
+            background:rgba(255,255,255,.05); border:1px solid var(--glass-border);
+            color:var(--text); font-family:inherit; font-size:.95rem;
+            outline:none; transition:var(--transition);
+        }
+        .verify-input-group input::placeholder { color:var(--text-dim); }
+        .verify-input-group input:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(251,191,36,.1); }
+        .verify-input-group button {
+            padding:.85rem 1.8rem; border-radius:12px;
+            background:linear-gradient(135deg,var(--orange),var(--amber));
+            color:var(--bg); font-weight:700; font-size:.95rem;
+            border:none; cursor:pointer; font-family:inherit;
+            transition:var(--transition); white-space:nowrap;
+        }
+        .verify-input-group button:hover { box-shadow:0 4px 25px rgba(245,158,11,.35); transform:translateY(-1px); }
+        @media(max-width:500px) { .verify-input-group { flex-direction:column; } }
+
+        .verify-result {
+            margin-top:1rem; padding:1.25rem; border-radius:12px;
+            display:none; text-align:left; animation: slideUp .3s ease;
+        }
+        @keyframes slideUp { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+        .verify-result.success { background:rgba(34,197,94,.08); border:1px solid rgba(34,197,94,.2); }
+        .verify-result.error { background:rgba(239,68,68,.08); border:1px solid rgba(239,68,68,.2); }
+        .verify-result h4 { font-size:.95rem; margin-bottom:.5rem; }
+        .verify-result.success h4 { color:#22c55e; }
+        .verify-result.error h4 { color:#ef4444; }
+        .verify-result p { font-size:.85rem; color:var(--text-dim); margin-bottom:.25rem; }
+
+        /* ───────── CONTACT ───────── */
+        .contact { padding:6rem 0; }
+        .contact-grid {
+            display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+            gap:1.5rem; max-width:900px; margin:auto;
+        }
+        .contact-item {
+            display:flex; align-items:flex-start; gap:1rem;
+            padding:1.5rem; border-radius:var(--radius);
+            background:var(--glass); border:1px solid var(--glass-border);
+            backdrop-filter:blur(12px); transition:var(--transition);
+        }
+        .contact-item:hover { border-color:rgba(251,191,36,.15); transform:translateY(-3px); }
+        .contact-icon {
+            width:44px; height:44px; border-radius:12px;
+            background:var(--gold-soft);
+            display:flex; align-items:center; justify-content:center;
+            flex-shrink:0;
+        }
+        .contact-icon svg { width:20px; height:20px; color:var(--gold); }
+        .contact-info h4 { font-size:.85rem; color:var(--text-dim); font-weight:500; margin-bottom:.25rem; }
+        .contact-info p { font-size:.95rem; font-weight:600; word-break:break-word; }
+        .contact-info a { color:var(--gold); text-decoration:none; }
+        .contact-info a:hover { text-decoration:underline; }
+
+        /* ───────── STUDENT PORTAL CTA ───────── */
+        .portal-cta {
+            padding:5rem 0; text-align:center;
+        }
+        .portal-cta-box {
+            max-width:700px; margin:auto; padding:3rem 2rem;
+            border-radius:var(--radius);
+            background: linear-gradient(135deg, rgba(245,158,11,.08), rgba(251,191,36,.04));
+            border:1px solid rgba(251,191,36,.15);
+            position:relative; overflow:hidden;
+        }
+        .portal-cta-box::before {
+            content:''; position:absolute; top:-50%; left:-50%;
+            width:200%; height:200%;
+            background:radial-gradient(circle, rgba(251,191,36,.06) 0%, transparent 60%);
+            animation: rotateBg 20s linear infinite;
+        }
+        @keyframes rotateBg { to{transform:rotate(360deg)} }
+        .portal-cta-box h3 {
+            font-size:1.5rem; font-weight:800; margin-bottom:.75rem; position:relative;
+        }
+        .portal-cta-box p { color:var(--text-dim); margin-bottom:2rem; font-size:1rem; position:relative; }
+        .portal-cta-box .btn { position:relative; }
+
+        /* ───────── FOOTER ───────── */
+        .footer {
+            padding:2.5rem 0; text-align:center;
+            border-top:1px solid var(--glass-border);
+            position:relative; z-index:1;
+        }
+        .footer p { font-size:.85rem; color:var(--text-dim); }
+        .footer a { color:var(--gold); text-decoration:none; font-weight:600; }
+        .footer a:hover { text-decoration:underline; }
+        .footer-nexarise {
+            display:inline-flex; align-items:center; gap:.4rem;
+        }
+        .footer-nexarise-icon {
+            width:20px; height:20px; border-radius:5px;
+            background:linear-gradient(135deg,var(--orange),var(--gold));
+            display:inline-flex; align-items:center; justify-content:center;
+            font-size:.6rem; font-weight:900; color:var(--bg);
+        }
+
+        /* ───────── ERROR PAGE ───────── */
+        .error-page {
+            min-height:100vh; display:flex; align-items:center; justify-content:center;
+            text-align:center; padding:2rem;
+        }
+        .error-page h1 { font-size:5rem; font-weight:900; color:var(--amber); line-height:1; }
+        .error-page h2 { font-size:1.5rem; margin:1rem 0 .5rem; }
+        .error-page p { color:var(--text-dim); margin-bottom:2rem; }
+
+        /* ───────── ANIMATIONS ON SCROLL ───────── */
+        .reveal {
+            opacity:0; transform:translateY(30px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+
+        /* ───────── STATS ROW (HERO) ───────── */
+        .hero-stats {
+            display:flex; flex-wrap:wrap; justify-content:center; gap:2rem;
+            margin-top:3rem;
+        }
+        .hero-stat {
+            text-align:center;
+        }
+        .hero-stat-value {
+            font-size:2rem; font-weight:800;
+            background:linear-gradient(135deg,var(--gold),var(--orange));
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+        }
+        .hero-stat-label { font-size:.8rem; color:var(--text-dim); margin-top:.15rem; }
+
+        /* ───────── VERIFIED BADGE ───────── */
+        .verified-badge {
+            display:inline-flex; align-items:center; gap:.35rem;
+            padding:.3rem .8rem; border-radius:50px;
+            background:rgba(34,197,94,.1); border:1px solid rgba(34,197,94,.2);
+            color:#22c55e; font-size:.78rem; font-weight:600;
+        }
+        .verified-badge svg { width:14px; height:14px; }
+
+        /* ───────── TRIAL BANNER ───────── */
+        .trial-banner {
+            position: fixed; top: 0; left: 0; right: 0; height: 44px;
+            background: linear-gradient(90deg, var(--amber), var(--orange));
+            color: var(--bg); font-weight: 700; font-size: 0.82rem;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            z-index: 99999; text-align: center; padding: 0 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            font-family: 'Inter', sans-serif;
+            backdrop-filter: blur(10px);
+        }
+        .trial-banner span { display: flex; align-items: center; gap: 4px; }
+        .trial-banner .btn-upgrade {
+            background: var(--bg); color: var(--gold); border: 1px solid rgba(251,191,36,0.3);
+            padding: 4px 12px; border-radius: 6px; font-size: 0.7rem; font-weight: 800;
+            text-decoration: none; cursor: pointer; transition: var(--transition);
+        }
+        .trial-banner .btn-upgrade:hover {
+            transform: scale(1.05); background: var(--bg2); border-color: var(--gold);
+        }
+        body.has-trial-banner {
+            padding-top: 44px;
+        }
+        body.has-trial-banner .navbar {
+            top: 44px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Particle Background -->
+    <canvas id="particleCanvas"></canvas>
+    <div class="glow-orb orb1"></div>
+    <div class="glow-orb orb2"></div>
+    <div class="glow-orb orb3"></div>
+
+    <!-- Content injected by JS -->
+    <div id="app"></div>
+
+    <script>
+    (function() {
+        'use strict';
+
+        // ─── PARTICLE SYSTEM ───
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const PARTICLE_COUNT = 65;
+        const colors = ['#f59e0b','#d97706','#fbbf24','#f59e0b88','#fbbf2466'];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.pulse = Math.random() * Math.PI * 2;
+                this.pulseSpeed = Math.random() * 0.02 + 0.005;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.pulse += this.pulseSpeed;
+                if (this.x < -10 || this.x > canvas.width + 10 || this.y < -10 || this.y > canvas.height + 10) this.reset();
+            }
+            draw() {
+                const o = this.opacity * (0.5 + Math.sin(this.pulse) * 0.5);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = o;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+        for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+
+        function drawLines() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 140) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(251,191,36,${0.06 * (1 - dist / 140)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            drawLines();
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // ─── DATA LAYER ───
+        const params = new URLSearchParams(window.location.search);
+        const trainerId = params.get('trainer');
+        const app = document.getElementById('app');
+
+        if (!trainerId) { renderError('Aucun formateur spécifié', 'Veuillez accéder à cette page via un lien de formateur valide contenant le paramètre ?trainer=ID.'); return; }
+
+        let trainers = [];
+        try { trainers = JSON.parse(localStorage.getItem('nx_trainers') || '[]'); } catch(e) { trainers = []; }
+
+        const trainer = trainers.find(t => t.id === trainerId);
+        if (!trainer) { renderError('Formateur introuvable', 'Le formateur demandé n\'existe pas ou a été supprimé. Vérifiez le lien et réessayez.'); return; }
+
+        // ─── CHECK TRIAL EXPIRATION (1 HOUR LIMIT FOR FREE PLAN) ───
+        const isFree = trainer.plan === 'free';
+        const createdAt = trainer.createdAt ? new Date(trainer.createdAt).getTime() : Date.now();
+        const oneHourMs = 60 * 60 * 1000;
+        const expiryTime = createdAt + oneHourMs;
+        const isExpired = isFree && (Date.now() > expiryTime);
+
+        if (isExpired) {
+            renderExpiredPaywall();
+            return;
+        }
+
+        function renderExpiredPaywall() {
+            app.innerHTML = `
+                <div class="error-page" style="background: #04040f; color: #fff; min-height:100vh; display:flex; align-items:center; justify-content:center;">
+                    <div style="max-width: 550px; padding: 40px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5); position:relative; overflow:hidden; font-family:'Inter',sans-serif;">
+                        <div style="position:absolute; top:0; left:0; right:0; height:4px; background: linear-gradient(90deg, #ef4444, #f59e0b);"></div>
+                        <div style="font-size: 3.5rem; margin-bottom: 20px;">⚠️</div>
+                        <h2 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 15px; color:#f87171;">Site d'essai expiré (Trial Expired)</h2>
+                        <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px;">
+                            Ce site de démonstration gratuit est temporairement désactivé car la période d'essai d'une heure pour le compte gratuit est terminée.
+                            <br><br>
+                            <span style="color:#fbbf24; font-weight:600;">Si vous êtes le propriétaire :</span> Veuillez vous connecter à votre tableau de bord NexaRise et passer à la version **Pro** pour réactiver votre site et votre portail étudiant instantanément.
+                        </p>
+                        <a href="trainer-auth.html" class="btn btn-primary" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-weight: 700; padding: 12px 30px; border-radius: 12px; text-decoration: none; display: inline-block;">
+                            Se connecter au tableau de bord
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        if (isFree && !isExpired) {
+            document.body.classList.add('has-trial-banner');
+            const banner = document.createElement('div');
+            banner.className = 'trial-banner';
+            banner.id = 'trialBanner';
+            banner.innerHTML = `
+                <span>⚠️ <strong>Mode d'essai (1 heure)</strong> — Ce site temporaire expirera dans <strong id="trialTimer" style="font-family:monospace; font-size:0.9rem; color:#fff">--:--</strong>.</span>
+                <a href="trainer-auth.html" class="btn-upgrade">Devenir Pro 👑</a>
+            `;
+            document.body.insertBefore(banner, document.body.firstChild);
+
+            const timerEl = document.getElementById('trialTimer');
+            function updateTimer() {
+                const now = Date.now();
+                const diff = expiryTime - now;
+                if (diff <= 0) {
+                    clearInterval(timerInterval);
+                    location.reload();
+                    return;
+                }
+                const m = Math.floor(diff / (60 * 1000));
+                const s = Math.floor((diff % (60 * 1000)) / 1000);
+                timerEl.textContent = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            }
+            updateTimer();
+            const timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        // ─── RENDER PAGE ───
+        document.title = `${trainer.company} — NexaRise`;
+        const initial = (trainer.company || 'N')[0].toUpperCase();
+        const trainingsCount = (trainer.trainings || []).length;
+        const activeTrainings = (trainer.trainings || []).filter(t => getDaysRemaining(t.createdAt) > 0);
+        const domains = [...new Set((trainer.trainings || []).map(t => t.domain).filter(Boolean))];
+
+        app.innerHTML = `
+            <!-- NAVBAR -->
+            <nav class="navbar" id="navbar">
+                <div class="nav-inner">
+                    <a href="#hero" class="nav-brand">
+                        <div class="nav-brand-icon">${initial}</div>
+                        <div class="nav-brand-text">${escapeHtml(trainer.company)}</div>
+                    </a>
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="#hero" onclick="closeNav()">Accueil</a></li>
+                        <li><a href="#about" onclick="closeNav()">À propos</a></li>
+                        <li><a href="#trainings" onclick="closeNav()">Formations</a></li>
+                        <li><a href="#verify" onclick="closeNav()">Certificats</a></li>
+                        <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+                    </ul>
+                    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- HERO -->
+            <section class="hero" id="hero">
+                <div class="hero-content">
+                    ${trainer.verified ? '<span class="verified-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg> Organisme vérifié</span>' : ''}
+                    <div class="hero-badge"><span class="dot"></span> ${escapeHtml(trainer.sector || 'Formation Professionnelle')}</div>
+                    <div class="hero-avatar">${initial}</div>
+                    <h1><span class="highlight">${escapeHtml(trainer.company)}</span></h1>
+                    <p class="hero-desc">${escapeHtml(trainer.companyDesc || 'Centre de formation professionnel dédié à votre réussite et votre développement de compétences.')}</p>
+                    <div class="hero-meta">
+                        ${trainer.location ? `<div class="hero-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ${escapeHtml(trainer.location)}</div>` : ''}
+                        ${trainer.sector ? `<div class="hero-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> ${escapeHtml(trainer.sector)}</div>` : ''}
+                        ${trainer.scheduleType ? `<div class="hero-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${escapeHtml(trainer.scheduleType)}</div>` : ''}
+                    </div>
+                    <div class="hero-cta">
+                        <a href="#trainings" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                            Voir les formations
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            Nous contacter
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">${activeTrainings.length}</div>
+                            <div class="hero-stat-label">Formations actives</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">${domains.length}</div>
+                            <div class="hero-stat-label">Domaines</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">${(trainer.certifications || '').split(',').filter(c=>c.trim()).length || '—'}</div>
+                            <div class="hero-stat-label">Certifications</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-indicator">
+                    <div class="scroll-mouse"></div>
+                    <span>Défiler</span>
+                </div>
+            </section>
+
+            <!-- ABOUT -->
+            <section class="about" id="about">
+                <div class="container">
+                    <div class="section-title reveal">
+                        <h2>À propos de nous</h2>
+                        <p>Découvrez notre approche, nos certifications et ce qui nous distingue</p>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="about-grid">
+                        ${trainer.companyDesc ? `
+                        <div class="glass-card reveal">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            </div>
+                            <h3>Notre mission</h3>
+                            <p>${escapeHtml(trainer.companyDesc)}</p>
+                        </div>` : ''}
+
+                        ${trainer.methodology ? `
+                        <div class="glass-card reveal">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </div>
+                            <h3>Notre méthodologie</h3>
+                            <p>${escapeHtml(trainer.methodology)}</p>
+                        </div>` : ''}
+
+                        ${trainer.certifications ? `
+                        <div class="glass-card reveal">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 6 3 6 3s3 0 6-3v-5"/></svg>
+                            </div>
+                            <h3>Certifications & accréditations</h3>
+                            <p>${escapeHtml(trainer.certifications)}</p>
+                        </div>` : ''}
+
+                        ${(trainer.advantages && trainer.advantages.length) ? `
+                        <div class="glass-card about-full-card reveal">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            </div>
+                            <h3>Nos avantages</h3>
+                            <div class="advantages-grid">
+                                ${trainer.advantages.map(a => `
+                                    <div class="advantage-item">
+                                        <div class="adv-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                        <span>${escapeHtml(a)}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>` : ''}
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRAININGS -->
+            <section class="trainings" id="trainings">
+                <div class="container">
+                    <div class="section-title reveal">
+                        <h2>Nos formations</h2>
+                        <p>Explorez notre catalogue de programmes conçus pour développer vos compétences</p>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="trainings-grid">
+                        ${trainingsCount === 0 ? `
+                        <div class="no-trainings reveal">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                            <h3>Aucune formation disponible</h3>
+                            <p>Les formations seront bientôt ajoutées. Revenez prochainement !</p>
+                        </div>` :
+                        trainer.trainings.map(t => {
+                            const days = getDaysRemaining(t.createdAt);
+                            const daysClass = days > 7 ? 'days-active' : 'days-expiring';
+                            const daysLabel = days > 0 ? `${days}j restants` : 'Expiré';
+                            return `
+                        <div class="training-card reveal">
+                            <div class="training-header">
+                                <div class="training-header-top">
+                                    <span class="training-domain-badge">${escapeHtml(t.domain || 'Général')}</span>
+                                    <span class="training-days-badge ${daysClass}">${daysLabel}</span>
+                                </div>
+                                <div class="training-title">${escapeHtml(t.title)}</div>
+                            </div>
+                            <div class="training-body">
+                                <p class="training-desc">${escapeHtml(t.description || '')}</p>
+                                <div class="training-meta-grid">
+                                    ${t.level ? `<div class="training-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg> ${escapeHtml(t.level)}</div>` : ''}
+                                    ${t.format ? `<div class="training-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> ${escapeHtml(t.format)}</div>` : ''}
+                                    ${t.duration ? `<div class="training-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${escapeHtml(t.duration)}</div>` : ''}
+                                    ${t.language ? `<div class="training-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> ${escapeHtml(t.language)}</div>` : ''}
+                                    ${t.startDate ? `<div class="training-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ${formatDate(t.startDate)}</div>` : ''}
+                                    ${t.prerequisites ? `<div class="training-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Prérequis</div>` : ''}
+                                </div>
+                                ${(t.skills && t.skills.length) ? `<div class="training-skills">${t.skills.map(s => `<span class="skill-tag">${escapeHtml(s)}</span>`).join('')}</div>` : ''}
+                                <div class="training-footer">
+                                    <div class="training-price">${t.price != null ? formatPrice(t.price) : 'Sur devis'} ${t.price != null ? '<span>MAD</span>' : ''}</div>
+                                    ${t.certification ? `<div class="training-cert-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 6 3 6 3s3 0 6-3v-5"/></svg> ${escapeHtml(t.accreditationBody || 'Certifiante')}${t.recognitionRate ? ' · ' + t.recognitionRate + '%' : ''}</div>` : ''}
+                                </div>
+                            </div>
+                        </div>`;
+                        }).join('')}
+                    </div>
+                </div>
+            </section>
+
+            <!-- CERTIFICATE VERIFICATION -->
+            <section class="verify" id="verify">
+                <div class="container">
+                    <div class="section-title reveal">
+                        <h2>Vérification de certificat</h2>
+                        <p>Validez l'authenticité d'un certificat délivré par notre organisme</p>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="verify-box reveal">
+                        <h3>🔍 Vérifier un certificat</h3>
+                        <p>Entrez le code unique figurant sur le certificat pour vérifier sa validité</p>
+                        <div class="verify-input-group">
+                            <input type="text" id="certCode" placeholder="Ex: CERT-XXXX-XXXX" autocomplete="off">
+                            <button onclick="verifyCertificate()">Vérifier</button>
+                        </div>
+                        <div id="verifyResult" class="verify-result"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT -->
+            <section class="contact" id="contact">
+                <div class="container">
+                    <div class="section-title reveal">
+                        <h2>Contactez-nous</h2>
+                        <p>Nous sommes à votre écoute pour répondre à toutes vos questions</p>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="contact-grid">
+                        ${trainer.phone ? `
+                        <div class="contact-item reveal">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div class="contact-info">
+                                <h4>Téléphone</h4>
+                                <p><a href="tel:${escapeHtml(trainer.phone)}">${escapeHtml(trainer.phone)}</a></p>
+                            </div>
+                        </div>` : ''}
+
+                        ${trainer.email ? `
+                        <div class="contact-item reveal">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div class="contact-info">
+                                <h4>Email</h4>
+                                <p><a href="mailto:${escapeHtml(trainer.email)}">${escapeHtml(trainer.email)}</a></p>
+                            </div>
+                        </div>` : ''}
+
+                        ${trainer.website ? `
+                        <div class="contact-item reveal">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            </div>
+                            <div class="contact-info">
+                                <h4>Site web</h4>
+                                <p><a href="${escapeHtml(trainer.website)}" target="_blank" rel="noopener">${escapeHtml(trainer.website)}</a></p>
+                            </div>
+                        </div>` : ''}
+
+                        ${trainer.location ? `
+                        <div class="contact-item reveal">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div class="contact-info">
+                                <h4>Adresse</h4>
+                                <p>${escapeHtml(trainer.location)}</p>
+                            </div>
+                        </div>` : ''}
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDENT PORTAL CTA -->
+            <section class="portal-cta" id="portal">
+                <div class="container">
+                    <div class="portal-cta-box reveal">
+                        <h3>🎓 Espace Étudiant</h3>
+                        <p>Accédez à votre portail étudiant pour suivre vos formations, consulter vos certificats et gérer votre parcours.</p>
+                        <a href="student-portal.html?trainer=${encodeURIComponent(trainerId)}" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                            Accéder au portail
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <div class="container">
+                    <p>
+                        © ${new Date().getFullYear()} ${escapeHtml(trainer.company)} — Propulsé par
+                        <a href="#" class="footer-nexarise">
+                            <span class="footer-nexarise-icon">N</span> NexaRise
+                        </a>
+                    </p>
+                </div>
+            </footer>
+        `;
+
+        // ─── NAVBAR SCROLL ───
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // ─── HAMBURGER ───
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+            });
+        }
+        window.closeNav = function() {
+            if (navLinks) navLinks.classList.remove('open');
+        };
+
+        // ─── SCROLL REVEAL ───
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ─── CERTIFICATE VERIFICATION ───
+        window.verifyCertificate = function() {
+            const code = document.getElementById('certCode').value.trim();
+            const resultDiv = document.getElementById('verifyResult');
+            if (!code) {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'verify-result error';
+                resultDiv.innerHTML = '<h4>⚠️ Champ requis</h4><p>Veuillez entrer un code de certificat.</p>';
+                return;
+            }
+            let certs = [];
+            try { certs = JSON.parse(localStorage.getItem('nx_certificates') || '[]'); } catch(e) { certs = []; }
+            const cert = certs.find(c => c.code === code && c.trainerId === trainerId);
+            resultDiv.style.display = 'block';
+            if (cert) {
+                resultDiv.className = 'verify-result success';
+                resultDiv.innerHTML = `
+                    <h4>✅ Certificat valide</h4>
+                    <p><strong>Étudiant :</strong> ${escapeHtml(cert.studentName)}</p>
+                    <p><strong>Formation :</strong> ${escapeHtml(cert.trainingTitle)}</p>
+                    <p><strong>Date de délivrance :</strong> ${formatDate(cert.issueDate)}</p>
+                    <p><strong>Code :</strong> ${escapeHtml(cert.code)}</p>
+                `;
+            } else {
+                resultDiv.className = 'verify-result error';
+                resultDiv.innerHTML = '<h4>❌ Certificat non trouvé</h4><p>Ce code ne correspond à aucun certificat valide délivré par cet organisme. Veuillez vérifier le code et réessayer.</p>';
+            }
+        };
+
+        // Allow pressing Enter in certificate input
+        document.getElementById('certCode')?.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') window.verifyCertificate();
+        });
+
+        // ─── HELPERS ───
+        function escapeHtml(str) {
+            if (!str) return '';
+            const d = document.createElement('div');
+            d.textContent = str;
+            return d.innerHTML;
+        }
+
+        function getDaysRemaining(createdAt) {
+            if (!createdAt) return 30;
+            const created = new Date(createdAt);
+            const expiry = new Date(created.getTime() + 30 * 24 * 60 * 60 * 1000);
+            const now = new Date();
+            const diff = expiry - now;
+            return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '—';
+            try {
+                return new Date(dateStr).toLocaleDateString('fr-FR', { year:'numeric', month:'long', day:'numeric' });
+            } catch(e) { return dateStr; }
+        }
+
+        function formatPrice(price) {
+            if (price == null || price === '') return 'Sur devis';
+            return Number(price).toLocaleString('fr-FR');
+        }
+
+        // ─── ERROR PAGE ───
+        function renderError(title, message) {
+            app.innerHTML = `
+                <div class="error-page">
+                    <div>
+                        <h1>404</h1>
+                        <h2>${title}</h2>
+                        <p>${message}</p>
+                        <a href="#" onclick="history.back()" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                            Retour
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+    })();
+    </script>
+<script src="i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="keywords" content="certification prep AI, exam study planner, PMP preparation, AWS certification study, ITIL exam prep, professional certification">
+  <meta name="robots" content="index, follow">
+<title>NexaRise | Global Certification Prep</title>
+<meta name="description" content="AI-powered preparation for all international certifications — PMP, AWS, IELTS, CFA, CISSP, and 200+ more.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#04040f;--card:rgba(255,255,255,.035);
+  --border:rgba(255,255,255,.07);--text:rgba(255,255,255,.85);
+  --sub:rgba(255,255,255,.38);--gold:#f59e0b;--goldl:#fbbf24;
+  --indigo:#6366f1;--purple:#8b5cf6;--cyan:#06b6d4;--green:#10b981;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ── ORB BG ── */
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+.o1{width:700px;height:700px;background:radial-gradient(circle,rgba(99,102,241,.15),transparent 70%);top:-200px;left:-200px;animation:f1 14s ease-in-out infinite}
+.o2{width:600px;height:600px;background:radial-gradient(circle,rgba(245,158,11,.10),transparent 70%);bottom:-150px;right:-150px;animation:f2 18s ease-in-out infinite}
+@keyframes f1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,40px)}}
+@keyframes f2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,-50px)}}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:rgba(4,4,15,.8);border-bottom:1px solid rgba(255,255,255,.06);backdrop-filter:blur(24px)}
+.nav-left{display:flex;align-items:center;gap:12px}
+.nav-logo{font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#fff 30%,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.5px}
+.nav-sep{color:rgba(255,255,255,.12);font-size:1.2rem}
+.nav-tool{font-size:.82rem;color:rgba(255,255,255,.45);font-weight:500}
+.nav-right{display:flex;gap:10px;align-items:center}
+.btn-back{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);padding:7px 18px;border-radius:50px;font-family:'Inter',sans-serif;font-size:.76rem;cursor:pointer;transition:.3s}
+.btn-back:hover{background:rgba(255,255,255,.1);color:#fff}
+.live-pill{display:flex;align-items:center;gap:6px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);border-radius:50px;padding:5px 14px;font-size:.68rem;font-weight:700;color:#fbbf24;letter-spacing:1px}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#f59e0b;animation:blk 1.4s infinite}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* ── LAYOUT ── */
+.layout{display:grid;grid-template-columns:1fr 300px;gap:0;min-height:calc(100vh - 57px);position:relative;z-index:1}
+.main-area{padding:40px 48px;overflow-y:auto}
+.sidebar{border-left:1px solid rgba(255,255,255,.05);padding:28px 20px;overflow-y:auto;background:rgba(0,0,0,.2)}
+
+/* ── PHASES ── */
+.phase{display:none}.phase.active{display:block}
+
+/* ── HERO ── */
+.hero{text-align:center;margin-bottom:48px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:50px;padding:6px 18px;font-size:.68rem;font-weight:700;color:#fbbf24;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:22px}
+.hero-badge-dot{width:5px;height:5px;border-radius:50%;background:#f59e0b;animation:blk 1.5s infinite}
+.hero-title{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;letter-spacing:-2px;line-height:1.15;margin-bottom:14px}
+.hero-title span{background:linear-gradient(135deg,#f59e0b,#fbbf24 50%,#06b6d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:.93rem;color:var(--sub);max-width:520px;margin:0 auto;line-height:1.7}
+
+/* ── CERT CATEGORIES ── */
+.cats-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.25);margin-bottom:16px}
+.cats-scroll{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.cat-btn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.45);padding:8px 18px;border-radius:50px;font-family:'Inter',sans-serif;font-size:.76rem;font-weight:600;cursor:pointer;transition:.3s;display:flex;align-items:center;gap:6px}
+.cat-btn:hover,.cat-btn.active{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35);color:#fbbf24}
+
+/* ── CERT GRID ── */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:32px}
+.cert-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;cursor:pointer;position:relative;overflow:hidden;transition:all .4s cubic-bezier(.2,1,.3,1)}
+.cert-card:hover{transform:translateY(-6px);border-color:var(--c-accent,rgba(245,158,11,.35));box-shadow:0 20px 50px var(--c-shadow,rgba(245,158,11,.12))}
+.cert-card::before{content:'';position:absolute;inset:0;border-radius:20px;background:var(--c-glow,rgba(245,158,11,.05));opacity:0;transition:.4s}
+.cert-card:hover::before{opacity:1}
+.cert-shimmer{position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);transform:skewX(-20deg);transition:.6s}
+.cert-card:hover .cert-shimmer{left:160%}
+.cert-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.cert-icon{width:52px;height:52px;border-radius:16px;background:var(--c-grad,linear-gradient(135deg,#f59e0b,#d97706));display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 6px 20px var(--c-ico,rgba(245,158,11,.4));transition:.4s}
+.cert-card:hover .cert-icon{transform:scale(1.1) rotate(-5deg)}
+.cert-diff{font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:50px}
+.diff-hard{background:rgba(239,68,68,.1);color:#f87171;border:1px solid rgba(239,68,68,.2)}
+.diff-med{background:rgba(245,158,11,.1);color:#fbbf24;border:1px solid rgba(245,158,11,.2)}
+.diff-easy{background:rgba(16,185,129,.1);color:#34d399;border:1px solid rgba(16,185,129,.2)}
+.cert-name{font-size:1rem;font-weight:800;color:#fff;margin-bottom:6px;letter-spacing:-.2px}
+.cert-org{font-size:.72rem;color:rgba(255,255,255,.3);margin-bottom:10px}
+.cert-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+.cert-tag{font-size:.6rem;font-weight:600;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.04);color:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.07)}
+.cert-stats{display:flex;gap:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.05)}
+.cert-stat{font-size:.68rem;color:rgba(255,255,255,.3);display:flex;align-items:center;gap:4px}
+.cert-stat span{font-size:.8rem}
+.cert-cta{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.cert-start{font-size:.74rem;font-weight:700;color:var(--goldl);display:flex;align-items:center;gap:4px}
+.cert-start .arr{display:inline-block;transition:.3s}
+.cert-card:hover .cert-start .arr{transform:translateX(5px)}
+
+/* ── SEARCH ── */
+.search-wrap{position:relative;margin-bottom:28px}
+.search-wrap input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#fff;padding:14px 18px 14px 48px;border-radius:14px;font-family:'Inter',sans-serif;font-size:.9rem;outline:none;transition:.3s}
+.search-wrap input:focus{border-color:rgba(245,158,11,.4);background:rgba(255,255,255,.06);box-shadow:0 0 0 3px rgba(245,158,11,.08)}
+.search-wrap input::placeholder{color:rgba(255,255,255,.2)}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:1.1rem;opacity:.4}
+
+/* ── PREP AREA (phase 1) ── */
+.prep-header{margin-bottom:36px}
+.prep-back{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:rgba(255,255,255,.4);padding:8px 18px;border-radius:10px;font-family:'Inter',sans-serif;font-size:.76rem;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:6px;margin-bottom:24px}
+.prep-back:hover{background:rgba(255,255,255,.08);color:#fff}
+.prep-cert-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:14px;padding:14px 20px;margin-bottom:24px;width:100%}
+.pcb-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.pcb-info h3{font-size:1.05rem;font-weight:800;color:#fff;margin-bottom:3px}
+.pcb-info p{font-size:.76rem;color:rgba(255,255,255,.35)}
+
+/* Tabs */
+.prep-tabs{display:flex;gap:4px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:5px;margin-bottom:28px}
+.prep-tab{flex:1;background:transparent;border:none;color:rgba(255,255,255,.35);padding:10px 8px;border-radius:10px;font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:.3s;display:flex;align-items:center;justify-content:center;gap:6px}
+.prep-tab:hover{color:rgba(255,255,255,.7)}
+.prep-tab.active{background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.2)}
+.prep-panel{display:none}.prep-panel.active{display:block}
+
+/* Study Plan */
+.plan-section{margin-bottom:24px}
+.plan-section-title{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.22);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.plan-section-title::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.05)}
+.plan-week{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.plan-week-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;transition:.2s}
+.plan-week-header:hover{background:rgba(255,255,255,.03)}
+.plan-week-title{font-size:.85rem;font-weight:700;color:#fff}
+.plan-week-meta{font-size:.7rem;color:rgba(255,255,255,.3)}
+.plan-week-body{padding:0 18px 16px;display:none}
+.plan-week-body.open{display:block}
+.plan-topic{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.plan-topic:last-child{border-bottom:none}
+.plan-topic-check{width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.15);background:transparent;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:.2s}
+.plan-topic-check.done{background:rgba(16,185,129,.2);border-color:rgba(16,185,129,.4);color:#34d399}
+.plan-topic-text{font-size:.82rem;color:rgba(255,255,255,.55);flex:1}
+.plan-topic-hours{font-size:.68rem;color:rgba(255,255,255,.22)}
+
+/* Practice Mode */
+.quiz-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:28px;margin-bottom:16px}
+.quiz-info{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.quiz-num{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:1px}
+.quiz-timer{display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;color:#fbbf24}
+.quiz-q{font-size:1rem;font-weight:700;color:#fff;line-height:1.65;margin-bottom:22px}
+.quiz-opts{display:flex;flex-direction:column;gap:10px}
+.quiz-opt{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px 18px;cursor:pointer;font-size:.85rem;color:rgba(255,255,255,.6);transition:.3s;display:flex;align-items:center;gap:12px}
+.quiz-opt:hover{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.25);color:#fff}
+.quiz-opt.selected{background:rgba(99,102,241,.12);border-color:rgba(99,102,241,.4);color:#a78bfa}
+.quiz-opt.correct{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.4);color:#34d399}
+.quiz-opt.wrong{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:#f87171}
+.quiz-opt-letter{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0}
+.quiz-explain{background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.15);border-radius:12px;padding:14px 18px;margin-top:16px;font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.6;display:none}
+.quiz-explain.show{display:block}
+.quiz-explain strong{color:#34d399}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.btn-quiz{padding:10px 24px;border-radius:12px;font-family:'Inter',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;transition:.3s;border:none}
+.btn-quiz-next{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
+.btn-quiz-next:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,158,11,.3)}
+.btn-quiz-prev{background:rgba(255,255,255,.06);color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.1)}
+.btn-quiz-prev:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* Generate config */
+.gen-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:28px;margin-bottom:20px}
+.gen-box h4{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:6px}
+.gen-box p{font-size:.8rem;color:rgba(255,255,255,.38);margin-bottom:22px;line-height:1.6}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg .f{display:flex;flex-direction:column;gap:6px}
+.fg .f.full{grid-column:1/-1}
+.fg label{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.8px}
+.fg select,.fg textarea,.fg input{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#fff;padding:11px 14px;border-radius:11px;font-family:'Inter',sans-serif;font-size:.85rem;outline:none;transition:.3s;width:100%}
+.fg select:focus,.fg textarea:focus,.fg input:focus{border-color:rgba(245,158,11,.4);background:rgba(255,255,255,.06)}
+.fg select option{background:#0a0a1f}
+.btn-generate{width:100%;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border:none;padding:14px;border-radius:14px;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:.3s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px}
+.btn-generate:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(245,158,11,.35)}
+.btn-generate:disabled{opacity:.4;cursor:default;transform:none;box-shadow:none}
+
+/* AI Response */
+.ai-response{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:28px;margin-top:20px;line-height:1.75;font-size:.88rem;color:rgba(255,255,255,.75)}
+.ai-response h2{font-size:1.1rem;font-weight:800;color:#fff;margin:20px 0 10px;letter-spacing:-.3px}
+.ai-response h2:first-child{margin-top:0}
+.ai-response h3{font-size:.95rem;font-weight:700;color:#fbbf24;margin:16px 0 8px}
+.ai-response h4{font-size:.85rem;font-weight:700;color:#a78bfa;margin:12px 0 6px}
+.ai-response ul{padding-left:0;list-style:none}
+.ai-response ul li{padding:3px 0 3px 18px;position:relative;font-size:.83rem}
+.ai-response ul li::before{content:'▸';position:absolute;left:0;color:#f59e0b}
+.ai-response strong{color:#fff}
+.ai-response em{color:#fbbf24;font-style:normal}
+.ai-response hr{border:none;border-top:1px solid rgba(255,255,255,.06);margin:14px 0}
+.ai-response .highlight-box{background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.15);border-radius:12px;padding:14px 18px;margin:12px 0}
+
+/* Chat */
+.chat-box{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06);border-radius:20px;overflow:hidden;margin-top:20px}
+.chat-msgs{min-height:280px;max-height:500px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
+.chat-msgs::-webkit-scrollbar{width:4px}
+.chat-msgs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:4px}
+.cm{display:flex;gap:10px;max-width:90%;animation:msgIn .3s ease}
+.cm.user{align-self:flex-end;flex-direction:row-reverse}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cm-av{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.cm.ai .cm-av{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 3px 10px rgba(245,158,11,.3)}
+.cm.user .cm-av{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.cm-bub{padding:12px 16px;border-radius:14px;font-size:.83rem;line-height:1.7;color:rgba(255,255,255,.82)}
+.cm.ai .cm-bub{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.12);border-top-left-radius:3px}
+.cm.user .cm-bub{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-top-right-radius:3px}
+.cm-bub strong{color:#fff}
+.loader{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.1);border-top-color:#f59e0b;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chat-input-area{padding:14px 16px;border-top:1px solid rgba(255,255,255,.05);background:rgba(10,10,25,.6);display:flex;gap:10px}
+.chat-input-area input{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#fff;padding:10px 16px;border-radius:12px;font-family:'Inter',sans-serif;font-size:.85rem;outline:none;transition:.3s}
+.chat-input-area input:focus{border-color:rgba(245,158,11,.4)}
+.chat-input-area input::placeholder{color:rgba(255,255,255,.2)}
+.chat-send{background:linear-gradient(135deg,#f59e0b,#d97706);border:none;color:#fff;width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:1rem;transition:.3s;flex-shrink:0}
+.chat-send:hover{transform:scale(1.05);box-shadow:0 4px 14px rgba(245,158,11,.4)}
+.chat-send:disabled{opacity:.3;cursor:default;transform:none;box-shadow:none}
+.quick-btns{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.qbtn{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:50px;padding:5px 12px;font-size:.68rem;font-weight:600;color:rgba(255,255,255,.35);cursor:pointer;transition:.3s;font-family:'Inter',sans-serif}
+.qbtn:hover{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.2);color:#fbbf24}
+
+/* Progress card */
+.progress-info{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:20px;margin-top:16px}
+.prog-bar-wrap{height:8px;background:rgba(255,255,255,.06);border-radius:50px;overflow:hidden;margin:12px 0}
+.prog-bar-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#06b6d4);border-radius:50px;transition:width .8s cubic-bezier(.2,1,.4,1)}
+.prog-stats{display:flex;gap:12px}
+.ps{text-align:center;flex:1;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:10px;padding:10px}
+.ps-val{font-size:1.2rem;font-weight:900;color:#fbbf24}
+.ps-label{font-size:.62rem;color:rgba(255,255,255,.25);text-transform:uppercase;letter-spacing:.8px;margin-top:3px}
+
+/* ── SIDEBAR ── */
+.sb-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:18px;margin-bottom:14px}
+.sb-card h5{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.22);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.sb-card h5::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.05)}
+.sb-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;font-size:.78rem}
+.sb-label{color:rgba(255,255,255,.35)}
+.sb-val{font-weight:600;color:#fff}
+.sb-val.gold{color:#fbbf24}
+.sb-val.green{color:#34d399}
+.sb-val.cyan{color:#67e8f9}
+.score-ring{display:flex;align-items:center;justify-content:center;position:relative;margin:8px 0}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring-val{position:absolute;font-size:1.3rem;font-weight:900;color:#fbbf24}
+.cert-mini-badge{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.cert-mini-badge:last-child{border-bottom:none}
+.cmb-icon{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#d97706);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.cmb-info{flex:1;min-width:0}
+.cmb-name{font-size:.78rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmb-prog{font-size:.65rem;color:rgba(255,255,255,.3)}
+.cmb-pct{font-size:.78rem;font-weight:700;color:#fbbf24}
+
+/* Scrollbar */
+.main-area::-webkit-scrollbar,.sidebar::-webkit-scrollbar{width:4px}
+.main-area::-webkit-scrollbar-thumb,.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:4px}
+
+/* Responsive */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{border-left:none;border-top:1px solid rgba(255,255,255,.05)}
+  .main-area{padding:24px 20px}
+  .cert-grid{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr}
+}
+
+/* ── LOADING OVERLAY ── */
+.loading-overlay{position:fixed;inset:0;z-index:5000;background:rgba(4,4,15,.9);backdrop-filter:blur(20px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px}
+.loading-overlay.show{display:flex}
+.loading-spinner{width:56px;height:56px;border:3px solid rgba(255,255,255,.08);border-top-color:#f59e0b;border-radius:50%;animation:spin .8s linear infinite}
+.loading-text{font-size:.9rem;color:rgba(255,255,255,.5);text-align:center}
+.loading-text strong{color:#fbbf24;display:block;font-size:1.1rem;margin-bottom:4px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;right:28px;z-index:9999;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);border-radius:14px;padding:14px 22px;font-size:.82rem;color:#34d399;font-weight:600;backdrop-filter:blur(20px);transform:translateY(20px);opacity:0;transition:.4s;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.warn{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3);color:#fbbf24}
+.toast.err{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.3);color:#f87171}
+
+/* no results */
+.no-results{text-align:center;padding:60px 20px;color:rgba(255,255,255,.25)}
+.no-results .nr-icon{font-size:3rem;margin-bottom:12px;opacity:.4}
+</style>
+</head>
+<body>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-left">
+    <div class="nav-logo">NexaRise</div>
+    <span class="nav-sep">|</span>
+    <span class="nav-tool">🏅 Global Certification Prep</span>
+  </div>
+  <div class="nav-right">
+    <div class="live-pill" id="livePill" style="display:none"><span class="live-dot"></span> PREP SESSION</div>
+    <button class="btn-back" onclick="window.location.href='tools.html'">← My Tools</button>
+  </div>
+</nav>
+
+<!-- ── LOADING OVERLAY ── -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text"><strong id="loadingTitle">AI is generating...</strong><span id="loadingMsg">Building your personalized study plan</span></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- ── LAYOUT ── -->
+<div class="layout">
+<div class="main-area">
+
+<!-- ══ PHASE 0: CATALOG ══ -->
+<div class="phase active" id="phase0">
+  <div class="hero">
+    <div class="hero-badge"><span class="hero-badge-dot"></span> AI-POWERED EXAM PREP</div>
+    <h1 class="hero-title">Master Any <span>Global Certification</span></h1>
+    <p class="hero-sub">From PMP to AWS, IELTS to CFA — AI builds your personalized study plan, simulates real exam questions, and coaches you to pass on your first attempt.</p>
+  </div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="certSearch" placeholder="Search certifications — PMP, AWS, IELTS, CFA, CISSP..." oninput="filterCerts()">
+  </div>
+
+  <!-- Custom Cert Box -->
+  <div class="gen-box" style="margin-bottom:32px;background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.05)">
+    <h4 style="font-size:.9rem;display:flex;align-items:center;gap:8px"><span>✨</span> Study for a Custom Certification</h4>
+    <p style="margin-bottom:14px">Type any global certification name (e.g., CCNA, CISA, Salesforce Administrator, ITIL Managing Professional) and AI will build a complete prep environment for it.</p>
+    <div style="display:flex;gap:10px;align-items:center">
+      <input type="text" id="customCertInput" placeholder="Enter Certification Name (e.g., CCNA)..." style="flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#fff;padding:12px 18px;border-radius:12px;outline:none">
+      <button class="btn-generate" id="btnGenCustom" onclick="createCustomCert()" style="margin-top:0;width:auto;padding:12px 24px;border-radius:12px;font-size:.85rem;white-space:nowrap">🚀 Start Custom Prep</button>
+    </div>
+  </div>
+
+  <!-- Category filters -->
+  <div class="cats-title">Browse by Domain</div>
+  <div class="cats-scroll" id="catBtns"></div>
+
+  <!-- Cert grid -->
+  <div class="cert-grid" id="certGrid"></div>
+</div>
+
+<!-- ══ PHASE 1: CERT PREP HUB ══ -->
+<div class="phase" id="phase1">
+  <div class="prep-header">
+    <button class="prep-back" onclick="backToCatalog()">← Back to Catalog</button>
+    <div class="prep-cert-badge" id="prepCertBadge">
+      <div class="pcb-icon" id="prepIcon">🏅</div>
+      <div class="pcb-info">
+        <h3 id="prepName">Certification Name</h3>
+        <p id="prepOrg">Issuing Organization · Domain</p>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="prep-tabs">
+      <button class="prep-tab active" id="tab-plan" onclick="switchTab('plan')">📅 Study Plan</button>
+      <button class="prep-tab" id="tab-practice" onclick="switchTab('practice')">📝 Practice Exam</button>
+      <button class="prep-tab" id="tab-ask" onclick="switchTab('ask')">🤖 Ask AI Tutor</button>
+      <button class="prep-tab" id="tab-info" onclick="switchTab('info')">ℹ️ Exam Info</button>
+    </div>
+  </div>
+
+  <!-- TAB: Study Plan -->
+  <div class="prep-panel active" id="panel-plan">
+    <div class="gen-box">
+      <h4>⚙️ Configure Your Prep Plan</h4>
+      <p>Tell us your exam date and current level so AI can build the perfect week-by-week study roadmap.</p>
+      <div class="fg">
+        <div class="f">
+          <label>Your Current Level</label>
+          <select id="p_level">
+            <option value="beginner">🟢 Complete Beginner</option>
+            <option value="basic" selected>🔵 Basic Knowledge</option>
+            <option value="intermediate">🟡 Intermediate</option>
+            <option value="advanced">🔴 Advanced (Refresh)</option>
+          </select>
+        </div>
+        <div class="f">
+          <label>Target Exam Date</label>
+          <input type="date" id="p_date">
+        </div>
+        <div class="f">
+          <label>Hours Per Day Available</label>
+          <select id="p_hours">
+            <option value="1">1 hour/day</option>
+            <option value="2" selected>2 hours/day</option>
+            <option value="3">3 hours/day</option>
+            <option value="4">4+ hours/day</option>
+          </select>
+        </div>
+        <div class="f">
+          <label>Weak Areas (if known)</label>
+          <input type="text" id="p_weak" placeholder="e.g., Integration Management, Risk">
+        </div>
+      </div>
+      <button class="btn-generate" id="btnGenPlan" onclick="generateStudyPlan()">
+        <span>🚀</span> Generate AI Study Plan
+      </button>
+    </div>
+    <div class="ai-response" id="planOutput" style="display:none"></div>
+    <div class="progress-info" id="planProgress" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:.82rem;font-weight:700;color:#fff">Overall Progress</span>
+        <span style="font-size:.82rem;color:#fbbf24;font-weight:700" id="progressPct">0%</span>
+      </div>
+      <div class="prog-bar-wrap"><div class="prog-bar-fill" id="progressBar" style="width:0%"></div></div>
+      <div class="prog-stats" id="progStats"></div>
+    </div>
+  </div>
+
+  <!-- TAB: Practice Exam -->
+  <div class="prep-panel" id="panel-practice">
+    <div class="gen-box">
+      <h4>📝 Generate Practice Questions</h4>
+      <p>Get AI-generated exam-style questions with detailed explanations — just like the real exam.</p>
+      <div class="fg">
+        <div class="f">
+          <label>Domain / Topic Area</label>
+          <input type="text" id="q_topic" placeholder="e.g., Risk Management, Integration, etc.">
+        </div>
+        <div class="f">
+          <label>Difficulty Level</label>
+          <select id="q_diff">
+            <option value="easy">Easy — Foundation concepts</option>
+            <option value="medium" selected>Medium — Exam-level</option>
+            <option value="hard">Hard — Advanced tricky questions</option>
+            <option value="mixed">Mixed — All levels</option>
+          </select>
+        </div>
+        <div class="f">
+          <label>Number of Questions</label>
+          <select id="q_count">
+            <option value="5">5 questions (quick)</option>
+            <option value="10" selected>10 questions</option>
+            <option value="20">20 questions (full set)</option>
+          </select>
+        </div>
+        <div class="f">
+          <label>Question Type</label>
+          <select id="q_type">
+            <option value="situational">Situational (scenario-based)</option>
+            <option value="knowledge" selected>Knowledge (direct)</option>
+            <option value="mixed">Mixed types</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-generate" id="btnGenQ" onclick="generateQuestions()">
+        <span>⚡</span> Generate Practice Questions
+      </button>
+    </div>
+    <div id="quizArea" style="margin-top:20px"></div>
+    <div id="quizResult" style="display:none"></div>
+  </div>
+
+  <!-- TAB: Ask AI Tutor -->
+  <div class="prep-panel" id="panel-ask">
+    <div class="chat-box">
+      <div class="chat-msgs" id="chatMsgs"></div>
+      <div class="quick-btns" id="quickBtns"></div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Ask anything about this certification..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="chat-send" id="chatSendBtn" onclick="sendChat()">↑</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: Exam Info -->
+  <div class="prep-panel" id="panel-info">
+    <div class="gen-box">
+      <h4>ℹ️ Get Full Exam Details</h4>
+      <p>Ask AI for complete, up-to-date information about this certification — format, domains, passing score, fees, and more.</p>
+      <button class="btn-generate" onclick="generateExamInfo()">
+        <span>📋</span> Load Exam Details
+      </button>
+    </div>
+    <div class="ai-response" id="infoOutput" style="display:none"></div>
+  </div>
+</div>
+
+</div><!-- end main-area -->
+
+<!-- ── SIDEBAR ── -->
+<div class="sidebar">
+  <div class="sb-card">
+    <h5>🏅 Selected Cert</h5>
+    <div id="sbCertInfo">
+      <div style="text-align:center;padding:20px;color:rgba(255,255,255,.2);font-size:.8rem">Select a certification<br>to get started</div>
+    </div>
+  </div>
+
+  <div class="sb-card" id="sbScoreCard" style="display:none">
+    <h5>📊 Practice Score</h5>
+    <div class="score-ring" id="scoreRingWrap">
+      <svg width="90" height="90" viewBox="0 0 90 90">
+        <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="6"/>
+        <circle id="scoreCircle" cx="45" cy="45" r="38" fill="none" stroke="url(#sg)" stroke-width="6" stroke-dasharray="238.6" stroke-dashoffset="238.6" stroke-linecap="round" style="transition:1s;transform:rotate(-90deg);transform-origin:center"/>
+        <defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+      </svg>
+      <div class="score-ring-val" id="scoreVal">—</div>
+    </div>
+    <div class="sb-row"><span class="sb-label">Correct</span><span class="sb-val green" id="sbCorrect">—</span></div>
+    <div class="sb-row"><span class="sb-label">Wrong</span><span class="sb-val" style="color:#f87171" id="sbWrong">—</span></div>
+    <div class="sb-row"><span class="sb-label">Questions Done</span><span class="sb-val gold" id="sbTotal">0</span></div>
+  </div>
+
+  <div class="sb-card" id="sbProgressCard" style="display:none">
+    <h5>📅 Study Progress</h5>
+    <div class="sb-row"><span class="sb-label">Level</span><span class="sb-val gold" id="sbLevel2">—</span></div>
+    <div class="sb-row"><span class="sb-label">Target Date</span><span class="sb-val cyan" id="sbDate">—</span></div>
+    <div class="sb-row"><span class="sb-label">Days Left</span><span class="sb-val" id="sbDays">—</span></div>
+  </div>
+
+  <div class="sb-card">
+    <h5>🔥 Popular Certs</h5>
+    <div id="popularList"></div>
+  </div>
+
+  <div class="sb-card">
+    <h5>💡 Tips</h5>
+    <div style="font-size:.76rem;color:rgba(255,255,255,.38);line-height:1.7" id="tipBox">
+      Select any certification to start AI-powered preparation. Our AI knows all exam formats, domains, and question styles.
+    </div>
+  </div>
+</div>
+</div><!-- end layout -->
+
+<script src="token-system.js"></script>
+<script>
+// ══════════════════════════════════════════════════
+// CERTIFICATION DATABASE
+// ══════════════════════════════════════════════════
+const CERTS = [
+  // PROJECT MANAGEMENT
+  {id:'pmp',name:'PMP',full:'Project Management Professional',org:'PMI',cat:'Project Management',icon:'📋',diff:'hard',
+   tags:['Leadership','Risk','Agile','Waterfall'],questions:180,pass:'~61%',duration:'230 min',fee:'$405',
+   color:{grad:'linear-gradient(135deg,#6366f1,#8b5cf6)',glow:'rgba(99,102,241,.08)',acc:'rgba(99,102,241,.35)',shadow:'rgba(99,102,241,.12)',ico:'rgba(99,102,241,.4)'},
+   domains:['People','Process','Business Environment'],
+   tips:'PMP exam is scenario-based. Focus on the PMI mindset, not your personal experience.'},
+  {id:'capm',name:'CAPM',full:'Certified Associate in Project Management',org:'PMI',cat:'Project Management',icon:'📌',diff:'med',
+   tags:['PM Basics','PMBOK','Processes'],questions:150,pass:'~60%',duration:'180 min',fee:'$225',
+   color:{grad:'linear-gradient(135deg,#8b5cf6,#a78bfa)',glow:'rgba(139,92,246,.08)',acc:'rgba(139,92,246,.35)',shadow:'rgba(139,92,246,.12)',ico:'rgba(139,92,246,.4)'},
+   domains:['PMBOK Guide','Agile','Predictive'],
+   tips:'Great entry-level cert. Study PMBOK Guide thoroughly and understand process groups.'},
+  {id:'prince2',name:'PRINCE2',full:'Projects IN Controlled Environments',org:'Axelos',cat:'Project Management',icon:'👑',diff:'med',
+   tags:['UK Standard','Governance','Roles'],questions:60,pass:'55%',duration:'150 min',fee:'~£400',
+   color:{grad:'linear-gradient(135deg,#0ea5e9,#06b6d4)',glow:'rgba(14,165,233,.08)',acc:'rgba(14,165,233,.35)',shadow:'rgba(14,165,233,.12)',ico:'rgba(14,165,233,.4)'},
+   domains:['Principles','Themes','Processes'],
+   tips:'Focus on the 7 Principles, 7 Themes, and 7 Processes. Understanding roles is key.'},
+
+  // CLOUD & IT
+  {id:'aws-saa',name:'AWS SAA-C03',full:'AWS Solutions Architect Associate',org:'Amazon Web Services',cat:'Cloud Computing',icon:'☁️',diff:'med',
+   tags:['EC2','S3','VPC','IAM','Lambda'],questions:65,pass:'72%',duration:'130 min',fee:'$150',
+   color:{grad:'linear-gradient(135deg,#f59e0b,#d97706)',glow:'rgba(245,158,11,.08)',acc:'rgba(245,158,11,.35)',shadow:'rgba(245,158,11,.12)',ico:'rgba(245,158,11,.4)'},
+   domains:['Design Resilient','Design Performance','Design Secure','Design Cost-Optimized'],
+   tips:'Hands-on practice is essential. Use AWS Free Tier and practice labs extensively.'},
+  {id:'aws-cp',name:'AWS Cloud Practitioner',full:'AWS Certified Cloud Practitioner',org:'Amazon Web Services',cat:'Cloud Computing',icon:'🌥️',diff:'easy',
+   tags:['Cloud Basics','Billing','Services'],questions:65,pass:'70%',duration:'90 min',fee:'$100',
+   color:{grad:'linear-gradient(135deg,#f59e0b,#fbbf24)',glow:'rgba(245,158,11,.06)',acc:'rgba(245,158,11,.3)',shadow:'rgba(245,158,11,.1)',ico:'rgba(245,158,11,.35)'},
+   domains:['Cloud Concepts','Security','Technology','Billing'],
+   tips:'Great AWS entry point. Understand the shared responsibility model and core services.'},
+  {id:'az900',name:'Azure AZ-900',full:'Microsoft Azure Fundamentals',org:'Microsoft',cat:'Cloud Computing',icon:'💙',diff:'easy',
+   tags:['Azure','Cloud Basics','IaaS','PaaS'],questions:60,pass:'70%',duration:'85 min',fee:'$165',
+   color:{grad:'linear-gradient(135deg,#3b82f6,#60a5fa)',glow:'rgba(59,130,246,.08)',acc:'rgba(59,130,246,.35)',shadow:'rgba(59,130,246,.12)',ico:'rgba(59,130,246,.4)'},
+   domains:['Cloud Concepts','Azure Architecture','Azure Services','Azure Governance'],
+   tips:'Good starting point for Azure. Microsoft Learn has free resources directly aligned to this exam.'},
+  {id:'az-104',name:'Azure AZ-104',full:'Microsoft Azure Administrator',org:'Microsoft',cat:'Cloud Computing',icon:'⚙️',diff:'hard',
+   tags:['VMs','Networking','Storage','Azure AD'],questions:60,pass:'70%',duration:'120 min',fee:'$165',
+   color:{grad:'linear-gradient(135deg,#2563eb,#3b82f6)',glow:'rgba(37,99,235,.08)',acc:'rgba(37,99,235,.35)',shadow:'rgba(37,99,235,.12)',ico:'rgba(37,99,235,.4)'},
+   domains:['Manage Identities','Implement Storage','Configure VMs','Configure Networking'],
+   tips:'Requires hands-on Azure experience. Set up a lab environment and practice every service.'},
+  {id:'gcp-ace',name:'GCP ACE',full:'Google Cloud Associate Cloud Engineer',org:'Google Cloud',cat:'Cloud Computing',icon:'🔵',diff:'med',
+   tags:['GCP','Kubernetes','GKE','Cloud Functions'],questions:50,pass:'70%',duration:'120 min',fee:'$200',
+   color:{grad:'linear-gradient(135deg,#10b981,#06b6d4)',glow:'rgba(16,185,129,.08)',acc:'rgba(16,185,129,.35)',shadow:'rgba(16,185,129,.12)',ico:'rgba(16,185,129,.4)'},
+   domains:['Setting up Cloud Solution','Planning','Deploying','Ensuring Reliability'],
+   tips:'Google Cloud Skills Boost provides official labs. Focus on GKE, Cloud Functions and IAM.'},
+
+  // CYBERSECURITY
+  {id:'cissp',name:'CISSP',full:'Certified Information Systems Security Professional',org:'ISC²',cat:'Cybersecurity',icon:'🔐',diff:'hard',
+   tags:['Security','Risk','Cryptography','IAM'],questions:100,pass:'70%',duration:'360 min',fee:'$749',
+   color:{grad:'linear-gradient(135deg,#ef4444,#dc2626)',glow:'rgba(239,68,68,.08)',acc:'rgba(239,68,68,.35)',shadow:'rgba(239,68,68,.12)',ico:'rgba(239,68,68,.4)'},
+   domains:['Security & Risk','Asset Security','Security Engineering','Network Security','IAM','Security Assessment','Security Ops','SDLC'],
+   tips:'CISSP requires a "manager mindset." Think like a CISO, not a technician. Study all 8 domains.'},
+  {id:'ceh',name:'CEH',full:'Certified Ethical Hacker',org:'EC-Council',cat:'Cybersecurity',icon:'🕵️',diff:'med',
+   tags:['Hacking','Penetration','Tools','OWASP'],questions:125,pass:'70%',duration:'240 min',fee:'$950',
+   color:{grad:'linear-gradient(135deg,#dc2626,#ef4444)',glow:'rgba(220,38,38,.08)',acc:'rgba(220,38,38,.35)',shadow:'rgba(220,38,38,.12)',ico:'rgba(220,38,38,.4)'},
+   domains:['Footprinting','Scanning','Enumeration','Hacking Web Apps','Cryptography'],
+   tips:'Understand the hacking phases. Practice with virtual labs and legal hacking environments.'},
+  {id:'comptia-sec',name:'CompTIA Security+',full:'CompTIA Security+ SY0-701',org:'CompTIA',cat:'Cybersecurity',icon:'🛡️',diff:'med',
+   tags:['Security Basics','Threats','Compliance','Network'],questions:90,pass:'75%',duration:'90 min',fee:'$392',
+   color:{grad:'linear-gradient(135deg,#f97316,#ef4444)',glow:'rgba(249,115,22,.08)',acc:'rgba(249,115,22,.35)',shadow:'rgba(249,115,22,.12)',ico:'rgba(249,115,22,.4)'},
+   domains:['Threats, Attacks & Vulnerabilities','Technologies','Identity','Risk Management'],
+   tips:'Great entry-level cybersecurity cert. Professor Messer YouTube videos are excellent free resource.'},
+
+  // FINANCE
+  {id:'cfa1',name:'CFA Level 1',full:'Chartered Financial Analyst — Level 1',org:'CFA Institute',cat:'Finance',icon:'💹',diff:'hard',
+   tags:['Equity','Fixed Income','Derivatives','Ethics'],questions:180,pass:'~40%',duration:'270 min',fee:'~$1100',
+   color:{grad:'linear-gradient(135deg,#10b981,#059669)',glow:'rgba(16,185,129,.08)',acc:'rgba(16,185,129,.35)',shadow:'rgba(16,185,129,.12)',ico:'rgba(16,185,129,.4)'},
+   domains:['Ethical Standards','Quantitative Methods','Economics','FSA','Equity','FI','Derivatives','AI','Portfolio'],
+   tips:'CFA requires 300+ study hours. Ethics is crucial — you must pass it to pass the exam overall.'},
+  {id:'frm',name:'FRM Part 1',full:'Financial Risk Manager — Part 1',org:'GARP',cat:'Finance',icon:'📉',diff:'hard',
+   tags:['Risk','VaR','Market Risk','Credit Risk'],questions:100,pass:'~45%',duration:'240 min',fee:'$725',
+   color:{grad:'linear-gradient(135deg,#059669,#10b981)',glow:'rgba(5,150,105,.08)',acc:'rgba(5,150,105,.35)',shadow:'rgba(5,150,105,.12)',ico:'rgba(5,150,105,.4)'},
+   domains:['Quantitative Analysis','Financial Markets','Valuation','Risk Models'],
+   tips:'Strong math background needed. Focus on quantitative methods and risk model applications.'},
+  {id:'acca',name:'ACCA',full:'Association of Chartered Certified Accountants',org:'ACCA',cat:'Finance',icon:'🧾',diff:'hard',
+   tags:['Accounting','IFRS','Audit','Tax'],questions:50,pass:'50%',duration:'180 min',fee:'~£120 per paper',
+   color:{grad:'linear-gradient(135deg,#0d9488,#10b981)',glow:'rgba(13,148,136,.08)',acc:'rgba(13,148,136,.35)',shadow:'rgba(13,148,136,.12)',ico:'rgba(13,148,136,.4)'},
+   domains:['Applied Knowledge','Applied Skills','Strategic Professional'],
+   tips:'ACCA is a comprehensive qualification. Apply knowledge to practical scenarios, not just memorization.'},
+
+  // LANGUAGE
+  {id:'ielts',name:'IELTS Academic',full:'International English Language Testing System',org:'British Council / IDP',cat:'Language',icon:'🌍',diff:'med',
+   tags:['Listening','Reading','Writing','Speaking'],questions:40,pass:'Band 6.0+',duration:'165 min',fee:'~$200–250',
+   color:{grad:'linear-gradient(135deg,#06b6d4,#0891b2)',glow:'rgba(6,182,212,.08)',acc:'rgba(6,182,212,.35)',shadow:'rgba(6,182,212,.12)',ico:'rgba(6,182,212,.4)'},
+   domains:['Listening','Academic Reading','Academic Writing Task 1 & 2','Speaking'],
+   tips:'Speaking and Writing Task 2 are where most marks are lost. Practice with native speakers and get feedback.'},
+  {id:'toefl',name:'TOEFL iBT',full:'Test of English as a Foreign Language',org:'ETS',cat:'Language',icon:'🇺🇸',diff:'med',
+   tags:['Reading','Listening','Speaking','Writing'],questions:54,pass:'Score 80+',duration:'180 min',fee:'$220',
+   color:{grad:'linear-gradient(135deg,#0284c7,#06b6d4)',glow:'rgba(2,132,199,.08)',acc:'rgba(2,132,199,.35)',shadow:'rgba(2,132,199,.12)',ico:'rgba(2,132,199,.4)'},
+   domains:['Reading','Listening','Speaking (15 questions)','Writing'],
+   tips:'TOEFL tests academic English. Integrated tasks require combining reading, listening, and writing skills.'},
+  {id:'delf',name:'DELF/DALF',full:'Diplôme d\'Études en Langue Française',org:'France Éducation International',cat:'Language',icon:'🇫🇷',diff:'med',
+   tags:['French','Oral','Written','CEFR'],questions:'Variable',pass:'50/100',duration:'180–240 min',fee:'~€120',
+   color:{grad:'linear-gradient(135deg,#2563eb,#1d4ed8)',glow:'rgba(37,99,235,.08)',acc:'rgba(37,99,235,.35)',shadow:'rgba(37,99,235,.12)',ico:'rgba(37,99,235,.4)'},
+   domains:['Listening Comprehension','Reading','Written Production','Oral Production'],
+   tips:'DELF focuses on everyday French; DALF on academic. Authentic practice materials are crucial.'},
+
+  // HR & MANAGEMENT
+  {id:'shrm-cp',name:'SHRM-CP',full:'SHRM Certified Professional',org:'SHRM',cat:'Human Resources',icon:'👥',diff:'med',
+   tags:['HR Management','Labor Law','Compensation','Talent'],questions:160,pass:'~68%',duration:'235 min',fee:'$335',
+   color:{grad:'linear-gradient(135deg,#a78bfa,#7c3aed)',glow:'rgba(167,139,250,.08)',acc:'rgba(167,139,250,.35)',shadow:'rgba(167,139,250,.12)',ico:'rgba(167,139,250,.4)'},
+   domains:['People','Organization','Workplace','Strategy'],
+   tips:'SHRM-CP tests behavioral competencies AND knowledge. Study both the SHRM-BoCK and SHRM CP/SCP Exam.'},
+  {id:'phr',name:'PHR',full:'Professional in Human Resources',org:'HRCI',cat:'Human Resources',icon:'🧑‍💼',diff:'med',
+   tags:['HR Operations','Employee Relations','Benefits','Compliance'],questions:175,pass:'~58%',duration:'210 min',fee:'$395',
+   color:{grad:'linear-gradient(135deg,#7c3aed,#8b5cf6)',glow:'rgba(124,58,237,.08)',acc:'rgba(124,58,237,.35)',shadow:'rgba(124,58,237,.12)',ico:'rgba(124,58,237,.4)'},
+   domains:['Business Management','Talent Planning','Learning & Development','Compensation & Benefits','Employee Relations'],
+   tips:'PHR is US-centric and operational. Understand employment laws, regulations, and HR metrics deeply.'},
+  {id:'six-sigma-gb',name:'Six Sigma Green Belt',full:'Six Sigma Green Belt Certification',org:'ASQ / IASSC',cat:'Quality & Operations',icon:'♻️',diff:'med',
+   tags:['DMAIC','Process','Statistics','Lean'],questions:110,pass:'69%',duration:'270 min',fee:'$330',
+   color:{grad:'linear-gradient(135deg,#10b981,#059669)',glow:'rgba(16,185,129,.08)',acc:'rgba(16,185,129,.35)',shadow:'rgba(16,185,129,.12)',ico:'rgba(16,185,129,.4)'},
+   domains:['Define','Measure','Analyze','Improve','Control'],
+   tips:'Focus on DMAIC methodology and basic statistics. Understand control charts, Pareto, and regression.'},
+
+  // DATA & AI
+  {id:'google-da',name:'Google Data Analytics',full:'Google Data Analytics Professional Certificate',org:'Google / Coursera',cat:'Data & AI',icon:'📊',diff:'easy',
+   tags:['SQL','R','Tableau','Data Cleaning'],questions:'Quizzes + Projects',pass:'Pass all modules',duration:'6 months',fee:'~$49/month',
+   color:{grad:'linear-gradient(135deg,#34d399,#10b981)',glow:'rgba(52,211,153,.08)',acc:'rgba(52,211,153,.35)',shadow:'rgba(52,211,153,.12)',ico:'rgba(52,211,153,.4)'},
+   domains:['Foundations','Ask Questions','Prepare Data','Process Data','Analyze Data','Share & Act'],
+   tips:'Project-based learning. Build a strong portfolio alongside the certification for maximum job impact.'},
+  {id:'tensorflow-dev',name:'TensorFlow Developer',full:'TensorFlow Developer Certificate',org:'Google',cat:'Data & AI',icon:'🤖',diff:'hard',
+   tags:['Deep Learning','Neural Nets','CNN','NLP'],questions:'Coding Exam',pass:'Pass all 5 models',duration:'5 hours',fee:'$100',
+   color:{grad:'linear-gradient(135deg,#f97316,#fb923c)',glow:'rgba(249,115,22,.08)',acc:'rgba(249,115,22,.35)',shadow:'rgba(249,115,22,.12)',ico:'rgba(249,115,22,.4)'},
+   domains:['Image Classification','CNNs','NLP/Sequences','Time Series'],
+   tips:'Purely practical coding exam. Build many models from scratch before the exam. Use Keras API fluently.'},
+  {id:'dp-100',name:'DP-100 Azure ML',full:'Designing and Implementing a Data Science Solution on Azure',org:'Microsoft',cat:'Data & AI',icon:'🧠',diff:'hard',
+   tags:['ML','Azure ML','MLOps','AutoML'],questions:60,pass:'70%',duration:'120 min',fee:'$165',
+   color:{grad:'linear-gradient(135deg,#3b82f6,#8b5cf6)',glow:'rgba(59,130,246,.08)',acc:'rgba(59,130,246,.35)',shadow:'rgba(59,130,246,.12)',ico:'rgba(59,130,246,.4)'},
+   domains:['Design ML Solution','Explore Data','Training Models','Deploying Models','Monitoring ML'],
+   tips:'Combination of theory and Azure-specific implementation. Practice in Azure ML Studio extensively.'},
+
+  // ITIL & ITSM
+  {id:'itil4',name:'ITIL 4 Foundation',full:'ITIL 4 Foundation Certificate in IT Service Management',org:'Axelos',cat:'IT Service Management',icon:'🔧',diff:'easy',
+   tags:['IT Services','ITSM','Value','Service Desk'],questions:40,pass:'65%',duration:'60 min',fee:'~£300',
+   color:{grad:'linear-gradient(135deg,#06b6d4,#0e7490)',glow:'rgba(6,182,212,.08)',acc:'rgba(6,182,212,.35)',shadow:'rgba(6,182,212,.12)',ico:'rgba(6,182,212,.4)'},
+   domains:['Key Concepts','4 Dimensions','Service Value System','ITIL Practices'],
+   tips:'ITIL 4 is about concepts and principles. Understand the Service Value Chain and 34 ITSM practices well.'},
+
+  // AGILE & SCRUM
+  {id:'psm',name:'PSM I',full:'Professional Scrum Master I',org:'Scrum.org',cat:'Agile & Scrum',icon:'🌀',diff:'med',
+   tags:['Scrum','Sprint','Backlog','Artifacts'],questions:80,pass:'85%',duration:'60 min',fee:'$150',
+   color:{grad:'linear-gradient(135deg,#a78bfa,#ec4899)',glow:'rgba(167,139,250,.08)',acc:'rgba(167,139,250,.35)',shadow:'rgba(167,139,250,.12)',ico:'rgba(167,139,250,.4)'},
+   domains:['Scrum Theory','Events','Artifacts','Roles'],
+   tips:'High pass mark (85%) — you must know the Scrum Guide inside out. Practice open assessments on Scrum.org.'},
+  {id:'pmi-acp',name:'PMI-ACP',full:'PMI Agile Certified Practitioner',org:'PMI',cat:'Agile & Scrum',icon:'⚡',diff:'hard',
+   tags:['Agile','Scrum','Kanban','Lean','XP'],questions:120,pass:'~70%',duration:'180 min',fee:'$435',
+   color:{grad:'linear-gradient(135deg,#ec4899,#a78bfa)',glow:'rgba(236,72,153,.08)',acc:'rgba(236,72,153,.35)',shadow:'rgba(236,72,153,.12)',ico:'rgba(236,72,153,.4)'},
+   domains:['Agile Principles','Value-Driven','Stakeholder Engagement','Boosting Team','Adaptive Planning','Problem Detection','Continuous Improvement'],
+   tips:'PMI-ACP covers ALL agile frameworks, not just Scrum. Study Lean, Kanban, XP, Crystal and SAFe.'},
+
+  // HEALTH & SAFETY
+  {id:'nebosh',name:'NEBOSH IGC',full:'NEBOSH International General Certificate in Occupational Health and Safety',org:'NEBOSH',cat:'Health & Safety',icon:'⛑️',diff:'med',
+   tags:['HSE','Risk Assessment','Workplace Safety','Legal'],questions:'Open-book (NG1 + NG2)',pass:'45%',duration:'3.5 hours + practical',fee:'~£600',
+   color:{grad:'linear-gradient(135deg,#f59e0b,#ef4444)',glow:'rgba(245,158,11,.08)',acc:'rgba(245,158,11,.35)',shadow:'rgba(245,158,11,.12)',ico:'rgba(245,158,11,.4)'},
+   domains:['Why we should manage H&S','How incidents happen','Controlling workplace risks','Workplace practical application'],
+   tips:'NG1 is open-book; use the syllabus guide during the exam. NG2 requires a real workplace risk assessment.'},
+  {id:'iso45001',name:'ISO 45001 Lead Auditor',full:'ISO 45001 Occupational Health & Safety Lead Auditor',org:'Various (BSI, Bureau Veritas)',cat:'Health & Safety',icon:'🔍',diff:'hard',
+   tags:['Audit','ISO','OH&S','Management System'],questions:'Written + practical',pass:'70%',duration:'5-day course + exam',fee:'~$1500',
+   color:{grad:'linear-gradient(135deg,#ef4444,#dc2626)',glow:'rgba(239,68,68,.08)',acc:'rgba(239,68,68,.35)',shadow:'rgba(239,68,68,.12)',ico:'rgba(239,68,68,.4)'},
+   domains:['ISO 45001 Requirements','Audit Planning','Audit Execution','Reporting & Follow-up'],
+   tips:'Understand the entire ISO 45001 standard clause-by-clause. Practice audit scenarios and non-conformity reports.'},
+];
+
+const CATEGORIES = ['All', ...new Set(CERTS.map(c => c.cat))];
+
+let activeCert = null;
+let currentTab = 'plan';
+let quizQuestions = [];
+let currentQ = 0;
+let selectedAnswers = {};
+let quizStarted = false;
+let chatHistory = [];
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+(function init(){
+  const session = JSON.parse(localStorage.getItem('nx_session') || 'null');
+  if(!session){ window.location.href = 'auth.html'; return; }
+  buildCatBtns();
+  renderCertGrid(CERTS);
+  renderPopular();
+  setDefaultDate();
+})();
+
+function setDefaultDate(){
+  const d = new Date();
+  d.setMonth(d.getMonth() + 3);
+  document.getElementById('p_date').value = d.toISOString().split('T')[0];
+}
+
+// ══════════════════════════════════════════════════
+// CATEGORY BUTTONS
+// ══════════════════════════════════════════════════
+function buildCatBtns(){
+  const icons = {'All':'🌐','Project Management':'📋','Cloud Computing':'☁️','Cybersecurity':'🔐','Finance':'💹','Language':'🌍','Human Resources':'👥','Quality & Operations':'♻️','Data & AI':'📊','IT Service Management':'🔧','Agile & Scrum':'🌀','Health & Safety':'⛑️'};
+  const wrap = document.getElementById('catBtns');
+  wrap.innerHTML = CATEGORIES.map(cat => `<button class="cat-btn ${cat==='All'?'active':''}" onclick="filterBycat('${cat}',this)">${icons[cat]||'📁'} ${cat}</button>`).join('');
+}
+
+function filterBycat(cat, btn){
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const q = document.getElementById('certSearch').value.toLowerCase();
+  const filtered = CERTS.filter(c => (cat === 'All' || c.cat === cat) && (c.name.toLowerCase().includes(q) || c.full.toLowerCase().includes(q) || c.org.toLowerCase().includes(q) || c.tags.some(t => t.toLowerCase().includes(q))));
+  renderCertGrid(filtered);
+}
+
+function filterCerts(){
+  const q = document.getElementById('certSearch').value.toLowerCase();
+  const activeCat = document.querySelector('.cat-btn.active')?.textContent.trim().replace(/^[^\w]+/,'').trim() || 'All';
+  const filtered = CERTS.filter(c => {
+    const catOk = activeCat === 'All' || c.cat === activeCat;
+    return catOk && (c.name.toLowerCase().includes(q) || c.full.toLowerCase().includes(q) || c.org.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q) || c.tags.some(t => t.toLowerCase().includes(q)));
+  });
+  renderCertGrid(filtered);
+}
+
+// ══════════════════════════════════════════════════
+// RENDER CERT GRID
+// ══════════════════════════════════════════════════
+function renderCertGrid(certs){
+  const grid = document.getElementById('certGrid');
+  if(!certs.length){
+    grid.innerHTML = '<div class="no-results"><div class="nr-icon">🔍</div><p>No certifications found</p><small>Try a different search term or category</small></div>';
+    return;
+  }
+  grid.innerHTML = certs.map(c => {
+    const diffClass = c.diff==='hard'?'diff-hard':c.diff==='easy'?'diff-easy':'diff-med';
+    const diffLabel = c.diff==='hard'?'⚫ Hard':c.diff==='easy'?'🟢 Easy':'🟡 Medium';
+    return `<div class="cert-card" style="--c-grad:${c.color.grad};--c-glow:${c.color.glow};--c-accent:${c.color.acc};--c-shadow:${c.color.shadow};--c-ico:${c.color.ico}" onclick="selectCert('${c.id}')">
+      <div class="cert-shimmer"></div>
+      <div class="cert-top">
+        <div class="cert-icon" style="background:${c.color.grad};box-shadow:0 6px 20px ${c.color.ico}">${c.icon}</div>
+        <span class="cert-diff ${diffClass}">${diffLabel}</span>
+      </div>
+      <div class="cert-name">${c.name}</div>
+      <div class="cert-org">${c.full} · ${c.org}</div>
+      <div class="cert-tags">${c.tags.map(t => `<span class="cert-tag">${t}</span>`).join('')}</div>
+      <div class="cert-stats">
+        <span class="cert-stat"><span>❓</span> ${c.questions} Q</span>
+        <span class="cert-stat"><span>⏱</span> ${c.duration}</span>
+        <span class="cert-stat"><span>✅</span> Pass: ${c.pass}</span>
+      </div>
+      <div class="cert-cta">
+        <span class="cert-start">Start Prep <span class="arr">→</span></span>
+        <span style="font-size:.68rem;color:rgba(255,255,255,.2)">${c.fee}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════
+// CREATE CUSTOM CERTIFICATION PREP
+// ══════════════════════════════════════════════════
+function getCertColors(cat) {
+  const c = (cat || '').toLowerCase();
+  if (c.includes('cloud')) {
+    return {grad:'linear-gradient(135deg,#f59e0b,#d97706)',glow:'rgba(245,158,11,.08)',acc:'rgba(245,158,11,.35)',shadow:'rgba(245,158,11,.12)',ico:'rgba(245,158,11,.4)'};
+  } else if (c.includes('cyber') || c.includes('security')) {
+    return {grad:'linear-gradient(135deg,#ef4444,#dc2626)',glow:'rgba(239,68,68,.08)',acc:'rgba(239,68,68,.35)',shadow:'rgba(239,68,68,.12)',ico:'rgba(239,68,68,.4)'};
+  } else if (c.includes('finance') || c.includes('account') || c.includes('cfa')) {
+    return {grad:'linear-gradient(135deg,#10b981,#059669)',glow:'rgba(16,185,129,.08)',acc:'rgba(16,185,129,.35)',shadow:'rgba(16,185,129,.12)',ico:'rgba(16,185,129,.4)'};
+  } else if (c.includes('project') || c.includes('agile') || c.includes('scrum') || c.includes('pmp')) {
+    return {grad:'linear-gradient(135deg,#6366f1,#8b5cf6)',glow:'rgba(99,102,241,.08)',acc:'rgba(99,102,241,.35)',shadow:'rgba(99,102,241,.12)',ico:'rgba(99,102,241,.4)'};
+  } else if (c.includes('language') || c.includes('english') || c.includes('french') || c.includes('ielts')) {
+    return {grad:'linear-gradient(135deg,#06b6d4,#0891b2)',glow:'rgba(6,182,212,.08)',acc:'rgba(6,182,212,.35)',shadow:'rgba(6,182,212,.12)',ico:'rgba(6,182,212,.4)'};
+  } else {
+    return {grad:'linear-gradient(135deg,#8b5cf6,#ec4899)',glow:'rgba(139,92,246,.08)',acc:'rgba(139,92,246,.35)',shadow:'rgba(139,92,246,.12)',ico:'rgba(139,92,246,.4)'};
+  }
+}
+
+async function createCustomCert() {
+  const inputEl = document.getElementById('customCertInput');
+  const name = inputEl.value.trim();
+  if (!name) {
+    showToast('Please enter a certification name', 'warn');
+    return;
+  }
+
+  // Check tokens first
+  if (!NexaTokens.check('cert_prep')) return;
+
+  showLoading('Generating certification profile...', `AI is building the study syllabus and exam parameters for ${name}...`);
+  document.getElementById('btnGenCustom').disabled = true;
+
+  const prompt = `You are a professional global certification authority expert. Generate a complete certification profile in JSON format for the certification: "${name}".
+  
+  Make all details extremely realistic (duration, number of questions, fee in USD or currency, issuing organization, difficulty level, and domains).
+  
+  **STRICT JSON FORMAT — return ONLY this JSON, no other text:**
+  {
+    "id": "${name.toLowerCase().replace(/[^a-z0-9]/g, '-')}",
+    "name": "${name.toUpperCase().substring(0, 10)}",
+    "full": "Full formal name of the certification",
+    "org": "The issuing authority (e.g. Cisco, PMI, Microsoft, Scrum.org)",
+    "cat": "The matching domain category (must be one of: Project Management, Cloud Computing, Cybersecurity, Finance, Language, Human Resources, Quality & Operations, Data & AI, IT Service Management, Agile & Scrum, Health & Safety)",
+    "icon": "A single representative emoji (e.g. 💻, 🔐, 📊, ☁️, 🌐)",
+    "diff": "Difficulty level (easy, med, or hard)",
+    "tags": ["Tag1", "Tag2", "Tag3", "Tag4"],
+    "questions": 100,
+    "pass": "Passing score percentage (e.g., 70% or Band 6.5)",
+    "duration": "Exam duration (e.g., 120 min)",
+    "fee": "Estimated exam fee (e.g., $300)",
+    "domains": ["Domain Area 1", "Domain Area 2", "Domain Area 3", "Domain Area 4"],
+    "tips": "Expert studying and exam strategy tip."
+  }`;
+
+  try {
+    const resp = await callGemini(prompt);
+    // Parse JSON
+    const jsonMatch = resp.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) throw new Error('No JSON profile returned');
+    const newCert = JSON.parse(jsonMatch[0]);
+
+    // Setup colors
+    newCert.color = getCertColors(newCert.cat);
+    
+    // Add to certs list if not already present
+    const existsIdx = CERTS.findIndex(c => c.id === newCert.id);
+    if (existsIdx !== -1) {
+      CERTS[existsIdx] = newCert;
+    } else {
+      CERTS.push(newCert);
+    }
+
+    // Refresh UI lists and select the cert
+    filterCerts();
+    
+    // Consume tokens on success
+    NexaTokens.consume('cert_prep');
+    
+    hideLoading();
+    showToast(`✅ Profile for ${newCert.name} generated successfully!`);
+    inputEl.value = '';
+    document.getElementById('btnGenCustom').disabled = false;
+    
+    selectCert(newCert.id);
+  } catch (e) {
+    hideLoading();
+    document.getElementById('btnGenCustom').disabled = false;
+    showToast('Failed to generate certification profile. Please try again.', 'err');
+    console.error(e);
+  }
+}
+
+// ══════════════════════════════════════════════════
+// SELECT CERT → PREP HUB
+// ══════════════════════════════════════════════════
+function selectCert(id){
+  activeCert = CERTS.find(c => c.id === id);
+  if(!activeCert) return;
+
+  // Update prep header
+  document.getElementById('prepIcon').textContent = activeCert.icon;
+  document.getElementById('prepIcon').style.background = activeCert.color.grad;
+  document.getElementById('prepName').textContent = `${activeCert.name} — ${activeCert.full}`;
+  document.getElementById('prepOrg').textContent = `${activeCert.org} · ${activeCert.cat}`;
+
+  // Update sidebar
+  updateSidebarCert();
+
+  // Update tips
+  document.getElementById('tipBox').textContent = activeCert.tips;
+
+  // Initialize chat
+  initChat();
+
+  // Switch phases
+  document.getElementById('phase0').classList.remove('active');
+  document.getElementById('phase1').classList.add('active');
+  document.getElementById('livePill').style.display = 'flex';
+
+  // Reset tabs
+  switchTab('plan');
+
+  // Reset outputs
+  document.getElementById('planOutput').style.display = 'none';
+  document.getElementById('infoOutput').style.display = 'none';
+  document.getElementById('quizArea').innerHTML = '';
+  document.getElementById('sbScoreCard').style.display = 'none';
+  resetQuiz();
+}
+
+function updateSidebarCert(){
+  const c = activeCert;
+  document.getElementById('sbCertInfo').innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+      <div style="width:40px;height:40px;border-radius:12px;background:${c.color.grad};display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0">${c.icon}</div>
+      <div><div style="font-size:.88rem;font-weight:800;color:#fff">${c.name}</div><div style="font-size:.68rem;color:rgba(255,255,255,.3)">${c.org}</div></div>
+    </div>
+    <div class="sb-row"><span class="sb-label">Domain</span><span class="sb-val gold">${c.cat}</span></div>
+    <div class="sb-row"><span class="sb-label">Questions</span><span class="sb-val">${c.questions}</span></div>
+    <div class="sb-row"><span class="sb-label">Duration</span><span class="sb-val">${c.duration}</span></div>
+    <div class="sb-row"><span class="sb-label">Pass Score</span><span class="sb-val green">${c.pass}</span></div>
+    <div class="sb-row"><span class="sb-label">Exam Fee</span><span class="sb-val cyan">${c.fee}</span></div>
+    <div class="sb-row"><span class="sb-label">Difficulty</span><span class="sb-val" style="color:${c.diff==='hard'?'#f87171':c.diff==='easy'?'#34d399':'#fbbf24'}">${c.diff==='hard'?'⚫ Hard':c.diff==='easy'?'🟢 Easy':'🟡 Medium'}</span></div>
+  `;
+}
+
+function backToCatalog(){
+  document.getElementById('phase1').classList.remove('active');
+  document.getElementById('phase0').classList.add('active');
+  document.getElementById('livePill').style.display = 'none';
+  activeCert = null;
+}
+
+// ══════════════════════════════════════════════════
+// TABS
+// ══════════════════════════════════════════════════
+function switchTab(tab){
+  currentTab = tab;
+  document.querySelectorAll('.prep-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.querySelectorAll('.prep-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`panel-${tab}`).classList.add('active');
+}
+
+// ══════════════════════════════════════════════════
+// GEMINI API
+// ══════════════════════════════════════════════════
+async function callGemini(prompt){
+  const key = 'AIzaSyC-iEceNhSZ-h1O_4KRDJvai-43dePmP7Y';
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${key}`;
+  const res = await fetch(url, {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.7,maxOutputTokens:3500}})
+  });
+  if(!res.ok) throw new Error('API error');
+  const d = await res.json();
+  return d.candidates?.[0]?.content?.parts?.[0]?.text || 'No response';
+}
+
+function showLoading(title, msg){
+  document.getElementById('loadingTitle').textContent = title;
+  document.getElementById('loadingMsg').textContent = msg;
+  document.getElementById('loadingOverlay').classList.add('show');
+}
+function hideLoading(){ document.getElementById('loadingOverlay').classList.remove('show'); }
+
+function showToast(msg, type='success'){
+  const t = document.getElementById('toast');
+  t.className = `toast ${type} show`;
+  t.textContent = msg;
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+function renderMarkdown(text){
+  return text
+    .replace(/\*\*\*(.+?)\*\*\*/g,'<strong><em style="font-style:normal;color:#fbbf24">$1</em></strong>')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,'<em style="color:#fbbf24;font-style:normal">$1</em>')
+    .replace(/^#### (.+)$/gm,'<h4>$1</h4>')
+    .replace(/^### (.+)$/gm,'<h3>$1</h3>')
+    .replace(/^## (.+)$/gm,'<h2>$1</h2>')
+    .replace(/^# (.+)$/gm,'<h2>$1</h2>')
+    .replace(/^[-•] (.+)$/gm,'<ul><li>$1</li></ul>')
+    .replace(/<\/ul>\s*<ul>/g,'')
+    .replace(/---/g,'<hr>')
+    .replace(/\n\n/g,'<br><br>')
+    .replace(/\n/g,'<br>');
+}
+
+// ══════════════════════════════════════════════════
+// GENERATE STUDY PLAN
+// ══════════════════════════════════════════════════
+async function generateStudyPlan(){
+  if(!activeCert) return;
+  if(!NexaTokens.check('cert_prep')) return;
+  const level = document.getElementById('p_level').value;
+  const date = document.getElementById('p_date').value;
+  const hours = document.getElementById('p_hours').value;
+  const weak = document.getElementById('p_weak').value;
+
+  const dateStr = date ? new Date(date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}) : 'not specified';
+  const today = new Date();
+  const examDate = date ? new Date(date) : null;
+  const daysLeft = examDate ? Math.ceil((examDate - today)/(1000*60*60*24)) : null;
+
+  // Update sidebar progress info
+  document.getElementById('sbProgressCard').style.display = 'block';
+  document.getElementById('sbLevel2').textContent = level;
+  document.getElementById('sbDate').textContent = dateStr;
+  document.getElementById('sbDays').textContent = daysLeft ? `${daysLeft} days` : '—';
+
+  showLoading('Building Your Study Plan', `Creating a personalized ${activeCert.name} roadmap...`);
+  document.getElementById('btnGenPlan').disabled = true;
+
+  const prompt = `You are a world-class ${activeCert.name} exam coach. Create a detailed, personalized study plan for a student who wants to pass the ${activeCert.full} (${activeCert.name}) exam offered by ${activeCert.org}.
+
+**Student Profile:**
+- Current Level: ${level}
+- Exam Target Date: ${dateStr} (${daysLeft ? daysLeft + ' days' : 'not specified'})
+- Study Hours Per Day: ${hours} hours
+- Known Weak Areas: ${weak || 'not specified yet'}
+
+**Exam Details:**
+- Domains: ${activeCert.domains.join(', ')}
+- Questions: ${activeCert.questions}
+- Duration: ${activeCert.duration}
+- Pass Score: ${activeCert.pass}
+- Fee: ${activeCert.fee}
+
+Create a comprehensive, week-by-week study plan with:
+1. **Phase breakdown** (Foundation → Deep Study → Practice → Final Review)
+2. **Week-by-week schedule** with specific topics, resources, and activities
+3. **Daily study routine** recommendation
+4. **Key resources** (official materials, books, platforms)
+5. **Practice exam strategy** (when and how to take practice tests)
+6. **Final week strategy** (what to review, what NOT to do)
+7. **Day-before and exam-day tips**
+
+Make it practical, motivating, and tailored to the difficulty level (${activeCert.diff}) and the student's current level (${level}).
+Format with clear headers, bullet points, and actionable advice. Use emojis for visual clarity.`;
+
+  try {
+    const resp = await callGemini(prompt);
+    NexaTokens.consume('cert_prep');
+    hideLoading();
+    const out = document.getElementById('planOutput');
+    out.style.display = 'block';
+    out.innerHTML = renderMarkdown(resp);
+    document.getElementById('planProgress').style.display = 'block';
+    document.getElementById('btnGenPlan').disabled = false;
+    showToast('✅ Study plan generated!');
+    out.scrollIntoView({behavior:'smooth',block:'start'});
+  } catch(e){
+    hideLoading();
+    document.getElementById('btnGenPlan').disabled = false;
+    showToast('Failed to generate plan. Try again.','err');
+  }
+}
+
+// ══════════════════════════════════════════════════
+// GENERATE PRACTICE QUESTIONS
+// ══════════════════════════════════════════════════
+async function generateQuestions(){
+  if(!activeCert) return;
+  if(!NexaTokens.check('cert_prep')) return;
+  const topic = document.getElementById('q_topic').value || activeCert.domains[0];
+  const diff = document.getElementById('q_diff').value;
+  const count = parseInt(document.getElementById('q_count').value);
+  const type = document.getElementById('q_type').value;
+
+  showLoading('Generating Practice Exam', `Creating ${count} ${activeCert.name} questions...`);
+  document.getElementById('btnGenQ').disabled = true;
+
+  const prompt = `You are a certified ${activeCert.name} exam question writer. Generate EXACTLY ${count} multiple-choice questions for the ${activeCert.full} (${activeCert.name}) exam.
+
+**Configuration:**
+- Topic/Domain: ${topic}
+- Difficulty: ${diff}
+- Type: ${type} questions
+- Style: Exactly like real ${activeCert.name} exam questions
+
+**STRICT JSON FORMAT — return ONLY this JSON, no other text:**
+{
+  "questions": [
+    {
+      "q": "Full question text here (scenario if situational)",
+      "opts": ["A. Option A text", "B. Option B text", "C. Option C text", "D. Option D text"],
+      "correct": 0,
+      "explain": "Detailed explanation of why A is correct and why others are wrong. Include ${activeCert.name} concept references."
+    }
+  ]
+}
+
+Make questions exam-quality, tricky, and test deep understanding — not just memorization. For situational questions, include a realistic workplace scenario. correct is 0-indexed (0=A,1=B,2=C,3=D).`;
+
+  try {
+    const resp = await callGemini(prompt);
+    NexaTokens.consume('cert_prep');
+    hideLoading();
+    // Extract JSON from response
+    const jsonMatch = resp.match(/\{[\s\S]*\}/);
+    if(!jsonMatch) throw new Error('No JSON');
+    const data = JSON.parse(jsonMatch[0]);
+    quizQuestions = data.questions || [];
+    currentQ = 0;
+    selectedAnswers = {};
+    quizStarted = true;
+    document.getElementById('btnGenQ').disabled = false;
+    renderQuiz();
+    showToast(`✅ ${quizQuestions.length} questions ready!`);
+  } catch(e){
+    hideLoading();
+    document.getElementById('btnGenQ').disabled = false;
+    document.getElementById('quizArea').innerHTML = '<div style="padding:20px;color:#f87171;font-size:.82rem">Failed to generate questions. Please try again.</div>';
+    showToast('Error generating questions. Try again.','err');
+  }
+}
+
+function resetQuiz(){
+  quizQuestions = [];
+  currentQ = 0;
+  selectedAnswers = {};
+  quizStarted = false;
+}
+
+function renderQuiz(){
+  if(!quizQuestions.length){ document.getElementById('quizArea').innerHTML = ''; return; }
+  const q = quizQuestions[currentQ];
+  const answered = selectedAnswers[currentQ] !== undefined;
+  const letters = ['A','B','C','D','E'];
+
+  document.getElementById('quizArea').innerHTML = `
+    <div class="quiz-card">
+      <div class="quiz-info">
+        <span class="quiz-num">QUESTION ${currentQ+1} OF ${quizQuestions.length}</span>
+        <span class="quiz-timer">🎯 ${activeCert.name}</span>
+      </div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-opts">
+        ${q.opts.map((opt,i) => {
+          let cls = 'quiz-opt';
+          if(answered){
+            if(i === q.correct) cls += ' correct';
+            else if(i === selectedAnswers[currentQ]) cls += ' wrong';
+          }
+          return `<div class="${cls}" onclick="${answered?'':''}" ${answered?'':'onclick="selectOpt('+i+')"'}>
+            <span class="quiz-opt-letter">${letters[i]}</span>${opt.replace(/^[A-E]\.\s*/,'')}
+          </div>`;
+        }).join('')}
+      </div>
+      ${answered ? `<div class="quiz-explain show"><strong>✅ Explanation:</strong><br>${q.explain}</div>` : ''}
+      <div class="quiz-nav">
+        <button class="btn-quiz btn-quiz-prev" ${currentQ===0?'disabled':''} onclick="prevQ()">← Previous</button>
+        <span style="font-size:.72rem;color:rgba(255,255,255,.25)">${Object.keys(selectedAnswers).length}/${quizQuestions.length} answered</span>
+        ${currentQ < quizQuestions.length-1
+          ? `<button class="btn-quiz btn-quiz-next" onclick="nextQ()">Next →</button>`
+          : `<button class="btn-quiz btn-quiz-next" onclick="showResults()">See Results →</button>`}
+      </div>
+    </div>
+  `;
+}
+
+function selectOpt(i){
+  if(selectedAnswers[currentQ] !== undefined) return;
+  selectedAnswers[currentQ] = i;
+  updateScore();
+  renderQuiz();
+}
+
+function nextQ(){ if(currentQ < quizQuestions.length-1){ currentQ++; renderQuiz(); } }
+function prevQ(){ if(currentQ > 0){ currentQ--; renderQuiz(); } }
+
+function updateScore(){
+  let correct = 0, total = Object.keys(selectedAnswers).length;
+  for(let [qi, ans] of Object.entries(selectedAnswers)){
+    if(ans === quizQuestions[parseInt(qi)].correct) correct++;
+  }
+  const pct = total ? Math.round(correct/total*100) : 0;
+  document.getElementById('sbScoreCard').style.display = 'block';
+  document.getElementById('scoreVal').textContent = pct + '%';
+  document.getElementById('sbCorrect').textContent = correct;
+  document.getElementById('sbWrong').textContent = total - correct;
+  document.getElementById('sbTotal').textContent = total;
+  const circ = document.getElementById('scoreCircle');
+  circ.style.strokeDashoffset = 238.6 * (1 - pct/100);
+}
+
+function showResults(){
+  let correct = 0;
+  for(let [qi, ans] of Object.entries(selectedAnswers)){
+    if(ans === quizQuestions[parseInt(qi)].correct) correct++;
+  }
+  const total = quizQuestions.length;
+  const pct = Math.round(correct/total*100);
+  const pass = pct >= parseInt(String(activeCert.pass).replace(/[^0-9]/g,'')) || pct >= 70;
+  document.getElementById('quizResult').style.display = 'block';
+  document.getElementById('quizResult').innerHTML = `
+    <div style="text-align:center;padding:32px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:20px;margin-top:16px">
+      <div style="font-size:3rem;margin-bottom:12px">${pass ? '🎉' : '💪'}</div>
+      <div style="font-size:2rem;font-weight:900;color:${pass?'#34d399':'#fbbf24'};margin-bottom:8px">${pct}%</div>
+      <div style="font-size:1rem;font-weight:700;color:#fff;margin-bottom:6px">${pass ? 'Excellent! You are on track!' : 'Keep practicing — you can do it!'}</div>
+      <div style="font-size:.82rem;color:rgba(255,255,255,.35);margin-bottom:24px">${correct} correct out of ${total} questions</div>
+      <button class="btn-generate" style="max-width:300px;margin:0 auto" onclick="resetAndGenNew()">🔄 Practice New Questions</button>
+    </div>
+  `;
+  document.getElementById('quizResult').scrollIntoView({behavior:'smooth'});
+  showToast(`Practice complete! Score: ${pct}%`, pass?'success':'warn');
+}
+
+function resetAndGenNew(){
+  resetQuiz();
+  document.getElementById('quizArea').innerHTML = '';
+  document.getElementById('quizResult').style.display = 'none';
+}
+
+// ══════════════════════════════════════════════════
+// CHAT — AI TUTOR
+// ══════════════════════════════════════════════════
+function initChat(){
+  chatHistory = [];
+  const msgs = document.getElementById('chatMsgs');
+  msgs.innerHTML = '';
+  addChatMsg('ai', `👋 Hi! I'm your **${activeCert.name}** AI Tutor. I have deep knowledge of the **${activeCert.full}** exam — its domains, question types, passing strategies, and everything in between.
+
+Ask me anything: exam format, tricky concepts, study strategies, practice scenarios, or career value of this certification. I'm here to help you **pass on your first attempt**! 🎯`);
+
+  const quickQ = [
+    `📋 What are the key domains?`,
+    `⏱ How should I manage my exam time?`,
+    `🔥 What topics do most people fail on?`,
+    `📚 Best study resources?`,
+    `💼 Career value of ${activeCert.name}?`,
+    `🎯 Exam-day strategy?`
+  ];
+  document.getElementById('quickBtns').innerHTML = quickQ.map(q => `<button class="qbtn" onclick="quickAsk('${q.replace(/'/g,"\\'")}'">${q}</button>`).join('');
+}
+
+function addChatMsg(role, text){
+  const msgs = document.getElementById('chatMsgs');
+  const div = document.createElement('div');
+  div.className = `cm ${role}`;
+  div.innerHTML = `
+    <div class="cm-av">${role==='ai'?activeCert?.icon||'🎓':'👤'}</div>
+    <div class="cm-bub">${renderMarkdown(text)}</div>
+  `;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function quickAsk(q){
+  document.getElementById('chatInput').value = q;
+  sendChat();
+}
+
+async function sendChat(){
+  const inp = document.getElementById('chatInput');
+  const msg = inp.value.trim();
+  if(!msg || !activeCert) return;
+  if(!NexaTokens.check('chat_message')) return;
+  inp.value = '';
+  document.getElementById('chatSendBtn').disabled = true;
+
+  addChatMsg('user', msg);
+  chatHistory.push({role:'user', text:msg});
+
+  // Add loading bubble
+  const msgs = document.getElementById('chatMsgs');
+  const loader = document.createElement('div');
+  loader.className = 'cm ai';
+  loader.id = 'chatLoader';
+  loader.innerHTML = `<div class="cm-av">${activeCert.icon}</div><div class="cm-bub"><span class="loader"></span> Thinking...</div>`;
+  msgs.appendChild(loader);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  const history = chatHistory.slice(-6).map(m => `${m.role==='user'?'Student':'Tutor'}: ${m.text}`).join('\n');
+
+  const prompt = `You are an expert ${activeCert.name} certification tutor with deep knowledge of the ${activeCert.full} exam by ${activeCert.org}.
+
+Exam details you know:
+- Domains: ${activeCert.domains.join(', ')}
+- Questions: ${activeCert.questions}, Duration: ${activeCert.duration}
+- Pass score: ${activeCert.pass}, Fee: ${activeCert.fee}
+- Difficulty: ${activeCert.diff}
+
+Recent conversation:
+${history}
+
+Student's new question: ${msg}
+
+Give a helpful, expert, encouraging response. Be specific to ${activeCert.name}. Use bullet points and examples where helpful. Keep it concise but comprehensive. Use emojis for readability.`;
+
+  try {
+    const resp = await callGemini(prompt);
+    NexaTokens.consume('chat_message');
+    loader.remove();
+    addChatMsg('ai', resp);
+    chatHistory.push({role:'ai', text:resp});
+  } catch(e){
+    loader.remove();
+    addChatMsg('ai', '⚠️ Connection error. Please try again.');
+  }
+  document.getElementById('chatSendBtn').disabled = false;
+  inp.focus();
+}
+
+// ══════════════════════════════════════════════════
+// EXAM INFO
+// ══════════════════════════════════════════════════
+async function generateExamInfo(){
+  if(!activeCert) return;
+  if(!NexaTokens.check('cert_prep')) return;
+  showLoading('Loading Exam Details', `Fetching complete ${activeCert.name} exam information...`);
+
+  const prompt = `Provide comprehensive, up-to-date information about the ${activeCert.full} (${activeCert.name}) certification by ${activeCert.org}.
+
+Include ALL of the following sections with full detail:
+
+## 🏅 Certification Overview
+Brief description, purpose, and who it's for.
+
+## 📋 Exam Format & Structure
+- Number of questions (${activeCert.questions})
+- Question types
+- Duration (${activeCert.duration})
+- Passing score (${activeCert.pass})
+- Exam delivery (online/test center/both)
+- Languages available
+
+## 📚 Exam Domains / Knowledge Areas
+Detailed breakdown of all domains with weightings: ${activeCert.domains.join(', ')}
+
+## 📝 Eligibility Requirements
+- Education requirements
+- Work experience requirements
+- Training hours required
+- Any prerequisites
+
+## 💰 Costs & Fees
+- Exam fee (${activeCert.fee})
+- Retake policy and fees
+- Maintenance/renewal fees
+- Membership costs (if applicable)
+
+## 🔄 Certification Maintenance
+- Validity period
+- Renewal/PDU requirements
+- How to maintain
+
+## 📖 Official Study Resources
+- Official prep materials
+- Recommended books
+- Online platforms and courses
+- Free resources
+
+## 💼 Career Value & Jobs
+- Job roles that benefit from this cert
+- Salary impact (global averages)
+- Industry recognition
+
+## 🎯 Pass Rate & Tips
+- Industry pass rate estimates
+- Top reasons candidates fail
+- Expert tips to pass first time
+
+Format with clear sections, bullet points, and actionable info. Use emojis for section headers.`;
+
+  try {
+    const resp = await callGemini(prompt);
+    NexaTokens.consume('cert_prep');
+    hideLoading();
+    const out = document.getElementById('infoOutput');
+    out.style.display = 'block';
+    out.innerHTML = renderMarkdown(resp);
+    out.scrollIntoView({behavior:'smooth',block:'start'});
+    showToast('✅ Exam details loaded!');
+  } catch(e){
+    hideLoading();
+    showToast('Failed to load exam details.','err');
+  }
+}
+
+// ══════════════════════════════════════════════════
+// POPULAR LIST (SIDEBAR)
+// ══════════════════════════════════════════════════
+function renderPopular(){
+  const popular = ['pmp','aws-saa','cissp','ielts','cfa1','psm'];
+  const list = document.getElementById('popularList');
+  list.innerHTML = popular.map(id => {
+    const c = CERTS.find(x => x.id === id);
+    if(!c) return '';
+    return `<div class="cert-mini-badge" style="cursor:pointer" onclick="selectCert('${c.id}')">
+      <div class="cmb-icon" style="background:${c.color.grad}">${c.icon}</div>
+      <div class="cmb-info">
+        <div class="cmb-name">${c.name}</div>
+        <div class="cmb-prog">${c.org}</div>
+      </div>
+      <span class="cmb-pct">${c.diff==='hard'?'⚫':c.diff==='easy'?'🟢':'🟡'}</span>
+    </div>`;
+  }).join('');
+}
+</script>
+<script src="i18n.js"></script>
+</body>
+</html>

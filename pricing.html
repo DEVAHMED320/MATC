@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexaRise pricing plans. Compare Free and Pro tiers for AI career tools including resume builder, mock interviews, skill assessments, and more.">
+  <meta name="keywords" content="NexaRise pricing, career platform plans, AI tools pricing, resume builder cost, professional career tools subscription">
+  <meta name="robots" content="index, follow">
+<title>NexaRise — Pricing Plans</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#04040f;--border:rgba(255,255,255,.07)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:#fff;min-height:100vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* Nav */
+nav{position:relative;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(4,4,15,.8);border-bottom:1px solid var(--border);backdrop-filter:blur(24px)}
+.nav-logo{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:900}
+.nav-logo-icon{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:.9rem;box-shadow:0 4px 14px rgba(99,102,241,.4)}
+.nav-btn{background:transparent;border:1px solid var(--border);color:rgba(255,255,255,.4);padding:8px 20px;border-radius:50px;font-size:.78rem;font-weight:600;cursor:pointer;transition:.3s;font-family:'Inter',sans-serif;text-decoration:none}
+.nav-btn:hover{border-color:rgba(99,102,241,.4);color:#fff}
+
+/* Hero */
+.hero{position:relative;z-index:1;text-align:center;padding:80px 20px 40px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);border-radius:50px;padding:6px 18px;font-size:.72rem;font-weight:700;color:#a78bfa;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:#a78bfa;animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:3rem;font-weight:900;letter-spacing:-2px;line-height:1.15;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(135deg,#a78bfa,#06b6d4,#10b981);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1rem;color:rgba(255,255,255,.4);max-width:560px;margin:0 auto;line-height:1.7}
+
+/* Toggle */
+.toggle-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:40px 0}
+.toggle-label{font-size:.85rem;color:rgba(255,255,255,.35);font-weight:600}
+.toggle-label.active{color:#fff}
+.toggle-box{width:56px;height:30px;border-radius:50px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);cursor:pointer;position:relative;transition:.3s}
+.toggle-box.yearly{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.3)}
+.toggle-knob{width:24px;height:24px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:.3s;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.toggle-box.yearly .toggle-knob{left:28px}
+.save-badge{background:rgba(16,185,129,.15);color:#34d399;font-size:.65rem;font-weight:800;padding:3px 10px;border-radius:50px;border:1px solid rgba(16,185,129,.2)}
+
+/* Cards */
+.cards{position:relative;z-index:1;display:flex;gap:24px;justify-content:center;padding:0 40px 80px;max-width:1200px;margin:0 auto;align-items:stretch}
+.plan{flex:1;max-width:380px;background:rgba(255,255,255,.025);border:1px solid var(--border);border-radius:28px;padding:40px 36px;position:relative;transition:.4s;display:flex;flex-direction:column}
+.plan:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.12)}
+
+/* Popular plan */
+.plan.popular{border-color:rgba(167,139,250,.4);background:linear-gradient(180deg,rgba(167,139,250,.06) 0%,rgba(236,72,153,.03) 100%);box-shadow:0 20px 60px rgba(167,139,250,.15),0 0 0 1px rgba(167,139,250,.2)}
+.plan.popular:hover{transform:translateY(-12px);box-shadow:0 30px 80px rgba(167,139,250,.2)}
+.popular-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#a78bfa,#ec4899);color:#fff;font-size:.68rem;font-weight:800;padding:6px 22px;border-radius:50px;letter-spacing:1px;text-transform:uppercase;box-shadow:0 6px 20px rgba(167,139,250,.4)}
+
+/* Enterprise */
+.plan.enterprise{border-color:rgba(245,158,11,.3);background:linear-gradient(180deg,rgba(245,158,11,.04) 0%,rgba(217,119,6,.02) 100%)}
+.plan.enterprise:hover{border-color:rgba(245,158,11,.5)}
+
+.plan-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:18px}
+.plan:nth-child(1) .plan-icon{background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2)}
+.plan.popular .plan-icon{background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(236,72,153,.1));border:1px solid rgba(167,139,250,.3);box-shadow:0 4px 16px rgba(167,139,250,.2)}
+.plan.enterprise .plan-icon{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2)}
+
+.plan-name{font-size:1.3rem;font-weight:800;margin-bottom:6px}
+.plan-desc{font-size:.78rem;color:rgba(255,255,255,.35);line-height:1.5;margin-bottom:20px}
+
+.plan-price{margin-bottom:24px}
+.price-val{font-size:2.8rem;font-weight:900;letter-spacing:-2px;line-height:1}
+.price-val.free-c{color:#67e8f9}
+.price-val.pro-c{background:linear-gradient(135deg,#a78bfa,#ec4899);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.price-val.ent-c{color:#fbbf24}
+.price-period{font-size:.75rem;color:rgba(255,255,255,.25);font-weight:500;margin-top:4px}
+.price-save{font-size:.7rem;color:#34d399;font-weight:600;margin-top:4px}
+
+.plan-divider{height:1px;background:var(--border);margin:0 -36px 20px}
+
+.feat-title{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.2);margin-bottom:12px}
+.feat-list{list-style:none;padding:0;margin:0 0 24px;flex:1}
+.feat-list li{display:flex;align-items:flex-start;gap:8px;font-size:.8rem;color:rgba(255,255,255,.55);padding:7px 0;line-height:1.4}
+.feat-list li span{font-size:.85rem;flex-shrink:0;width:20px;text-align:center}
+.feat-list li.disabled{opacity:.3;text-decoration:line-through}
+.feat-list li strong{color:rgba(255,255,255,.85);font-weight:600}
+
+.plan-btn{width:100%;padding:16px;border:none;border-radius:14px;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:800;cursor:pointer;transition:.4s;letter-spacing:.3px;margin-top:auto}
+.plan-btn.free-btn{background:rgba(255,255,255,.06);border:1px solid var(--border);color:rgba(255,255,255,.6)}
+.plan-btn.free-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+.plan-btn.pro-btn{background:linear-gradient(135deg,#a78bfa,#ec4899);color:#fff;box-shadow:0 8px 30px rgba(167,139,250,.4)}
+.plan-btn.pro-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(167,139,250,.5)}
+.plan-btn.ent-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;box-shadow:0 8px 30px rgba(245,158,11,.3)}
+.plan-btn.ent-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(245,158,11,.4)}
+
+/* Compare section */
+.compare{position:relative;z-index:1;max-width:1000px;margin:0 auto 80px;padding:0 40px}
+.compare h2{text-align:center;font-size:1.6rem;font-weight:800;margin-bottom:32px;letter-spacing:-.5px}
+.compare-table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+.compare-table th,.compare-table td{padding:14px 20px;text-align:center;font-size:.78rem;border-bottom:1px solid rgba(255,255,255,.03)}
+.compare-table th{background:rgba(255,255,255,.03);font-weight:800;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;font-size:.65rem}
+.compare-table th:first-child,.compare-table td:first-child{text-align:left;color:rgba(255,255,255,.6);font-weight:600}
+.compare-table td:nth-child(3){color:#c4b5fd;font-weight:700}
+.compare-table td:nth-child(4){color:#fbbf24;font-weight:700}
+.check{color:#34d399;font-weight:900}
+.cross{color:rgba(255,255,255,.12)}
+.limit{color:rgba(255,255,255,.3);font-size:.72rem}
+</style>
+</head>
+<body>
+
+<canvas id="cvs"></canvas>
+
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    NexaRise
+  </div>
+  <div class="nav-right" style="display:flex;gap:10px;align-items:center">
+    <a href="tools.html" class="nav-btn">← My Tools</a>
+    <a href="index.html" class="nav-btn">Home</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge"><span class="dot"></span> Pricing Plans</div>
+  <h1>Unlock Your <span>Full Potential</span></h1>
+  <p>Choose the plan that fits your career ambitions. Upgrade anytime to access premium AI tools and unlimited features.</p>
+</div>
+
+
+
+<div class="cards">
+  <!-- FREE -->
+  <div class="plan">
+    <div class="plan-icon">🆓</div>
+    <div class="plan-name">Free</div>
+    <div class="plan-desc">Get started with essential AI career tools. Perfect for exploring the platform.</div>
+    <div class="plan-price">
+      <div class="price-val free-c">0 DA</div>
+      <div class="price-period">Forever free</div>
+    </div>
+    <div class="plan-divider"></div>
+    <div class="feat-title">What's included</div>
+    <ul class="feat-list">
+      <li><span>⚡</span> <strong>1000 AI Tokens</strong> Free Quota</li>
+      <li><span>✅</span> AI CV Builder (Basic)</li>
+      <li><span>✅</span> CV Analyzer (1/month)</li>
+      <li><span>✅</span> Gap Analysis (1/month)</li>
+      <li class="disabled"><span>🔒</span> Mock Interview</li>
+      <li class="disabled"><span>🔒</span> Company Interview Prep</li>
+      <li class="disabled"><span>🔒</span> AI Skill Assessment</li>
+      <li class="disabled"><span>🔒</span> AI Training Academy</li>
+      <li class="disabled"><span>🔒</span> AI Career Strategist</li>
+    </ul>
+    <button class="plan-btn free-btn" onclick="selectPlan('free')">Current Plan</button>
+  </div>
+
+  <!-- PRO -->
+  <div class="plan popular">
+    <div class="popular-tag">Popular</div>
+    <div class="plan-icon">👑</div>
+    <div class="plan-name">Pro</div>
+    <div class="plan-desc">Unlimited AI assistance to accelerate your career growth and unlock all features.</div>
+    <div class="plan-price">
+      <div class="price-val pro-c">1,900 DA</div>
+      <div class="price-period">per month</div>
+    </div>
+    <div class="plan-divider"></div>
+    <div class="feat-title">Everything in Free, plus:</div>
+    <ul class="feat-list">
+      <li><span>⚡</span> <strong>Unlimited AI Tokens</strong></li>
+      <li><span>✅</span> Unlimited CV Builder & Tailoring</li>
+      <li><span>✅</span> Unlimited CV Analyzer & Coach</li>
+      <li><span>✅</span> Unlimited Gap Analysis Sessions</li>
+      <li><span>✅</span> Unlimited Mock Interviews</li>
+      <li><span>✅</span> Unlimited Company Prep</li>
+      <li><span>✅</span> Unlimited AI Skill Assessments</li>
+      <li><span>✅</span> Full AI Training Academy</li>
+      <li><span>✅</span> AI Career Strategist Coach</li>
+    </ul>
+    <button class="plan-btn pro-btn" onclick="selectPlan('pro')">Upgrade to Pro</button>
+  </div>
+
+  <!-- ENTERPRISE -->
+  <div class="plan enterprise">
+    <div class="plan-icon">🏢</div>
+    <div class="plan-name">Enterprise</div>
+    <div class="plan-desc">For organizations and teams looking to provide elite AI training and recruitment tools.</div>
+    <div class="plan-price">
+      <div class="price-val ent-c">4,900 DA</div>
+      <div class="price-period">per month / team</div>
+    </div>
+    <div class="plan-divider"></div>
+    <div class="feat-title">Everything in Pro, plus:</div>
+    <ul class="feat-list">
+      <li><span>✅</span> Team Dashboard & Analytics</li>
+      <li><span>✅</span> Dedicated Account Manager</li>
+      <li><span>✅</span> Priority Support (24/7)</li>
+      <li><span>✅</span> Custom Templates & Exports</li>
+      <li><span>✅</span> Integration APIs</li>
+    </ul>
+    <button class="plan-btn ent-btn" onclick="selectPlan('enterprise')">Contact Sales</button>
+  </div>
+</div>
+
+
+
+<script>
+
+
+function selectPlan(plan) {
+  if (plan === 'free') return;
+  const session = JSON.parse(localStorage.getItem('nx_session') || 'null');
+  if (!session) { window.location.href = 'auth.html'; return; }
+  
+  if (plan === 'pro' || plan === 'enterprise') {
+    if (typeof NexaTokens !== 'undefined') {
+      NexaTokens.showContactAdminModal();
+    } else {
+      alert("Please contact admin@nexarise.com to upgrade your plan.");
+    }
+  }
+}
+
+// Particles
+const cvs=document.getElementById('cvs'),ctx=cvs.getContext('2d');let W,H,pts=[];
+function resize(){W=cvs.width=innerWidth;H=cvs.height=innerHeight;}resize();window.addEventListener('resize',resize);
+for(let i=0;i<50;i++)pts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,r:Math.random()*1.5+.5,a:Math.random()*.2+.05});
+(function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(139,92,246,${p.a})`;ctx.fill();});requestAnimationFrame(draw);})();
+</script>
+<script src="token-system.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>

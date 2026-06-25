@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexaRise Smart School — AI-powered e-learning platform for professional development. Interactive courses, certifications, and personalized learning paths.">
+  <meta name="keywords" content="AI e-learning, smart school platform, online professional courses, AI training platform, digital learning, career education">
+  <meta name="robots" content="index, follow">
+    <title>NexaRise – المدرسة الذكية AI</title>
+    <!-- Google Fonts: Cairo for Arabic & Outfit for English numbers/styles -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* ───── Design Tokens & Reset ───── */
+        :root {
+            --bg: #03001e;
+            --bg-gradient: linear-gradient(135deg, #03001e, #7303c0, #ec38bc, #fdeff9);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --accent-orange: #ff9f43;
+            --accent-pink: #ff9ff3;
+            --accent-cyan: #00d2d3;
+            --accent-green: #1dd1a1;
+            --accent-purple: #9b5de5;
+            --text-light: #f5f6fa;
+            --text-dim: #b2bec3;
+            --font-main: 'Cairo', 'Outfit', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 10% 20%, rgba(120, 50, 190, 0.2) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(236, 56, 188, 0.15) 0%, transparent 40%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            direction: rtl;
+        }
+
+        /* ───── Decorative Animated Bubbles ───── */
+        .decor-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(236, 56, 188, 0.2), rgba(115, 3, 192, 0.2));
+            filter: blur(40px);
+            z-index: -1;
+            animation: float-bubble 15s ease-in-out infinite;
+        }
+        @keyframes float-bubble {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-40px) scale(1.1); }
+        }
+
+        /* ───── Top Navigation ───── */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(3, 0, 30, 0.7);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ec38bc, #ff9f43);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7303c0, #ec38bc);
+            color: white;
+            box-shadow: 0 8px 25px rgba(236, 56, 188, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(236, 56, 188, 0.6);
+        }
+
+        .btn-secondary {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ───── Hero Welcome / Activation Form Screen ───── */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .auth-card {
+            background: rgba(10, 10, 35, 0.65);
+            border: 1px solid var(--card-border);
+            border-radius: 32px;
+            backdrop-filter: blur(25px);
+            padding: 40px;
+            max-width: 600px;
+            margin: 50px auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple), var(--accent-cyan));
+        }
+
+        .auth-card h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .auth-card p.subtitle {
+            font-size: 14px;
+            color: var(--text-dim);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            color: white;
+            font-family: var(--font-main);
+            outline: none;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            border-color: var(--accent-pink);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 15px rgba(236, 56, 188, 0.2);
+        }
+
+        /* ───── Profile Select Screen ───── */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .profile-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px dashed var(--card-border);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--accent-pink);
+        }
+
+        .profile-card.active-profile {
+            border-color: var(--accent-green);
+            background: rgba(29, 209, 161, 0.08);
+        }
+
+        .profile-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--accent-purple);
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-name {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .profile-age {
+            font-size: 11px;
+            color: var(--text-dim);
+            margin-top: 3px;
+        }
+
+        /* ───── App Layout Screens (Initially Hidden) ───── */
+        .screen {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ───── Kid Portal Styling (Playful Elements) ───── */
+        .kid-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            padding: 20px 30px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .kid-stats-pill {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--card-border);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .kid-grid {
+            display: grid;
+            grid-template-columns: 2.5fr 1.2fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .kid-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ───── Games / Exercises Box ───── */
+        .kid-main-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            border-radius: 32px;
+            padding: 30px;
+            min-height: 480px;
+            position: relative;
+        }
+
+        .kid-nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: rgba(0,0,0,0.2);
+            padding: 6px;
+            border-radius: 18px;
+            flex-wrap: wrap;
+        }
+
+        .kid-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text-dim);
+            border: none;
+            background: transparent;
+            min-width: 120px;
+        }
+
+        .kid-tab.active {
+            background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+            color: white;
+            box-shadow: 0 6px 15px rgba(155, 93, 229, 0.3);
+        }
+
+        /* Character/Mascot Widget */
+        .mascot-helper {
+            background: linear-gradient(135deg, rgba(155, 93, 229, 0.1), rgba(236, 56, 188, 0.1));
+            border: 1px dashed var(--accent-pink);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .mascot-avatar {
+            font-size: 44px;
+            animation: bounce 2s infinite ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .mascot-bubble {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        /* Mental Math Engine Graphics */
+        .math-quiz-container {
+            text-align: center;
+            padding: 10px 0;
+        }
+        .math-equation {
+            font-size: 48px;
+            font-weight: 900;
+            margin: 20px 0;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .math-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        .option-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 16px;
+            border-radius: 20px;
+            font-size: 20px;
+            font-weight: 800;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Outfit', sans-serif;
+        }
+        .option-btn:hover {
+            transform: scale(1.03);
+            border-color: var(--accent-pink);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .option-btn.correct-ans {
+            background: rgba(29, 209, 161, 0.25) !important;
+            border-color: var(--accent-green) !important;
+            color: var(--accent-green);
+        }
+        .option-btn.wrong-ans {
+            background: rgba(239, 83, 80, 0.25) !important;
+            border-color: #ef5350 !important;
+            color: #ef5350;
+        }
+
+        /* Language Explorer Styling */
+        .lang-quest-box {
+            text-align: center;
+            padding: 10px 0;
+        }
+        .lang-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--accent-pink);
+            margin-bottom: 8px;
+        }
+        .lang-word-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(0, 210, 211, 0.05));
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 30px;
+            font-size: 32px;
+            font-weight: 800;
+            margin: 20px auto;
+            max-width: 400px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .lang-hint {
+            font-size: 14px;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+
+        /* ───── Parent Portal ───── */
+        .parent-dashboard {
+            display: grid;
+            grid-template-columns: 1.5fr 2.5fr;
+            gap: 30px;
+        }
+        @media (max-width: 900px) {
+            .parent-dashboard { grid-template-columns: 1fr; }
+        }
+
+        .parent-sidebar-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 25px;
+            height: fit-content;
+        }
+
+        .parent-main-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 30px;
+        }
+
+        /* Stats visual representation */
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 8px 0 20px;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+
+        .parent-title {
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .advisor-bubble {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 15px;
+            font-size: 13px;
+            line-height: 1.7;
+            position: relative;
+        }
+        .advisor-bubble::before {
+            content: "💡";
+            position: absolute;
+            top: -12px;
+            right: 15px;
+            background: var(--bg);
+            border-radius: 50%;
+            padding: 2px;
+        }
+
+        /* Worksheet generator preview box */
+        .worksheet-preview {
+            background: white;
+            color: #2d3436;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 20px;
+            font-family: 'Cairo', sans-serif;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            direction: rtl;
+        }
+        .worksheet-header {
+            text-align: center;
+            border-bottom: 2px solid #2d3436;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .worksheet-body {
+            font-size: 14px;
+            line-height: 2;
+        }
+        .worksheet-footer {
+            margin-top: 30px;
+            font-size: 11px;
+            text-align: center;
+            color: #636e72;
+            border-top: 1px dashed #b2bec3;
+            padding-top: 10px;
+        }
+
+        /* Alert notifications */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, var(--accent-green), #00b894);
+            color: black;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 800;
+            box-shadow: 0 10px 35px rgba(29, 209, 161, 0.4);
+            z-index: 1000;
+            display: none;
+            animation: slideInLeft 0.3s forwards;
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ───── Timer CSS ───── */
+        .timer-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+            position: relative;
+        }
+        .timer-bar {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+            transition: width 1s linear, background 0.3s;
+        }
+        .pulse-timer {
+            animation: pulseRed 0.5s infinite alternate;
+        }
+        @keyframes pulseRed {
+            0% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* ───── Level indicators CSS ───── */
+        .level-progress-wrapper {
+            width: 100%;
+            margin-top: 12px;
+        }
+        .level-progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .level-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-purple));
+            width: 0%;
+            transition: width 0.4s ease-out;
+        }
+
+        /* ───── Achievements/Badges Grid CSS ───── */
+        .badge-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .badge-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 12px 6px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            opacity: 0.3;
+            filter: grayscale(100%);
+        }
+        .badge-item.unlocked {
+            opacity: 1;
+            filter: grayscale(0%);
+            border-color: var(--accent-pink);
+            background: linear-gradient(135deg, rgba(236, 56, 188, 0.1), rgba(155, 93, 229, 0.1));
+            box-shadow: 0 0 12px rgba(236, 56, 188, 0.25);
+            animation: pulseGlow 2.5s infinite alternate;
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 5px rgba(236, 56, 188, 0.1); }
+            100% { box-shadow: 0 0 12px rgba(236, 56, 188, 0.3); }
+        }
+        .badge-icon {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        .badge-title {
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .badge-desc {
+            font-size: 9px;
+            color: var(--text-dim);
+            margin-top: 2px;
+            line-height: 1.2;
+        }
+
+        /* ───── Golden Daily Challenge CSS ───── */
+        .daily-challenge-box {
+            background: linear-gradient(135deg, rgba(255, 159, 67, 0.1), rgba(236, 56, 188, 0.05));
+            border: 2px dashed #ff9f43;
+            border-radius: 24px;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(255, 159, 67, 0.15);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .daily-challenge-box::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent 45%, rgba(255,255,255,0.08) 50%, transparent 55%);
+            animation: shine 4s infinite linear;
+        }
+        @keyframes shine {
+            0% { transform: translate(-30%, -30%); }
+            100% { transform: translate(30%, 30%); }
+        }
+
+        /* ───── Confetti Particle ───── */
+        .confetti-particle {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 2px;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ───── Calendar CSS ───── */
+        .calendar-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+            margin: 10px 0 20px;
+        }
+        .calendar-day {
+            flex: 1;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 8px 4px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .calendar-day.active {
+            background: linear-gradient(135deg, var(--accent-green), #00b894);
+            border-color: var(--accent-green);
+            color: black;
+        }
+
+        /* ───── Achievement Overlay CSS ───── */
+        .achievement-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(3, 0, 30, 0.95);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.4s ease;
+        }
+        .achievement-modal {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 32px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(236, 56, 188, 0.3);
+            transform: scale(0.9);
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes popUp {
+            to { transform: scale(1); }
+        }
+
+        /* ───── Printable Area CSS ───── */
+        .print-report-area {
+            display: none;
+        }
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                background-image: none !important;
+            }
+            .screen, header, .decor-bubble, .toast, .btn, .nav-buttons, #toast {
+                display: none !important;
+            }
+            .print-report-area {
+                display: block !important;
+                background: white !important;
+                color: black !important;
+                padding: 30px !important;
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative floating bubbles -->
+    <div class="decor-bubble" style="width: 300px; height: 300px; top: 10%; left: -50px;"></div>
+    <div class="decor-bubble" style="width: 400px; height: 400px; bottom: 5%; right: -100px;"></div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">
+            <span>🎓</span>
+            <span>NexaRise مدرسة ذكية</span>
+        </div>
+        <div class="nav-buttons">
+            <button id="muteBtn" class="btn btn-secondary" onclick="toggleMute()">🔊 الصوت مفعل</button>
+            <a href="index.html" class="btn btn-secondary">العودة للرئيسية ↗</a>
+            <button id="togglePortalBtn" class="btn btn-primary" style="display: none;" onclick="switchRole()">تبديل الحساب</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- ==================== SCREEN 1: Activation & Profiles Setup ==================== -->
+        <div id="authScreen" class="screen active">
+            <div class="auth-card">
+                <h2>تفعيل حسابات الأولياء والتلاميذ</h2>
+                <p class="subtitle">قم بإنشاء حسابك العائلي وتفعيل مساحة طفلك الخاصة بالتعلم الذكي (6-14 سنة)</p>
+                
+                <form id="activationForm" onsubmit="handleActivation(event)">
+                    <div class="form-group">
+                        <label>الاسم الكامل للولي</label>
+                        <input type="text" id="parentName" class="form-control" placeholder="مثال: أحمد بن علي" required>
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني للولي</label>
+                        <input type="email" id="parentEmail" class="form-control" placeholder="example@email.com" required>
+                    </div>
+
+                    <hr style="border: 0; height: 1px; background: var(--card-border); margin: 25px 0;">
+                    
+                    <h3 style="font-size: 16px; margin-bottom: 15px; color: var(--accent-pink);">👤 تفعيل ملف التلميذ</h3>
+                    
+                    <div class="profile-grid">
+                        <div class="profile-card active-profile">
+                            <div class="profile-avatar">🦁</div>
+                            <div class="profile-name">الملف الأول</div>
+                            <div class="profile-age">مفعل تلقائياً</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>اسم التلميذ(ة)</label>
+                        <input type="text" id="kidName" class="form-control" placeholder="مثال: يوسف" required>
+                    </div>
+
+                    <div class="profile-grid" style="grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                        <div class="form-group" style="margin: 0;">
+                            <label>العمر (6 إلى 14)</label>
+                            <input type="number" id="kidAge" class="form-control" min="6" max="14" value="8" required>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>السنة الدراسية</label>
+                            <select id="kidGrade" class="form-control">
+                                <option value="1">الأولى أساسي</option>
+                                <option value="2">الثانية أساسي</option>
+                                <option value="3">الثالثة أساسي</option>
+                                <option value="4">الرابعة أساسي</option>
+                                <option value="5">الخامسة أساسي</option>
+                                <option value="6">السادسة أساسي</option>
+                                <option value="7">السابعة أساسي</option>
+                                <option value="8">الثامنة أساسي</option>
+                                <option value="9">التاسعة أساسي</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>اللغة المفضلة</label>
+                            <select id="kidLanguage" class="form-control">
+                                <option value="ar">العربية</option>
+                                <option value="en">English</option>
+                                <option value="fr">Français</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>البلد (للمناهج)</label>
+                            <select id="kidCountry" class="form-control">
+                                <option value="tn">تونس 🇹🇳</option>
+                                <option value="dz">الجزائر 🇩🇿</option>
+                                <option value="ma">المغرب 🇲🇦</option>
+                                <option value="eg">مصر 🇪🇬</option>
+                                <option value="sa">السعودية 🇸🇦</option>
+                                <option value="fr">فرنسا 🇫🇷</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 25px; padding: 16px;">
+                        تفعيل الحساب والولوج للأكاديمية 🚀
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ==================== SCREEN 2: Kid Learning Zone ==================== -->
+        <div id="kidScreen" class="screen">
+            <div class="kid-header">
+                <div>
+                    <h2 id="kidWelcomeTitle" style="font-size: 24px; font-weight: 900; color: white;">أهلاً بك يا بطل! 👋</h2>
+                    
+                    <!-- Level Progress Bar -->
+                    <div class="level-progress-wrapper">
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px; color: var(--text-dim);">
+                            <span id="levelLabel" style="font-weight: 800; color: var(--accent-pink);">المستوى 1</span>
+                            <span id="xpToNextLevel">0 / 100 XP</span>
+                        </div>
+                        <div class="level-progress-bar">
+                            <div class="level-progress-fill" id="levelProgressFill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="kid-stats-pill">
+                    <div class="stat-badge" style="color: var(--accent-orange);">🔥 <span id="kidStreak">1</span> يوم متتالي</div>
+                    <div class="stat-badge" style="color: var(--accent-pink);">⭐ <span id="kidXP">120</span> نقطة ذكاء</div>
+                    <button class="btn btn-secondary" onclick="switchRole()">فضاء الولي 🔑</button>
+                </div>
+            </div>
+
+            <div class="kid-grid">
+                <!-- Learning Area -->
+                <div class="kid-main-card">
+                    <div class="kid-nav-tabs">
+                        <button class="kid-tab active" onclick="selectKidTab('math')">🧮 الحساب الذهني</button>
+                        <button class="kid-tab" onclick="selectKidTab('languages')">🗣️ مستكشف اللغات</button>
+                        <button class="kid-tab" onclick="selectKidTab('ai-exercises')">🤖 تمارين ذكية بالذكاء الاصطناعي</button>
+                        <button class="kid-tab" onclick="selectKidTab('daily-challenge')">🎯 التحدي الذهبي اليومي</button>
+                    </div>
+
+                    <!-- Mascot Helper -->
+                    <div class="mascot-helper">
+                        <div class="mascot-avatar">🦖</div>
+                        <div>
+                            <div style="font-weight: 900; font-size: 14px; color: var(--accent-pink);">المدرب دينو الذكي:</div>
+                            <div class="mascot-bubble" id="mascotText">مرحباً بك! أنا هنا لأساعدك على تمرين عقلك. اختر لعبة الحساب الذهني أو تحدي اللغات لنبدأ المغامرة!</div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Countdown Timer -->
+                    <div class="timer-container">
+                        <div class="timer-bar" id="timerBar"></div>
+                    </div>
+
+                    <!-- Sub-tab 1: Mental Math Wizard -->
+                    <div id="tabMath" class="math-quiz-container">
+                        <h3 style="font-size: 18px; margin-bottom: 10px;">معالج الحساب الذهني السريع ⚡</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-bottom: 15px;">أجب بسرعة لجمع النقاط والحصول على بونص السرعة!</p>
+                        
+                        <div style="background: rgba(0,0,0,0.3); padding: 30px; border-radius: 24px; border: 1px solid var(--card-border);">
+                            <div class="math-equation" id="equationText">5 + 3 = ?</div>
+                            <div class="math-options" id="mathOptions">
+                                <button class="option-btn" onclick="checkMathAnswer(this)">8</button>
+                                <button class="option-btn" onclick="checkMathAnswer(this)">10</button>
+                                <button class="option-btn" onclick="checkMathAnswer(this)">6</button>
+                                <button class="option-btn" onclick="checkMathAnswer(this)">9</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-tab 2: Language Explorer -->
+                    <div id="tabLanguages" class="lang-quest-box" style="display: none;">
+                        <h3 style="font-size: 18px; margin-bottom: 10px;">مستكشف اللغات القوية 🗣️</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); margin-bottom: 15px;">تعلم الكلمات والجمل الإنجليزية والفرنسية بطريقة مسلية!</p>
+
+                        <div style="background: rgba(0,0,0,0.3); padding: 30px; border-radius: 24px; border: 1px solid var(--card-border);">
+                            <div class="lang-title" id="langTheme">تحدي الحيوانات (English 🇺🇸)</div>
+                            <div class="lang-hint">ما معنى الكلمة التالية باللغة العربية؟</div>
+                            <div class="lang-word-card" id="langWord">Elephant</div>
+                            
+                            <div class="math-options" id="langOptions">
+                                <button class="option-btn" onclick="checkLangAnswer(this)">فيل</button>
+                                <button class="option-btn" onclick="checkLangAnswer(this)">أسد</button>
+                                <button class="option-btn" onclick="checkLangAnswer(this)">نمر</button>
+                                <button class="option-btn" onclick="checkLangAnswer(this)">غزال</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-tab 3: AI Quests -->
+                    <div id="tabAI" style="display: none;">
+                        <h3 style="font-size: 18px; margin-bottom: 10px; text-align: center;">التمارين المخصصة بالذكاء الاصطناعي 🤖</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); text-align: center; margin-bottom: 15px;">تم توليد هذه الأسئلة خصيصاً لمستواك الدراسي وعمرك</p>
+
+                        <div style="background: rgba(0,0,0,0.3); padding: 25px; border-radius: 24px; border: 1px solid var(--card-border);">
+                            <div id="aiQuestText" style="font-size: 16px; font-weight: 800; line-height: 1.7; margin-bottom: 20px; text-align: center;">
+                                سؤال العلوم: ما هو الكوكب الأكثر قرباً إلى الشمس في مجموعتنا الشمسية؟
+                            </div>
+                            
+                            <div class="math-options" id="aiQuestOptions">
+                                <button class="option-btn" style="font-size: 15px;" onclick="checkAIQuestAnswer(this)">عطارد</button>
+                                <button class="option-btn" style="font-size: 15px;" onclick="checkAIQuestAnswer(this)">الأرض</button>
+                                <button class="option-btn" style="font-size: 15px;" onclick="checkAIQuestAnswer(this)">المريخ</button>
+                                <button class="option-btn" style="font-size: 15px;" onclick="checkAIQuestAnswer(this)">الزهرة</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-tab 4: Daily Challenge -->
+                    <div id="tabDailyChallenge" style="display: none;">
+                        <h3 style="font-size: 18px; margin-bottom: 10px; text-align: center; color: var(--accent-orange);">🎯 التحدي الذهبي اليومي الفائق (3x XP)</h3>
+                        <p style="font-size: 12px; color: var(--text-dim); text-align: center; margin-bottom: 15px;">سؤال واحد مميز يومياً للتحدي وجمع النقاط الفائقة!</p>
+                        
+                        <div class="daily-challenge-box" id="dailyChallengeContainer">
+                            <div style="font-size: 13px; color: var(--accent-orange); font-weight: 800; margin-bottom: 10px;" id="dailySubject">رياضيات 🧮</div>
+                            <div id="dailyChallengeText" style="font-size: 18px; font-weight: 900; line-height: 1.8; margin-bottom: 20px;">
+                                ...
+                            </div>
+                            
+                            <div class="math-options" id="dailyOptions">
+                                <button class="option-btn" onclick="checkDailyChallenge(this)">...</button>
+                                <button class="option-btn" onclick="checkDailyChallenge(this)">...</button>
+                                <button class="option-btn" onclick="checkDailyChallenge(this)">...</button>
+                                <button class="option-btn" onclick="checkDailyChallenge(this)">...</button>
+                            </div>
+                            
+                            <div id="dailyCompletedMessage" style="display: none; font-size: 16px; font-weight: 800; color: var(--accent-green); margin-top: 15px;">
+                                🏆 أحسنت! لقد أكملت التحدي الذهبي اليوم بنجاح وحصلت على 50 نقطة XP مضاعفة. انتظر تحدي الغد!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kid Info Sidebar -->
+                <div>
+                    <div class="parent-sidebar-card" style="text-align: center; margin-bottom: 20px;">
+                        <div class="profile-avatar" style="width: 90px; height: 90px; font-size: 44px; background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));">🦁</div>
+                        <h3 id="sidebarKidName" style="font-size: 20px; font-weight: 900;">يوسف</h3>
+                        <p id="sidebarKidInfo" style="font-size: 12px; color: var(--text-dim); margin-top: 5px;">العمر: 8 سنوات | السنة الثالثة أساسي</p>
+                        
+                        <hr style="border: 0; height: 1px; background: var(--card-border); margin: 20px 0;">
+                        
+                        <h4 style="font-size: 14px; text-align: right; margin-bottom: 10px; color: var(--accent-cyan);">🏆 جوائز وإنجازات الأكاديمية</h4>
+                        <div id="badgeRow">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <hr style="border: 0; height: 1px; background: var(--card-border); margin: 20px 0;">
+
+                        <h4 style="font-size: 14px; text-align: right; margin-bottom: 10px; color: var(--accent-green);">🗓️ نشاط هذا الأسبوع</h4>
+                        <div class="calendar-row" id="calendarRow">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== SCREEN 3: Parent's Hub ==================== -->
+        <div id="parentScreen" class="screen">
+            <div class="kid-header" style="background: rgba(115, 3, 192, 0.1); border-color: rgba(115, 3, 192, 0.2);">
+                <div>
+                    <h2 id="parentWelcomeTitle" style="font-size: 24px; font-weight: 900; color: white;">فضاء الولي المتابع 👨‍👩‍👧‍👦</h2>
+                    <p style="font-size: 13px; color: var(--text-dim);">تحكم كامل في ملف طفلك واطلع على أدائه التعليمي بالذكاء الاصطناعي</p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-secondary" onclick="resetAllData()">إعادة تعيين الحساب 🔄</button>
+                    <button class="btn btn-primary" onclick="switchRole()">الدخول لفضاء الطفل 🧒</button>
+                </div>
+            </div>
+
+            <div class="parent-dashboard">
+                <!-- Left Sidebar: Child Info & Strategy -->
+                <div>
+                    <div class="parent-sidebar-card">
+                        <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 15px; color: var(--accent-pink);">👶 ملف الطفل النشط</h3>
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                            <div class="profile-avatar" style="width: 50px; height: 50px; font-size: 24px; background: var(--accent-orange); margin: 0;">🦁</div>
+                            <div>
+                                <h4 id="parentKidName" style="font-size: 15px; font-weight: 800;">يوسف</h4>
+                                <p id="parentKidInfo" style="font-size: 11px; color: var(--text-dim);">عمر 8 سنوات | السنة الثالثة</p>
+                            </div>
+                        </div>
+
+                        <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 5px;">📊 تفاعل التمرين</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" id="mathProgressFill" style="width: 75%; background: var(--accent-cyan);"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); margin-top: -10px; margin-bottom: 20px;">
+                            <span id="parentMathSolvedText">تمارين الحساب: 0</span>
+                            <span id="parentLangSolvedText">تمارين اللغات: 0</span>
+                        </div>
+
+                        <!-- Canvas Analytics Chart -->
+                        <h3 style="font-size: 15px; font-weight: 800; margin-top: 25px; margin-bottom: 10px; color: var(--accent-cyan);">📊 لوحة تحليلات الذكاء (AI Analytics)</h3>
+                        <div style="background: rgba(0,0,0,0.25); padding: 15px; border-radius: 20px; border: 1px solid var(--card-border); text-align: center;">
+                            <canvas id="analyticsChart" width="300" height="170" style="width: 100%; height: auto; display: block;"></canvas>
+                        </div>
+
+                        <button class="btn btn-secondary" style="width: 100%; margin-top: 20px; justify-content: center; gap: 8px; font-size: 12px;" onclick="printProgressReport()">
+                            📊 توليد وطباعة تقرير الأداء الشامل 🖨️
+                        </button>
+
+                        <hr style="border: 0; height: 1px; background: var(--card-border); margin: 20px 0;">
+
+                        <h3 style="font-size: 15px; font-weight: 800; color: var(--accent-orange); margin-bottom: 5px;">🤖 مستشار التدريس المنزلي (AI Advisor)</h3>
+                        <p style="font-size: 11px; color: var(--text-dim); line-height: 1.6;">نصائح وإرشادات مخصصة لمستوى طفلك لمساعدته على التعلم:</p>
+                        
+                        <div class="advisor-bubble" id="aiAdviceText">
+                            بناءً على عمر <strong>يوسف</strong> (8 سنوات)، ننصح بالتركيز على تدريبات الحساب الذهني المعتمدة على الجمع والطرح المزدوج، وحفظ 5 كلمات لغوية جديدة أسبوعياً باستخدام اللعب الإملائي.
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%; font-size: 12px; margin-top: 15px; justify-content: center;" onclick="generateNewAIAdvice()">
+                            تحديث النصائح بالذكاء الاصطناعي 🔄
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Area: Analytics and Worksheet Generator -->
+                <div>
+                    <div class="parent-main-card">
+                        <h3 class="parent-title">🛠️ مولد أوراق العمل الذكية للطباعة (Worksheets)</h3>
+                        <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 20px;">
+                            يمكنك إنشاء أوراق تمارين مخصصة ومطابقتها لمستوى طفلك لكي يحلها ورقياً لتعزيز الفهم والتركيز بعيداً عن الشاشات.
+                        </p>
+
+                        <div style="background: rgba(0,0,0,0.2); padding: 20px; border-radius: 20px; border: 1px solid var(--card-border);">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                                <div>
+                                    <label style="font-size: 12px; display: block; margin-bottom: 6px;">موضوع ورقة العمل</label>
+                                    <select id="worksheetSubject" class="form-control">
+                                        <option value="math">رياضيات وحساب ذهني 🧮</option>
+                                        <option value="english">لغة إنجليزية - مفردات وقواعد 🇺🇸</option>
+                                        <option value="french">لغة فرنسية - تصريف ومفردات 🇫🇷</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="font-size: 12px; display: block; margin-bottom: 6px;">مستوى الصعوبة</label>
+                                    <select id="worksheetDifficulty" class="form-control">
+                                        <option value="easy">سهل ومناسب جداً لمستواه الدراسي</option>
+                                        <option value="medium">متوسط للتحدي والتعلم</option>
+                                        <option value="hard">متقدم وبحاجة لمساعدتكم</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="generateWorksheet()">
+                                توليد ورقة العمل بالذكاء الاصطناعي 📄✨
+                            </button>
+                        </div>
+
+                        <!-- Worksheet Preview Area -->
+                        <div class="worksheet-preview" id="worksheetPreviewBox">
+                            <div class="worksheet-header">
+                                <h4 style="font-size: 20px; color: #2d3436;" id="wsTitle">أكاديمية NexaRise للطفل الذكي</h4>
+                                <p style="font-size: 12px; color: #636e72;" id="wsMeta">اسم الطفل: يوسف | العمر: 8 سنوات | الموضوع: رياضيات وحساب ذهني</p>
+                            </div>
+                            <div class="worksheet-body" id="wsBody">
+                                <!-- Dynamic content goes here -->
+                            </div>
+                            <div class="worksheet-footer">
+                                منشأ تلقائياً بواسطة خوارزميات الذكاء الاصطناعي لمنصة NexaRise.
+                                <br>
+                                <button class="btn btn-secondary" style="background: #2d3436; color: white; border: none; margin-top: 15px; font-size: 12px;" onclick="window.print()">
+                                    🖨️ طباعة ورقة العمل الحالية
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Printable Report Container (Hidden by default, displayed only when printing) -->
+    <div id="printReportArea" class="print-report-area">
+        <div style="text-align: center; border-bottom: 3px double #2d3436; padding-bottom: 20px; margin-bottom: 30px;">
+            <h1 style="font-size: 26px; color: #2d3436; margin-bottom: 5px;">تقرير أداء التلميذ الذكي - أكاديمية NexaRise</h1>
+            <p style="font-size: 14px; color: #636e72;">مستند رسمي صادر عن محركات الذكاء الاصطناعي للمنصة</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px; font-size: 14px; line-height: 1.8;">
+            <div>
+                <strong>اسم التلميذ:</strong> <span id="printKidName">يوسف</span><br>
+                <strong>العمر:</strong> <span id="printKidAge">8</span> سنوات<br>
+                <strong>البلد التعليمي:</strong> <span id="printKidCountry">تونس</span>
+            </div>
+            <div>
+                <strong>تاريخ إصدار التقرير:</strong> <span id="printDate">2026-06-19</span><br>
+                <strong>مستوى التعلم الحالي:</strong> <span id="printLevel">المستوى 1</span><br>
+                <strong>إجمالي نقاط الذكاء (XP):</strong> <span id="printXP">120</span> نقطة
+            </div>
+        </div>
+        
+        <h3 style="border-bottom: 1px solid #b2bec3; padding-bottom: 5px; margin-bottom: 15px; color: #2d3436;">📈 إحصائيات الإنجاز التفصيلية</h3>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px; font-size: 14px; text-align: right; direction: rtl;">
+            <thead>
+                <tr style="background-color: #f1f2f6; border-bottom: 2px solid #2d3436;">
+                    <th style="padding: 10px; border: 1px solid #b2bec3; text-align: right;">المجال الدراسي</th>
+                    <th style="padding: 10px; border: 1px solid #b2bec3; text-align: right;">عدد التمارين المحلولة بنجاح</th>
+                    <th style="padding: 10px; border: 1px solid #b2bec3; text-align: right;">التقييم الأكاديمي للذكاء الاصطناعي</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #b2bec3;">🧮 الحساب الذهني السريع</td>
+                    <td style="padding: 10px; border: 1px solid #b2bec3;" id="printMathCount">0</td>
+                    <td style="padding: 10px; border: 1px solid #b2bec3;" id="printMathEval">قيد التقييم</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #b2bec3;">🗣️ مستكشف اللغات الأجنبية</td>
+                    <td style="padding: 10px; border: 1px solid #b2bec3;" id="printLangCount">0</td>
+                    <td style="padding: 10px; border: 1px solid #b2bec3;" id="printLangEval">قيد التقييم</td>
+                </tr>
+                <tr>
+                    <td style="padding: 10px; border: 1px solid #b2bec3;">🤖 تمارين المناهج الذكية (AI)</td>
+                    <td style="padding: 10px; border: 1px solid #b2bec3;" id="printAICount">0</td>
+                    <td style="padding: 10px; border: 1px solid #b2bec3;" id="printAIEval">قيد التقييم</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h3 style="border-bottom: 1px solid #b2bec3; padding-bottom: 5px; margin-bottom: 15px; color: #2d3436;">💡 خطة التوجيه المنزلي والتطوير المقترحة</h3>
+        <div id="printAdviceText" style="font-size: 13px; line-height: 1.8; color: #2d3436; background: #f1f2f6; padding: 20px; border-radius: 12px;">
+            توصيات...
+        </div>
+        
+        <div style="margin-top: 50px; text-align: center; font-size: 11px; color: #636e72;">
+            أكاديمية NexaRise - المدرسة الذكية AI © 2026. كل الحقوق محفوظة.
+        </div>
+    </div>
+
+    <!-- Achievement Unlock Modals -->
+    <div id="achievementOverlay" class="achievement-overlay" onclick="this.style.display='none'">
+        <div class="achievement-modal">
+            <div style="font-size: 60px;">🏆</div>
+            <h2 style="color: #ff9f43; font-size: 28px; margin: 15px 0;">لقد فتحت إنجازاً جديداً!</h2>
+            <h3 id="unlockedBadgeName" style="color: white; font-size: 22px;">اسم الجائزة</h3>
+            <p id="unlockedBadgeDesc" style="color: var(--text-dim); font-size: 14px; margin-top: 10px;">وصف الجائزة</p>
+            <button class="btn btn-primary" style="margin-top: 20px;">حسناً 🚀</button>
+        </div>
+    </div>
+
+    <div id="levelUpOverlay" class="achievement-overlay" onclick="this.style.display='none'">
+        <div class="achievement-modal" style="box-shadow: 0 20px 50px rgba(0, 210, 211, 0.4); border-color: var(--accent-cyan);">
+            <div style="font-size: 60px; animation: bounce 1s infinite;">⚡</div>
+            <h2 style="color: var(--accent-cyan); font-size: 28px; margin: 15px 0;">مبروك الارتقاء بالمستوى!</h2>
+            <h3 style="color: white; font-size: 22px;">لقد وصلت إلى المستوى <span id="levelUpNum" style="color: var(--accent-pink); font-size: 32px;">2</span></h3>
+            <p style="color: var(--text-dim); font-size: 14px; margin-top: 10px;">استمر في الإجابة وحل التمارين لفتح المزيد من مستويات التفكير الفائق!</p>
+            <button class="btn btn-primary" style="background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green)); margin-top: 20px; box-shadow: 0 8px 25px rgba(0, 210, 211, 0.4);">تقدم رائع! 🚀</button>
+        </div>
+    </div>
+
+    <!-- Alert / Toast -->
+    <div id="toast" class="toast">تم تسجيل الإجابة بنجاح! 🏆</div>
+
+    <!-- ───── Sound FX Simulator & Application Logic ───── -->
+    <script>
+        // Data States
+        let parentData = {
+            name: "",
+            email: ""
+        };
+        let kidProfile = {
+            name: "يوسف",
+            age: 8,
+            grade: "3",
+            language: "ar",
+            country: "tn",
+            xp: 120,
+            streak: 1,
+            badges: [],
+            answersHistory: { math: 0, languages: 0, ai: 0 },
+            dailyStreakHistory: []
+        };
+
+        let currentRole = "kid"; // 'kid' or 'parent'
+        let mathAnswer = 0;
+        let langAnswer = "";
+        let aiQuestAnswer = "";
+        
+        // Timer settings
+        let timerInterval = null;
+        let timeLeft = 30;
+        const timerMax = 30;
+        let activeTab = 'math';
+        let isMuted = false;
+
+        // Sound Mute Toggle
+        function toggleMute() {
+            isMuted = !isMuted;
+            document.getElementById('muteBtn').textContent = isMuted ? "🔇 الصوت مكتوم" : "🔊 الصوت مفعل";
+            playSound('click');
+        }
+
+        // Web Audio API Sound FX generator (for rich micro-interactions and kids gamification)
+        function playSound(type) {
+            if (isMuted) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'success') {
+                    // Quick happy beep sequence
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2); // G5
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.35);
+                } else if (type === 'error') {
+                    // Low error buzz
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.25);
+                } else if (type === 'click') {
+                    // Light pop sound
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.05, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.1);
+                } else if (type === 'achievement') {
+                    // Ascending chime
+                    osc.type = 'sine';
+                    let freqs = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+                    freqs.forEach((f, idx) => {
+                        osc.frequency.setValueAtTime(f, ctx.currentTime + idx * 0.08);
+                    });
+                    gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.8);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.8);
+                } else if (type === 'levelup') {
+                    // Epic game level up sound
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.2);
+                    osc.frequency.exponentialRampToValueAtTime(1760, ctx.currentTime + 0.4);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.5);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.5);
+                }
+            } catch (e) {
+                console.warn('Audio Context not allowed or supported yet.', e);
+            }
+        }
+
+        // Confetti explosion animation helper
+        function triggerConfetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-particle';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = ['#ff9f43', '#ff9ff3', '#00d2d3', '#1dd1a1', '#9b5de5'][Math.floor(Math.random() * 5)];
+                confetti.style.width = Math.random() * 8 + 6 + 'px';
+                confetti.style.height = Math.random() * 14 + 8 + 'px';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.animation = `fall ${Math.random() * 2 + 1.5}s linear forwards`;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3500);
+            }
+        }
+
+        // Dynamic Toast Notifications
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.background = isSuccess ? 'linear-gradient(135deg, var(--accent-green), #00b894)' : 'linear-gradient(135deg, #ff7675, #d63031)';
+            toast.style.color = isSuccess ? 'black' : 'white';
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2500);
+        }
+
+        const countryFlags = {
+            tn: "تونس 🇹🇳",
+            dz: "الجزائر 🇩🇿",
+            ma: "المغرب 🇲🇦",
+            eg: "مصر 🇪🇬",
+            sa: "السعودية 🇸🇦",
+            fr: "فرنسا 🇫🇷"
+        };
+
+        // Mascot status messages
+        const mascotDialogs = {
+            welcome: ["مرحباً بك! أنا هنا لأساعدك على تمرين عقلك. اختر لعبة الحساب الذهني أو تحدي اللغات لنبدأ المغامرة!", "🦖"],
+            correct: ["عمل رائع! إجابة مذهلة وصحيحة! 🚀", "🦖🌟"],
+            wrong: ["لا بأس يا بطل، المحاولة هي طريق التعلم. جرب مرة أخرى! 💪", "🦖🤔"],
+            timeout: ["أوه، انتهى الوقت! دعنا نحاول في السؤال القادم بشكل أسرع! ⏰", "🦖😢"],
+            achievement: ["رائع جداً! لقد فتحت إنجازاً جديداً في الأكاديمية! أنت بطل حقيقي! 🏆", "👑🦖"]
+        };
+        
+        function updateMascot(status) {
+            const arr = mascotDialogs[status];
+            if (arr) {
+                document.getElementById('mascotText').textContent = arr[0];
+                document.querySelector('.mascot-avatar').textContent = arr[1];
+            }
+        }
+
+        // --- Timer Countdown Management ---
+        function startTimer() {
+            clearInterval(timerInterval);
+            timeLeft = timerMax;
+            updateTimerUI();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerUI();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const timerBar = document.getElementById('timerBar');
+            if (timerBar) {
+                const pct = (timeLeft / timerMax) * 100;
+                timerBar.style.width = pct + '%';
+                if (pct < 30) {
+                    timerBar.style.background = 'linear-gradient(90deg, #ff7675, #d63031)';
+                    timerBar.classList.add('pulse-timer');
+                } else {
+                    timerBar.style.background = 'linear-gradient(90deg, var(--accent-cyan), var(--accent-green))';
+                    timerBar.classList.remove('pulse-timer');
+                }
+            }
+        }
+
+        function handleTimeOut() {
+            playSound('error');
+            updateMascot('timeout');
+            showToast("انتهى الوقت! حاول الإجابة أسرع في المرة القادمة.", false);
+            
+            setTimeout(() => {
+                if (activeTab === 'math') generateMathEquation();
+                else if (activeTab === 'languages') generateLangQuest();
+                else if (activeTab === 'ai-exercises') generateAIQuest();
+                else if (activeTab === 'daily-challenge') generateDailyChallenge();
+            }, 2500);
+        }
+
+        // --- Achievements Engine ---
+        const achievements = [
+            { id: "math_pro", name: "عبقري الأرقام", icon: "🧠", desc: "أجب عن 10 مسائل حساب ذهني صحيحة", req: (p) => p.answersHistory.math >= 10 },
+            { id: "lang_pro", name: "مستكشف اللغات", icon: "🗣️", desc: "تعلم 10 كلمات لغوية جديدة", req: (p) => p.answersHistory.languages >= 10 },
+            { id: "ai_pro", name: "العقل الاصطناعي", icon: "🤖", desc: "حل 5 تمارين مناهج ذكية", req: (p) => p.answersHistory.ai >= 5 },
+            { id: "streak_pro", name: "شعلة الأكاديمية", icon: "🔥", desc: "حافظ على شعلة الدراسة ليومين أو أكثر", req: (p) => p.streak >= 2 },
+            { id: "xp_king", name: "ملك النقاط", icon: "👑", desc: "احصل على أكثر من 300 نقطة ذكاء", req: (p) => p.xp >= 300 }
+        ];
+
+        function checkAchievements() {
+            let unlockedNew = false;
+            achievements.forEach(a => {
+                if (!kidProfile.badges.includes(a.id) && a.req(kidProfile)) {
+                    kidProfile.badges.push(a.id);
+                    unlockedNew = true;
+                    showAchievementUnlocked(a);
+                }
+            });
+            if (unlockedNew) {
+                renderBadges();
+                saveProfileData();
+            }
+        }
+
+        function showAchievementUnlocked(a) {
+            playSound('achievement');
+            triggerConfetti();
+            updateMascot('achievement');
+            
+            document.getElementById('unlockedBadgeName').textContent = a.name;
+            document.getElementById('unlockedBadgeDesc').textContent = a.desc;
+            document.getElementById('achievementOverlay').style.display = 'flex';
+        }
+
+        function renderBadges() {
+            const badgeRow = document.getElementById('badgeRow');
+            if (!badgeRow) return;
+            badgeRow.innerHTML = '';
+            
+            const list = document.createElement('div');
+            list.className = 'badge-list';
+            
+            achievements.forEach(a => {
+                const isUnlocked = kidProfile.badges.includes(a.id);
+                const item = document.createElement('div');
+                item.className = `badge-item ${isUnlocked ? 'unlocked' : ''}`;
+                item.title = a.desc;
+                item.innerHTML = `
+                    <div class="badge-icon">${a.icon}</div>
+                    <div class="badge-title">${a.name}</div>
+                    <div class="badge-desc">${a.desc}</div>
+                `;
+                list.appendChild(item);
+            });
+            
+            badgeRow.appendChild(list);
+        }
+
+        // --- Weekly Streak Calendar Logic ---
+        function renderCalendar() {
+            const calendarRow = document.getElementById('calendarRow');
+            if (!calendarRow) return;
+            calendarRow.innerHTML = '';
+            
+            const daysNames = ["أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
+            const dates = [];
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                dates.push(d);
+            }
+            
+            dates.forEach(d => {
+                const dateStr = d.toISOString().split('T')[0];
+                const dayNum = d.getDate();
+                const dayName = daysNames[d.getDay()];
+                const isActive = kidProfile.dailyStreakHistory.includes(dateStr);
+                
+                const col = document.createElement('div');
+                col.className = `calendar-day ${isActive ? 'active' : ''}`;
+                col.innerHTML = `
+                    <div style="font-size: 9px; color: var(--text-dim);">${dayName}</div>
+                    <div style="font-size: 14px; font-weight: 800; margin-top: 3px;">${dayNum}</div>
+                `;
+                calendarRow.appendChild(col);
+            });
+        }
+
+        function recordActivity() {
+            const todayStr = new Date().toISOString().split('T')[0];
+            if (!kidProfile.dailyStreakHistory.includes(todayStr)) {
+                kidProfile.dailyStreakHistory.push(todayStr);
+                
+                // Calculate streak based on yesterday
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                const yesterdayStr = yesterday.toISOString().split('T')[0];
+                if (kidProfile.dailyStreakHistory.includes(yesterdayStr)) {
+                    kidProfile.streak++;
+                } else {
+                    kidProfile.streak = 1;
+                }
+                document.getElementById('kidStreak').textContent = kidProfile.streak;
+                renderCalendar();
+                saveProfileData();
+            }
+        }
+
+        // --- Level Up & Level XP indicator ---
+        function updateXPAndLevel(amount) {
+            kidProfile.xp += amount;
+            document.getElementById('kidXP').textContent = kidProfile.xp;
+            
+            const currentLevel = Math.floor(kidProfile.xp / 100) + 1;
+            const xpInLevel = kidProfile.xp % 100;
+            
+            document.getElementById('levelLabel').textContent = `المستوى ${currentLevel}`;
+            document.getElementById('xpToNextLevel').textContent = `${xpInLevel} / 100 XP`;
+            document.getElementById('levelProgressFill').style.width = xpInLevel + '%';
+            
+            // Check if level increased
+            const oldLevel = parseInt(localStorage.getItem('kidLevel') || "1");
+            if (currentLevel > oldLevel) {
+                localStorage.setItem('kidLevel', currentLevel);
+                triggerLevelUp(currentLevel);
+            }
+            
+            checkAchievements();
+            saveProfileData();
+        }
+
+        function triggerLevelUp(lvl) {
+            playSound('levelup');
+            triggerConfetti();
+            const levelUpOverlay = document.getElementById('levelUpOverlay');
+            if (levelUpOverlay) {
+                document.getElementById('levelUpNum').textContent = lvl;
+                levelUpOverlay.style.display = 'flex';
+            }
+        }
+
+        // --- Auth Screen Logic ---
+        function handleActivation(e) {
+            e.preventDefault();
+            playSound('success');
+
+            parentData.name = document.getElementById('parentName').value;
+            parentData.email = document.getElementById('parentEmail').value;
+            
+            kidProfile.name = document.getElementById('kidName').value;
+            kidProfile.age = parseInt(document.getElementById('kidAge').value);
+            kidProfile.grade = document.getElementById('kidGrade').value;
+            kidProfile.language = document.getElementById('kidLanguage').value;
+            kidProfile.country = document.getElementById('kidCountry').value;
+
+            const flagName = countryFlags[kidProfile.country] || "تونس 🇹🇳";
+
+            // Update UI elements across screens with newly activated credentials
+            document.getElementById('kidWelcomeTitle').textContent = `أهلاً بك يا بطل ${flagName} ${kidProfile.name}! 👋`;
+            document.getElementById('sidebarKidName').textContent = kidProfile.name;
+            document.getElementById('sidebarKidInfo').textContent = `العمر: ${kidProfile.age} سنوات | السنة ${kidProfile.grade} أساسي | البلد: ${flagName}`;
+            document.getElementById('parentKidName').textContent = kidProfile.name;
+            document.getElementById('parentKidInfo').textContent = `العمر: ${kidProfile.age} سنوات | السنة ${kidProfile.grade} أساسي | البلد: ${flagName}`;
+            document.getElementById('parentWelcomeTitle').textContent = `فضاء الولي المتابع (${parentData.name}) 👨‍👩‍👧‍👦`;
+            
+            generateNewAIAdvice();
+            saveProfileData();
+
+            // Hide auth screen and show Kid Screen
+            document.getElementById('authScreen').classList.remove('active');
+            document.getElementById('kidScreen').classList.add('active');
+            document.getElementById('togglePortalBtn').style.display = 'inline-flex';
+            currentRole = "kid";
+
+            updateXPAndLevel(0);
+            renderCalendar();
+            renderBadges();
+
+            generateMathEquation();
+            generateLangQuest();
+            generateAIQuest();
+            generateDailyChallenge();
+
+            showToast(`أهلاً بك في الأكاديمية! تم تفعيل حساب ${kidProfile.name} بنجاح.`);
+        }
+
+        // --- Role Switcher ---
+        function switchRole() {
+            playSound('click');
+            clearInterval(timerInterval);
+            if (currentRole === 'kid') {
+                currentRole = 'parent';
+                document.getElementById('kidScreen').classList.remove('active');
+                document.getElementById('parentScreen').classList.add('active');
+                
+                // Update parent hub data counters
+                document.getElementById('parentMathSolvedText').textContent = `تمارين الحساب: ${kidProfile.answersHistory.math || 0}`;
+                document.getElementById('parentLangSolvedText').textContent = `تمارين اللغات: ${kidProfile.answersHistory.languages || 0}`;
+                
+                const totalSolved = (kidProfile.answersHistory.math || 0) + (kidProfile.answersHistory.languages || 0) + (kidProfile.answersHistory.ai || 0);
+                const pct = Math.min((totalSolved / 25) * 100, 100);
+                document.getElementById('mathProgressFill').style.width = pct + '%';
+                
+                // Draw Canvas Analytics
+                setTimeout(drawAnalyticsChart, 100);
+            } else {
+                currentRole = 'kid';
+                document.getElementById('parentScreen').classList.remove('active');
+                document.getElementById('kidScreen').classList.add('active');
+                
+                // Restart timer for active tab
+                startTimer();
+            }
+        }
+
+        // --- Tab Selection for kids ---
+        function selectKidTab(tabName) {
+            playSound('click');
+            activeTab = tabName;
+            
+            const tabs = document.querySelectorAll('.kid-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+
+            document.getElementById('tabMath').style.display = 'none';
+            document.getElementById('tabLanguages').style.display = 'none';
+            document.getElementById('tabAI').style.display = 'none';
+            document.getElementById('tabDailyChallenge').style.display = 'none';
+
+            if (tabName === 'math') {
+                tabs[0].classList.add('active');
+                document.getElementById('tabMath').style.display = 'block';
+                document.getElementById('mascotText').textContent = "أهلاً بك في تحدي الأرقام! هيا نحل المعادلات ونبهر الجميع بذكائنا الحسابي!";
+                generateMathEquation();
+            } else if (tabName === 'languages') {
+                tabs[1].classList.add('active');
+                document.getElementById('tabLanguages').style.display = 'block';
+                document.getElementById('mascotText').textContent = "رائع! لنتعلم لغات جديدة. هل تستطيع معرفة الترجمة الصحيحة لهذه الكلمة؟";
+                generateLangQuest();
+            } else if (tabName === 'ai-exercises') {
+                tabs[2].classList.add('active');
+                document.getElementById('tabAI').style.display = 'block';
+                document.getElementById('mascotText').textContent = "هذه التمارين مصممة بالذكاء الاصطناعي خصيصاً لعمرك وسنتك الدراسية. جرب حلها!";
+                generateAIQuest();
+            } else if (tabName === 'daily-challenge') {
+                tabs[3].classList.add('active');
+                document.getElementById('tabDailyChallenge').style.display = 'block';
+                document.getElementById('mascotText').textContent = "هذا التحدي الذهبي الفائق يتغير يومياً، ويعطي نقاطاً ضخمة! ركز جيداً!";
+                generateDailyChallenge();
+            }
+        }
+
+        // --- Game 1: Mental Math Generator ---
+        function generateMathEquation() {
+            const age = kidProfile.age;
+            let num1, num2, op;
+            
+            // Adjust difficulty according to child's age
+            if (age <= 7) {
+                num1 = Math.floor(Math.random() * 9) + 1;
+                num2 = Math.floor(Math.random() * 9) + 1;
+                op = '+';
+            } else if (age <= 10) {
+                num1 = Math.floor(Math.random() * 25) + 5;
+                num2 = Math.floor(Math.random() * 25) + 5;
+                op = Math.random() > 0.5 ? '+' : '-';
+                if (op === '-' && num1 < num2) {
+                    let temp = num1; num1 = num2; num2 = temp;
+                }
+            } else {
+                num1 = Math.floor(Math.random() * 12) + 2;
+                num2 = Math.floor(Math.random() * 9) + 2;
+                op = '×';
+            }
+
+            if (op === '+') mathAnswer = num1 + num2;
+            else if (op === '-') mathAnswer = num1 - num2;
+            else mathAnswer = num1 * num2;
+
+            document.getElementById('equationText').textContent = `${num1} ${op} ${num2} = ?`;
+
+            // Make options
+            let options = [mathAnswer];
+            while (options.length < 4) {
+                let off = Math.floor(Math.random() * 10) - 5;
+                let opt = mathAnswer + off;
+                if (opt >= 0 && !options.includes(opt)) {
+                    options.push(opt);
+                }
+            }
+            // Shuffle
+            options.sort(() => Math.random() - 0.5);
+
+            const buttons = document.querySelectorAll('#mathOptions .option-btn');
+            for (let i = 0; i < 4; i++) {
+                buttons[i].textContent = options[i];
+                buttons[i].className = 'option-btn';
+            }
+            
+            startTimer();
+        }
+
+        function checkMathAnswer(btn) {
+            clearInterval(timerInterval);
+            const chosen = parseInt(btn.textContent);
+            if (chosen === mathAnswer) {
+                playSound('success');
+                btn.classList.add('correct-ans');
+                
+                let bonus = 0;
+                if (timeLeft > 20) {
+                    bonus = 5;
+                    showToast("ممتاز جداً! إجابة صحيحة وسريعة! (+15 XP +5 بونص سرعة) 🌟");
+                } else {
+                    showToast("ممتاز جداً! إجابة صحيحة وزيادة 15 نقطة. 🌟");
+                }
+                
+                updateXPAndLevel(15 + bonus);
+                kidProfile.answersHistory.math++;
+                recordActivity();
+                updateMascot('correct');
+                triggerConfetti();
+
+                setTimeout(() => {
+                    generateMathEquation();
+                }, 1500);
+            } else {
+                playSound('error');
+                btn.classList.add('wrong-ans');
+                updateMascot('wrong');
+                showToast("ليست الإجابة الصحيحة. فكر مرة أخرى!", false);
+                startTimer();
+            }
+        }
+
+        // --- Game 2: Language Explorer ---
+        const langQuestTemplates = [
+            // Age 6-8 English
+            { q: "Cat", choices: ["قط", "كلب", "أسد", "فيل"], ans: "قط", lang: "en", ageMax: 8, theme: "الحيوانات 🐶" },
+            { q: "Apple", choices: ["تفاحة", "موز", "برتقال", "عنب"], ans: "تفاحة", lang: "en", ageMax: 8, theme: "الفواكه 🍎" },
+            { q: "Red", choices: ["أحمر", "أزرق", "أخضر", "أصفر"], ans: "أحمر", lang: "en", ageMax: 8, theme: "الألوان 🎨" },
+            { q: "Sun", choices: ["شمس", "قمر", "نجمة", "سحاب"], ans: "شمس", lang: "en", ageMax: 8, theme: "الطبيعة ☀️" },
+            // Age 6-8 French
+            { q: "Chien", choices: ["كلب", "قط", "أرنب", "ذئب"], ans: "كلب", lang: "fr", ageMax: 8, theme: "Les Animaux 🐶" },
+            { q: "Rouge", choices: ["أحمر", "أصفر", "أخضر", "أزرق"], ans: "أحمر", lang: "fr", ageMax: 8, theme: "Les Couleurs 🎨" },
+            { q: "Lait", choices: ["حليب", "ماء", "عصير", "شاي"], ans: "حليب", lang: "fr", ageMax: 8, theme: "Aliments 🥛" },
+            { q: "Oiseau", choices: ["عصفور", "سمكة", "أسد", "فيل"], ans: "عصفور", lang: "fr", ageMax: 8, theme: "Nature 🐦" },
+            // Age 9-14 English
+            { q: "Butterfly", choices: ["فراشة", "نحلة", "نملة", "ذبابة"], ans: "فراشة", lang: "en", ageMin: 9, theme: "الحشرات 🦋" },
+            { q: "Library", choices: ["مكتبة", "مدرسة", "مستشفى", "حديقة"], ans: "مكتبة", lang: "en", ageMin: 9, theme: "الأماكن 📚" },
+            { q: "Mountain", choices: ["جبل", "نهر", "بحر", "واد"], ans: "جبل", lang: "en", ageMin: 9, theme: "الجغرافيا ⛰️" },
+            { q: "Adventure", choices: ["مغامرة", "دراسة", "لعب", "نوم"], ans: "مغامرة", lang: "en", ageMin: 9, theme: "كلمات عامة 🗺️" },
+            // Age 9-14 French
+            { q: "Papillon", choices: ["فراشة", "نحلة", "يرقة", "عنكبوت"], ans: "فراشة", lang: "fr", ageMin: 9, theme: "Insectes 🦋" },
+            { q: "Bibliothèque", choices: ["مكتبة", "سينما", "مكتب", "مسرح"], ans: "مكتبة", lang: "fr", ageMin: 9, theme: "Lieux 📚" },
+            { q: "Montagne", choices: ["جبل", "سهل", "هضبة", "واد"], ans: "جبل", lang: "fr", ageMin: 9, theme: "Géographie ⛰️" },
+            { q: "Ordinateur", choices: ["حاسوب", "هاتف", "تلفاز", "راديو"], ans: "حاسوب", lang: "fr", ageMin: 9, theme: "Technologie 💻" }
+        ];
+
+        function generateLangQuest() {
+            const age = kidProfile.age;
+            let available = langQuestTemplates.filter(q => {
+                if (age <= 8) return q.ageMax === 8;
+                return q.ageMin === 9;
+            });
+            if (available.length === 0) available = langQuestTemplates;
+            
+            const selected = available[Math.floor(Math.random() * available.length)];
+            langAnswer = selected.ans;
+            
+            const flag = selected.lang === 'en' ? 'English 🇺🇸' : 'Français 🇫🇷';
+            document.getElementById('langTheme').textContent = `${selected.theme} (${flag})`;
+            document.getElementById('langWord').textContent = selected.q;
+            
+            let choices = [...selected.choices];
+            choices.sort(() => Math.random() - 0.5);
+            
+            const buttons = document.querySelectorAll('#langOptions .option-btn');
+            for (let i = 0; i < 4; i++) {
+                buttons[i].textContent = choices[i];
+                buttons[i].className = 'option-btn';
+            }
+            
+            startTimer();
+        }
+
+        function checkLangAnswer(btn) {
+            clearInterval(timerInterval);
+            const chosen = btn.textContent;
+            if (chosen === langAnswer) {
+                playSound('success');
+                btn.classList.add('correct-ans');
+                
+                let bonus = 0;
+                if (timeLeft > 20) {
+                    bonus = 5;
+                    showToast("رائع! ترجمة صحيحة وسريعة! (+15 XP +5 بونص سرعة) 🗣️");
+                } else {
+                    showToast("رائع! ترجمة صحيحة وزيادة 15 نقطة. 🗣️");
+                }
+                
+                updateXPAndLevel(15 + bonus);
+                kidProfile.answersHistory.languages++;
+                recordActivity();
+                updateMascot('correct');
+                triggerConfetti();
+                
+                setTimeout(() => {
+                    generateLangQuest();
+                }, 1500);
+            } else {
+                playSound('error');
+                btn.classList.add('wrong-ans');
+                updateMascot('wrong');
+                showToast("ترجمة خاطئة. حاول مجدداً!", false);
+                startTimer();
+            }
+        }
+
+        // --- Game 3: Dynamic AI Quest Simulation ---
+        const aiQuestTemplates = [
+            // ==================== TUNISIA 🇹🇳 ====================
+            {
+                q: "الإيقاظ العلمي (السنة 1-3 أساسي): أي من الحواس الخمس نستخدمها لتمييز الروائح الذكية؟",
+                choices: ["حاسة الشم (الأنف)", "حاسة البصر (العين)", "حاسة السمع (الأذن)", "حاسة الذوق (اللسان)"],
+                ans: "حاسة الشم (الأنف)",
+                gradeRange: [1, 3],
+                country: "tn"
+            },
+            {
+                q: "تاريخ وجغرافيا (السنة 4-6 أساسي): ما هو أهم وأطول مجرى مائي (واد) في الجمهورية التونسية؟",
+                choices: ["وادي مجردة", "وادي مليان", "وادي زرود", "وادي سيليانة"],
+                ans: "وادي مجردة",
+                gradeRange: [4, 6],
+                country: "tn"
+            },
+            {
+                q: "علوم فيزيائية (السنة 7-9 أساسي): ما هو الرمز الكيميائي لغاز ثاني أكسيد الكربون؟",
+                choices: ["CO2", "O2", "H2O", "N2"],
+                ans: "CO2",
+                gradeRange: [7, 9],
+                country: "tn"
+            },
+            // ==================== ALGERIA 🇩🇿 ====================
+            {
+                q: "التربية العلمية (السنة 1-3): ما هو الغاز الذي يحتاجه الإنسان للتنفس والبقاء على قيد الحياة؟",
+                choices: ["الأكسجين", "النيتروجين", "الهيدروجين", "ثاني أكسيد الكربون"],
+                ans: "الأكسجين",
+                gradeRange: [1, 3],
+                country: "dz"
+            },
+            {
+                q: "التاريخ والجغرافيا (السنة 4-6): ما هي أعلى قمة جبلية في الجزائر وتوجد في كتلة الهقار؟",
+                choices: ["قمة تاهات آتgeneric", "قمة لالة خديجة", "قمة شيليا", "قمة جرجرة"],
+                ans: "قمة تاهات آتgeneric",
+                gradeRange: [4, 6],
+                country: "dz"
+            },
+            {
+                q: "العلوم الطبيعية (السنة 7-9): ما هي الوظيفة الأساسية للكريات الحمراء في جسم الإنسان؟",
+                choices: ["نقل الأكسجين في الدم", "مقاومة الجراثيم", "تخثير الدم", "هضم الأغذية"],
+                ans: "نقل الأكسجين في الدم",
+                gradeRange: [7, 9],
+                country: "dz"
+            },
+            // ==================== MOROCCO 🇲🇦 ====================
+            {
+                q: "النشاط العلمي (السنة 1-3): أي من الحيوانات التالية يعتبر حيواناً عاشباً يتغذى على العشب؟",
+                choices: ["الأرنب", "الأسد", "الذئب", "النمر"],
+                ans: "الأرنب",
+                gradeRange: [1, 3],
+                country: "ma"
+            },
+            {
+                q: "التاريخ والجغرافيا (السنة 4-6): ما هي الرسمية عملة للمملكة المغربية؟",
+                choices: ["الدرهم المغربي", "الدينار", "الريال", "الجنيه"],
+                ans: "الدرهم المغربي",
+                gradeRange: [4, 6],
+                country: "ma"
+            },
+            {
+                q: "علوم الحياة والأرض (السنة 7-9): ما هي الظاهرة الجيولوجية الناتجة عن حركة الصفائح التكتونية وتسبب اهتزاز القشرة الأرضية؟",
+                choices: ["الزلازل", "الأعاصير", "الفيضانات", "الجفاف"],
+                ans: "الزلازل",
+                gradeRange: [7, 9],
+                country: "ma"
+            },
+            // ==================== EGYPT 🇪🇬 ====================
+            {
+                q: "اللغة العربية (الصف 1-3 الابتدائي): ما هو المد في كلمة 'كِتَاب'؟",
+                choices: ["مد بالألف", "مد بالواو", "مد بالياء", "لا يوجد مد"],
+                ans: "مد بالألف",
+                gradeRange: [1, 3],
+                country: "eg"
+            },
+            {
+                q: "الدراسات الاجتماعية (الصف 4-6 الابتدائي): من هو الملك الفرعوني صاحب تمثال أبو الهول وباني الهرم الثاني في الجيزة؟",
+                choices: ["الملك خفرع", "الملك خوفو", "الملك منقرع", "الملك توت عنخ آمون"],
+                ans: "الملك خفرع",
+                gradeRange: [4, 6],
+                country: "eg"
+            },
+            {
+                q: "العلوم والفيزياء (الصف 7-9 الإعدادي): ما هي وحدة قياس القوة في النظام الدولي للوحدات؟",
+                choices: ["النيوتن", "الجول", "الوات", "الكيلوجرام"],
+                ans: "النيوتن",
+                gradeRange: [7, 9],
+                country: "eg"
+            },
+            // ==================== SAUDI ARABIA 🇸🇦 ====================
+            {
+                q: "التربية الإسلامية (الصف 1-3 الابتدائي): ما هي قبلة المسلمين في صلاتهم وتقع في المسجد الحرام؟",
+                choices: ["الكعبة المشرفة", "المسجد الأقصى", "المسجد النبوي", "مسجد قباء"],
+                ans: "الكعبة المشرفة",
+                gradeRange: [1, 3],
+                country: "sa"
+            },
+            {
+                q: "الدراسات الاجتماعية (الصف 4-6 الابتدائي): في أي عام هجري هاجر الرسول صلى الله عليه وسلم من مكة إلى المدينة؟",
+                choices: ["1 هـ", "10 هـ", "5 هـ", "2 هـ"],
+                ans: "1 هـ",
+                gradeRange: [4, 6],
+                country: "sa"
+            },
+            {
+                q: "العلوم والجيولوجيا (الصف 7-9 المتوسط): ما هو أكبر حقل نفط بري مغطى في العالم ويقع شرق المملكة العربية السعودية؟",
+                choices: ["حقل الغوار", "حقل السفانية", "حقل الشيبة", "حقل خريص"],
+                ans: "حقل الغوار",
+                gradeRange: [7, 9],
+                country: "sa"
+            },
+            // ==================== FRANCE 🇫🇷 ====================
+            {
+                q: "Découverte du monde (Grades 1-3 / CP-CE2): Quel est le jour de la semaine qui vient juste après le mardi ?",
+                choices: ["Mercredi", "Jeudi", "Lundi", "Vendredi"],
+                ans: "Mercredi",
+                gradeRange: [1, 3],
+                country: "fr"
+            },
+            {
+                q: "Histoire de France (Grades 4-6 / CM1-6ème): En quelle année a eu lieu la Révolution Française ?",
+                choices: ["1789", "1515", "1914", "1804"],
+                ans: "1789",
+                gradeRange: [4, 6],
+                country: "fr"
+            },
+            {
+                q: "Physique-Chimie (Grades 7-9 / 5ème-3ème): Quel est le symbole chimique de l'élément Fer ?",
+                choices: ["Fe", "F", "Fr", "H"],
+                ans: "Fe",
+                gradeRange: [7, 9],
+                country: "fr"
+            }
+        ];
+
+        let currentAIQuest;
+        function generateAIQuest() {
+            const grade = parseInt(kidProfile.grade);
+            const country = kidProfile.country;
+            
+            const filtered = aiQuestTemplates.filter(item => 
+                country === item.country && grade >= item.gradeRange[0] && grade <= item.gradeRange[1]
+            );
+            
+            const finalFiltered = filtered.length > 0 ? filtered : aiQuestTemplates.filter(item => item.country === country);
+            const selected = finalFiltered.length > 0 ? finalFiltered[Math.floor(Math.random() * finalFiltered.length)] : aiQuestTemplates[0];
+            
+            currentAIQuest = selected;
+            
+            const flagName = countryFlags[country] || "تونس 🇹🇳";
+            document.getElementById('aiQuestText').textContent = `تحدي البرنامج الدراسي لـ (${flagName}): ${selected.q}`;
+            aiQuestAnswer = selected.ans;
+
+            let choices = [...selected.choices];
+            choices.sort(() => Math.random() - 0.5);
+
+            const buttons = document.querySelectorAll('#aiQuestOptions .option-btn');
+            for (let i = 0; i < 4; i++) {
+                buttons[i].textContent = choices[i];
+                buttons[i].className = 'option-btn';
+            }
+            
+            startTimer();
+        }
+
+        function checkAIQuestAnswer(btn) {
+            clearInterval(timerInterval);
+            const chosen = btn.textContent;
+            if (chosen === aiQuestAnswer) {
+                playSound('success');
+                btn.classList.add('correct-ans');
+                
+                let bonus = 0;
+                if (timeLeft > 20) {
+                    bonus = 5;
+                    showToast("إجابة خارقة وسريعة! تم حل سؤال الذكاء الاصطناعي. (+30 XP +5 بونص) 🤖");
+                } else {
+                    showToast("إجابة خارقة! تم حل سؤال الذكاء الاصطناعي بذكاء. 🤖");
+                }
+                
+                updateXPAndLevel(30 + bonus);
+                kidProfile.answersHistory.ai++;
+                recordActivity();
+                updateMascot('correct');
+                triggerConfetti();
+                
+                setTimeout(() => {
+                    generateAIQuest();
+                }, 1500);
+            } else {
+                playSound('error');
+                btn.classList.add('wrong-ans');
+                updateMascot('wrong');
+                showToast("ليست الإجابة الصحيحة. فكر مرة أخرى!", false);
+                startTimer();
+            }
+        }
+
+        // --- Game 4: Golden Daily Challenge ---
+        const dailyChallenges = [
+            { q: "كم عدد قارات العالم؟", choices: ["5", "6", "7", "8"], ans: "7", subject: "جغرافيا 🌍" },
+            { q: "ما هو أسرع حيوان بري في العالم؟", choices: ["الفهد", "الأسد", "الغزال", "الحصان"], ans: "الفهد", subject: "طبيعة 🐆" },
+            { q: "ما هو الغاز الغالب في الغلاف الجوي؟", choices: ["النيتروجين", "الأكسجين", "ثاني أكسيد الكربون", "الهيدروجين"], ans: "النيتروجين", subject: "علوم 🧪" },
+            { q: "ما هي عاصمة الجزائر؟", choices: ["الجزائر", "وهران", "قسنطينة", "تلمسان"], ans: "الجزائر", subject: "جغرافيا 🇩🇿" },
+            { q: "ما هو الكوكب الأحمر؟", choices: ["المريخ", "الزهرة", "عطارد", "المشتري"], ans: "المريخ", subject: "فلك 🪐" }
+        ];
+
+        let dailyAnswer = "";
+        function generateDailyChallenge() {
+            const todayStr = new Date().toISOString().split('T')[0];
+            const completedDate = localStorage.getItem('lastDailyChallengeCompleted');
+            
+            const challenge = dailyChallenges[new Date().getDate() % dailyChallenges.length];
+            
+            document.getElementById('dailySubject').textContent = challenge.subject;
+            document.getElementById('dailyChallengeText').textContent = challenge.q;
+            dailyAnswer = challenge.ans;
+            
+            const buttons = document.querySelectorAll('#dailyOptions .option-btn');
+            
+            if (completedDate === todayStr) {
+                document.getElementById('dailyOptions').style.display = 'none';
+                document.getElementById('dailyCompletedMessage').style.display = 'block';
+                return;
+            } else {
+                document.getElementById('dailyOptions').style.display = 'grid';
+                document.getElementById('dailyCompletedMessage').style.display = 'none';
+            }
+            
+            let choices = [...challenge.choices];
+            choices.sort(() => Math.random() - 0.5);
+            
+            for (let i = 0; i < 4; i++) {
+                buttons[i].textContent = choices[i];
+                buttons[i].className = 'option-btn';
+            }
+            
+            startTimer();
+        }
+
+        function checkDailyChallenge(btn) {
+            clearInterval(timerInterval);
+            const chosen = btn.textContent;
+            if (chosen === dailyAnswer) {
+                playSound('success');
+                btn.classList.add('correct-ans');
+                
+                const todayStr = new Date().toISOString().split('T')[0];
+                localStorage.setItem('lastDailyChallengeCompleted', todayStr);
+                
+                updateXPAndLevel(50);
+                recordActivity();
+                updateMascot('correct');
+                triggerConfetti();
+                
+                setTimeout(() => {
+                    document.getElementById('dailyOptions').style.display = 'none';
+                    document.getElementById('dailyCompletedMessage').style.display = 'block';
+                }, 1500);
+            } else {
+                playSound('error');
+                btn.classList.add('wrong-ans');
+                updateMascot('wrong');
+                showToast("إجابة غير صحيحة. ركز جيداً وحاول مرة أخرى!", false);
+                startTimer();
+            }
+        }
+
+        // --- Parent Hub Actions: AI Guidance Strategist ---
+        const aiAdvices = [
+            "بما أن طفلك يتدرب يومياً، ننصح بمكافأته بعد تخطي 200 نقطة. ركز هذا الأسبوع على تحديات اللغات الأجنبية.",
+            "ممتاز! يظهر طفلك دقة وسرعة عالية في الحساب الذهني. نقترح تعليمه حيلة ضرب الأعداد بـ 11 لتسريع مهاراته.",
+            "التدريب الورقي مهم جداً. يرجى توليد ورقة عمل لغة إنجليزية وطباعتها ليحلها بمفرده مع توقيت 10 دقائق."
+        ];
+
+        function generateNewAIAdvice() {
+            playSound('click');
+            const randomAdvice = aiAdvices[Math.floor(Math.random() * aiAdvices.length)];
+            document.getElementById('aiAdviceText').innerHTML = `<strong>نصيحة الذكاء الاصطناعي الموجهة لتدريس ${kidProfile.name}:</strong><br>${randomAdvice}`;
+        }
+
+        // --- Canvas Analytics Graphic Drawing ---
+        function drawAnalyticsChart() {
+            const canvas = document.getElementById('analyticsChart');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const data = [
+                { label: 'حساب', val: kidProfile.answersHistory.math || 0, color: '#00d2d3' },
+                { label: 'لغات', val: kidProfile.answersHistory.languages || 0, color: '#ff9ff3' },
+                { label: 'علوم AI', val: kidProfile.answersHistory.ai || 0, color: '#9b5de5' }
+            ];
+            
+            const maxVal = Math.max(...data.map(d => d.val), 5);
+            const chartHeight = canvas.height - 40;
+            const chartWidth = canvas.width - 60;
+            
+            // Draw axis
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(40, 10);
+            ctx.lineTo(40, canvas.height - 30);
+            ctx.lineTo(canvas.width - 20, canvas.height - 30);
+            ctx.stroke();
+            
+            // Draw bars
+            const barWidth = 35;
+            const spacing = (chartWidth - 10) / data.length;
+            
+            data.forEach((item, idx) => {
+                const x = 50 + idx * spacing;
+                const valPct = item.val / maxVal;
+                const height = chartHeight * valPct;
+                const y = canvas.height - 30 - height;
+                
+                // Bar gradient
+                const grad = ctx.createLinearGradient(x, y, x, canvas.height - 30);
+                grad.addColorStop(0, item.color);
+                grad.addColorStop(1, 'rgba(0,0,0,0.1)');
+                ctx.fillStyle = grad;
+                
+                ctx.beginPath();
+                ctx.roundRect(x, y, barWidth, height, [6, 6, 0, 0]);
+                ctx.fill();
+                
+                // Labels
+                ctx.fillStyle = '#b2bec3';
+                ctx.font = '10px Cairo';
+                ctx.textAlign = 'center';
+                ctx.fillText(item.label, x + barWidth/2, canvas.height - 12);
+                
+                // Value text on top
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 10px Outfit';
+                ctx.fillText(item.val, x + barWidth/2, y - 5);
+            });
+        }
+
+        // --- Worksheet Generator ---
+        function generateWorksheet() {
+            playSound('success');
+            const subject = document.getElementById('worksheetSubject').value;
+            const diff = document.getElementById('worksheetDifficulty').value;
+            
+            const previewBox = document.getElementById('worksheetPreviewBox');
+            const wsTitle = document.getElementById('wsTitle');
+            const wsMeta = document.getElementById('wsMeta');
+            const wsBody = document.getElementById('wsBody');
+
+            previewBox.style.display = 'block';
+
+            let diffText = diff === 'easy' ? 'سهل ومبسط' : (diff === 'medium' ? 'متوسط الصعوبة' : 'متقدم وعالي التركيز');
+            wsMeta.textContent = `اسم الطفل: ${kidProfile.name} | العمر: ${kidProfile.age} سنوات | الصعوبة: ${diffText}`;
+
+            let bodyHTML = "";
+
+            if (subject === 'math') {
+                wsTitle.textContent = "ورقة عمل الحساب الذهني والرياضيات الذكية";
+                bodyHTML = `
+                    <p style="margin-bottom: 15px; font-weight: 700;">أجب عن العمليات التالية بدقة عالية وسرعة:</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 18px; font-weight: 700;">
+                        <div>1)  24 + 15 = ....................</div>
+                        <div>2)  8 × 7 = ....................</div>
+                        <div>3)  120 - 45 = ....................</div>
+                        <div>4)  9 × 9 = ....................</div>
+                        <div>5)  64 ÷ 8 = ....................</div>
+                        <div>6)  36 + 48 = ....................</div>
+                    </div>
+                    <p style="margin-top: 25px; font-weight: 700;">💡 مسألة الذكاء والتفكير:</p>
+                    <p style="font-size: 13px;">يمتلك يوسف 5 علب من الأقلام، في كل علبة 6 أقلام. إذا أعطى صديقه 8 أقلام، فكم قلماً بقي مع يوسف؟</p>
+                    <p style="margin-top: 10px;">الحل: ..................................................................................................................................</p>
+                `;
+            } else if (subject === 'english') {
+                wsTitle.textContent = "Worksheet: English Vocabulary & Grammar";
+                bodyHTML = `
+                    <p style="margin-bottom: 15px; font-weight: 700; direction: ltr; text-align: left;">1. Translate the following words to Arabic:</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 16px; direction: ltr; text-align: left; margin-bottom: 20px;">
+                        <div>• Butterfly = ....................</div>
+                        <div>• Library = ....................</div>
+                        <div>• Mountain = ....................</div>
+                        <div>• Elephant = ....................</div>
+                    </div>
+                    <p style="margin-bottom: 15px; font-weight: 700; direction: ltr; text-align: left;">2. Complete the sentences using (am, is, are):</p>
+                    <div style="direction: ltr; text-align: left; font-size: 15px; line-height: 2.2;">
+                        <div>a) He ............ a very clever boy.</div>
+                        <div>b) They ............ playing football in the garden.</div>
+                        <div>c) I ............ learning English with AI.</div>
+                    </div>
+                `;
+            } else {
+                wsTitle.textContent = "Fiche d'activité: Français et Orthographe";
+                bodyHTML = `
+                    <p style="margin-bottom: 15px; font-weight: 700; direction: ltr; text-align: left;">1. Écris le pluriel des mots suivants (Exemple: un livre -> des livres):</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 16px; direction: ltr; text-align: left; margin-bottom: 20px;">
+                        <div>• Un chien -> des ....................</div>
+                        <div>• Une table -> des ....................</div>
+                        <div>• Le garçon -> les ....................</div>
+                        <div>• L'oiseau -> les ....................</div>
+                    </div>
+                    <p style="margin-bottom: 15px; font-weight: 700; direction: ltr; text-align: left;">2. Conjugue le verbe (Être) au présent:</p>
+                    <div style="direction: ltr; text-align: left; font-size: 15px; line-height: 2.2; display: grid; grid-template-columns: 1fr 1fr;">
+                        <div>• Je ....................</div>
+                        <div>• Tu ....................</div>
+                        <div>• Il / Elle ....................</div>
+                        <div>• Nous ....................</div>
+                    </div>
+                `;
+            }
+
+            wsBody.innerHTML = bodyHTML;
+            previewBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Printable Progress Report ---
+        function printProgressReport() {
+            playSound('success');
+            
+            // Populate print data
+            document.getElementById('printKidName').textContent = kidProfile.name;
+            document.getElementById('printKidAge').textContent = kidProfile.age;
+            document.getElementById('printKidCountry').textContent = countryFlags[kidProfile.country] || "تونس 🇹🇳";
+            document.getElementById('printDate').textContent = new Date().toLocaleDateString('ar-EG');
+            document.getElementById('printLevel').textContent = `المستوى ${Math.floor(kidProfile.xp / 100) + 1}`;
+            document.getElementById('printXP').textContent = kidProfile.xp;
+            
+            const mathVal = kidProfile.answersHistory.math || 0;
+            const langVal = kidProfile.answersHistory.languages || 0;
+            const aiVal = kidProfile.answersHistory.ai || 0;
+            
+            document.getElementById('printMathCount').textContent = mathVal;
+            document.getElementById('printLangCount').textContent = langVal;
+            document.getElementById('printAICount').textContent = aiVal;
+            
+            // AI evaluative remarks
+            let mathEval = "بداية موفقة. ننصح بالاستمرار في تحدي الجمع والطرح الفردي لتعزيز الثقة.";
+            if (mathVal > 15) mathEval = "سرعة ودقة ممتازة في الاستجابة الحسابية. جاهز لتحديات الضرب والقسمة المتقدمة.";
+            else if (mathVal > 5) mathEval = "مستوى متوسط جيد. يرجى التركيز على العمليات العكسية (الطرح والقسمة).";
+            
+            let langEval = "قيد البناء. ننصح بالتركيز على حفظ الأسماء الأساسية كالحيوانات والألوان.";
+            if (langVal > 15) langEval = "قدرة لغوية فائقة على الربط والترجمة. ينصح بالانتقال لبناء جمل قصيرة.";
+            else if (langVal > 5) langEval = "أداء واعد في تعلم الكلمات المفردة. ينصح بالتكرار الصوتي اليومي.";
+            
+            let aiEval = "تفاعل جيد مع أسئلة المناهج الوطنية. يوصى بتنويع مصادر المطالعة العامة.";
+            if (aiVal > 10) aiEval = "وعي علمي وجغرافي ممتاز بمناهج البلد. ينصح بتشجيعه على التفكير الابتكاري.";
+            
+            document.getElementById('printMathEval').textContent = mathEval;
+            document.getElementById('printLangEval').textContent = langEval;
+            document.getElementById('printAIEval').textContent = aiEval;
+            
+            const randomAdvice = aiAdvices[Math.floor(Math.random() * aiAdvices.length)];
+            document.getElementById('printAdviceText').innerHTML = `
+                بناءً على التقييم الرقمي الحالي للتلميذ <strong>${kidProfile.name}</strong>، يوصي خبير الذكاء الاصطناعي بالتالي:<br>
+                1. تخصيص 15 دقيقة يومياً للتدريب الذهني لتعزيز التوصيلات العصبية السريعة.<br>
+                2. الاستفادة من ميزة طباعة أوراق العمل المدمجة لتجنب إرهاق العين أمام الشاشات.<br>
+                3. مكافأة الطفل عند فتح إنجازات جديدة لزيادة مستويات التحفيز واللتزام التعلمي.<br>
+                <br>
+                <strong>التوجيه الحالي للولي:</strong> ${randomAdvice}
+            `;
+            
+            window.print();
+        }
+
+        // --- Local Storage Management ---
+        function saveProfileData() {
+            localStorage.setItem('kidProfile', JSON.stringify(kidProfile));
+            localStorage.setItem('parentData', JSON.stringify(parentData));
+        }
+        
+        function loadProfileData() {
+            const savedKid = localStorage.getItem('kidProfile');
+            const savedParent = localStorage.getItem('parentData');
+            
+            if (savedKid) {
+                kidProfile = JSON.parse(savedKid);
+                if (!kidProfile.badges) kidProfile.badges = [];
+                if (!kidProfile.answersHistory) kidProfile.answersHistory = { math: 0, languages: 0, ai: 0 };
+                if (!kidProfile.dailyStreakHistory) kidProfile.dailyStreakHistory = [];
+            }
+            if (savedParent) {
+                parentData = JSON.parse(savedParent);
+            }
+        }
+
+        function resetAllData() {
+            if (confirm("هل أنت متأكد من رغبتك في مسح كل البيانات والبدء من جديد؟")) {
+                localStorage.clear();
+                window.location.reload();
+            }
+        }
+
+        // --- App initialization ---
+        window.addEventListener('load', () => {
+            loadProfileData();
+            
+            if (parentData.name) {
+                const flagName = countryFlags[kidProfile.country] || "تونس 🇹🇳";
+                document.getElementById('kidWelcomeTitle').textContent = `أهلاً بك يا بطل ${flagName} ${kidProfile.name}! 👋`;
+                document.getElementById('sidebarKidName').textContent = kidProfile.name;
+                document.getElementById('sidebarKidInfo').textContent = `العمر: ${kidProfile.age} سنوات | السنة ${kidProfile.grade} أساسي | البلد: ${flagName}`;
+                document.getElementById('parentKidName').textContent = kidProfile.name;
+                document.getElementById('parentKidInfo').textContent = `العمر: ${kidProfile.age} سنوات | السنة ${kidProfile.grade} أساسي | البلد: ${flagName}`;
+                document.getElementById('parentWelcomeTitle').textContent = `فضاء الولي المتابع (${parentData.name}) 👨‍👩‍👧‍👦`;
+                
+                document.getElementById('authScreen').classList.remove('active');
+                document.getElementById('kidScreen').classList.add('active');
+                document.getElementById('togglePortalBtn').style.display = 'inline-flex';
+                
+                currentRole = "kid";
+                
+                updateXPAndLevel(0);
+                renderCalendar();
+                renderBadges();
+                
+                generateMathEquation();
+                generateLangQuest();
+                generateAIQuest();
+                generateDailyChallenge();
+            }
+        });
+    </script>
+<script src="i18n.js"></script>
+</body>
+</html>

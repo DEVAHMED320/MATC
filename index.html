@@ -1,0 +1,3841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaRise — AI-Powered Career Platform & Resume Builder</title>
+<!-- SEO Meta Tags -->
+<meta name="description" content="NexaRise is the ultimate AI-powered career platform. Optimize your resume with our AI CV Builder, analyze ATS scores, conduct mock interviews, identify skill gaps, and get personalized training recommendations.">
+<meta name="keywords" content="AI career platform, AI CV builder, ATS resume optimizer, AI career coach, skill gap analysis, AI mock interview, career path planner, resume score checker, professional training matching, NexaRise">
+<meta name="author" content="NexaRise Team">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.nexarise.com/">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.nexarise.com/">
+<meta property="og:title" content="NexaRise — Elevate Your Career with Artificial Intelligence">
+<meta property="og:description" content="Build premium resumes, run detailed ATS analyses, practice with AI interviewers, and bridge your skill gaps with NexaRise Career OS.">
+<meta property="og:image" content="https://www.nexarise.com/assets/meta-cover.png">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://www.nexarise.com/">
+<meta property="twitter:title" content="NexaRise — Elevate Your Career with AI">
+<meta property="twitter:description" content="Build premium resumes, run detailed ATS analyses, practice with AI interviewers, and bridge your skill gaps with NexaRise Career OS.">
+<meta property="twitter:image" content="https://www.nexarise.com/assets/meta-cover.png">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+<!-- Structured Data / JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "NexaRise",
+  "operatingSystem": "All",
+  "applicationCategory": "BusinessApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "NexaRise is an AI-powered Career Operating System designed to help job seekers build ATS-optimized CVs, simulate interviews, and analyze skill gaps."
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "What is NexaRise?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NexaRise is an AI-driven career platform that provides tools like an AI CV Builder, ATS Score Analyzer, Mock Interview Simulators, and Skill Gap assessments to help you accelerate your career."
+    }
+  }, {
+    "@type": "Question",
+    "name": "Is NexaRise really free?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes! NexaRise runs on a free Credit Token System. Every new user receives 1,000 free credits upon signup, and you can earn more through daily engagement and platform milestones."
+    }
+  }, {
+    "@type": "Question",
+    "name": "Can I publish training programs as a trainer?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Absolutely. NexaRise has a dedicated Trainer Portal where certified training providers can publish their courses and certifications, matching them directly to users with relevant skill gaps."
+    }
+  }]
+}
+</script>
+
+<style>
+/* ===== DESIGN SYSTEM & TOKENS ===== */
+:root {
+  --bg: #04040f;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-hover: rgba(99, 102, 241, 0.3);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  
+  --primary: #6366f1;
+  --primary-glow: rgba(99, 102, 241, 0.15);
+  --emerald: #10b981;
+  --emerald-glow: rgba(16, 185, 129, 0.15);
+  --amber: #f59e0b;
+  --amber-glow: rgba(245, 158, 11, 0.15);
+  --cyan: #06b6d4;
+  --cyan-glow: rgba(6, 182, 212, 0.15);
+  
+  --font-sans: 'Inter', sans-serif;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* RTL Override for Arabic */
+body.rtl-layout {
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+body.rtl-layout .floating-badge {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+body.rtl-layout .floating-badge-1 {
+  border-right: 3px solid var(--emerald);
+  border-left-width: 1px;
+}
+body.rtl-layout .floating-badge-2 {
+  border-right: 3px solid var(--primary);
+  border-left-width: 1px;
+}
+body.rtl-layout .floating-badge-3 {
+  border-right: 3px solid var(--cyan);
+  border-left-width: 1px;
+}
+body.rtl-layout .badge-txt {
+  text-align: right;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+/* Background Glowing Orbs */
+.bg-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.2;
+  mix-blend-mode: screen;
+}
+.orb-1 {
+  width: 500px;
+  height: 500px;
+  background: var(--primary);
+  top: -100px;
+  left: -100px;
+  animation: orbFloat 18s ease-in-out infinite alternate;
+}
+.orb-2 {
+  width: 600px;
+  height: 600px;
+  background: var(--cyan);
+  bottom: 20%;
+  right: -200px;
+  animation: orbFloat 24s ease-in-out infinite alternate-reverse;
+}
+.orb-3 {
+  width: 400px;
+  height: 400px;
+  background: var(--emerald);
+  top: 40%;
+  left: 30%;
+  animation: orbFloat 20s ease-in-out infinite alternate;
+}
+@keyframes orbFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 40px) scale(1.1); }
+  100% { transform: translate(-40px, -60px) scale(0.9); }
+}
+
+/* Grain texture overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.015'/%3E%3C/svg%3E");
+  opacity: 0.3;
+}
+
+/* Common Section Layouts */
+section {
+  position: relative;
+  z-index: 3;
+  padding: 100px 80px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+.section-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 16px;
+  padding: 6px 16px;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 50px;
+}
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.section-title span {
+  background: linear-gradient(135deg, #fff 30%, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.section-desc {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  border-radius: 50px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.35);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(99, 102, 241, 0.5);
+}
+.btn-secondary {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: #fff;
+}
+.btn-secondary:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--text-muted);
+}
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.8rem;
+}
+
+/* ===== NAVBAR ===== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 80px;
+  background: rgba(4, 4, 15, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+header.scrolled {
+  padding: 14px 80px;
+  background: rgba(4, 4, 15, 0.85);
+}
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1300px;
+  margin: 0 auto;
+  position: relative;
+}
+.nav-logo {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  background: linear-gradient(135deg, #fff 50%, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.nav-links a:hover {
+  color: #fff;
+}
+.nav-links .special-link {
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-links .special-link.school { color: var(--amber); }
+.nav-links .special-link.b2b { color: var(--emerald); }
+.nav-links .special-link.exhib { color: var(--cyan); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  margin: 5px 0;
+  transition: var(--transition);
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 140px;
+  padding-bottom: 80px;
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero-content {
+  position: relative;
+  z-index: 5;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  padding: 8px 18px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+}
+.hero-badge span {
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--primary);
+  animation: pulseGlow 1.5s infinite;
+}
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+.hero-title {
+  font-size: clamp(2.8rem, 5vw, 4.4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -3px;
+  margin-bottom: 24px;
+}
+.hero-title span {
+  background: linear-gradient(135deg, #fff 40%, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-desc {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 580px;
+}
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+.stat-num {
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, #fff, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+}
+.hero-visual-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+}
+.hero-tabs {
+  display: flex;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  padding: 6px;
+  border-radius: 100px;
+  gap: 6px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 15;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.hero-tab-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 100px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+  outline: none;
+}
+.hero-tab-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+}
+.hero-tab-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+}
+body.rtl-layout .hero-tab-btn {
+  font-family: 'Cairo', sans-serif;
+}
+.hero-slides-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 520/380; /* maintain exact aspect-ratio to prevent layout shifts */
+  transform-style: preserve-3d;
+  transform: rotateY(-14deg) rotateX(10deg) rotateZ(1deg);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-slides-wrapper:hover {
+  transform: rotateY(-4deg) rotateX(4deg) scale(1.03);
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(-30px) scale(0.96);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateZ(0) scale(1);
+  z-index: 2;
+}
+.hero-dashboard-img {
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 
+              0 0 120px rgba(99, 102, 241, 0.18), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  display: block;
+}
+.dashboard-glow {
+  position: absolute;
+  width: 130%;
+  height: 130%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, transparent 70%);
+  top: -15%;
+  left: -15%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(40px);
+}
+.floating-badge {
+  position: absolute;
+  background: rgba(4, 4, 15, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 20px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+  white-space: nowrap;
+}
+.floating-badge-1 {
+  top: 15%;
+  left: -50px;
+  border-left: 3px solid var(--emerald);
+  animation: badgeFloat1 5s ease-in-out infinite alternate;
+}
+.floating-badge-2 {
+  bottom: 25%;
+  right: -40px;
+  border-left: 3px solid var(--primary);
+  animation: badgeFloat2 6s ease-in-out infinite alternate;
+}
+.floating-badge-3 {
+  bottom: 5%;
+  left: 10px;
+  border-left: 3px solid var(--cyan);
+  animation: badgeFloat3 5.5s ease-in-out infinite alternate;
+}
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.badge-dot.emerald {
+  background: var(--emerald);
+  box-shadow: 0 0 10px var(--emerald);
+}
+.badge-dot.primary {
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary);
+}
+.badge-dot.cyan {
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+.badge-txt {
+  color: #fff;
+  text-align: left;
+}
+.badge-sub {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  display: block;
+  margin-top: 2px;
+}
+
+@keyframes badgeFloat1 {
+  0% { transform: translateY(0) translateZ(40px); }
+  100% { transform: translateY(-12px) translateZ(40px); }
+}
+@keyframes badgeFloat2 {
+  0% { transform: translateY(0) translateZ(50px); }
+  100% { transform: translateY(-16px) translateZ(50px); }
+}
+@keyframes badgeFloat3 {
+  0% { transform: translateY(0) translateZ(30px); }
+  100% { transform: translateY(-10px) translateZ(30px); }
+}
+
+/* ===== PARTNERS ===== */
+.partners {
+  padding: 40px 80px;
+  background: rgba(255, 255, 255, 0.01);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.partners-title {
+  text-align: center;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+.partners-track {
+  display: flex;
+  gap: 80px;
+  width: max-content;
+  animation: logoScroll 25s linear infinite;
+  align-items: center;
+}
+.partners-track img {
+  height: 28px;
+  opacity: 0.25;
+  transition: var(--transition);
+  filter: grayscale(1) brightness(2);
+}
+.partners-track img:hover {
+  opacity: 0.6;
+}
+@keyframes logoScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== 12 AI TOOLS GRID ===== */
+.tools {
+  background: radial-gradient(circle at center, rgba(99, 102, 241, 0.03), transparent 70%);
+}
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.tool-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  position: relative;
+  transition: var(--transition);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.tool-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, var(--glow, rgba(99,102,241,0.05)), transparent 50%);
+  opacity: 0;
+  transition: var(--transition);
+}
+.tool-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--hover-color, var(--primary));
+  box-shadow: 0 15px 35px var(--glow, rgba(99, 102, 241, 0.1));
+}
+.tool-card:hover::before {
+  opacity: 1;
+}
+.tool-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.tool-card:hover .tool-badge {
+  color: #fff;
+  border-color: var(--hover-color, var(--primary));
+  background: var(--glow, rgba(99, 102, 241, 0.08));
+}
+.tool-card-top {
+  margin-bottom: 24px;
+}
+.tool-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  transition: var(--transition);
+}
+.tool-card:hover .tool-icon {
+  background: var(--hover-color, var(--primary));
+  border-color: transparent;
+  color: #000;
+  transform: scale(1.05);
+}
+.tool-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+.tool-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.tool-action {
+  margin-top: 24px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--hover-color, var(--primary));
+  opacity: 0.8;
+  transition: var(--transition);
+}
+.tool-card:hover .tool-action {
+  opacity: 1;
+  gap: 10px;
+}
+
+/* ===== HOW IT WORKS ===== */
+.how {
+  background: rgba(255, 255, 255, 0.01);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  position: relative;
+}
+.steps-grid::before {
+  content: '';
+  position: absolute;
+  top: 36px;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--cyan), var(--emerald));
+  z-index: 1;
+}
+.step-card {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.step-num {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #0c0b24;
+  border: 2px solid var(--border);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  transition: var(--transition);
+}
+.step-card:hover .step-num {
+  border-color: var(--glow-color, var(--primary));
+  box-shadow: 0 0 20px var(--glow-color, var(--primary));
+  transform: scale(1.05);
+}
+.step-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.step-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* ===== PLATFORM HIGHLIGHTS SHOWCASE ===== */
+.showcase-sec {
+  padding: 100px 80px;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+.showcase-sec:nth-child(even) {
+  flex-direction: row-reverse;
+}
+.showcase-info {
+  flex: 1.1;
+}
+.showcase-visual {
+  flex: 0.9;
+  display: flex;
+  justify-content: center;
+}
+.showcase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--badge-color);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  padding: 6px 14px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+}
+.showcase-title {
+  font-size: 2.3rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+.showcase-title span {
+  color: var(--badge-color);
+}
+.showcase-desc {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.showcase-bullets {
+  list-style: none;
+  margin-bottom: 36px;
+}
+.showcase-bullets li {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.showcase-bullets li::before {
+  content: '✦';
+  color: var(--badge-color);
+  font-size: 1.1rem;
+}
+
+/* Simulated Mockups */
+.mockup-wrap {
+  width: 100%;
+  max-width: 460px;
+  background: rgba(15, 15, 35, 0.85);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 25px 60px var(--glow-color);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.mockup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 12px;
+}
+.mockup-header-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--badge-color);
+}
+.mockup-header-badge {
+  font-size: 0.65rem;
+  background: var(--badge-bg);
+  color: var(--badge-color);
+  padding: 2px 8px;
+  border-radius: 50px;
+  font-weight: 600;
+}
+.mockup-row {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: var(--transition);
+}
+.mockup-row:hover {
+  transform: translateX(5px);
+  background: rgba(255,255,255,0.06);
+}
+.mockup-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mockup-row-icon {
+  font-size: 1.1rem;
+}
+.mockup-row-name {
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.mockup-row-meta {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+.mockup-row-status {
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+.mockup-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ===== FEATURED TRAININGS & JOBS ===== */
+.trainings-section {
+  padding: 100px 80px;
+  border-top: 1px solid var(--border);
+}
+.trainings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+}
+
+/* FT Cards generated by i18n/Storage scripts */
+.ft-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ft-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-hover);
+  box-shadow: 0 20px 50px rgba(99, 102, 241, 0.12);
+}
+.ft-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--cyan), var(--emerald));
+  opacity: 0;
+  transition: var(--transition);
+}
+.ft-card:hover::before {
+  opacity: 1;
+}
+.ft-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.ft-company {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ft-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+}
+.ft-company-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.ft-company-sector {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+.ft-verified {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--emerald);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 50px;
+  padding: 4px 10px;
+}
+.ft-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+.ft-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ft-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.ft-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.02);
+}
+.ft-badge.level { background: rgba(16, 185, 129, 0.08); color: var(--emerald); border-color: rgba(16, 185, 129, 0.15); }
+.ft-badge.format { background: rgba(6, 182, 212, 0.08); color: var(--cyan); border-color: rgba(6, 182, 212, 0.15); }
+.ft-badge.duration { background: rgba(99, 102, 241, 0.08); color: var(--primary); border-color: rgba(99, 102, 241, 0.15); }
+.ft-badge.price { background: rgba(239, 68, 68, 0.06); color: #dc2626; border-color: rgba(239, 68, 68, 0.12); }
+.ft-badge.free { background: rgba(16, 185, 129, 0.08); color: var(--emerald); border-color: rgba(16, 185, 129, 0.15); }
+.ft-badge.cert { background: rgba(245, 158, 11, 0.08); color: var(--amber); border-color: rgba(245, 158, 11, 0.15); }
+
+.ft-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.ft-skill {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(99, 102, 241, 0.06);
+  color: var(--primary);
+  border: 1px solid rgba(99, 102, 241, 0.12);
+}
+.ft-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.ft-cta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ft-cta:hover {
+  gap: 10px;
+}
+.ft-meta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 10px;
+}
+
+.ft-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+.ft-empty .icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+.ft-empty p {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.ft-empty small {
+  color: var(--text-muted);
+}
+
+.ft-bottom {
+  text-align: center;
+  margin-top: 48px;
+}
+.ft-bottom-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--amber), #d97706);
+  color: #fff;
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 12px 40px rgba(245, 158, 11, 0.25);
+}
+.ft-bottom-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 50px rgba(245, 158, 11, 0.4);
+}
+.ft-bottom-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials {
+  background: radial-gradient(circle at 10% 90%, rgba(6, 182, 212, 0.03), transparent 50%);
+  border-top: 1px solid var(--border);
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.testimonial-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 36px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.testimonial-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+}
+.quote-icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--primary);
+  opacity: 0.3;
+  margin-bottom: 20px;
+}
+.testimonial-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  color: #e2e8f0;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.author-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--primary);
+}
+.author-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.author-title {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ===== PRICING ===== */
+.pricing {
+  background: radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.03), transparent 50%);
+  border-top: 1px solid var(--border);
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.price-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 44px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 520px;
+}
+.price-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-hover);
+  box-shadow: 0 25px 60px rgba(99, 102, 241, 0.12);
+}
+.price-card.popular {
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.05) 0%, rgba(139,92,246,0.01) 100%);
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: 0 15px 40px rgba(99, 102, 241, 0.15);
+}
+.price-card.popular::before {
+  content: 'POPULAR';
+  position: absolute;
+  top: 20px;
+  right: -35px;
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 900;
+  padding: 6px 40px;
+  transform: rotate(45deg);
+  letter-spacing: 1px;
+}
+.price-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.price-card.popular .price-tag {
+  color: #c084fc;
+}
+.price-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.price-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+.price-val {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.price-val span {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.price-features {
+  list-style: none;
+  margin-bottom: 36px;
+}
+.price-features li {
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.price-features li::before {
+  content: '✓';
+  color: var(--emerald);
+  font-weight: 900;
+}
+.price-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  border: 1px solid var(--border);
+  padding: 14px 28px;
+  border-radius: 50px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+.price-btn:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.2);
+}
+.price-card.popular .price-btn {
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+  border: none;
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.25);
+}
+.price-card.popular .price-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(99, 102, 241, 0.45);
+}
+
+/* ===== FAQ ===== */
+.faq {
+  border-top: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.01);
+}
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.faq-item:hover {
+  border-color: var(--border-hover);
+}
+.faq-question {
+  width: 100%;
+  padding: 24px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+body.rtl-layout .faq-question {
+  text-align: right;
+}
+.faq-icon {
+  font-size: 1.2rem;
+  color: var(--primary);
+  transition: var(--transition);
+}
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+}
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+  padding: 0 24px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.faq-item.active .faq-answer {
+  max-height: 200px;
+  padding-bottom: 24px;
+}
+
+/* ===== CTA BANNER ===== */
+.cta-banner {
+  padding: 100px 80px;
+}
+.cta-card {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(6, 182, 212, 0.05));
+  border: 1px solid var(--border-hover);
+  border-radius: 32px;
+  padding: 80px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+.cta-card::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.25), transparent 70%);
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.cta-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  margin: 0 auto;
+}
+.cta-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.cta-desc {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #020108;
+  border-top: 1px solid var(--border);
+  padding: 80px 80px 40px;
+  font-size: 0.88rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto 60px;
+}
+.footer-brand-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #fff, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.footer-brand-desc {
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 280px;
+}
+.footer-col h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #fff;
+}
+.footer-col ul {
+  list-style: none;
+}
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+.footer-col ul li a {
+  color: var(--text-muted);
+}
+.footer-col ul li a:hover {
+  color: #fff;
+  padding-inline-start: 4px;
+}
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+.footer-links-bottom {
+  display: flex;
+  gap: 24px;
+}
+.footer-links-bottom a:hover {
+  color: #fff;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1024px) {
+  section, header, footer, .cta-banner {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  header.scrolled {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 60px;
+  }
+  .hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-ctas {
+    justify-content: center;
+  }
+  .hero-stats {
+    justify-content: center;
+  }
+  .hero-dashboard-wrapper {
+    transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg);
+    animation: floatVertical 5s ease-in-out infinite;
+    max-width: 100%;
+  }
+  .floating-badge {
+    padding: 8px 14px;
+    font-size: 0.72rem;
+    border-radius: 12px;
+  }
+  .floating-badge-1 { left: -10px; top: 5%; }
+  .floating-badge-2 { right: -10px; bottom: 20%; }
+  .floating-badge-3 { left: 10px; bottom: 2%; }
+  @keyframes floatVertical {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .showcase-sec {
+    flex-direction: column !important;
+    gap: 50px;
+    text-align: center;
+  }
+  .showcase-bullets {
+    display: inline-block;
+    text-align: left;
+  }
+  .testimonials-grid, .pricing-grid, .accelerator-grid, .business-grid, .ye-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .price-card {
+    min-height: auto;
+  }
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .steps-grid::before {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  section, .cta-banner {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+  header {
+    padding: 16px 24px;
+  }
+  header.scrolled {
+    padding: 12px 24px;
+  }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: -24px;
+    right: -24px;
+    background: #080816;
+    padding: 30px;
+    border-bottom: 1px solid var(--border);
+    gap: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  }
+  .nav-links.active {
+    display: flex;
+  }
+  .nav-toggle {
+    display: block;
+  }
+  .nav-right {
+    display: flex !important;
+    align-items: center;
+  }
+  .nav-right .btn {
+    display: none;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+}
+
+/* Accelerator Section CSS */
+.accelerator-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-bottom: 48px;
+}
+.accelerator-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 44px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+.accelerator-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-hover);
+  box-shadow: 0 25px 60px rgba(99, 102, 241, 0.08);
+}
+.acc-phase-num {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+  color: #fff;
+  border-radius: 50px;
+  margin-bottom: 24px;
+}
+.acc-phase-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+.acc-phase-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+.acc-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.acc-bullets li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.acc-bullet-icon {
+  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.acc-bullets li strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.acc-bullet-sub {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+body.rtl-layout .acc-bullets li {
+  text-align: right;
+}
+
+/* Modal Window styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 4, 15, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.modal-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+.modal-content {
+  background: #060613;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  width: 90%;
+  max-width: 520px;
+  padding: 40px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 100px rgba(99, 102, 241, 0.15);
+  position: relative;
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-overlay.active .modal-content {
+  transform: scale(1);
+}
+.close-modal-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+.close-modal-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+.modal-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #fff, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.modal-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+.modal-form label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+body.rtl-layout .modal-form label {
+  text-align: right;
+}
+.modal-form input,
+.modal-form select,
+.modal-form textarea {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  outline: none;
+  transition: var(--transition);
+}
+body.rtl-layout .modal-form input,
+body.rtl-layout .modal-form select,
+body.rtl-layout .modal-form textarea {
+  text-align: right;
+  direction: rtl;
+}
+.modal-form input:focus,
+.modal-form select:focus,
+.modal-form textarea:focus {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.1);
+}
+.modal-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.modal-submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+}
+.modal-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px rgba(99, 102, 241, 0.45);
+}
+
+/* B2B Solutions CSS */
+.business-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 48px;
+}
+.business-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 44px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.business-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, var(--card-glow, rgba(99,102,241,0.05)), transparent 50%);
+  opacity: 0;
+  transition: var(--transition);
+}
+.business-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--card-hover-border, var(--primary));
+  box-shadow: 0 20px 45px var(--card-glow, rgba(99, 102, 241, 0.1));
+}
+.business-card:hover::before {
+  opacity: 1;
+}
+.biz-top {
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 2;
+}
+.biz-type-badge {
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 5px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: 50px;
+  margin-bottom: 20px;
+  display: inline-block;
+  transition: var(--transition);
+}
+.business-card:hover .biz-type-badge {
+  color: #fff;
+  border-color: var(--card-hover-border);
+  background: var(--card-glow-bg, rgba(99, 102, 241, 0.08));
+}
+.biz-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+.biz-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+.biz-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.biz-bullets li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 0.85rem;
+}
+.biz-bullet-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.biz-bullets li div strong {
+  display: block;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.biz-bullets li div span {
+  color: var(--text-muted);
+  line-height: 1.4;
+  display: block;
+}
+body.rtl-layout .biz-bullets li {
+  text-align: right;
+}
+.biz-cta-btn {
+  margin-top: 36px;
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: #fff;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.business-card:hover .biz-cta-btn {
+  background: var(--card-hover-border);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 20px var(--card-glow);
+  transform: translateY(-2px);
+}
+/* ── Young Entrepreneur Program ── */
+.young-entrepreneur-sec { position: relative; }
+.ye-age-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.78rem; font-weight: 700; padding: 6px 16px;
+  background: linear-gradient(135deg, rgba(251,146,60,0.12), rgba(244,63,94,0.08));
+  border: 1px solid rgba(251,146,60,0.25); color: #fb923c;
+  border-radius: 50px; margin-top: 12px; letter-spacing: 0.3px;
+}
+.ye-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 32px; margin-bottom: 48px;
+}
+.ye-card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 24px; padding: 44px 32px; position: relative;
+  overflow: hidden; transition: var(--transition);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.ye-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at top right, var(--ye-glow, rgba(251,146,60,0.06)), transparent 50%);
+  opacity: 0; transition: var(--transition);
+}
+.ye-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--ye-hover-border, #fb923c);
+  box-shadow: 0 20px 45px var(--ye-glow, rgba(251,146,60,0.12));
+}
+.ye-card:hover::before { opacity: 1; }
+.ye-top { margin-bottom: 28px; position: relative; z-index: 2; }
+.ye-pillar-badge {
+  display: inline-block; font-size: 0.68rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 1px; padding: 5px 12px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  color: var(--text-muted); border-radius: 50px; margin-bottom: 20px;
+  transition: var(--transition);
+}
+.ye-card:hover .ye-pillar-badge {
+  color: #fff; border-color: var(--ye-hover-border, #fb923c);
+  background: var(--ye-glow-bg, rgba(251,146,60,0.1));
+}
+.ye-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.5px; }
+.ye-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px; }
+.ye-bullets { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.ye-bullets li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.85rem; }
+.ye-bullet-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+.ye-bullets li div strong { display: block; font-weight: 700; color: #fff; margin-bottom: 2px; }
+.ye-bullets li div span { color: var(--text-muted); line-height: 1.4; display: block; }
+body.rtl-layout .ye-bullets li { text-align: right; }
+.ye-cta-btn {
+  margin-top: 36px; width: 100%; padding: 14px;
+  background: linear-gradient(135deg, #fb923c, #f43f5e); border: none;
+  color: #fff; border-radius: 50px; font-weight: 700; font-size: 0.9rem;
+  cursor: pointer; transition: var(--transition); position: relative;
+  z-index: 2; text-align: center; box-shadow: 0 8px 24px rgba(251,146,60,0.2);
+}
+.ye-cta-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(251,146,60,0.35); }
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- ===== HEADER & NAVIGATION ===== -->
+<header id="header">
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-logo">NexaRise</div>
+    
+    <button class="nav-toggle" aria-label="Toggle navigation" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#tools" title="AI Career Tools">AI Tools</a></li>
+      <li><a href="#features" title="Platform Features">Features</a></li>
+      <li><a href="#trainings" title="Accredited Trainings">Trainings</a></li>
+      <li><a href="#jobs" title="Matched Job Openings">Jobs</a></li>
+      <li><a href="#pricing" title="Plans & Pricing">Pricing</a></li>
+      <li><a href="#accelerator" title="Premium Cohort Program">Accelerator</a></li>
+      <li><a href="recruiter-auth.html" title="Recruiter Portal">For Recruiters</a></li>
+      <li><a href="trainer-auth.html" title="Trainer Portal">For Trainers</a></li>
+      <li><a href="smart-school.html" class="special-link school" title="Smart School E-Learning">🎓 Smart School</a></li>
+      <li><a href="b2b-auth.html" class="special-link b2b" title="B2B Enterprise Recruitment">🏢 B2B ERP</a></li>
+      <li><a href="exhibition.html" class="special-link exhib" title="Virtual Career Exhibition">🎪 Exhibition</a></li>
+    </ul>
+    
+    <div class="nav-right">
+      <a href="auth.html" class="btn btn-sm btn-primary" title="Create Free Account">Get Started Free</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero" aria-label="Hero section">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span></span> Next-Gen AI Career Operating System
+      </div>
+      <h1 class="hero-title">
+        Build, Analyze & Accelerate Your <span>Career</span> with AI.
+      </h1>
+      <p class="hero-desc">
+        NexaRise is the all-in-one AI career platform. Craft ATS-optimized resumes, evaluate candidate profiles, practice simulated mock interviews, bridge skill gaps, and match with global professional opportunities instantly.
+      </p>
+      <div class="hero-ctas">
+        <a href="auth.html" class="btn btn-primary" title="Sign up for free AI career tools">Build My Resume Free</a>
+        <a href="#tools" class="btn btn-secondary" title="Browse all AI career tools">Explore All AI Tools</a>
+      </div>
+      
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">+15K</span>
+          <span class="stat-label">AI CVs Created</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">94%</span>
+          <span class="stat-label">ATS Pass Rate</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">+200</span>
+          <span class="stat-label">Partners & Trainers</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-visual">
+      <div class="hero-visual-container">
+        <!-- Interactive Preview Tabs -->
+        <div class="hero-tabs" role="tablist">
+          <button class="hero-tab-btn active" data-target="overview" role="tab" aria-selected="true" title="Platform Overview">
+            <span>🖥️</span> Overview
+          </button>
+          <button class="hero-tab-btn" data-target="cv" role="tab" aria-selected="false" title="AI CV Builder Tool">
+            <span>📄</span> CV Builder
+          </button>
+          <button class="hero-tab-btn" data-target="interview" role="tab" aria-selected="false" title="AI Mock Interview Simulator">
+            <span>🎙️</span> AI Interview
+          </button>
+          <button class="hero-tab-btn" data-target="credits" role="tab" aria-selected="false" title="Free Credits System">
+            <span>🪙</span> Free System
+          </button>
+        </div>
+
+        <!-- Interactive 3D Slides Container -->
+        <div class="hero-slides-wrapper">
+          <div class="dashboard-glow"></div>
+          
+          <!-- Slide 1: Platform Overview -->
+          <div class="hero-slide active" id="slide-overview">
+            <img src="assets/hero_3d_dashboard.png" alt="NexaRise Platform Dashboard Mockup" class="hero-dashboard-img" loading="eager" />
+            
+            <div class="floating-badge floating-badge-1">
+              <div class="badge-dot emerald"></div>
+              <div class="badge-txt">
+                <span class="badge-sub">System Status</span>
+                Neural Career Engine Active
+              </div>
+            </div>
+            
+            <div class="floating-badge floating-badge-2">
+              <div class="badge-dot primary"></div>
+              <div class="badge-txt">
+                <span class="badge-sub">ATS Optimization</span>
+                94% Match Rate
+              </div>
+            </div>
+            
+            <div class="floating-badge floating-badge-3">
+              <div class="badge-dot cyan"></div>
+              <div class="badge-txt">
+                <span class="badge-sub">Activity</span>
+                +15K AI CVs Created
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2: AI CV Builder -->
+          <div class="hero-slide" id="slide-cv">
+            <img src="assets/hero_cv_builder.png" alt="AI CV Builder Mockup" class="hero-dashboard-img" loading="lazy" />
+            
+            <div class="floating-badge floating-badge-1">
+              <div class="badge-dot primary"></div>
+              <div class="badge-txt">
+                <span class="badge-sub">CV Parser</span>
+                Smart Text Extraction Active
+              </div>
+            </div>
+            
+            <div class="floating-badge floating-badge-2">
+              <div class="badge-dot emerald"></div>
+              <div class="badge-txt">
+                <span class="badge-sub">Optimization</span>
+                ATS Checklist: 100% Passed
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: AI Mock Interview -->
+          <div class="hero-slide" id="slide-interview">
+            <img src="assets/hero_mock_interview.png" alt="AI Mock Interview Simulator Mockup" class="hero-dashboard-img" loading="lazy" />
+            
+            <div class="floating-badge floating-badge-1">
+              <div class="badge-dot cyan"></div>
+              <div class="badge-txt">
+                <span class="badge-sub">Audio Analysis</span>
+                Voice Waveforms Scanned
+              </div>
+            </div>
+            
+            <div class="floating-badge floating-badge-2">
+              <div class="badge-dot emerald"></div>
+              <div class="badge-txt">
+                <span class="badge-sub">Interview Coach</span>
+                Real-Time Feedback Active
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4: Free System -->
+          <div class="hero-slide" id="slide-credits">
+            <img src="assets/hero_free_credits.png" alt="Free Token System Mockup" class="hero-dashboard-img" loading="lazy" />
+            
+            <div class="floating-badge floating-badge-1">
+              <div class="badge-dot primary"></div>
+              <div class="badge-txt">
+                <span class="badge-sub">Token Account</span>
+                1,000 Free Credits Active
+              </div>
+            </div>
+            
+            <div class="floating-badge floating-badge-2">
+              <div class="badge-dot emerald"></div>
+              <div class="badge-txt">
+                <span class="badge-sub">Pricing Model</span>
+                All Tools 100% Free
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PARTNERS ===== -->
+<section class="partners" aria-label="Our Partners">
+  <div class="container">
+    <h3 class="partners-title">Trusted by industry-leading corporations & universities</h3>
+    <div style="width: 100%; overflow: hidden;">
+      <div class="partners-track">
+        <span style="font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; opacity: 0.3;">MICROSOFT</span>
+        <span style="font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; opacity: 0.3;">ALGERIA TELECOM</span>
+        <span style="font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; opacity: 0.3;">GOOGLE CLOUD</span>
+        <span style="font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; opacity: 0.3;">USTHB UNIVERSITY</span>
+        <span style="font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; opacity: 0.3;">SONATRACH</span>
+        <span style="font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; opacity: 0.3;">DJEZZY</span>
+        <span style="font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; opacity: 0.3;">OOREDOO</span>
+        <!-- Duplicated for infinite scrolling effect -->
+        <span style="font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; opacity: 0.3;">MICROSOFT</span>
+        <span style="font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; opacity: 0.3;">ALGERIA TELECOM</span>
+        <span style="font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; opacity: 0.3;">GOOGLE CLOUD</span>
+        <span style="font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; opacity: 0.3;">USTHB UNIVERSITY</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 12 AI TOOLS GRID ===== -->
+<section class="tools" id="tools" aria-label="AI career tools">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">AI-Powered Career Suite</span>
+      <h2 class="section-title">12 Professional Tools to <span>Supercharge Your Path</span></h2>
+      <p class="section-desc">Unlock advanced AI tools powered by free credit tokens. No subscriptions or credit cards required. Access everything instantly.</p>
+    </div>
+    
+    <div class="tools-grid">
+      <!-- Tool 1 -->
+      <div class="tool-card" onclick="location.href='cv-builder.html'" style="--hover-color: var(--primary); --glow: var(--primary-glow);">
+        <span class="tool-badge">80 Credits</span>
+        <div class="tool-card-top">
+          <div class="tool-icon">📄</div>
+          <h3 class="tool-name">AI CV Builder</h3>
+          <p class="tool-desc">Create professionally designed, high-impact resumes tailored to your target industry and optimized for applicant systems.</p>
+        </div>
+        <div class="tool-action">Launch Builder →</div>
+      </div>
+      
+      <!-- Tool 2 -->
+      <div class="tool-card" onclick="location.href='cv-analyzer.html'" style="--hover-color: var(--cyan); --glow: var(--cyan-glow);">
+        <span class="tool-badge">100 Credits</span>
+        <div class="tool-card-top">
+          <div class="tool-icon">🔍</div>
+          <h3 class="tool-name">AI Resume Analyzer</h3>
+          <p class="tool-desc">Run detailed, multi-dimensional audits on your CV to score ATS compatibility, format flaws, and keyword optimization.</p>
+        </div>
+        <div class="tool-action">Analyze Resume →</div>
+      </div>
+      
+      <!-- Tool 3 -->
+      <div class="tool-card" onclick="location.href='mock-interview.html'" style="--hover-color: var(--emerald); --glow: var(--emerald-glow);">
+        <span class="tool-badge">60 Credits</span>
+        <div class="tool-card-top">
+          <div class="tool-icon">🎙️</div>
+          <h3 class="tool-name">AI Mock Interview</h3>
+          <p class="tool-desc">Simulate realistic, company-specific technical and behavioral mock interviews with detailed real-time audio/text feedback.</p>
+        </div>
+        <div class="tool-action">Start Interview →</div>
+      </div>
+      
+      <!-- Tool 4 -->
+      <div class="tool-card" onclick="location.href='gap-analysis.html'" style="--hover-color: var(--amber); --glow: var(--amber-glow);">
+        <span class="tool-badge">150 Credits</span>
+        <div class="tool-card-top">
+          <div class="tool-icon">🧠</div>
+          <h3 class="tool-name">Skill Gap Analyzer</h3>
+          <p class="tool-desc">Compare your profile against actual job posts to find missing skills, accompanied by a customized weekly learning path.</p>
+        </div>
+        <div class="tool-action">Analyze Gaps →</div>
+      </div>
+      
+      <!-- Tool 5 -->
+      <div class="tool-card" onclick="location.href='career-strategist.html'" style="--hover-color: var(--primary); --glow: var(--primary-glow);">
+        <span class="tool-badge">250 Credits</span>
+        <div class="tool-card-top">
+          <div class="tool-icon">🚀</div>
+          <h3 class="tool-name">AI Career Strategist</h3>
+          <p class="tool-desc">Map out long-term career growth strategies, complete with salary projections, skill roadmaps, and certification targets.</p>
+        </div>
+        <div class="tool-action">Plan Career →</div>
+      </div>
+      
+      <!-- Tool 6 -->
+      <div class="tool-card" onclick="location.href='motivation-letter.html'" style="--hover-color: var(--cyan); --glow: var(--cyan-glow);">
+        <span class="tool-badge">80 Credits</span>
+        <div class="tool-card-top">
+          <div class="tool-icon">✍️</div>
+          <h3 class="tool-name">Motivation Letter</h3>
+          <p class="tool-desc">Generate tailored cover letters and motivation statements that showcase your strengths for specific positions.</p>
+        </div>
+        <div class="tool-action">Generate Letter →</div>
+      </div>
+      
+      <!-- Tool 7 -->
+      <div class="tool-card" onclick="location.href='skill-assessment.html'" style="--hover-color: var(--emerald); --glow: var(--emerald-glow);">
+        <span class="tool-badge">100 Credits</span>
+        <div class="tool-card-top">
+          <div class="tool-icon">📊</div>
+          <h3 class="tool-name">Skill Assessment</h3>
+          <p class="tool-desc">Take interactive, adaptive quizzes to test your tech proficiency and earn verified skills badges for your profile.</p>
+        </div>
+        <div class="tool-action">Start Quiz →</div>
+      </div>
+      
+      <!-- Tool 8 -->
+      <div class="tool-card" onclick="location.href='work-coach.html'" style="--hover-color: var(--amber); --glow: var(--amber-glow);">
+        <span class="tool-badge">80 Credits</span>
+        <div class="tool-card-top">
+          <div class="tool-icon">💬</div>
+          <h3 class="tool-name">AI Work Coach</h3>
+          <p class="tool-desc">Chat with an on-demand career coach for guidance on workplace challenges, salary negotiations, and performance reviews.</p>
+        </div>
+        <div class="tool-action">Get Coaching →</div>
+      </div>
+      
+      <!-- Tool 9 -->
+      <div class="tool-card" onclick="location.href='jobs-portal.html'" style="--hover-color: var(--primary); --glow: var(--primary-glow);">
+        <span class="tool-badge">80 Credits</span>
+        <div class="tool-card-top">
+          <div class="tool-icon">💼</div>
+          <h3 class="tool-name">Smart Job Matcher</h3>
+          <p class="tool-desc">Get matched with jobs matching your skills profile and submit applications with customized resumes in one click.</p>
+        </div>
+        <div class="tool-action">Browse Jobs →</div>
+      </div>
+      
+      <!-- Tool 10 -->
+      <div class="tool-card" onclick="location.href='company-interview.html'" style="--hover-color: var(--cyan); --glow: var(--cyan-glow);">
+        <span class="tool-badge">100 Credits</span>
+        <div class="tool-card-top">
+          <div class="tool-icon">🏢</div>
+          <h3 class="tool-name">Company Interview Prep</h3>
+          <p class="tool-desc">Prepare for specific interviews with questions collected from real candidates at leading global corporations.</p>
+        </div>
+        <div class="tool-action">Prep Company →</div>
+      </div>
+      
+      <!-- Tool 11 -->
+      <div class="tool-card" onclick="location.href='diagnostic-report.html'" style="--hover-color: var(--emerald); --glow: var(--emerald-glow);">
+        <span class="tool-badge">150 Credits</span>
+        <div class="tool-card-top">
+          <div class="tool-icon">📋</div>
+          <h3 class="tool-name">Diagnostic Report</h3>
+          <p class="tool-desc">Generate an exhaustive report summarizing your skills, interview readiness, and overall career marketability score.</p>
+        </div>
+        <div class="tool-action">Get Report →</div>
+      </div>
+      
+      <!-- Tool 12 -->
+      <div class="tool-card" onclick="location.href='tools.html'" style="--hover-color: var(--amber); --glow: var(--amber-glow);">
+        <span class="tool-badge">Hub</span>
+        <div class="tool-card-top">
+          <div class="tool-icon">⚙️</div>
+          <h3 class="tool-name">All Tools Hub</h3>
+          <p class="tool-desc">Access the unified dashboard hosting all carrier tools, transaction logs, and personal profile analytics.</p>
+        </div>
+        <div class="tool-action">Enter Hub →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how" aria-label="How it works">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Direct Process</span>
+      <h2 class="section-title">Land Your Dream Job in <span>3 Steps</span></h2>
+      <p class="section-desc">We simplify professional development. Take control of your career path systematically.</p>
+    </div>
+    
+    <div class="steps-grid">
+      <div class="step-card" style="--glow-color: var(--primary);">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Build Your AI Profile</h3>
+        <p class="step-desc">Upload your current CV or build a new one. Our parser instantly extracts your professional credentials to establish a smart profile.</p>
+      </div>
+      
+      <div class="step-card" style="--glow-color: var(--cyan);">
+        <div class="step-num">2</div>
+        <h3 class="step-title">Run AI Diagnostics</h3>
+        <p class="step-desc">Simulate structured interviews, score your CV against applicant systems, and run skill gap analyses to obtain an objective performance baseline.</p>
+      </div>
+      
+      <div class="step-card" style="--glow-color: var(--emerald);">
+        <div class="step-num">3</div>
+        <h3 class="step-title">Bridge Gaps & Apply</h3>
+        <p class="step-desc">Access tailor-made study guides, match with verified training courses, and apply directly to matched roles with auto-customized resumes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PLATFORM SHOWCASES ===== -->
+<div id="features">
+  <!-- Showcase 1: Smart School -->
+  <section class="showcase-sec" style="--badge-color: var(--amber); --badge-bg: rgba(245, 158, 11, 0.08); --badge-border: rgba(245, 158, 11, 0.2); --border-color: rgba(245, 158, 11, 0.25); --glow-color: rgba(245, 158, 11, 0.15);" aria-label="Smart School Showcase">
+    <div class="showcase-info">
+      <div class="showcase-badge">🎓 Smart School Platform</div>
+      <h2 class="showcase-title">Interactive Learning & <span>AI-Generated Syllabuses</span></h2>
+      <p class="showcase-desc">Bridge your career gaps using our custom-tailored e-learning engine. Create automated technical study programs, run codes in our playground, and earn interactive learning XP.</p>
+      <ul class="showcase-bullets">
+        <li>Dynamic AI Syllabus Generator</li>
+        <li>Embedded Coding Sandbox & Playground</li>
+        <li>Gamification: Badges, Streaks & XP Tracking</li>
+      </ul>
+      <a href="smart-school.html" class="btn btn-primary" style="background: linear-gradient(135deg, var(--amber), #d97706); box-shadow: 0 10px 25px rgba(245, 158, 11, 0.25);">Enter Smart School →</a>
+    </div>
+    
+    <div class="showcase-visual">
+      <div class="mockup-wrap">
+        <div class="mockup-header">
+          <div class="mockup-header-title">📚 My Learning Path</div>
+          <div class="mockup-header-badge">Level 3 Active</div>
+        </div>
+        <div class="mockup-row">
+          <div class="mockup-row-left">
+            <span class="mockup-row-icon">⚡</span>
+            <div>
+              <div class="mockup-row-name">Unit 1: JavaScript Fundamentals</div>
+              <div class="mockup-row-meta">Progress: 100% Complete</div>
+            </div>
+          </div>
+          <div class="mockup-row-status" style="color: var(--emerald);">✓ Passed</div>
+        </div>
+        <div class="mockup-row" style="border-color: rgba(245,158,11,0.2); background: rgba(245,158,11,0.03);">
+          <div class="mockup-row-left">
+            <span class="mockup-row-icon">⚙️</span>
+            <div>
+              <div class="mockup-row-name">Unit 2: DOM Manipulation</div>
+              <div class="mockup-row-meta">Progress: 45% Complete</div>
+            </div>
+          </div>
+          <div class="mockup-row-status" style="color: var(--amber);">✏️ Active</div>
+        </div>
+        <div class="mockup-footer">
+          <span>🔥 Streak: 7 Days</span>
+          <span>🏆 XP: 4,250 PTS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase 2: B2B Recruiting -->
+  <section class="showcase-sec" style="--badge-color: var(--emerald); --badge-bg: rgba(16, 185, 129, 0.08); --badge-border: rgba(16, 185, 129, 0.2); --border-color: rgba(16, 185, 129, 0.25); --glow-color: rgba(16, 185, 129, 0.15);" aria-label="B2B Suite Showcase">
+    <div class="showcase-info">
+      <div class="showcase-badge">🏢 B2B Recruitment Suite</div>
+      <h2 class="showcase-title">Enterprise Hiring & <span>Candidate Pipelines</span></h2>
+      <p class="showcase-desc">Streamline candidate screening with AI. Post openings, screen candidate resumes using advanced scoring models, analyze interview results objectively, and coordinate hiring pipelines.</p>
+      <ul class="showcase-bullets">
+        <li>AI Resume Screener & ATS Match Scoring</li>
+        <li>Automated Candidate Evaluation Pipelines</li>
+        <li>Company-Specific Structured Interviews</li>
+      </ul>
+      <a href="b2b-auth.html" class="btn btn-primary" style="background: linear-gradient(135deg, var(--emerald), #059669); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);">Enter B2B Portal →</a>
+    </div>
+    
+    <div class="showcase-visual">
+      <div class="mockup-wrap">
+        <div class="mockup-header">
+          <div class="mockup-header-title">Recruitment Pipeline</div>
+          <div class="mockup-header-badge">4 Candidates Active</div>
+        </div>
+        <div class="mockup-row">
+          <div class="mockup-row-left">
+            <span class="mockup-row-icon">👤</span>
+            <div>
+              <div class="mockup-row-name">Ahmed Ben Ali</div>
+              <div class="mockup-row-meta">Senior React Dev | Status: Interview Scheduled</div>
+            </div>
+          </div>
+          <div class="mockup-row-status" style="color: var(--emerald);">94% Match</div>
+        </div>
+        <div class="mockup-row">
+          <div class="mockup-row-left">
+            <span class="mockup-row-icon">👤</span>
+            <div>
+              <div class="mockup-row-name">Sarah Mansour</div>
+              <div class="mockup-row-meta">UI/UX Designer | Status: Profile Under Review</div>
+            </div>
+          </div>
+          <div class="mockup-row-status" style="color: var(--emerald);">89% Match</div>
+        </div>
+        <div class="mockup-footer">
+          <span>Active Postings: 3</span>
+          <span>Interviewers: 2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase 3: Certification Prep -->
+  <section class="showcase-sec" style="--badge-color: var(--primary); --badge-bg: rgba(99, 102, 241, 0.08); --badge-border: rgba(99, 102, 241, 0.2); --border-color: rgba(99, 102, 241, 0.25); --glow-color: rgba(99, 102, 241, 0.15);" aria-label="Cert Prep Showcase">
+    <div class="showcase-info">
+      <div class="showcase-badge">🛡️ Certification Prep OS</div>
+      <h2 class="showcase-title">Master Any <span>International Certification</span></h2>
+      <p class="showcase-desc">Prepare for AWS, PMP, IELTS, CFA, CISSP, and 200+ more international qualifications. Build AI study guides, simulate realistic exam papers, and review detailed diagnostic scorecards.</p>
+      <ul class="showcase-bullets">
+        <li>Week-by-Week Dynamic AI Study Roadmaps</li>
+        <li>Adaptive Exam Simulator & Explanatory Answers</li>
+        <li>Up-to-date certification syllabus information</li>
+      </ul>
+      <a href="cert-prep.html" class="btn btn-primary" style="background: linear-gradient(135deg, var(--primary), #4f46e5); box-shadow: 0 10px 25px rgba(99, 102, 241, 0.25);">Start Prep Session →</a>
+    </div>
+    
+    <div class="showcase-visual">
+      <div class="mockup-wrap">
+        <div class="mockup-header">
+          <div class="mockup-header-title">PMP Study Companion</div>
+          <div class="mockup-header-badge">Week 3/8</div>
+        </div>
+        <div class="mockup-row">
+          <div class="mockup-row-left">
+            <span class="mockup-row-icon">📚</span>
+            <div>
+              <div class="mockup-row-name">Next Target Module: Integration Management</div>
+              <div class="mockup-row-meta">15 practice questions ready to verify your knowledge.</div>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-row">
+          <div class="mockup-row-left">
+            <span class="mockup-row-icon">🏆</span>
+            <div>
+              <div class="mockup-row-name">Practice Exam 1</div>
+              <div class="mockup-row-meta">Passed: 50 Questions | Target: 75%</div>
+            </div>
+          </div>
+          <div class="mockup-row-status" style="color: var(--emerald);">82% Score</div>
+        </div>
+        <div class="mockup-footer">
+          <span>Target Date: Aug 24</span>
+          <span>Prep Readiness: 78%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Showcase 4: Exhibition -->
+  <section class="showcase-sec" style="--badge-color: var(--cyan); --badge-bg: rgba(6, 182, 212, 0.08); --badge-border: rgba(6, 182, 212, 0.2); --border-color: rgba(6, 182, 212, 0.25); --glow-color: rgba(6, 182, 212, 0.15);" aria-label="Exhibition Showcase">
+    <div class="showcase-info">
+      <div class="showcase-badge">🎪 Virtual Career Exhibition</div>
+      <h2 class="showcase-title">Interact in <span>Virtual Recruitment Booths</span></h2>
+      <p class="showcase-desc">Enter our immersive virtual hiring halls. Browse booth galleries representing multinational firms, chat directly with recruiters, and apply to exclusive event listings instantly.</p>
+      <ul class="showcase-bullets">
+        <li>Interactive Virtual Corporate Pavilions</li>
+        <li>Instant Direct Communication Channels</li>
+        <li>Exclusive Event-Only Hiring Openings</li>
+      </ul>
+      <a href="exhibition.html" class="btn btn-primary" style="background: linear-gradient(135deg, var(--cyan), #0891b2); box-shadow: 0 10px 25px rgba(6, 182, 212, 0.25);">Enter Exhibition Hall →</a>
+    </div>
+    
+    <div class="showcase-visual">
+      <div class="mockup-wrap">
+        <div class="mockup-header">
+          <div class="mockup-header-title">Virtual Exhibition Hall</div>
+          <div class="mockup-header-badge">Live Exhibition Event</div>
+        </div>
+        <div class="mockup-row">
+          <div class="mockup-row-left">
+            <span class="mockup-row-icon">🏬</span>
+            <div>
+              <div class="mockup-row-name">NexaTech Corporate Booth</div>
+              <div class="mockup-row-meta">Recruiters Online: 3 | Active Jobs: 5</div>
+            </div>
+          </div>
+          <div class="mockup-row-status" style="color: var(--emerald);">🟢 Online</div>
+        </div>
+        <div class="mockup-row">
+          <div class="mockup-row-left">
+            <span class="mockup-row-icon">🏬</span>
+            <div>
+              <div class="mockup-row-name">DeepMind Labs Pavilion</div>
+              <div class="mockup-row-meta">Recruiters Online: 1 | Active Jobs: 2</div>
+            </div>
+          </div>
+          <div class="mockup-row-status" style="color: var(--emerald);">🟢 Online</div>
+        </div>
+        <div class="mockup-footer">
+          <span>Active Attendees: 1,420</span>
+          <span>Chat Rooms: 12</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== FEATURED TRAININGS ===== -->
+<section class="trainings-section" id="trainings" aria-label="Training programs">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" style="color: var(--amber); border-color: rgba(245, 158, 11, 0.2); background: rgba(245, 158, 11, 0.08);">Verified Providers</span>
+      <h2 class="section-title">Featured Accredited <span>Training Programs</span></h2>
+      <p class="section-desc">Upskill with courses tailored to bridge your exact CV skill gaps, provided by verified academies.</p>
+    </div>
+    
+    <div class="trainings-grid" id="landingTrainings">
+      <!-- Injected by JavaScript -->
+    </div>
+    
+    <div class="ft-bottom">
+      <a href="trainer-auth.html" class="ft-bottom-cta" title="Register as training provider">🏢 Publish Your Training Program →</a>
+      <p class="ft-bottom-sub">Are you a training provider? Reach thousands of qualified professionals actively seeking upskilling opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURED JOBS ===== -->
+<section class="trainings-section" id="jobs" style="background: radial-gradient(circle at bottom, rgba(16, 185, 129, 0.02), transparent 70%); border-top: 1px solid var(--border);" aria-label="Job openings">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" style="color: var(--emerald); border-color: rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.08);">Active Postings</span>
+      <h2 class="section-title">Featured Job Openings <span>& Internships</span></h2>
+      <p class="section-desc">Browse AI-optimized job offers. Apply instantly with auto-tailored resumes generated by our neural engine.</p>
+    </div>
+    
+    <div class="trainings-grid" id="landingJobs">
+      <!-- Injected by JavaScript -->
+    </div>
+    
+    <div class="ft-bottom">
+      <a href="recruiter-auth.html" class="ft-bottom-cta" style="background: linear-gradient(135deg, var(--emerald), #059669); box-shadow: 0 12px 40px rgba(16, 185, 129, 0.25);" title="Post job openings with AI">🏢 Post a Job Offer →</a>
+      <p class="ft-bottom-sub">Hiring managers & recruiters: use our AI Recruiter Coach to craft optimized job descriptions and find top talent.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAREER ACCELERATOR (PAID B2C) ===== -->
+<section class="trainings-section accelerator-sec" id="accelerator" style="background: radial-gradient(circle at top, rgba(99, 102, 241, 0.05), transparent 70%); border-top: 1px solid var(--border);" aria-label="Career Accelerator">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" style="color: var(--primary); border-color: rgba(99, 102, 241, 0.2); background: rgba(99, 102, 241, 0.08);">Premium Cohort Program</span>
+      <h2 class="section-title">NexaRise Elite <span>Career Accelerator</span></h2>
+      <p class="section-desc">A premium, results-driven professional cohort program designed to transition high-potential talent into top-tier global roles through custom strategy, expert audits, and cohort accountability.</p>
+    </div>
+    
+    <div class="accelerator-grid">
+      <!-- Phase 1 -->
+      <div class="accelerator-card">
+        <div class="acc-phase-num">Phase 1: Deep Profile Audit</div>
+        <h3 class="acc-phase-title">Hybrid AI & Expert Diagnostic</h3>
+        <p class="acc-phase-desc">We run an exhaustive, multi-dimensional diagnostic of your professional profile, combining deep neural ATS parsing with comprehensive reviews by certified senior HR experts.</p>
+        
+        <ul class="acc-bullets">
+          <li>
+            <span class="acc-bullet-icon">🤖</span>
+            <div>
+              <strong>Automated & Human Portfolio Auditing</strong>
+              <span class="acc-bullet-sub">Deep scan of your CV, LinkedIn footprint, and ATS readability, cross-verified line-by-line by expert HR consultants.</span>
+            </div>
+          </li>
+          <li>
+            <span class="acc-bullet-icon">👤</span>
+            <div>
+              <strong>Behavioral & Psychological Diagnostics</strong>
+              <span class="acc-bullet-sub">Verify your psychological soft skills, leadership traits, and cultural alignment under real corporate standards.</span>
+            </div>
+          </li>
+          <li>
+            <span class="acc-bullet-icon">📋</span>
+            <div>
+              <strong>The Diagnostic Master Blueprint</strong>
+              <span class="acc-bullet-sub">Receive a signed, executive diagnostic report detailing your current market value, skill gaps, and custom correction strategy.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="accelerator-card">
+        <div class="acc-phase-num" style="background: linear-gradient(135deg, var(--cyan), #0891b2);">Phase 2: Coaching & Execution</div>
+        <h3 class="acc-phase-title">Strategic Mentorship Cohorts</h3>
+        <p class="acc-phase-desc">Formulate a targeted career roadmap and execute it within an exclusive cohort of 5-8 handpicked peers, guided step-by-step by your personal senior coach.</p>
+        
+        <ul class="acc-bullets">
+          <li>
+            <span class="acc-bullet-icon">🗺️</span>
+            <div>
+              <strong>Bespoke 1-on-1 Career Architecture</strong>
+              <span class="acc-bullet-sub">Work one-on-one with a senior advisor to define target roles, salary milestones, and establish a week-by-week transition plan.</span>
+            </div>
+          </li>
+          <li>
+            <span class="acc-bullet-icon">👥</span>
+            <div>
+              <strong>High-Accountability Closed Cohorts</strong>
+              <span class="acc-bullet-sub">Execute your weekly targets inside a private peer group to ensure continuous progress, networking, and group dynamics.</span>
+            </div>
+          </li>
+          <li>
+            <span class="acc-bullet-icon">📅</span>
+            <div>
+              <strong>Direct Feedback Loop & Mock Drills</strong>
+              <span class="acc-bullet-sub">Weekly live sessions, mock interviews under corporate pressure, and direct, unlimited feedback on all deliverables.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="ft-bottom">
+      <button class="ft-bottom-cta" id="openAccModalBtn" style="background: linear-gradient(135deg, var(--primary), #8b5cf6); box-shadow: 0 12px 40px rgba(99, 102, 241, 0.25);">Apply for Next Cohort →</button>
+      <p class="ft-bottom-sub">Tuition-based program. Cohort enrollment requires an entry fee with a 100% refund guarantee if you do not secure a match or career leap within 6 months.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== B2B SOLUTIONS & STARTUP LAUNCHPAD ===== -->
+<section class="trainings-section business-sec" id="business-solutions" style="background: radial-gradient(circle at bottom, rgba(6, 182, 212, 0.04), transparent 70%); border-top: 1px solid var(--border);" aria-label="Business Solutions">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" style="color: var(--cyan); border-color: rgba(6, 182, 212, 0.2); background: rgba(6, 182, 212, 0.08);">Enterprise & Startup Solutions</span>
+      <h2 class="section-title">Custom Intelligence & <span>Business Launchpad</span></h2>
+      <p class="section-desc">Tailored digital systems for enterprises, certified strategy for expanding ventures, and hands-on ideation-to-launch blueprints for entrepreneurs & freelancers.</p>
+    </div>
+    
+    <div class="business-grid">
+      <!-- Card 1: Enterprise Digital Intelligence -->
+      <div class="business-card" style="--card-hover-border: var(--cyan); --card-glow: var(--cyan-glow); --card-glow-bg: rgba(6, 182, 212, 0.08);">
+        <div class="biz-top">
+          <div class="biz-type-badge">Enterprise</div>
+          <h3 class="biz-title">Enterprise Digital Intelligence</h3>
+          <p class="biz-desc">Custom automation architecture and personalized digitalization services tailored to modernize workflows and integrate AI agents.</p>
+          
+          <ul class="biz-bullets">
+            <li>
+              <span class="biz-bullet-icon">⚙️</span>
+              <div>
+                <strong>Custom AI Automation & Process Digitization</strong>
+                <span>Build custom internal AI systems, automate legacy pipelines, and deploy private intelligence agents.</span>
+              </div>
+            </li>
+            <li>
+              <span class="biz-bullet-icon">📊</span>
+              <div>
+                <strong>Smart Database Intelligence & Dashboards</strong>
+                <span>Centralize company documents and data structures into interactive, natural-language query hubs.</span>
+              </div>
+            </li>
+            <li>
+              <span class="biz-bullet-icon">🛡️</span>
+              <div>
+                <strong>Workforce AI Skill Auditing</strong>
+                <span>Assess your company's digital maturity index and design upskilling cohorts to train your employees on AI tools.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button class="biz-cta-btn open-biz-modal" data-service="intelligence">Request Business Consultation →</button>
+      </div>
+
+      <!-- Card 2: Venture Strategy & Feasibility Studies -->
+      <div class="business-card" style="--card-hover-border: var(--emerald); --card-glow: var(--emerald-glow); --card-glow-bg: rgba(16, 185, 129, 0.08);">
+        <div class="biz-top">
+          <div class="biz-type-badge" style="color: var(--emerald);">Venture Strategy</div>
+          <h3 class="biz-title">Feasibility Studies & Strategy</h3>
+          <p class="biz-desc">Certified market research, cost-benefit analyses, and strategic economic reports to validate your commercial projections.</p>
+          
+          <ul class="biz-bullets">
+            <li>
+              <span class="biz-bullet-icon">📈</span>
+              <div>
+                <strong>Certified Financial & Market Analysis</strong>
+                <span>Certified feasibility studies, market research, and investment-ready business plans for bank or investor approval.</span>
+              </div>
+            </li>
+            <li>
+              <span class="biz-bullet-icon">🎯</span>
+              <div>
+                <strong>Investor Readiness & Pitch Decking</strong>
+                <span>Refine financial forecasts, cost estimations, and construct pitch deck slides optimized for VC capital injection.</span>
+              </div>
+            </li>
+            <li>
+              <span class="biz-bullet-icon">👤</span>
+              <div>
+                <strong>Elite Headhunting & Screening Campaigns</strong>
+                <span>Let our consultants source, pre-verify, and mock-interview candidate pipelines to deliver your top 3 hires.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button class="biz-cta-btn open-biz-modal" data-service="feasibility" style="color: #fff;">Book a Discovery Call →</button>
+      </div>
+
+      <!-- Card 3: Startup & Freelancer Launchpad -->
+      <div class="business-card" style="--card-hover-border: var(--amber); --card-glow: var(--amber-glow); --card-glow-bg: rgba(245, 158, 11, 0.08);">
+        <div class="biz-top">
+          <div class="biz-type-badge" style="color: var(--amber);">Entrepreneurs & Freelancers</div>
+          <h3 class="biz-title">Startup & Freelance Launchpad</h3>
+          <p class="biz-desc">A structured launch mentorship program guiding independent creators and founders from raw ideation to market entry.</p>
+          
+          <ul class="biz-bullets">
+            <li>
+              <span class="biz-bullet-icon">💡</span>
+              <div>
+                <strong>Ideation & Concept Refinement</strong>
+                <span>Test your hypothesis, identify product-market fit (PMF), and define your minimum viable product (MVP).</span>
+              </div>
+            </li>
+            <li>
+              <span class="biz-bullet-icon">⚡</span>
+              <div>
+                <strong>From Raw Idea to Market Launch</strong>
+                <span>Refine your concept, establish your market positioning, launch your freelance brand, and scale client acquisition.</span>
+              </div>
+            </li>
+            <li>
+              <span class="biz-bullet-icon">🤝</span>
+              <div>
+                <strong>First-Client Sourcing Strategy</strong>
+                <span>Learn how to build a high-converting digital portfolio, write compelling proposals, and close high-ticket clients.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button class="biz-cta-btn open-biz-modal" data-service="launchpad">Start My Launch Journey →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== YOUNG ENTREPRENEUR PROGRAM (الطفل المبادر) ===== -->
+<section class="trainings-section young-entrepreneur-sec" id="young-entrepreneur" style="background: radial-gradient(circle at top right, rgba(251,146,60,0.05), transparent 60%), radial-gradient(circle at bottom left, rgba(244,63,94,0.04), transparent 60%); border-top: 1px solid var(--border);" aria-label="Young Entrepreneur Program">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" style="color: #fb923c; border-color: rgba(251,146,60,0.25); background: rgba(251,146,60,0.08);">Young Entrepreneur Program</span>
+      <h2 class="section-title">The Young <span>Entrepreneur</span> — الطفل المبادر</h2>
+      <p class="section-desc">A holistic, premium mentorship program for children & teens aged 8–18, combining rigorous academic tracking with real-world entrepreneurship skills to build tomorrow's leaders.</p>
+      <span class="ye-age-pill">🎯 Ages 8–18 · Junior & Senior Tracks</span>
+    </div>
+    
+    <div class="ye-grid">
+      <!-- Pillar 1: Academic Excellence -->
+      <div class="ye-card" style="--ye-hover-border: #3b82f6; --ye-glow: rgba(59,130,246,0.12); --ye-glow-bg: rgba(59,130,246,0.1);">
+        <div class="ye-top">
+          <div class="ye-pillar-badge">Pillar 1: Academic Mastery</div>
+          <h3 class="ye-title">Academic Excellence Tracker</h3>
+          <p class="ye-desc">Personalized academic follow-up synchronized with your child's school curriculum, ensuring they excel in their studies while developing critical thinking skills.</p>
+          
+          <ul class="ye-bullets">
+            <li>
+              <span class="ye-bullet-icon">📚</span>
+              <div>
+                <strong>Curriculum-Synced Study Plans</strong>
+                <span>Custom weekly study schedules aligned with the national curriculum, covering all core subjects with structured revision milestones.</span>
+              </div>
+            </li>
+            <li>
+              <span class="ye-bullet-icon">📊</span>
+              <div>
+                <strong>Performance Dashboards & Progress Reports</strong>
+                <span>Real-time academic tracking with visual dashboards and detailed monthly reports shared directly with parents.</span>
+              </div>
+            </li>
+            <li>
+              <span class="ye-bullet-icon">🎯</span>
+              <div>
+                <strong>Exam Preparation & Coaching Sessions</strong>
+                <span>Intensive 1-on-1 exam prep sessions, mock exams, and result-oriented coaching to ensure top grades in every semester.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button class="ye-cta-btn open-ye-modal" style="background: linear-gradient(135deg, #3b82f6, #6366f1);">Enroll Your Child →</button>
+      </div>
+
+      <!-- Pillar 2: Entrepreneurship Bootcamp -->
+      <div class="ye-card" style="--ye-hover-border: #fb923c; --ye-glow: rgba(251,146,60,0.12); --ye-glow-bg: rgba(251,146,60,0.1);">
+        <div class="ye-top">
+          <div class="ye-pillar-badge" style="color: #fb923c;">Pillar 2: Entrepreneurship</div>
+          <h3 class="ye-title">Entrepreneurship Bootcamp</h3>
+          <p class="ye-desc">Age-adapted business immersion workshops that teach children how to think like entrepreneurs, create mini-businesses, and develop financial intelligence.</p>
+          
+          <ul class="ye-bullets">
+            <li>
+              <span class="ye-bullet-icon">💡</span>
+              <div>
+                <strong>Ideation & Mini-Business Projects</strong>
+                <span>Guided creative sessions where kids brainstorm, prototype, and pitch their own mini-business ideas with peer feedback.</span>
+              </div>
+            </li>
+            <li>
+              <span class="ye-bullet-icon">💰</span>
+              <div>
+                <strong>Financial Literacy & Smart Money Skills</strong>
+                <span>Interactive lessons on budgeting, saving, investing basics, and understanding how money works in the real world.</span>
+              </div>
+            </li>
+            <li>
+              <span class="ye-bullet-icon">🎤</span>
+              <div>
+                <strong>Public Speaking & Pitch Presentation</strong>
+                <span>Confidence-building workshops where children learn to present their ideas on stage, handle Q&A, and sell their vision.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button class="ye-cta-btn open-ye-modal" style="background: linear-gradient(135deg, #fb923c, #f59e0b);">Enroll Your Child →</button>
+      </div>
+
+      <!-- Pillar 3: Mentorship & Life Skills -->
+      <div class="ye-card" style="--ye-hover-border: #10b981; --ye-glow: rgba(16,185,129,0.12); --ye-glow-bg: rgba(16,185,129,0.1);">
+        <div class="ye-top">
+          <div class="ye-pillar-badge" style="color: #10b981;">Pillar 3: Mentorship</div>
+          <h3 class="ye-title">Mentorship & Life Skills</h3>
+          <p class="ye-desc">Dedicated 1-on-1 mentoring from young entrepreneur role models, combined with soft skills training and personal development portfolio building.</p>
+          
+          <ul class="ye-bullets">
+            <li>
+              <span class="ye-bullet-icon">🤝</span>
+              <div>
+                <strong>1-on-1 Young Entrepreneur Mentoring</strong>
+                <span>Bi-weekly private sessions with successful young professionals who guide, inspire, and hold your child accountable.</span>
+              </div>
+            </li>
+            <li>
+              <span class="ye-bullet-icon">🧠</span>
+              <div>
+                <strong>Leadership & Communication Training</strong>
+                <span>Structured modules covering teamwork, negotiation, creative problem-solving, emotional intelligence, and decision-making.</span>
+              </div>
+            </li>
+            <li>
+              <span class="ye-bullet-icon">📁</span>
+              <div>
+                <strong>Personal Achievement Portfolio</strong>
+                <span>Build a digital portfolio documenting projects, certifications, and milestones — a powerful asset for scholarships and applications.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <button class="ye-cta-btn open-ye-modal" style="background: linear-gradient(135deg, #10b981, #059669);">Enroll Your Child →</button>
+      </div>
+    </div>
+    
+    <div class="ft-bottom">
+      <button class="ft-bottom-cta open-ye-modal" style="background: linear-gradient(135deg, #fb923c, #f43f5e); box-shadow: 0 12px 40px rgba(251,146,60,0.25);">Enroll Your Child in the Program →</button>
+      <p class="ft-bottom-sub">Premium mentorship program. Enrollment includes personalized academic follow-up, entrepreneurship workshops, and dedicated 1-on-1 mentoring sessions. Limited spots per cohort.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials" aria-label="Testimonials">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Success Stories</span>
+      <h2 class="section-title">What Professionals Say About <span>NexaRise</span></h2>
+      <p class="section-desc">Read feedback from candidates who achieved career jumps using our AI-driven systems.</p>
+    </div>
+    
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div>
+          <span class="quote-icon">“</span>
+          <p class="testimonial-text">
+            The AI CV Builder and ATS Analyzer completely transformed my resume. I applied to 5 jobs and got interview callbacks for 4 of them. The mock interviews helped me practice behavioral responses perfectly.
+          </p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">KM</div>
+          <div>
+            <h4 class="author-name">Karim Meziane</h4>
+            <span class="author-title">Software Engineer at Ooredoo</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card">
+        <div>
+          <span class="quote-icon">“</span>
+          <p class="testimonial-text">
+            Using the Skill Gap Analyzer, I discovered exactly what technologies I was missing to transition into Cloud Engineering. The roadmap matched me with courses that helped me pass my AWS certification.
+          </p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">AM</div>
+          <div>
+            <h4 class="author-name">Amel Merabet</h4>
+            <span class="author-title">Cloud Infrastructure Engineer</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-card">
+        <div>
+          <span class="quote-icon">“</span>
+          <p class="testimonial-text">
+            As a recruiter, the B2B Recruitment Suite saves us hours of manual parsing. The AI matching score is incredibly accurate, sorting candidates based on actual skill checks rather than just CV formatting.
+          </p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar">SR</div>
+          <div>
+            <h4 class="author-name">Sofia Rahmani</h4>
+            <span class="author-title">HR Lead at NexaTech Solutions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING / CREDIT TOKENS ===== -->
+<section class="pricing" id="pricing" aria-label="Plans & Pricing">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" style="color: #a78bfa; border-color: rgba(167, 139, 250, 0.2); background: rgba(167, 139, 250, 0.08);">100% Free System</span>
+      <h2 class="section-title" style="color: #fff;">Credit Token System — <span>All Features Free</span></h2>
+      <p class="section-desc">NexaRise runs on a free credit token system. Every user gets free credits. No hidden subscriptions, no credit cards, zero charges.</p>
+    </div>
+    
+    <div class="pricing-grid">
+      <!-- Plan 1 -->
+      <div class="price-card">
+        <div>
+          <div class="price-tag">Explorer</div>
+          <h3 class="price-title">Free — 1,000 Credits</h3>
+          <p class="price-desc">Get started instantly with 1,000 free credits. Access all core AI career tools at zero cost.</p>
+          <div class="price-val">Free <span>forever</span></div>
+          <ul class="price-features">
+            <li>1,000 Free Credits on Signup</li>
+            <li>AI CV Builder & PDF Export</li>
+            <li>Basic ATS Score Checker</li>
+            <li>Smart School Standard Modules</li>
+            <li>Job Matching & Applications</li>
+          </ul>
+        </div>
+        <a href="auth.html" class="price-btn">Start Free</a>
+      </div>
+
+      <!-- Plan 2 -->
+      <div class="price-card popular">
+        <div>
+          <div class="price-tag">Creator</div>
+          <h3 class="price-title">Free — 5,000 Credits</h3>
+          <p class="price-desc">For active users who need more AI power. Earn bonus credits through daily engagement and streaks.</p>
+          <div class="price-val">Free <span>+ daily bonus</span></div>
+          <ul class="price-features">
+            <li>5,000 Free Credits on Activation</li>
+            <li>Advanced CV Audit & Gap Analysis</li>
+            <li>Cert Prep Simulator (AWS, PMP, IELTS)</li>
+            <li>Unlimited AI Mock Interviews</li>
+            <li>Priority AI Model Access</li>
+          </ul>
+        </div>
+        <a href="auth.html" class="price-btn">Activate Creator</a>
+      </div>
+
+      <!-- Plan 3 -->
+      <div class="price-card">
+        <div>
+          <div class="price-tag">Enterprise & Trainers</div>
+          <h3 class="price-title">Free — 20,000 Credits</h3>
+          <p class="price-desc">For trainers, recruiters, and companies. Publish courses, post jobs, and manage candidates — all free.</p>
+          <div class="price-val">Free <span>for partners</span></div>
+          <ul class="price-features">
+            <li>20,000 Free Credits on Activation</li>
+            <li>B2B Candidate Sorter Dashboard</li>
+            <li>Post Verified Job Openings</li>
+            <li>Smart School Course Publishing</li>
+            <li>Company Interview Scoring</li>
+          </ul>
+        </div>
+        <a href="trainer-auth.html" class="price-btn">Register as Partner</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ SECTION ===== -->
+<section class="faq" id="faq" aria-label="Frequently Asked Questions">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Common Inquiries</span>
+      <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+      <p class="section-desc">Clear answers to common questions about our platform and AI systems.</p>
+    </div>
+    
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>What is NexaRise?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>NexaRise is an AI-powered Career Operating System designed to help job seekers, training centers, and recruiters build a unified, automated ecosystem. It provides tools for CV generation, ATS scoring, gap analysis, mock interviews, and training matchings.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>How does the credit token system work?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Every tool on NexaRise has a credit cost (e.g. 80 credits for CV building, 60 credits for Mock Interviews). New users get 1,000 free tokens immediately upon registration, and can earn daily bonus credits by maintaining learning streaks or updating their profiles.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>How does the AI match trainings to my skill gaps?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Our neural engine compares the skills listed on your CV against standard market job descriptions. It flags any critical skill gaps and queries verified training academies to recommend certified courses directly matching those gaps.</p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Can recruiters post jobs on NexaRise?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes, recruiters and enterprises can register as B2B partners. They receive a dashboard where they can publish job openings, screen applications using our automated ATS candidate rank, and execute structured AI interview steps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="cta-banner" aria-label="Call to Action">
+  <div class="container">
+    <div class="cta-card">
+      <div class="cta-inner">
+        <h2 class="cta-title">Ready to Take the Next Step in Your Career?</h2>
+        <p class="cta-desc">Create your free NexaRise profile now, claim your 1,000 credit tokens, and launch your career into the future.</p>
+        <a href="auth.html" class="btn btn-primary" style="padding: 16px 36px;">Get Started Free →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand-title">NexaRise</div>
+        <p class="footer-brand-desc">Next-generation AI career operating system. Craft resumes, simulate interviews, analyze skills, and match with employers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>AI Career Tools</h4>
+        <ul>
+          <li><a href="cv-builder.html" title="AI CV Builder">AI CV Builder</a></li>
+          <li><a href="cv-analyzer.html" title="AI CV Analyzer">AI Resume Analyzer</a></li>
+          <li><a href="mock-interview.html" title="AI Mock Interview">AI Mock Interview</a></li>
+          <li><a href="gap-analysis.html" title="AI Gap Analysis">Skill Gap Analyzer</a></li>
+          <li><a href="career-strategist.html" title="AI Career Planner">AI Career Strategist</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ecosystem Ports</h4>
+        <ul>
+          <li><a href="smart-school.html" title="E-Learning Portal">🎓 Smart School</a></li>
+          <li><a href="recruiter-auth.html" title="Recruiter Login & Sign Up">💼 Recruiter Portal</a></li>
+          <li><a href="b2b-auth.html" title="Enterprise Recruiting Portal">🏢 B2B Recruiting</a></li>
+          <li><a href="exhibition.html" title="Virtual Exhibition Portal">🎪 Career Exhibition</a></li>
+          <li><a href="trainer-auth.html" title="Trainer Registration">🎓 Trainer Portal</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#tools">Browse Tools</a></li>
+          <li><a href="#pricing">Credit System</a></li>
+          <li><a href="#faq">Support FAQ</a></li>
+          <li><a href="auth.html">Register Account</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2024 NexaRise Platform. All rights reserved.</p>
+      <div class="footer-links-bottom">
+        <a href="admin.html" style="opacity: 0.15;">Admin</a>
+        <a href="#" title="Privacy Policy">Privacy Policy</a>
+        <a href="#" title="Terms of Service">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Toggle Hamburger Mobile Menu
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+// Interactive Hero Slides Switcher with Auto-Play
+const tabButtons = document.querySelectorAll('.hero-tab-btn');
+const slides = document.querySelectorAll('.hero-slide');
+let currentSlideIndex = 0;
+let autoPlayTimer = null;
+const slideIntervalTime = 5000; // 5 seconds per slide
+
+function showSlide(index) {
+  currentSlideIndex = index;
+  
+  // Update buttons state
+  tabButtons.forEach((btn, idx) => {
+    if (idx === index) {
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    } else {
+      btn.classList.remove('active');
+      btn.setAttribute('aria-selected', 'false');
+    }
+  });
+
+  // Update slides state
+  const target = tabButtons[index].getAttribute('data-target');
+  slides.forEach(slide => {
+    if (slide.id === `slide-${target}`) {
+      slide.classList.add('active');
+    } else {
+      slide.classList.remove('active');
+    }
+  });
+}
+
+function nextSlide() {
+  let nextIdx = (currentSlideIndex + 1) % tabButtons.length;
+  showSlide(nextIdx);
+}
+
+function startAutoPlay() {
+  stopAutoPlay();
+  autoPlayTimer = setInterval(nextSlide, slideIntervalTime);
+}
+
+function stopAutoPlay() {
+  if (autoPlayTimer) {
+    clearInterval(autoPlayTimer);
+    autoPlayTimer = null;
+  }
+}
+
+// Attach click listeners to tabs
+tabButtons.forEach((btn, idx) => {
+  btn.addEventListener('click', () => {
+    showSlide(idx);
+    startAutoPlay(); // Reset timer upon user interaction
+  });
+});
+
+// Start autoplay on load
+startAutoPlay();
+
+
+
+if (navToggle && navLinks) {
+  navToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    navLinks.classList.toggle('active');
+  });
+  
+  // Close menu on link click
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+    });
+  });
+  
+  // Close menu on click outside
+  document.addEventListener('click', (e) => {
+    if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+      navLinks.classList.remove('active');
+    }
+  });
+}
+
+// Header scroll class
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    header.classList.add('scrolled');
+  } else {
+    header.classList.remove('scrolled');
+  }
+});
+
+// FAQ Accordion
+const faqItems = document.querySelectorAll('.faq-item');
+faqItems.forEach(item => {
+  const btn = item.querySelector('.faq-question');
+  btn.addEventListener('click', () => {
+    const isActive = item.classList.contains('active');
+    faqItems.forEach(otherItem => otherItem.classList.remove('active'));
+    if (!isActive) {
+      item.classList.add('active');
+    }
+  });
+});
+
+/* ── FEATURED TRAININGS ON LANDING ── */
+(function loadFeaturedTrainings(){
+  let trainers = JSON.parse(localStorage.getItem('nx_trainers') || '[]');
+  const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
+  let updated = false;
+  trainers.forEach(trainer => {
+    const initialLength = (trainer.trainings || []).length;
+    trainer.trainings = (trainer.trainings || []).filter(t => {
+      if (!t.createdAt) return true;
+      return new Date(t.createdAt).getTime() > thirtyDaysAgo;
+    });
+    if ((trainer.trainings || []).length !== initialLength) updated = true;
+  });
+  if (updated) {
+    localStorage.setItem('nx_trainers', JSON.stringify(trainers));
+  }
+
+  const allTrainings = [];
+  trainers.forEach(trainer => {
+    if (trainer.trainings && trainer.verified) {
+      trainer.trainings.forEach(t => {
+        allTrainings.push({ ...t, companyName: trainer.company, companySector: trainer.sector, companyLocation: trainer.location, companyCerts: trainer.certifications, companyWebsite: trainer.website });
+      });
+    }
+  });
+  const container = document.getElementById('landingTrainings');
+  if (!container) return;
+  if (allTrainings.length === 0) {
+    container.innerHTML = '<div class="ft-empty"><div class="icon">📚</div><p>Training programs coming soon!</p><small>Be the first training provider to publish on NexaRise.</small></div>';
+    return;
+  }
+  container.innerHTML = allTrainings.slice(0, 6).map(t => `
+    <div class="ft-card">
+      <div class="ft-top">
+        <div class="ft-company">
+          <div class="ft-avatar">${(t.companyName||'?').charAt(0)}</div>
+          <div>
+            <div class="ft-company-name">${t.companyName||'Training Provider'}</div>
+            <div class="ft-company-sector">${t.companySector||''}</div>
+          </div>
+        </div>
+        ${t.companyCerts ? '<div class="ft-verified">✅ Verified</div>' : ''}
+      </div>
+      <div class="ft-title">${t.title}</div>
+      <div class="ft-desc">${t.description||''}</div>
+      <div class="ft-badges">
+        ${t.level ? `<span class="ft-badge level">${t.level}</span>` : ''}
+        ${t.format ? `<span class="ft-badge format">${t.format}</span>` : ''}
+        ${t.duration ? `<span class="ft-badge duration">⏱ ${t.duration}</span>` : ''}
+        ${t.price > 0 ? `<span class="ft-badge price">${t.price} DZD</span>` : '<span class="ft-badge free">Free</span>'}
+        ${t.certification && t.certification.includes('Accredited') ? '<span class="ft-badge cert">📜 Certified</span>' : ''}
+      </div>
+      ${t.skills && t.skills.length ? `<div class="ft-skills">${t.skills.slice(0,4).map(s=>`<span class="ft-skill">${s}</span>`).join('')}${t.skills.length>4?`<span class="ft-skill" style="opacity:.5">+${t.skills.length-4}</span>`:''}</div>` : ''}
+      <div class="ft-footer">
+        <a href="auth.html" class="ft-cta">Sign up for AI match →</a>
+        <div class="ft-meta">
+          ${t.companyLocation ? `<span>📍 ${t.companyLocation}</span>` : ''}
+          ${t.language ? `<span>🌐 ${t.language}</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+})();
+
+/* ── FEATURED JOBS ON LANDING ── */
+(function loadFeaturedJobs(){
+  let jobs = JSON.parse(localStorage.getItem('nx_posted_jobs') || '[]');
+  if (jobs.length === 0) {
+    jobs = [
+      {
+          id: 'job-default-1',
+          title: 'Senior Full-Stack Engineer (React/Node)',
+          company: 'NexaTech Solutions',
+          sector: 'Technology & SaaS',
+          location: 'Tunis, Tunisia',
+          contract: 'CDI',
+          salary: '1800 - 2800 EUR',
+          skills: ['React.js', 'Node.js', 'PostgreSQL']
+      },
+      {
+          id: 'job-default-2',
+          title: 'AI Research Assistant',
+          company: 'DeepMind Labs Nord',
+          sector: 'Artificial Intelligence',
+          location: 'Remote (Tunisia allowable)',
+          contract: 'CDD',
+          salary: '2000 - 3500 EUR',
+          skills: ['Python', 'PyTorch', 'HuggingFace']
+      }
+    ];
+    localStorage.setItem('nx_posted_jobs', JSON.stringify(jobs));
+  }
+
+  const container = document.getElementById('landingJobs');
+  if (!container) return;
+
+  container.innerHTML = jobs.slice(0, 6).map(j => {
+    const hash = j.company.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    const hue = hash % 360;
+    const grad = `linear-gradient(135deg, hsl(${hue}, 60%, 50%), hsl(${(hue+40)%360}, 70%, 40%))`;
+
+    return `
+      <div class="ft-card" style="border-top: 3px solid #10b981;">
+        <div class="ft-top">
+          <div class="ft-company">
+            <div class="ft-avatar" style="background: ${grad}">${(j.company||'?').charAt(0)}</div>
+            <div>
+              <div class="ft-company-name">${j.company}</div>
+              <div class="ft-company-sector">${j.sector||''}</div>
+            </div>
+          </div>
+          <div class="ft-verified" style="color:#10b981; background:rgba(16,185,129,.1); border-color:rgba(16,185,129,.2); font-size: 0.7rem;">📍 ${j.location}</div>
+        </div>
+        <div class="ft-title">${j.title}</div>
+        <div class="ft-desc" style="font-size: 0.8rem; color:#64748b; margin-bottom: 12px; height: 38px; overflow: hidden;">💰 Salary: ${j.salary} | Contract: ${j.contract}</div>
+        <div class="ft-badges" style="margin-bottom: 12px;">
+          <span class="ft-badge level" style="background:rgba(16,185,129,.08); color:#059669; border: 1px solid rgba(16,185,129,.15)">${j.contract}</span>
+          <span class="ft-badge format" style="background:rgba(99,102,241,.08); color:#6366f1; border: 1px solid rgba(99,102,241,.15)">AI Match</span>
+        </div>
+        ${j.skills && j.skills.length ? `<div class="ft-skills" style="margin-bottom: 12px;">${j.skills.slice(0,3).map(s=>`<span class="ft-skill" style="background:rgba(16,185,129,.06); color:#10b981; border: 1px solid rgba(16,185,129,.12)">${s}</span>`).join('')}</div>` : ''}
+        <div class="ft-footer" style="margin-top: 14px; padding-top: 10px;">
+          <a href="auth.html?redirect=jobs-portal&apply=${j.id}" class="ft-cta" style="color:#10b981;">Apply with AI →</a>
+        </div>
+      </div>
+    `;
+  }).join('');
+})();
+
+/* ── CAREER ACCELERATOR MODAL LOGIC ── */
+(function setupAcceleratorModal(){
+  const modalBtn = document.getElementById('openAccModalBtn');
+  const modalOverlay = document.getElementById('acceleratorModal');
+  const closeBtn = document.getElementById('closeAccModalBtn');
+  const form = document.getElementById('acceleratorForm');
+
+  if (!modalBtn || !modalOverlay || !closeBtn || !form) return;
+
+  function openModal() {
+    modalOverlay.style.display = 'flex';
+    setTimeout(() => {
+      modalOverlay.classList.add('active');
+    }, 10);
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+    setTimeout(() => {
+      modalOverlay.style.display = 'none';
+    }, 300);
+  }
+
+  modalBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const appData = {
+      name: document.getElementById('accName').value,
+      email: document.getElementById('accEmail').value,
+      phone: document.getElementById('accPhone').value,
+      goal: document.getElementById('accGoal').value,
+      submittedAt: new Date().toISOString()
+    };
+
+    let existingApps = JSON.parse(localStorage.getItem('nx_accelerator_apps') || '[]');
+    existingApps.push(appData);
+    localStorage.setItem('nx_accelerator_apps', JSON.stringify(existingApps));
+
+    const lang = localStorage.getItem('nx_lang') || 'en';
+    const successTitle = lang === 'ar' ? "تم إرسال الطلب بنجاح!" : (lang === 'fr' ? "Candidature soumise avec succès !" : "Application Submitted Successfully!");
+    const successDesc = lang === 'ar' ? "شكراً لك! سيقوم خبراؤنا بمراجعة تقريرك التشخيصي والتواصل معك قريباً." : (lang === 'fr' ? "Merci ! Nos experts vont examiner votre rapport de diagnostic et vous contacter bientôt." : "Thank you! Our career experts will review your diagnostic profile and contact you soon.");
+    
+    alert(successTitle + "\n" + successDesc);
+    form.reset();
+    closeModal();
+  });
+})();
+
+/* ── B2B & STARTUP CONSULTATION MODAL LOGIC ── */
+(function setupBusinessModal(){
+  const modalButtons = document.querySelectorAll('.open-biz-modal');
+  const modalOverlay = document.getElementById('businessModal');
+  const closeBtn = document.getElementById('closeBizModalBtn');
+  const form = document.getElementById('businessForm');
+  const serviceSelect = document.getElementById('bizService');
+
+  if (!modalOverlay || !closeBtn || !form) return;
+
+  function openModal(serviceType) {
+    if (serviceType && serviceSelect) {
+      serviceSelect.value = serviceType;
+    }
+    modalOverlay.style.display = 'flex';
+    setTimeout(() => {
+      modalOverlay.classList.add('active');
+    }, 10);
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+    setTimeout(() => {
+      modalOverlay.style.display = 'none';
+    }, 300);
+  }
+
+  modalButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const service = btn.getAttribute('data-service');
+      openModal(service);
+    });
+  });
+
+  closeBtn.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const consultationData = {
+      name: document.getElementById('bizName').value,
+      email: document.getElementById('bizEmail').value,
+      phone: document.getElementById('bizPhone').value,
+      profile: document.getElementById('bizProfile').value,
+      service: document.getElementById('bizService').value,
+      description: document.getElementById('bizDescInput').value,
+      submittedAt: new Date().toISOString()
+    };
+
+    let existingRequests = JSON.parse(localStorage.getItem('nx_business_consultations') || '[]');
+    existingRequests.push(consultationData);
+    localStorage.setItem('nx_business_consultations', JSON.stringify(existingRequests));
+
+    const lang = localStorage.getItem('nx_lang') || 'en';
+    const successTitle = lang === 'ar' ? "تم إرسال الطلب بنجاح!" : (lang === 'fr' ? "Demande envoyée avec succès !" : "Consultation Request Submitted Successfully!");
+    const successDesc = lang === 'ar' ? "شكراً لك! سيقوم مستشارونا بمراجعة متطلباتك والتواصل معك خلال 24 ساعة." : (lang === 'fr' ? "Merci ! Nos consultants stratégiques vont examiner vos besoins et vous contacter sous 24h." : "Thank you! Our strategy consultants will review your requirements and contact you within 24 hours.");
+    
+    alert(successTitle + "\n" + successDesc);
+    form.reset();
+    closeModal();
+  });
+})();
+
+/* ── YOUNG ENTREPRENEUR ENROLLMENT MODAL LOGIC ── */
+(function setupYoungEntrepreneurModal(){
+  const modalButtons = document.querySelectorAll('.open-ye-modal');
+  const modalOverlay = document.getElementById('youngEntrepreneurModal');
+  const closeBtn = document.getElementById('closeYeModalBtn');
+  const form = document.getElementById('youngEntrepreneurForm');
+
+  if (!modalOverlay || !closeBtn || !form) return;
+
+  function openModal() {
+    modalOverlay.style.display = 'flex';
+    setTimeout(() => { modalOverlay.classList.add('active'); }, 10);
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+    setTimeout(() => { modalOverlay.style.display = 'none'; }, 300);
+  }
+
+  modalButtons.forEach(btn => { btn.addEventListener('click', openModal); });
+  closeBtn.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const enrollmentData = {
+      parentName: document.getElementById('yeName').value,
+      email: document.getElementById('yeEmail').value,
+      phone: document.getElementById('yePhone').value,
+      childName: document.getElementById('yeChildName').value,
+      childAge: document.getElementById('yeChildAge').value,
+      schoolLevel: document.getElementById('yeSchoolLevel').value,
+      interest: document.getElementById('yeInterest').value,
+      goals: document.getElementById('yeGoals').value,
+      submittedAt: new Date().toISOString()
+    };
+
+    let existing = JSON.parse(localStorage.getItem('nx_young_entrepreneur_enrollments') || '[]');
+    existing.push(enrollmentData);
+    localStorage.setItem('nx_young_entrepreneur_enrollments', JSON.stringify(existing));
+
+    const lang = localStorage.getItem('nx_lang') || 'en';
+    const successTitle = lang === 'ar' ? "تم تسجيل طلب الالتحاق بنجاح!" : (lang === 'fr' ? "Inscription soumise avec succès !" : "Enrollment Application Submitted Successfully!");
+    const successDesc = lang === 'ar' ? "شكراً لك! سيتواصل فريقنا معك خلال 24 ساعة لإتمام عملية التسجيل وتحديد موعد الجلسة التعريفية." : (lang === 'fr' ? "Merci ! Notre équipe vous contactera sous 24h pour finaliser l'inscription et planifier la session d'orientation." : "Thank you! Our team will contact you within 24 hours to finalize enrollment and schedule the orientation session.");
+    
+    alert(successTitle + "\n" + successDesc);
+    form.reset();
+    closeModal();
+  });
+})();
+</script>
+
+<!-- ===== CAREER ACCELERATOR MODAL OVERLAY ===== -->
+<div class="modal-overlay" id="acceleratorModal">
+  <div class="modal-content">
+    <button class="close-modal-btn" id="closeAccModalBtn" aria-label="Close modal">&times;</button>
+    <h3 class="modal-title">Apply for NexaRise Career Accelerator</h3>
+    <p class="modal-subtitle">Join our next cohort and work directly with career experts.</p>
+    
+    <form class="modal-form" id="acceleratorForm">
+      <div>
+        <label for="accName">Full Name</label>
+        <input type="text" id="accName" required placeholder="Enter your full name" />
+      </div>
+      
+      <div>
+        <label for="accEmail">Email Address</label>
+        <input type="email" id="accEmail" required placeholder="Enter your email address" />
+      </div>
+      
+      <div>
+        <label for="accPhone">Phone Number</label>
+        <input type="tel" id="accPhone" required placeholder="Enter your phone number" />
+      </div>
+      
+      <div>
+        <label for="accGoal">Target Career / Goal</label>
+        <textarea id="accGoal" required placeholder="Describe your career goals or what you expect from this cohort"></textarea>
+      </div>
+      
+      <button type="submit" class="modal-submit-btn">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== B2B & STARTUP CONSULTATION MODAL OVERLAY ===== -->
+<div class="modal-overlay" id="businessModal">
+  <div class="modal-content" style="max-width: 560px;">
+    <button class="close-modal-btn" id="closeBizModalBtn" aria-label="Close modal">&times;</button>
+    <h3 class="modal-title">Request Business & Startup Consultation</h3>
+    <p class="modal-subtitle">Let our experts design your digital systems, write your feasibility study, or launch your startup.</p>
+    
+    <form class="modal-form" id="businessForm">
+      <div>
+        <label for="bizName">Full Name</label>
+        <input type="text" id="bizName" required placeholder="Enter your full name" />
+      </div>
+      
+      <div>
+        <label for="bizEmail">Email Address</label>
+        <input type="email" id="bizEmail" required placeholder="Enter your email address" />
+      </div>
+      
+      <div>
+        <label for="bizPhone">Phone Number</label>
+        <input type="tel" id="bizPhone" required placeholder="Enter your phone number" />
+      </div>
+      
+      <div>
+        <label for="bizProfile">Select Your Profile</label>
+        <select id="bizProfile" required>
+          <option value="enterprise">Established Company / Enterprise</option>
+          <option value="entrepreneur">Independent Entrepreneur / Founder</option>
+          <option value="freelancer">Freelancer / Independent Contractor</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="bizService">Select Your Service Need</label>
+        <select id="bizService" required>
+          <option value="intelligence">Custom Digital Intelligence</option>
+          <option value="feasibility">Feasibility Study / Project Study</option>
+          <option value="launchpad">Startup / Freelancer Launchpad</option>
+        </select>
+      </div>
+      
+      <div>
+        <label for="bizDescInput">Project Description / Requirements</label>
+        <textarea id="bizDescInput" required placeholder="Briefly describe your project, budget expectations, or talent requirements..."></textarea>
+      </div>
+      
+      <button type="submit" class="modal-submit-btn">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== YOUNG ENTREPRENEUR ENROLLMENT MODAL ===== -->
+<div class="modal-overlay" id="youngEntrepreneurModal">
+  <div class="modal-content" style="max-width: 560px;">
+    <button class="close-modal-btn" id="closeYeModalBtn" aria-label="Close modal">&times;</button>
+    <h3 class="modal-title">Enroll in the Young Entrepreneur Program</h3>
+    <p class="modal-subtitle">Invest in your child's future. Fill in the details below and our team will contact you to finalize enrollment.</p>
+    
+    <form class="modal-form" id="youngEntrepreneurForm">
+      <div>
+        <label for="yeName">Parent / Guardian Full Name</label>
+        <input type="text" id="yeName" required placeholder="Enter your full name" />
+      </div>
+      
+      <div>
+        <label for="yeEmail">Email Address</label>
+        <input type="email" id="yeEmail" required placeholder="Enter your email address" />
+      </div>
+      
+      <div>
+        <label for="yePhone">Phone Number</label>
+        <input type="tel" id="yePhone" required placeholder="Enter your phone number" />
+      </div>
+      
+      <div>
+        <label for="yeChildName">Child's Full Name</label>
+        <input type="text" id="yeChildName" required placeholder="Enter your child's name" />
+      </div>
+      
+      <div>
+        <label for="yeChildAge">Child's Age</label>
+        <select id="yeChildAge" required>
+          <option value="8">8 years old</option>
+          <option value="9">9 years old</option>
+          <option value="10">10 years old</option>
+          <option value="11">11 years old</option>
+          <option value="12">12 years old</option>
+          <option value="13">13 years old</option>
+          <option value="14">14 years old</option>
+          <option value="15">15 years old</option>
+          <option value="16">16 years old</option>
+          <option value="17">17 years old</option>
+          <option value="18">18 years old</option>
+        </select>
+      </div>
+      
+      <div>
+        <label for="yeSchoolLevel">School Level</label>
+        <select id="yeSchoolLevel" required>
+          <option value="primary">Primary School (ابتدائي)</option>
+          <option value="middle">Middle School (إعدادي)</option>
+          <option value="high">High School (ثانوي)</option>
+        </select>
+      </div>
+      
+      <div>
+        <label for="yeInterest">Area of Interest</label>
+        <select id="yeInterest" required>
+          <option value="technology">Technology & Digital</option>
+          <option value="business">Business & Commerce</option>
+          <option value="arts">Arts & Creativity</option>
+          <option value="science">Science & Innovation</option>
+          <option value="sports">Sports & Leadership</option>
+        </select>
+      </div>
+      
+      <div>
+        <label for="yeGoals">Goals & Expectations</label>
+        <textarea id="yeGoals" required placeholder="Tell us about your child's strengths, aspirations, and what you hope this program will achieve..."></textarea>
+      </div>
+      
+      <button type="submit" class="modal-submit-btn" style="background: linear-gradient(135deg, #fb923c, #f43f5e);">Submit Enrollment Application</button>
+    </form>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+</body>
+</html>

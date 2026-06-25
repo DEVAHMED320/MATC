@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Generate persuasive, role-specific cover letters and motivation letters with AI. Tailored to your profile, target role, and company culture.">
+  <meta name="keywords" content="AI cover letter generator, motivation letter writer, application letter maker, cover letter AI, professional letter generator">
+  <meta name="robots" content="index, follow">
+<title>NexaRise — Targeted Application Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#04040f;--indigo:#6366f1;--violet:#8b5cf6;--cyan:#06b6d4;--emerald:#10b981;--card:rgba(255,255,255,.035);--border:rgba(255,255,255,.08)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:#fff;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+
+/* BACKGROUNDS */
+canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,rgba(6,182,212,.12),transparent 70%);top:-100px;left:-100px}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,rgba(99,102,241,.1),transparent 70%);bottom:-100px;right:-100px}
+
+/* NAV */
+nav{position:relative;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 36px;background:rgba(4,4,15,.8);border-bottom:1px solid var(--border);backdrop-filter:blur(24px);flex-shrink:0}
+.nl{display:flex;align-items:center;gap:10px}
+.nlogo{font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,#fff 30%,#a78bfa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nice{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#06b6d4,#6366f1);display:flex;align-items:center;justify-content:center;font-size:.8rem;box-shadow:0 4px 14px rgba(6,182,212,.4)}
+.ntool{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.35);margin-left:4px}
+.nbtn{background:transparent;border:1px solid var(--border);color:rgba(255,255,255,.3);padding:6px 16px;border-radius:50px;font-size:.75rem;cursor:pointer;transition:.3s;font-family:'Inter',sans-serif}
+.nbtn:hover{border-color:rgba(6,182,212,.4);color:rgba(255,255,255,.7)}
+
+.layout{display:grid;grid-template-columns:1fr 1fr;flex:1;overflow:hidden;position:relative;z-index:1}
+
+/* LEFT SIDE - INTERACTION */
+.fs{padding:32px 40px;border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column;gap:20px;max-height:100%}
+.fs::-webkit-scrollbar{width:4px}
+.fs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:4px}
+
+.slabel{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.25);margin-bottom:4px}
+.stitle{font-size:1.5rem;font-weight:800;letter-spacing:-.5px;margin-bottom:10px;line-height:1.2}
+.stitle span{background:linear-gradient(135deg,#06b6d4,#3b82f6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* Step 1: Form */
+#step1{display:flex;flex-direction:column;gap:16px;animation:fadeIn .5s}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:5px}
+.f label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35)}
+.fw input,.fw textarea{width:100%;padding:12px 14px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;outline:none;transition:.3s;resize:vertical}
+.fw input::placeholder,.fw textarea::placeholder{color:rgba(255,255,255,.15)}
+.fw input:focus,.fw textarea:focus{border-color:rgba(6,182,212,.5);background:rgba(6,182,212,.05);box-shadow:0 0 0 3px rgba(6,182,212,.1)}
+.bnext{width:100%;border:none;padding:14px;border-radius:10px;font-family:'Inter',sans-serif;font-size:.85rem;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff;box-shadow:0 6px 24px rgba(6,182,212,.3);transition:.35s;margin-top:10px}
+.bnext:hover{box-shadow:0 8px 32px rgba(6,182,212,.5);transform:translateY(-1px)}
+.bnext:disabled{opacity:.5;cursor:not-allowed}
+
+/* Step 2: Chat */
+#step2{display:none;flex-direction:column;flex:1;min-height:0;animation:fadeIn .5s}
+.chat-container{flex:1;min-height:0;display:flex;flex-direction:column;background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.chatbox{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+.chatbox::-webkit-scrollbar{width:4px}
+.chatbox::-webkit-scrollbar-thumb{background:rgba(6,182,212,.3);border-radius:4px}
+.msg{display:flex;gap:12px;max-width:90%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.mav{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;background:linear-gradient(135deg,#06b6d4,#3b82f6)}
+.msg.user .mav{background:linear-gradient(135deg,#8b5cf6,#a78bfa)}
+.mbub{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:14px 18px;border-radius:16px;border-top-left-radius:4px;font-size:.85rem;line-height:1.6;color:rgba(255,255,255,.9)}
+.msg.user .mbub{border-top-left-radius:16px;border-top-right-radius:4px;background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.2)}
+.msg.ai .mbub{background:linear-gradient(135deg,rgba(6,182,212,.08),rgba(59,130,246,.04));border-color:rgba(6,182,212,.2)}
+.chat-input-area{padding:14px;background:rgba(255,255,255,.02);border-top:1px solid var(--border);display:flex;gap:10px}
+.chat-input-area input{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:#fff;font-family:'Inter',sans-serif;font-size:.85rem;outline:none}
+.chat-input-area input:focus{border-color:var(--cyan);background:rgba(6,182,212,.05)}
+.send-btn{padding:0 20px;border:none;border-radius:10px;background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff;cursor:pointer;font-weight:700;transition:.3s}
+.send-btn:hover{box-shadow:0 4px 16px rgba(6,182,212,.4)}
+.gen-final-btn{width:100%;padding:12px;margin-top:12px;background:linear-gradient(135deg,#10b981,#059669);border:none;border-radius:10px;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(16,185,129,.3);transition:.3s}
+.gen-final-btn:hover{box-shadow:0 8px 30px rgba(16,185,129,.5);transform:translateY(-1px)}
+.gen-final-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.loader{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.2);border-top-color:#06b6d4;border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* RIGHT SIDE - PREVIEW */
+.ps{display:flex;flex-direction:column;background:rgba(0,0,0,.3);overflow:hidden;min-height:0;position:relative}
+.empty-preview{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,.2);font-size:.9rem;z-index:10;text-align:center;padding:40px}
+.empty-preview i{font-size:3rem;margin-bottom:16px;opacity:.5}
+
+.preview-content{display:none;flex-direction:column;height:100%;animation:fadeIn .6s;z-index:20;position:relative}
+.dash-top{padding:24px 32px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.02)}
+.score-box{display:flex;align-items:center;gap:16px}
+.score-circle{position:relative;width:64px;height:64px}
+.score-circle svg{transform:rotate(-90deg);width:100%;height:100%}
+.score-circle circle{fill:none;stroke-width:5;stroke-linecap:round}
+.score-bg{stroke:rgba(255,255,255,.08)}
+.score-fill{stroke:url(#scoreGrad);stroke-dasharray:176;stroke-dashoffset:176;transition:stroke-dashoffset 1.5s cubic-bezier(.2,1,.4,1)}
+.score-val{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;color:#fff}
+.score-info h4{font-size:.9rem;font-weight:800;color:#fff;margin-bottom:2px}
+.score-info p{font-size:.7rem;color:rgba(255,255,255,.4)}
+
+.ptabs{display:flex;gap:8px;padding:16px 32px 0}
+.ptab{padding:10px 20px;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.4);cursor:pointer;border-radius:10px 10px 0 0;background:transparent;border:1px solid transparent;border-bottom:none;transition:.3s}
+.ptab.active{background:rgba(6,182,212,.1);border-color:rgba(6,182,212,.2);color:#06b6d4}
+.ptab:hover:not(.active){color:#fff;background:rgba(255,255,255,.05)}
+
+.doc-wrap{flex:1;overflow-y:auto;padding:24px 32px 32px}
+.doc-wrap::-webkit-scrollbar{width:4px}
+.doc-wrap::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:4px}
+
+.document{background:#fff;border-radius:12px;padding:40px;color:#1a1a2e;box-shadow:0 20px 50px rgba(0,0,0,.4);display:none;animation:fadeIn .4s}
+.document.active{display:block}
+
+/* CV Styles */
+.cv-name{font-size:1.8rem;font-weight:900;color:#1e293b;letter-spacing:-.5px;margin-bottom:4px}
+.cv-pos{font-size:1.1rem;font-weight:600;color:#0ea5e9;margin-bottom:16px}
+.cv-contact{font-size:.8rem;color:#64748b;margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap}
+.cv-sec-title{font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;margin:24px 0 12px}
+.cv-p{font-size:.9rem;color:#334155;line-height:1.6}
+.cv-skills{display:flex;flex-wrap:wrap;gap:6px}
+.cv-sk{background:#f0f9ff;color:#0284c7;border:1px solid #bae6fd;padding:4px 10px;border-radius:50px;font-size:.8rem;font-weight:500}
+.cv-exp-item{margin-bottom:16px}
+.cv-exp-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.cv-exp-title{font-weight:700;color:#1e293b;font-size:.95rem}
+.cv-exp-date{font-size:.8rem;color:#64748b}
+.cv-exp-company{font-size:.85rem;color:#0ea5e9;font-weight:600;margin-bottom:8px}
+.cv-exp-desc{font-size:.85rem;color:#475569;line-height:1.6;padding-left:16px;list-style:disc}
+.cv-exp-desc li{margin-bottom:4px}
+
+/* Letter Styles */
+.let-header{margin-bottom:32px;font-family:'Inter',sans-serif;font-size:.9rem;color:#475569}
+.let-header strong{color:#0f172a;font-size:1.1rem}
+.let-body{font-family:'Georgia',serif;font-size:1.05rem;line-height:1.8;color:#1e293b;white-space:pre-wrap}
+
+.action-bar{padding:16px 32px;background:rgba(4,4,15,.9);border-top:1px solid var(--border);display:flex;justify-content:flex-end}
+.btn-dl{padding:10px 24px;background:linear-gradient(135deg,#06b6d4,#3b82f6);border:none;border-radius:8px;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(6,182,212,.3)}
+.btn-dl:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(6,182,212,.5)}
+</style>
+</head>
+<body>
+<canvas id="cvs"></canvas>
+<div class="orb orb1"></div><div class="orb orb2"></div>
+
+<nav>
+  <div class="nl">
+    <div class="nice">🎯</div>
+    <span class="nlogo">NexaRise</span>
+    <span style="color:rgba(255,255,255,.12);margin:0 6px">|</span>
+    <span class="ntool">Targeted Application</span>
+  </div>
+  <button class="nbtn" id="backBtn" onclick="NxCareer.backToDashboard()">&#8592; My Tools</button>
+</nav>
+
+<div class="layout">
+  <!-- LEFT PANEL -->
+  <div class="fs">
+    <!-- STEP 1 -->
+    <div id="step1">
+      <div>
+        <div class="slabel">Phase 1</div>
+        <h2 class="stitle"><span>Target</span> Job Offer</h2>
+        <p style="font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:10px">Enter the job details. Our AI will analyze the company and requirements to build a custom application package.</p>
+      </div>
+      <div class="fg">
+        <div class="f"><label>Company Name</label><div class="fw"><input id="cname" placeholder="e.g. Google, NexaTech..."></div></div>
+        <div class="f"><label>Job Title</label><div class="fw"><input id="jtitle" placeholder="e.g. Senior Frontend Engineer"></div></div>
+        <div class="f full"><label>Job Description / Requirements</label><div class="fw"><textarea id="jdesc" rows="8" placeholder="Paste the full job description here..."></textarea></div></div>
+      </div>
+      <button class="bnext" id="btnAnalyze" onclick="startAnalysis()">Analyze Opportunity &#8594;</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step2">
+      <div>
+        <div class="slabel">Phase 2</div>
+        <h2 class="stitle"><span>AI Coach</span> Interview</h2>
+        <p style="font-size:.8rem;color:rgba(255,255,255,.5);margin-bottom:10px">Answer a few quick questions to help tailor your CV perfectly to this role.</p>
+      </div>
+      <div class="chat-container">
+        <div class="chatbox" id="chatbox">
+          <!-- Chat messages go here -->
+        </div>
+        <div class="chat-input-area">
+          <input type="text" id="chatInp" placeholder="Type your answer..." onkeydown="if(event.key==='Enter') sendChat()">
+          <button class="send-btn" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+      <button class="gen-final-btn" id="btnGen" onclick="generateFinal()" style="display:none">✨ Generate Application Package ✨</button>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="ps">
+    <div class="empty-preview" id="emptyPreview">
+      <i>📄</i>
+      <h2>Awaiting Job Details</h2>
+      <p style="margin-top:8px;max-width:300px">Your tailored CV, Motivation Letter, and Interview Probability Score will appear here.</p>
+    </div>
+
+    <div class="preview-content" id="previewContent">
+      <div class="dash-top">
+        <div class="score-info">
+          <h4>Interview Probability Match</h4>
+          <p>Based on ATS analysis and alignment with job requirements.</p>
+        </div>
+        <div class="score-box">
+          <div class="score-circle">
+            <svg viewBox="0 0 64 64">
+              <circle class="score-bg" cx="32" cy="32" r="28"></circle>
+              <circle class="score-fill" id="scoreFill" cx="32" cy="32" r="28"></circle>
+              <defs>
+                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#06b6d4" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="score-val" id="scoreVal">0%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ptabs">
+        <button class="ptab active" onclick="switchDoc('cv',this)">Tailored CV</button>
+        <button class="ptab" onclick="switchDoc('letter',this)">Motivation Letter</button>
+      </div>
+
+      <div class="doc-wrap">
+        <!-- CV DOC -->
+        <div class="document active" id="doc-cv">
+          <div class="cv-name" id="p-cv-name">Name</div>
+          <div class="cv-pos" id="p-cv-pos">Target Role</div>
+          <div class="cv-contact" id="p-cv-contact"></div>
+          
+          <div class="cv-sec-title">Professional Summary</div>
+          <div class="cv-p" id="p-cv-sum"></div>
+          
+          <div class="cv-sec-title">Core Competencies</div>
+          <div class="cv-skills" id="p-cv-skills"></div>
+          
+          <div class="cv-sec-title">Professional Experience</div>
+          <div id="p-cv-exp"></div>
+        </div>
+
+        <!-- LETTER DOC -->
+        <div class="document" id="doc-letter">
+          <div class="let-header" id="p-let-header"></div>
+          <div class="let-body" id="p-let-body"></div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-dl" onclick="window.print()">📥 Download PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const NxCareer = {
+  saveModule(id, data) {
+    const career = JSON.parse(localStorage.getItem('nx_career_data') || '{}');
+    career['module' + id] = { ...data, savedAt: new Date().toISOString() };
+    if (!career.completedModules) career.completedModules = [];
+    if (!career.completedModules.includes(id)) career.completedModules.push(id);
+    localStorage.setItem('nx_career_data', JSON.stringify(career));
+  },
+  getAll() { return JSON.parse(localStorage.getItem('nx_career_data') || '{}'); },
+  isComplete(id) { return (this.getAll().completedModules || []).includes(id); },
+  getModule(id) { return this.getAll()['module' + id] || null; },
+  backToDashboard() {
+    const fromDash = localStorage.getItem('nx_from_dashboard') === 'true';
+    const s = JSON.parse(localStorage.getItem('nx_session') || 'null');
+    const isPro = s?.plan === 'pro' || s?.plan === 'enterprise';
+    if (fromDash || isPro) {
+      localStorage.removeItem('nx_from_dashboard');
+      window.location.href = 'pro-dashboard.html';
+    } else {
+      window.location.href = 'tools.html';
+    }
+  }
+};
+
+const GEMINI_API_KEY = 'AIzaSyC-iEceNhSZ-h1O_4KRDJvai-43dePmP7Y';
+const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+
+let baseCV = null;
+let profileData = null;
+let chatHistory = [];
+let jobContext = {};
+
+window.onload = () => {
+  try {
+    const data = localStorage.getItem('nexaCV');
+    if(data) baseCV = JSON.parse(data);
+  } catch(e) {}
+  try {
+    const pdata = localStorage.getItem('nx_profile_data');
+    if(pdata) profileData = JSON.parse(pdata);
+  } catch(e) {}
+  
+  if(!baseCV) {
+    alert("Please fill your base CV in the 'AI CV Builder' first to use this tool effectively.");
+  }
+
+  // Pre-fill values
+  if(baseCV && baseCV.jt) {
+    document.getElementById('jtitle').value = baseCV.jt;
+  } else if(profileData && profileData.domain) {
+    document.getElementById('jtitle').value = profileData.domain;
+  }
+
+  // Dynamic back button label
+  const backBtn = document.getElementById('backBtn');
+  const fromDash = localStorage.getItem('nx_from_dashboard') === 'true';
+  const s = JSON.parse(localStorage.getItem('nx_session') || 'null');
+  if (fromDash || s?.plan === 'pro' || s?.plan === 'enterprise') {
+    backBtn.innerHTML = '&#8592; Dashboard';
+  }
+};
+
+async function fetchAI(messages, jsonMode = false, operationType = 'chat_message') {
+  if (typeof NexaTokens !== 'undefined') {
+    if (!NexaTokens.check(operationType)) {
+      throw new Error('TOKEN_LIMIT');
+    }
+  }
+
+  let prompt = "";
+  messages.forEach(m => {
+    const role = m.role === 'system' ? 'SYSTEM' : m.role === 'user' ? 'USER' : 'AI';
+    prompt += `[${role}]: ${m.content}\n\n`;
+  });
+  if (jsonMode) {
+    prompt += "\nResponse must be valid JSON.";
+  }
+
+  try {
+    const payload = {
+      contents: [{ parts: [{ text: prompt }] }]
+    };
+    if (jsonMode) {
+      payload.generationConfig = { responseMimeType: "application/json" };
+    }
+    const res = await fetch(GEMINI_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.error) {
+      throw new Error(`API Error ${data.error.code}: ${data.error.message}`);
+    }
+    if (!data.candidates || !data.candidates[0]) {
+      throw new Error("No candidates returned from Gemini API.");
+    }
+    const text = data.candidates[0].content.parts[0].text;
+
+    if (operationType !== 'motivation' && typeof NexaTokens !== 'undefined') {
+      NexaTokens.consume(operationType);
+    }
+
+    return text;
+  } catch (geminiError) {
+    if (geminiError.message === 'TOKEN_LIMIT') throw geminiError;
+    console.warn("Gemini API call failed, falling back to DeepSeek: ", geminiError);
+
+    try {
+      const deepseekMsgs = messages.map(m => {
+        let role = m.role;
+        if (role === 'model' || role === 'ai' || role === 'assistant') role = 'assistant';
+        if (role === 'system') role = 'system';
+        if (role === 'user') role = 'user';
+        return { role: role, content: m.content };
+      });
+      if (jsonMode && deepseekMsgs.length > 0 && deepseekMsgs[0].role === 'system') {
+        deepseekMsgs[0].content += "\nResponse must be valid JSON.";
+      }
+      const res = await fetch('https://api.deepseek.com/chat/completions', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json', 
+          'Authorization': 'Bearer sk-f848439efe7943c0801343d0e9de4def' 
+        },
+        body: JSON.stringify({ 
+          model: 'deepseek-chat', 
+          messages: deepseekMsgs, 
+          temperature: jsonMode ? 0.2 : 0.7, 
+          max_tokens: 1500 
+        })
+      });
+      if (!res.ok) {
+        throw new Error(`DeepSeek HTTP Error ${res.status}`);
+      }
+      const data = await res.json();
+      if (data.error) {
+        throw new Error(`DeepSeek API Error: ${data.error.message}`);
+      }
+      const text = data.choices[0].message.content;
+      
+      if (operationType !== 'motivation' && typeof NexaTokens !== 'undefined') {
+        NexaTokens.consume(operationType);
+      }
+      return text;
+    } catch (deepseekError) {
+      console.error("DeepSeek API call also failed: ", deepseekError);
+      alert(`AI Error:\n- Gemini: ${geminiError.message}\n- DeepSeek: ${deepseekError.message}`);
+      return null;
+    }
+  }
+}
+
+function addMsg(text, isUser) {
+  const box = document.getElementById('chatbox');
+  const d = document.createElement('div');
+  d.className = 'msg ' + (isUser ? 'user' : 'ai');
+  let formatText = text.replace(/\n/g, '<br>');
+  d.innerHTML = `<div class="mav">${isUser ? '👤' : '🤖'}</div><div class="mbub">${formatText}</div>`;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  return d;
+}
+
+// Phase 1 — token check before starting
+async function startAnalysis() {
+  if (typeof NexaTokens !== 'undefined' && !NexaTokens.check('motivation')) return;
+  const cn = document.getElementById('cname').value.trim();
+  const jt = document.getElementById('jtitle').value.trim();
+  const jd = document.getElementById('jdesc').value.trim();
+  if(!cn || !jt || !jd) return alert("Please fill all job details.");
+
+  jobContext = { company: cn, title: jt, desc: jd };
+  
+  document.getElementById('btnAnalyze').innerHTML = '<span class="loader"></span> Analyzing...';
+  document.getElementById('btnAnalyze').disabled = true;
+
+  const sysPrompt = `You are an expert HR consultant. Analyze the provided Job Description and the candidate's Base CV. 
+Identify 1 or 2 specific gaps or areas where you need more information from the candidate to perfectly tailor their CV and write a compelling motivation letter for this specific role. 
+Ask the candidate exactly 1 or 2 targeted questions. Be brief, professional, and conversational.`;
+  
+  const userPrompt = `Job Offer: ${jt} at ${cn}\nDescription:\n${jd}\n\nCandidate Base CV Data:\n${JSON.stringify(baseCV)}`;
+
+  chatHistory = [
+    { role: 'system', content: sysPrompt },
+    { role: 'user', content: userPrompt }
+  ];
+
+  const reply = await fetchAI(chatHistory);
+  
+  document.getElementById('step1').style.display = 'none';
+  document.getElementById('step2').style.display = 'flex';
+  
+  if(reply) {
+    chatHistory.push({ role: 'assistant', content: reply });
+    const lang = localStorage.getItem('nx_lang') || 'en';
+    let prefix = "";
+    if (lang === 'ar') {
+      prefix = `لقد قمت بتحليل الدور الوظيفي في ${cn}. لجعل طلبك متميزاً، أحتاج إلى مزيد من التفاصيل:<br><br>`;
+    } else if (lang === 'fr') {
+      prefix = `J'ai analysé le poste chez ${cn}. Pour que votre candidature se démarque, j'ai besoin d'un peu plus de contexte :<br><br>`;
+    } else {
+      prefix = `I've analyzed the role at ${cn}. To make your application stand out, I need a bit more context:<br><br>`;
+    }
+    addMsg(prefix + reply, false);
+  } else {
+    addMsg("Could not connect to AI. Please try generating the final package.", false);
+  }
+}
+
+// Phase 2
+async function sendChat() {
+  const inp = document.getElementById('chatInp');
+  const txt = inp.value.trim();
+  if(!txt) return;
+  
+  inp.value = '';
+  addMsg(txt, true);
+  chatHistory.push({ role: 'user', content: txt });
+
+  const ld = addMsg('<span class="loader" style="border-top-color:#8b5cf6"></span> Processing...', false);
+  
+  // Show generate button after 1 interaction
+  document.getElementById('btnGen').style.display = 'block';
+
+  // Ask AI for acknowledgement or final advice
+  const prompt = [...chatHistory, {role:'system', content:'Acknowledge the user\'s response briefly (1 sentence) and tell them they can now generate the final application package.'}];
+  try {
+    const reply = await fetchAI(prompt, false, 'chat_message');
+    ld.remove();
+    if(reply) {
+      addMsg(reply, false);
+      chatHistory.push({ role: 'assistant', content: reply });
+    }
+  } catch(err) {
+    ld.remove();
+    if (err.message === 'TOKEN_LIMIT') {
+      addMsg("⚠️ Chat message blocked due to token limits. Contact admin@nexarise.com to upgrade to Pro and get unlimited access.", false);
+    } else {
+      addMsg("Could not connect to AI. Please try again.", false);
+    }
+  }
+}
+
+// Phase 3
+async function generateFinal() {
+  const btn = document.getElementById('btnGen');
+  btn.innerHTML = '<span class="loader"></span> Generating Masterpiece...';
+  btn.disabled = true;
+
+  const sysPrompt = `You are an expert Resume Writer and ATS Optimizer. Based on the Job Offer, the candidate's Base CV, and the chat context, generate a perfectly tailored CV and Motivation Letter.
+Return ONLY a valid JSON object matching exactly this structure:
+{
+  "score": 85, // integer 0-100 representing interview probability
+  "cv_summary": "Tailored professional summary",
+  "cv_skills": ["Skill 1", "Skill 2", "Skill 3"], // array of strings
+  "cv_experience": [
+    { "title": "Role", "company": "Company", "dates": "Dates", "bullets": ["Bullet 1", "Bullet 2"] }
+  ],
+  "letter_body": "Full text of the motivation letter. Use multiple paragraphs."
+}`;
+
+  const prompt = [...chatHistory, { role: 'system', content: sysPrompt }];
+  
+  try {
+    const reply = await fetchAI(prompt, true);
+    let data;
+    try {
+      data = JSON.parse(reply.replace(/```json/g,'').replace(/```/g,'').trim());
+    } catch(e) {
+      data = JSON.parse(reply); // fallback
+    }
+
+    renderPreview(data);
+    // Deduct tokens on successful generation
+    if (typeof NexaTokens !== 'undefined') NexaTokens.consume('motivation');
+
+  } catch(e) {
+    alert("Error generating the document. Please try again.");
+    btn.innerHTML = '✨ Generate Application Package ✨';
+    btn.disabled = false;
+  }
+}
+
+function renderPreview(data) {
+  document.getElementById('emptyPreview').style.display = 'none';
+  document.getElementById('previewContent').style.display = 'flex';
+  document.getElementById('btnGen').innerHTML = '✨ Update Package ✨';
+  document.getElementById('btnGen').disabled = false;
+
+  // Render Score
+  const score = data.score || 75;
+  document.getElementById('scoreVal').textContent = score + '%';
+  const circle = document.getElementById('scoreFill');
+  const offset = 176 - (176 * score / 100);
+  setTimeout(() => circle.style.strokeDashoffset = offset, 100);
+  
+  // Render CV
+  document.getElementById('p-cv-name').textContent = (baseCV?.fn || '') + ' ' + (baseCV?.ln || 'Your Name');
+  document.getElementById('p-cv-pos').textContent = jobContext.title || 'Target Role';
+  
+  let contact = '';
+  if(baseCV?.em) contact += `<span>📧 ${baseCV.em}</span>`;
+  if(baseCV?.ph) contact += `<span>📱 ${baseCV.ph}</span>`;
+  if(baseCV?.lo) contact += `<span>📍 ${baseCV.lo}</span>`;
+  document.getElementById('p-cv-contact').innerHTML = contact;
+
+  document.getElementById('p-cv-sum').textContent = data.cv_summary || '';
+  
+  if(data.cv_skills && Array.isArray(data.cv_skills)) {
+    document.getElementById('p-cv-skills').innerHTML = data.cv_skills.map(s => `<span class="cv-sk">${s}</span>`).join('');
+  }
+
+  if(data.cv_experience && Array.isArray(data.cv_experience)) {
+    let expHtml = '';
+    data.cv_experience.forEach(ex => {
+      let bullets = '';
+      if(ex.bullets && Array.isArray(ex.bullets)) {
+        bullets = ex.bullets.map(b => `<li>${b}</li>`).join('');
+      }
+      expHtml += `
+        <div class="cv-exp-item">
+          <div class="cv-exp-top">
+            <span class="cv-exp-title">${ex.title}</span>
+            <span class="cv-exp-date">${ex.dates}</span>
+          </div>
+          <div class="cv-exp-company">${ex.company}</div>
+          <ul class="cv-exp-desc">${bullets}</ul>
+        </div>`;
+    });
+    document.getElementById('p-cv-exp').innerHTML = expHtml;
+  }
+
+  // Render Letter
+  const date = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+  const headerHtml = `
+    <strong>${(baseCV?.fn || '') + ' ' + (baseCV?.ln || 'Your Name')}</strong><br>
+    ${baseCV?.em || 'email@example.com'} | ${baseCV?.ph || ''}<br><br>
+    ${date}<br><br>
+    Hiring Manager<br>
+    ${jobContext.company}<br>
+  `;
+  document.getElementById('p-let-header').innerHTML = headerHtml;
+  document.getElementById('p-let-body').textContent = data.letter_body || '';
+
+  // ── SAVE TO ADMIN ──
+  const session = JSON.parse(localStorage.getItem('nx_session') || 'null');
+  const submissions = JSON.parse(localStorage.getItem('nx_tool_submissions') || '[]');
+  
+  submissions.push({
+    id: Date.now().toString(),
+    tool: 'motivation-letter',
+    userName: session ? session.name : (baseCV?.fn ? baseCV.fn + ' ' + baseCV.ln : 'Unknown'),
+    userEmail: session ? session.email : (baseCV?.em || 'unknown'),
+    timestamp: new Date().toISOString(),
+    cvText: `=== GENERATED LETTER ===\n${data.letter_body}\n\n=== TAILORED SUMMARY ===\n${data.cv_summary}`,
+    fileName: 'Target: ' + (jobContext.company || 'Company'),
+    report: {
+      score: score,
+      strengths: ['Tailored to ' + (jobContext.company || 'Company'), 'Custom motivation letter generated'],
+      weaknesses: score < 70 ? ['Needs deeper alignment with job description'] : [],
+      improvements: ['Consider customizing the letter manually for personal touch']
+    }
+  });
+  localStorage.setItem('nx_tool_submissions', JSON.stringify(submissions));
+
+  // Save Module 3 result to central career data
+  NxCareer.saveModule(3, {
+    company: jobContext.company,
+    role: jobContext.title,
+    score: score,
+    cvSummary: data.cv_summary || '',
+    letterSummary: (data.letter_body || '').substring(0, 200)
+  });
+}
+
+function switchDoc(doc, el) {
+  document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.document').forEach(d => d.classList.remove('active'));
+  document.getElementById('doc-' + doc).classList.add('active');
+}
+
+// Particles
+const canvas = document.getElementById('cvs');
+const c = canvas.getContext('2d');
+let W, H, pts = [];
+function res() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+res(); window.addEventListener('resize', res);
+for (let i = 0; i < 45; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.5 + .4, a: Math.random() * .18 + .04 });
+(function draw() {
+  c.clearRect(0, 0, W, H);
+  pts.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+    c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    c.fillStyle = 'rgba(6,182,212,' + p.a + ')'; c.fill();
+  });
+  requestAnimationFrame(draw);
+})();
+</script>
+<script src="token-system.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>
